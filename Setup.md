@@ -10,3 +10,8 @@
 # Setting up the plugin:
 * _Note: There are lot of useful commands to gain the best from the plugin. Definitely check out Command wiki page!_
 * _Note: Most of the setup is done via configuration files._
+
+1. **For each** of your **prison mines**, create a **WorldGuard** region by _/rg define <name>_ that starts with "**mine**", for example "**mine-a**". Otherwise token rewards and custom enchants will not work for certain mines. **Plugin does not contain prison mines feature!** You need to use your own prison mines system, for example _JetsPrisonMines_ that is fully supported. 
+1. **For each** of your **prison mines**, do **/sellprice <price>** with a **block in your hand** that is mined from that mine to configure **selling prices of items**. **You must be standing in mine region to do this!**
+1. If you would like to use **autominer region**, please create **WorldGuard** region called how would you like. Then visit **autominer.yml** configuration and **update** values.
+1. Do not forget to **check all configuration files** and change messages to your liking! There is also lot of predefined stuff that you can change, add, or delete.
