@@ -9,3 +9,4 @@
 
 # Setting up the plugin:
 * _Note: There are lot of useful commands to gain the best from the plugin. Definitely check out Command wiki page!_
+* _Note: Most of the setup is done via configuration files._
