@@ -1,4 +1,4 @@
-![UltraPrisonCore Header](https://i.imgur.com/8ibqUg2.png)
+![UltraPrisonCore Header](https://imgur.com/rCu0Zag.png)
 # UltraPrisonCore
 ![Issues](https://img.shields.io/github/issues/Drawethree/UltraPrisonCore?label=Issues&logo=GitHub)
 ![Discord](https://img.shields.io/discord/505846258867372033?label=Discord&logo=Discord)
