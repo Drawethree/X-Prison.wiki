@@ -13,6 +13,7 @@
 * [Commands & Permissions](https://github.com/Drawethree/UltraPrisonCore/wiki/Commands-&-Permissions)
 * [Terms Of Service](https://github.com/Drawethree/UltraPrisonCore/wiki/Terms-Of-Service)
 ### Default Files
+* [_config.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/config.yml)
 * [_autominer.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/autominer.yml)
 * [_autosell.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/autosell.yml)
 * [_block-rewards.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/block-rewards.yml)
