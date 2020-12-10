@@ -1,0 +1,8 @@
+```yaml
+sql:
+  host: localhost
+  port: 3306
+  database: dbName
+  username: dbUser
+  password: dbPass
+```
