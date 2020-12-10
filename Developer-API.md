@@ -1,0 +1,1 @@
+_Work in progress. There are lot of useful API functions and Events to document so it could take a while. If you need help with API, please contact me via Discord._
