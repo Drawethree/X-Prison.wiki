@@ -5,3 +5,27 @@ Ultra Prison Core is supported on Minecraft server versions **1.8.8**, **1.8.9**
 ***
 ## Q: I have issue! Where can I report it ?
 I do apologize for any issue you encounter. Fortunately, I am here to help you as quickly as I can. Please report the issues [**here**](https://github.com/Drawethree/UltraPrisonCore/issues), or contact me on [**My Discord**](https://discord.gg/N5jyxg35PD) server.
+
+***
+## Q: Does this plugin also have its own scoreboard system ?
+No it does not. I have added several PAPI Placeholders that should be helpful for your players to be displayed via your own scoreboard system (FeatherBoard for example)
+
+***
+## Q: Does this require any dependencies ?
+Yes it does. Its required to have WorldEdit, WorldGuard and Vault installed on your server.
+
+***
+## Q: Plugin was not loaded and some SQL error appeared on console.
+Please check if you have set the right SQL credentials in config.yml. Then reload/restart the server.
+
+***
+## Q: Does this plugin also have its own prison mines system ?
+No it does not. I recommend using another plugin (JetsPrisonMines for example) to implement your own prison mines system.
+
+***
+## Q: Can you add a new custom enchant ?
+Yes sure! I am waiting for that kind of question. Just create a ticket on Discord and describe me your idea :)
+
+***
+## Q: Can you add support for xx plugin ?
+Yes sure! If the plugin has decent API I would love to add support for more plugins.
