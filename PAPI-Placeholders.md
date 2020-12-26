@@ -1,6 +1,8 @@
 # PAPI Placeholders
 * **%ultraprison_tokens%** - Display player's tokens
 * **%ultraprison_gems%** - Display player's gems
+* **%ultraprison_tokens_formatted%** - Display player's tokens in formatted String
+* **%ultraprison_gems_formatted%** - Display player's gems in formatted String
 * **%ultraprison_blocks%** - Display player's total blocks mined
 * **%ultraprison_multiplier%** - Display player's total multiplier
 * **%ultraprison_rank%** - Display player's current prison rank prefix
