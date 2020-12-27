@@ -33,6 +33,7 @@ _<> - Optional argument_
 ## Ranks & Prestiges
 * **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
 * **/maxrankup** - Attempt to buy maximal rank player can afford.
+* **/setrank [player] [rank_id] ** - Admin command to force-set rank of online player.
 * **/prestige** - Attempt to prestige. If player has enough money for next prestige, prestige will be successful.
 * **/maxprestige** - Attempt to buy maximal prestige player can afford.
 * **/prestigetop** - Display leaderboard of prestiges.
