@@ -3,7 +3,7 @@
 1. Download **WorldEdit**, **WorldGuard** and **Vault** plugins, as they are **required** as dependencies. You can optionally download **JetsPrisonMines** for mines setupping as this is not included as feature.
 1. Extract **UltraPrisonCore-X.X.X.jar** to _/plugins_ folder of your Minecraft Server
 1. **Restart/Reload** the server
-1. After restart, please setup your **SQL credentials** in _/plugins/UltraPrisonCore/config.yml_ to make plugin **fully functionable**.
+1. After restart, please select your database system _/plugins/UltraPrisonCore/config.yml_. You can either use **SQLite** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
 
 * _Note: Java 8 and above is required_
 
