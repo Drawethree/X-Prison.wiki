@@ -25,6 +25,11 @@ No it does not. I recommend using another plugin (JetsPrisonMines for example) t
 ***
 ## Q: Can you add a new custom enchant ?
 Yes sure! I am waiting for that kind of question. Just create a ticket on Discord and describe me your idea :)
+Actually, I will be working on API and you will be able to register your own enchants :)
+
+***
+## Q: How can I hook into Essentials Kits to give my players your custom enchants ?
+Please download our [Essentials Kits Addon](https://www.spigotmc.org/resources/87804/) and follow the setup guide on plugin's page.
 
 ***
 ## Q: Can you add support for xx plugin ?
