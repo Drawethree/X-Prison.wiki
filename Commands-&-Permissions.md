@@ -2,7 +2,7 @@
 # Commands
 
 _[] - Required argument_
-_<> - Optional argument_
+_{} - Optional argument_
 
 * **/prison reload** - Reloads the plugin.
 * **/prison cleardb** - Clear all players data of the plugin from SQL database. Use with caution.
@@ -14,13 +14,13 @@ _<> - Optional argument_
 * **/sellprice [price]** - Sets the sell price for item your are holding in your hand and for the mine region you currently are in.
 * **/sellall** - Player command to sell all inventory contents. They must be in prison mine!
 ## Enchants
-* **/givepickaxe <player> [enchant:id=level,enchant:id=level...]** - Admin command to give pickaxes with custom enchants.
+* **/givepickaxe {player} [enchant:id=level,enchant:id=level...]** - Admin command to give pickaxes with custom enchants.
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
 * **/explosive** - Toggle explosive enchant.
 * **/layer** - Toggle layer enchant.
 * **/value** - Display all users value of player's current pickaxe in hand. There is by default 30 seconds cooldown for players.
 ## Gems
-* **/gems <player>** - Command to show your or other player's gems.
+* **/gems {player}** - Command to show your or other player's gems.
 * **/gemstop** - Display leaderboard of gems.
 * **/gems give [player] [amount]** - Admin command to give player specified amount of gems.
 * **/gems remove [player] [amount]** - Admin command to remove specified amount of gems from player.
@@ -42,7 +42,7 @@ _<> - Optional argument_
 * **/prestigeadmin set [player] [amount]** - Set prestige levels to player.
 * **/prestigeadmin remove [player] [amount]** - Remove prestige levels from player.
 ## Tokens
-* **/tokens <player>** - Display your or other player's tokens.
+* **/tokens {player}** - Display your or other player's tokens.
 * **/tokenmessage** - Turn off messages when you receive tokens from enchants.
 * **/tokens give [player] [amount]** - Admin command to give player specified amount of tokens.
 * **/tokens remove [player] [amount]** - Admin command to remove specified amount of tokens from player.
@@ -68,7 +68,7 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
 * **ultraprison.autosell.toggle** - Player permission to toggle /autosell
 * **ultraprison.tokens.admin** - Admin permission to manage tokens.
-* **ultraprison.multiplier.<>** - Player permission to receive rank multipliers.
+* **ultraprison.multiplier.{}** - Player permission to receive rank multipliers.
 * **ultraprison.admin** - Admin permission to reload plugin or reset databases.
 * **ultraprison.tokens.admin** - Admin permission to manage tokens.
 * **ultraprison.ranks.admin** - Admin permission to manage ranks & prestiges.
