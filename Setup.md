@@ -6,6 +6,7 @@
 1. After restart, please select your database system _/plugins/UltraPrisonCore/config.yml_. You can either use **SQLite** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
 
 * _Note: Java 8 and above is required_
+* _Note: If you would like to use Essentials Kits along with custom enchants from this plugin, please see [Essentials Kits Addon](https://www.spigotmc.org/resources/87804/)_
 
 # Setting up the plugin:
 * _Note: There are lot of useful commands to gain the best from the plugin. Definitely check out Command wiki page!_
