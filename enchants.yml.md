@@ -64,8 +64,13 @@ messages:
   value_no_pickaxe: "&e&lVALUE &8» &7You must hold an pickaxe in your hand."
   value_value: "&e&lVALUE &8» &f%player%'s &7Pickaxe Value: &f%tokens% Tokens&7."
   value_cooldown: "&e&lVALUE &8» &7Please wait &f%time% Seconds&7 before using this command again."
+  pickaxe_given: "&e&lENCHANT &8» &fYou have given pickaxe to &e%player%"
+  pickaxe_received: "&e&lENCHANT &8» &fYou have received pickaxe from &e%sender%"
+  pickaxe_inventory_full: "&e&lENCHANT &8» &e%player% &chas full inventory!"
+
 enchants:
   '1':
+    RawName: "efficiency"
     Name: '&aEfficiency'
     Material: BOOK
     Enabled: true
@@ -78,6 +83,7 @@ enchants:
       Enabled: false
       InGuiSlot: 27
   '2':
+    RawName: "unbreaking"
     Name: '&bUnbreaking'
     Material: BOOK
     Enabled: true
@@ -90,6 +96,7 @@ enchants:
       Enabled: false
       InGuiSlot: 28
   '3':
+    RawName: "fortune"
     Name: '&cFortune'
     Material: BOOK
     Enabled: true
@@ -103,6 +110,7 @@ enchants:
       Enabled: false
       InGuiSlot: 29
   '4':
+    RawName: "haste"
     Name: '&dHaste'
     Material: BOOK
     Enabled: true
@@ -116,6 +124,7 @@ enchants:
       Enabled: true
       InGuiSlot: 30
   '5':
+    RawName: "speed"
     Name: '&aSpeed'
     Material: BOOK
     Enabled: true
@@ -128,6 +137,7 @@ enchants:
       Enabled: true
       InGuiSlot: 31
   '6':
+    RawName: "jumpboost"
     Name: '&bJump Boost'
     Material: BOOK
     Enabled: true
@@ -140,6 +150,7 @@ enchants:
       Enabled: true
       InGuiSlot: 32
   '7':
+    RawName: "nightvision"
     Name: '&cNight Vision'
     Material: BOOK
     Enabled: true
@@ -152,6 +163,7 @@ enchants:
       Enabled: true
       InGuiSlot: 33
   '8':
+    RawName: "luckybooster"
     Name: '&cLucky Booster'
     Material: BOOK
     Enabled: true
@@ -165,6 +177,7 @@ enchants:
       Enabled: true
       InGuiSlot: 34
   '9':
+    RawName: "explosive"
     Name: '&aExplosive'
     Material: BOOK
     Enabled: true
@@ -179,9 +192,11 @@ enchants:
       Enabled: true
       InGuiSlot: 35
   '10':
+    RawName: "layer"
     Name: '&bLayer'
     Material: BOOK
     Enabled: true
+    Chance: 9.0E-5
     InGuiSlot: 36
     Increase-Cost-by: 200
     Max: 500
@@ -191,6 +206,7 @@ enchants:
       Enabled: true
       InGuiSlot: 36
   '11':
+    RawName: "charity"
     Name: '&cCharity'
     Material: BOOK
     Enabled: true
@@ -206,6 +222,7 @@ enchants:
       Enabled: true
       InGuiSlot: 37
   '12':
+    RawName: "salary"
     Name: '&dSalary'
     Material: BOOK
     Enabled: true
@@ -221,6 +238,7 @@ enchants:
       Enabled: true
       InGuiSlot: 38
   '13':
+    RawName: "blessing"
     Name: '&eBlessing'
     Material: BOOK
     Enabled: true
@@ -236,6 +254,7 @@ enchants:
       Enabled: true
       InGuiSlot: 39
   '14':
+    RawName: "tokenator"
     Name: '&aTokenator'
     Material: BOOK
     Enabled: true
@@ -251,7 +270,8 @@ enchants:
       Enabled: true
       InGuiSlot: 40
   '15':
-    Name: '&BKey Finder'
+    RawName: "keyfinder"
+    Name: '&bKey Finder'
     Material: BOOK
     Enabled: true
     InGuiSlot: 41
@@ -272,6 +292,7 @@ enchants:
       Enabled: true
       InGuiSlot: 41
   '16':
+    RawName: "prestigefinder"
     Name: '&aPrestige Finder'
     Material: BOOK
     Enabled: true
@@ -287,6 +308,7 @@ enchants:
       InGuiSlot: 42
     Chance: 4.0E-7
   '17':
+    RawName: "blockbooster"
     Name: '&dBlock Booster'
     Material: BOOK
     Enabled: true
@@ -312,6 +334,7 @@ enchants:
       Enabled: true
       InGuiSlot: 43
   '18':
+    RawName: "keyalls"
     Name: '&cKeyalls'
     Material: BOOK
     Enabled: true
@@ -330,6 +353,50 @@ enchants:
     Refund:
       Enabled: true
       InGuiSlot: 44
+  '19':
+    RawName: "autosell"
+    Name: '&eAutosell'
+    Material: BOOK
+    Enabled: true
+    InGuiSlot: 45
+    Increase-Cost-by: 0
+    Max: 1
+    Chance: 25.0
+    Cost: 1000
+    Description: '&7&o(( Ability to sell all items while mining ))'
+    Refund:
+      Enabled: true
+      InGuiSlot: 45
+  '20':
+    RawName: "voucher"
+    Name: '&bVoucher Finder'
+    Material: BOOK
+    Enabled: true
+    InGuiSlot: 46
+    Increase-Cost-by: 5000
+    Max: 250
+    Chance: 9.0E-5
+    Cost: 5000
+    Description: '&7&o(( Ability to find store vouchers while mining ))'
+    Refund:
+      Enabled: true
+      InGuiSlot: 45
+    Commands:
+       '1':
+         command: 'voucher give %player% 5$'
+         chance: 50
+       '2':
+         command: 'voucher give %player% 10$'
+         chance: 25
+       '3':
+         command: 'voucher give %player% 25$'
+         chance: 10
+       '4':
+         command: 'voucher give %player% 50$'
+         chance: 5
+       '5':
+         command: 'voucher give %player% 50$'
+         chance: 1
 Pickaxe:
   lore:
     - '&8&m------------------------'
@@ -353,4 +420,6 @@ Pickaxe:
     - '%Enchant-16%'
     - '%Enchant-17%'
     - '%Enchant-18%'
+    - '%Enchant-19%'
+    - '%Enchant-20%'
 ```
