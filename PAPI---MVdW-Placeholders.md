@@ -1,9 +1,9 @@
 # PAPI Placeholders
-* **%ultraprison_tokens%** - Display player's tokens
+* **%ultraprison_tokens%** - Display player's tokens as raw number
 * **%ultraprison_gems%** - Display player's gems
 * **%ultraprison_tokens_formatted%** - Display player's tokens in formatted String
 * **%ultraprison_gems_formatted%** - Display player's gems in formatted String
-* **%ultraprison_blocks%** - Display player's total blocks mined
+* **%ultraprison_blocks%** - Display player's total blocks mined as raw number
 * **%ultraprison_multiplier%** - Display player's total multiplier
 * **%ultraprison_rank%** - Display player's current prison rank prefix
 * **%ultraprison_next_rank%** - Display next rank of player
@@ -16,8 +16,8 @@
 * **%ultraprison_tokens_2%** - Display player's tokens with comma separation (1,000)
 * **%ultraprison_tokens_3%** - Display player's tokens with format (1.0k)
 
-* **%ultraprison_blocks_1%** - Display player's blocks broken as raw number (1000)
-* **%ultraprison_blocks_2%** - Display player's blocks broken with comma separation (1,000)
-* **%ultraprison_blocks_3%** - Display player's blocks broken with format (1.0k)
+* **%ultraprison_blocks_1%** - Display player's blocks mined as raw number (1000)
+* **%ultraprison_blocks_2%** - Display player's blocks mined with comma separation (1,000)
+* **%ultraprison_blocks_3%** - Display player's blocks mined with format (1.0k)
 
 _Need another placeholders? Contact me on **Discord**!_
