@@ -1,4 +1,4 @@
-# PAPI Placeholders
+# PAPI / MVdW Placeholders
 * **%ultraprison_tokens%** - Display player's tokens as raw number
 * **%ultraprison_gems%** - Display player's gems
 * **%ultraprison_tokens_formatted%** - Display player's tokens in formatted String
