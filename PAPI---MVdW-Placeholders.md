@@ -11,4 +11,13 @@
 * **%ultraprison_prestige%** - Display player's current prestige
 * **%ultraprison_autominer_time%** - Display player's auto-miner time left
 
+## From version 1.1.19
+* **%ultraprison_tokens_1%** - Display player's tokens as raw number (1000)
+* **%ultraprison_tokens_2%** - Display player's tokens with comma separation (1,000)
+* **%ultraprison_tokens_3%** - Display player's tokens with format (1.0k)
+
+* **%ultraprison_blocks_1%** - Display player's blocks broken as raw number (1000)
+* **%ultraprison_blocks_2%** - Display player's blocks broken with comma separation (1,000)
+* **%ultraprison_blocks_3%** - Display player's blocks broken with format (1.0k)
+
 _Need another placeholders? Contact me on **Discord**!_
