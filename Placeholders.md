@@ -20,4 +20,9 @@
 * **%ultraprison_blocks_2%** - Display player's blocks mined with comma separation (1,000)
 * **%ultraprison_blocks_3%** - Display player's blocks mined with format (1.0k)
 
+## From version 1.1.20
+* **%ultraprison_gems_1%** - Display player's gems as raw number (1000)
+* **%ultraprison_gems_2%** - Display player's gems with comma separation (1,000)
+* **%ultraprison_gems_3%** - Display player's gems with format (1.0k)
+
 _Need another placeholders? Contact me on **Discord**!_
