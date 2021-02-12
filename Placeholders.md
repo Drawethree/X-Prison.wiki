@@ -25,4 +25,7 @@
 * **%ultraprison_gems_2%** - Display player's gems with comma separation (1,000)
 * **%ultraprison_gems_3%** - Display player's gems with format (1.0k)
 
+## From version 1.1.23
+* **%ultraprison_next_rank_cost%** - Display cost of next rank for player, or display cost of next prestige if player has max rank. (1,000.00)
+
 _Need another placeholders? Contact me on **Discord**!_
