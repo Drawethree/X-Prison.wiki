@@ -33,4 +33,4 @@ Please download our [Essentials Kits Addon](https://www.spigotmc.org/resources/8
 
 ***
 ## Q: Can you add support for xx plugin ?
-Yes sure! If the plugin has decent API I would love to add support for more plugins.
+Yes sure! If the plugin has decent API I would love to add support for more plugins. I will not be adding support for MineResetLite because the plugin is really bad coded as has no API.
