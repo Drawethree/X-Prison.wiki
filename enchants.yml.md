@@ -14,6 +14,7 @@ enchant_menu:
       - " "
       - "&7&o(( &f&oLeft-Click&7&o to add 1 level ))"
       - "&7&o(( &f&oRight-Click&7&o to add 10 levels ))"
+      - "&7&o(( &f&oMiddle-Click&7&o to add 100 levels ))"
 disenchant_menu:
   title: "&7Disenchant Menu"
   empty_slots: STAINED_GLASS_PANE:7
@@ -35,6 +36,8 @@ disenchant_menu:
       - "&6&l* &eLeft-Click &8» &7-1 Levels"
       - " "
       - "&6&l* &eRight-Click &8» &7-10 Levels"
+      - " "
+      - "&6&l* &eMiddle-Click &8» &7-100 Levels"
       - " "
       - "&7&o(( &f&oClick&7&o on the enchant name to disenchant ))"
 messages:
@@ -361,7 +364,7 @@ enchants:
     InGuiSlot: 45
     Increase-Cost-by: 0
     Max: 1
-    Chance: 25.0
+    Chance: 1.0
     Cost: 1000
     Description: '&7&o(( Ability to sell all items while mining ))'
     Refund:
@@ -382,25 +385,26 @@ enchants:
       Enabled: true
       InGuiSlot: 45
     Commands:
-       '1':
-         command: 'voucher give %player% 5$'
-         chance: 50
-       '2':
-         command: 'voucher give %player% 10$'
-         chance: 25
-       '3':
-         command: 'voucher give %player% 25$'
-         chance: 10
-       '4':
-         command: 'voucher give %player% 50$'
-         chance: 5
-       '5':
-         command: 'voucher give %player% 50$'
-         chance: 1
+      '1':
+        command: 'voucher give %player% 5$'
+        chance: 50
+      '2':
+        command: 'voucher give %player% 10$'
+        chance: 25
+      '3':
+        command: 'voucher give %player% 25$'
+        chance: 10
+      '4':
+        command: 'voucher give %player% 50$'
+        chance: 5
+      '5':
+        command: 'voucher give %player% 50$'
+        chance: 1
 Pickaxe:
   lore:
     - '&8&m------------------------'
-    - '&E&lBLOCKS MINED: &f%Blocks%'
+    - '&E&lBLOCKS MINED: &f%Blocks%/%Blocks_Required%'
+    - '&E&lPICKAXE LEVEL: &f%PickaxeLevel% &7[%PickaxeProgress%&7]'
     - '&8&m------------------------'
     - '%Enchant-1%'
     - '%Enchant-2%'
