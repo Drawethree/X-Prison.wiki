@@ -1,25 +1,38 @@
 ```yaml
 messages:
   rank_up: '&e&lRANKUP &8» &7Congratulations, you ranked up from %Rank-1% &7to %Rank-2%&7.'
-  not_enough_money: '&e&lRANKUP &8» &7You don''t have enough money to rankup.'
+  not_enough_money: '&e&lRANKUP &8» &7You don''t have enough money to rankup. You need $%cost%'
   prestige_needed: '&e&lRANKUP &8» &7In order to continue to the next stage do &f/prestige&7.'
-  prestige_up: '&e&lPRESTIGE &8» &7Congratulations, you prestiged up to &f%Prestige-2%'
+  prestige_up: '&e&lPRESTIGE &8» &7Congratulations, you prestiged up to &f%Prestige%'
   not_enough_money_prestige: '&e&lPRESTIGE &8» &7You don''t have enough money to prestige. You need &a$%cost%'
   last_prestige: '&e&lPRESTIGE &8» &7You are at the last Prestige and have no more Prestiges.'
   not_last_rank: '&e&lPRESTIGE &8» &7You must be last rank to prestige.'
   top_format_prestige: "&f&l#%position%. &e%player% &8» &7%prestige% Prestige"
   top_spacer_line: "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
+  top_spacer_line_bottom: "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
   top_updating: "&c&lLeaderboard is currently updating..."
+  rank_set: "&e&lRANKUP &8» &7You have set %player%'s rank to %rank%"
   prestige_set: "&e&lPRESTIGE &8» &7You have set %player%'s prestige to %amount%"
   prestige_add: "&e&lPRESTIGE &8» &7You have added %amount% prestige to  %player%"
   prestige_remove: "&e&lPRESTIGE &8» &7You have removed %amount% prestige from %player%"
+  max_prestige_started: "&e&lPRESTIGE &8» &7Started /maxprestige. This might take a while..."
 unlimited_prestiges:
   enabled: false
-  max_prestige: 1000
-  prestige_cost: 1000
+  max_prestige: 1000000
+  prestige_cost: 1000000
   increase_cost:
     enabled: true
     increase_cost_by: 1.25
+  prefix: '&2&lP%prestige%'
+  rewards:
+    10:
+      - 'eco give %player% 10'
+    100:
+      - 'eco give %player% 100'
+    1000:
+      - 'eco give %player% 1000'
+    10000:
+      - 'eco give %player% 10000'
 Ranks:
   '1':
     Prefix: '&a&lA'
@@ -156,53 +169,53 @@ Prestige:
     Cost: 30000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '2':
     Prefix: '&b&lP2'
     Cost: 60000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '3':
     Prefix: '&c&lP3'
     Cost: 90000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '4':
     Prefix: '&d&lP4'
     Cost: 120000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '5':
     Prefix: '&e&lP5'
     Cost: 150000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '6':
     Prefix: '&f&lP6'
     Cost: 300000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '7':
     Prefix: '&2&lP7'
     Cost: 450000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '8':
     Prefix: '&b&lP8'
     Cost: 600000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
   '9':
     Prefix: '&c&lP9'
     Cost: 750000000000
     CMD:
       - tokens give 25000 %player%
-      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige-2%&8] &a&l*&2&l*&a&l*
+      - broadcast &a&l*&2&l*&a&l* &f%player%&7 has just prestiged to &8[%Prestige%&8] &a&l*&2&l*&a&l*
 ```
