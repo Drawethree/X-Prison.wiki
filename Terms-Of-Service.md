@@ -3,4 +3,4 @@
 * One purchase is valid for one (1) Minecraft server, or one (1) instance of a bungee network.
 * Author of this plugin has full right to change the price of the plugin anytime.
 * After buying this plugin you will have right to download plugin, and all exclusive content with it
-* Author of this plugin has full right to change content of this plugin anytime.
+* Author of this plugin has full right to change content and price of this plugin anytime.
