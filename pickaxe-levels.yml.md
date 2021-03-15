@@ -1,7 +1,7 @@
 ```yaml
 levels:
   1:
-    display_name: "&7&oDefault Pickaxe"
+    display_name: "&7Level 1 Pickaxe"
     blocks_required: 0
   2:
     display_name: "&aLevel 2 Pickaxe"
