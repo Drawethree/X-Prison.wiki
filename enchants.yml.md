@@ -1,4 +1,5 @@
 ```yaml
+open-menu-on-right-click-block: false
 enchant_menu:
   title: "&7Enchants Menu"
   empty_slots: STAINED_GLASS_PANE:7
@@ -15,6 +16,8 @@ enchant_menu:
       - "&7&o(( &f&oLeft-Click&7&o to add 1 level ))"
       - "&7&o(( &f&oRight-Click&7&o to add 10 levels ))"
       - "&7&o(( &f&oMiddle-Click&7&o to add 100 levels ))"
+      - " "
+      - "&c&lYou must have at least Level %pickaxe_level% on your pickaxe"
 disenchant_menu:
   title: "&7Disenchant Menu"
   empty_slots: STAINED_GLASS_PANE:7
@@ -43,8 +46,10 @@ disenchant_menu:
 messages:
   no_pickaxe_found: "&cYou do not have any diamond pickaxe!"
   enchant_max_level: "&e&l(!) &eYou have already maxed out this enchantment"
+  enchant_max_level_exceed: "&e&l(!) &eThis transaction would exceed the max level for this enchant."
   not_enough_tokens: "&cYou do not have enough tokens!"
-  enchant_bought: "&c&l-%tokens% TOKENS"
+  enchant_bought: "&e&lENCHANT &8» &c&l-%tokens% TOKENS"
+  enchant_bought_multiple: "&e&lENCHANT &8» &7You have bought &f%amount% &7levels of %enchant%&r &7for &f%tokens% &7tokens."
   enchant_refunded: "&e&lREFUND &8» &7You have refunded &f%amount% &7levels of %enchant%"
   enchant_tokens_back: "&e&lREFUND &8» &7You have received &f%tokens% &7tokens back."
   enchant_cant_disenchant: "&c&l(!) &cThis enchant can't be disenchanted."
@@ -70,7 +75,6 @@ messages:
   pickaxe_given: "&e&lENCHANT &8» &fYou have given pickaxe to &e%player%"
   pickaxe_received: "&e&lENCHANT &8» &fYou have received pickaxe from &e%sender%"
   pickaxe_inventory_full: "&e&lENCHANT &8» &e%player% &chas full inventory!"
-
 enchants:
   '1':
     RawName: "efficiency"
@@ -220,6 +224,7 @@ enchants:
     Max-Money: 5000000000000
     Min-Money: 1000000000000
     Cost: 25
+    Messages-Enabled: true
     Description: '&7&o(( Chance to give to everyone online money while mining ))'
     Refund:
       Enabled: true
@@ -252,6 +257,7 @@ enchants:
     Max-Tokens: 15000
     Min-Tokens: 5000
     Cost: 25
+    Messages-Enabled: true
     Description: '&7&o(( Chance to give to everyone online tokens while mining ))'
     Refund:
       Enabled: true
@@ -320,8 +326,7 @@ enchants:
     Max: 750
     Chance: 5.0E-6
     Cost: 225
-    Description: '&7&o(( Ability to give everyone global boosters while mining
-            ))'
+    Description: '&7&o(( Ability to give everyone global boosters while mining ))'
     Commands:
       - tempGlobalMultiplier 0.1 5 minutes
       - tempGlobalMultiplier 0.09 5 minutes
@@ -347,6 +352,7 @@ enchants:
     Chance: 9.0E-5
     Cost: 350
     Description: '&7&o(( Ability to give everyone crate keys while mining ))'
+    Pickaxe-Level-Required: 1
     Commands:
       - cc giveall physical Token 1
       - cc giveall physical Token 2
@@ -367,6 +373,7 @@ enchants:
     Chance: 1.0
     Cost: 1000
     Description: '&7&o(( Ability to sell all items while mining ))'
+    Pickaxe-Level-Required: 1
     Refund:
       Enabled: true
       InGuiSlot: 45
@@ -381,6 +388,7 @@ enchants:
     Chance: 9.0E-5
     Cost: 5000
     Description: '&7&o(( Ability to find store vouchers while mining ))'
+    Pickaxe-Level-Required: 1
     Refund:
       Enabled: true
       InGuiSlot: 45
