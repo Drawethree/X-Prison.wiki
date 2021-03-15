@@ -5,7 +5,6 @@ messages:
   global_multi: "&eGlobal Multiplier - %multiplier% &7(&a%duration%&7)"
   personal_multi_apply: "&e&l(!) &7You've &a&lENABLED &7Sell Multiplier x %multiplier% for %minutes% minutes."
 ranks:
-#Here you can add your own rank (permission based) multipliers.
  #ultra: 1.0
  #donor: 0.7
  #vip: 0.5
