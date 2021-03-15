@@ -3,8 +3,12 @@ messages:
   autosell_enable: "&e&l(!) &7You've &a&lENABLED &7Autosell."
   autosell_disable: "&e&l(!) &7You've &c&lDISABLED &7Autosell."
   not_in_region: "&e&l(!) &cYou must be in region to use /sellall"
+  invalid_region: "&e&l(!) &cYou have specified invalid region."
   sell_all_complete: "&e&lSELLALL &8>> &7You've sold your inventory for &a$%price%"
   last_minute_earn: "&e&lINFO &8>> &7You've earn &a$%amount% &7in last minute."
+  no_permission_sell: "&e&l(!) &cYou do not have permission to sell in this region! (%perm%)"
+  no_permission_autosell_toggle: "&e&l(!) &cYou do not have permission to toggle autosell feature!"
+enable-autosell-automatically: true
 auto_sell_broadcast:
   time: 60
   message:
