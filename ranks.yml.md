@@ -16,6 +16,7 @@ messages:
   prestige_add: "&e&lPRESTIGE &8» &7You have added %amount% prestige to  %player%"
   prestige_remove: "&e&lPRESTIGE &8» &7You have removed %amount% prestige from %player%"
   max_prestige_started: "&e&lPRESTIGE &8» &7Started /maxprestige. This might take a while..."
+reset_rank_after_prestige: false
 unlimited_prestiges:
   enabled: false
   max_prestige: 1000000
@@ -24,6 +25,10 @@ unlimited_prestiges:
     enabled: true
     increase_cost_by: 1.25
   prefix: '&2&lP%prestige%'
+  rewards-per-prestige:
+    enabled: false
+    rewards:
+      - 'eco give %player% 1'
   rewards:
     10:
       - 'eco give %player% 10'
