@@ -23,14 +23,16 @@ messages:
   top_format_blocks: "&f&l#%position%. &e%player% &8» &7%amount% blocks"
   top_format_blocks_your: "&eYour Position &f#%position% &8» &7%blocks% blocks"
   top_spacer_line: "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
+  top_spacer_line_bottom: "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
   top_updating: "&c&lLeaderboard is currently updating..."
   top_weekly_reset: "&7&oTime Left: %time%"
   token_message_disabled: "&e&lTOKENS &8» &7Messages &c&lOFF"
   token_message_enabled: "&e&lTOKENS &8» &7Messages &a&lON"
+  tokens_received_mining: "&e&lTOKENS &8» &7You found &6%amount% Tokens &7while mining"
 tokens:
   breaking:
-    chance: 50
-    max: 35
+    chance: 5.0
+    max: 5
     min: 1
   item:
     material: SUNFLOWER
@@ -38,4 +40,5 @@ tokens:
     lore:
       - "&7Right-Click to Redeem"
 next-reset-weekly: 0
+display-token-messages: true
 ```
