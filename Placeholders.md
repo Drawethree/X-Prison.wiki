@@ -28,4 +28,12 @@
 ## From version 1.1.23
 * **%ultraprison_next_rank_cost%** - Display cost of next rank for player, or display cost of next prestige if player has max rank. (1,000.00)
 
+## From version 1.2.0-BETA
+* **%ultraprison_pickaxe_level%** - Display level of pickaxe that player is currently holding.
+* **%ultraprison_pickaxe_progress%** - Displays progress bar of current pickaxe level of pickaxe that player is currently holding.
+
+## From version 1.3.0-BETA
+* **%ultraprison_gang_name%** - Display name of a gang where player currently is
+
+
 _Need another placeholders? Contact me on **Discord**!_
