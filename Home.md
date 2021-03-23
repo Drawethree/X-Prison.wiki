@@ -3,7 +3,7 @@
 ![Issues](https://img.shields.io/github/issues/Drawethree/UltraPrisonCore?label=Issues&logo=GitHub)
 ![Discord](https://img.shields.io/discord/505846258867372033?label=Discord&logo=Discord)
 
-**UltraPrisonCore** is a an **ultimate solution** for your prison server. This core contains **everything** that should be on each prison server. By including **20+ Custom Enchants**, **Auto-Sell**, **Auto-Miner** region, **Pickaxe Levels**, **Tokens & Gems** currencies, **Ranks & Prestiges**, **Multipliers** and a lot of more, its one of the **best prison cores** on the market.
+**UltraPrisonCore** is a an **ultimate solution** for your prison server. This core contains **everything** that should be on each prison server. By including **20+ Custom Enchants**, **Gangs**, **Auto-Sell**, **Auto-Miner** region, **Pickaxe Levels**, **Tokens & Gems** currencies, **Ranks & Prestiges**, **Multipliers** and a lot of more, its one of the **best prison cores** on the market.
 
 # Pages
 ### General
@@ -24,7 +24,7 @@
 * [_ranks.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/ranks.yml)
 * [_tokens.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/tokens.yml)
 * [_pickaxe-levels.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/pickaxe-levels.yml)
-
+* [_gangs.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/gangs.yml)
 
 
 ### Support
