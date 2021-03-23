@@ -22,6 +22,7 @@
 * * _Auto Sell_
 
 * **Gangs** system to let your players dominate the server!
+* **Pickaxe Leveling System** to let your players to progress and earn reward whilst mining!
 * **Auto-Miner** region for AFK players to receive Money & Tokens!
 * **Auto-Sell** feature for your players to easily sell all items while they mine!
 * **Tokens** currency to buy pickaxe-upgrades or exchanging them to money.
