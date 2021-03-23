@@ -1,6 +1,3 @@
-## Overall Features
-![Features](https://imgur.com/mW29c0V.png)
-
 ## Detailed Features
 * **20 Custom Enchants**
 * * _Efficiency_
