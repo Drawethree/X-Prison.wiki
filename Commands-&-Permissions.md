@@ -14,7 +14,7 @@ _{} - Optional argument_
 * **/sellprice [price]** - Sets the sell price for item your are holding in your hand and for the mine region you currently are in.
 * **/sellall** - Player command to sell all inventory contents. They must be in prison mine!
 ## Enchants
-* **/givepickaxe {player} [enchant:id=level,enchant:id=level...]** - Admin command to give pickaxes with custom enchants.
+* **/givepickaxe {player} [enchant:rawName=level,enchant:rawName=level...]** - Admin command to give pickaxes with custom enchants. (Eg. /givepickaxe Drawethree fortune=10,efficiency=50)
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
 * **/explosive** - Toggle explosive enchant.
 * **/layer** - Toggle layer enchant.
@@ -34,7 +34,7 @@ _{} - Optional argument_
 ## Ranks & Prestiges
 * **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
 * **/maxrankup** - Attempt to buy maximal rank player can afford.
-* **/setrank [player] [rank_id] ** - Admin command to force-set rank of online player.
+* **/setrank [player] [rank_id]** - Admin command to force-set rank of online player.
 * **/prestige** - Attempt to prestige. If player has enough money for next prestige, prestige will be successful.
 * **/maxprestige** - Attempt to buy maximal prestige player can afford.
 * **/prestigetop** - Display leaderboard of prestiges.
@@ -50,14 +50,19 @@ _{} - Optional argument_
 * **/tokens pay [player] [amount]** - Player command to pay other player specified amount of tokens.
 * **/tokens withdraw [amount] [value]** - Player command to withdraw tokens and turn them into physical item.
 * **/tokens help** - Display command help.
-
-
-
-
-
-
-
-
+## Gangs
+* **/gang create [name]** - Create a new gang with specified name
+* **/gang invite [player]** - Invite a player to your gang
+* **/gang kick [player]** - Kick a player from your gang
+* **/gang info [player/gang]**- Displays info about gang
+* **/gang chat** - Toggles your gang chat mode
+* **/gang top** - Displays Top 10 Gangs
+* **/gang accept** - Accept invitation to a gang (join a gang)
+* **/gang value add [gang] [value]** - Add points to a gang
+* **/gang value remove [gang] [value]** - Remove points from a gang
+* **/gang admin add [player] [gang]** - Force-add player to a specific gang
+* **/gang admin remove [player] [gang]** - Force-remove player from a specific gang
+* **/gang admin disband [gang]** - Force-disband a gang
 
 ***
 
@@ -74,3 +79,4 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.ranks.admin** - Admin permission to manage ranks & prestiges.
 * **ultraprison.autominer.admin** - Admin permission to manage auto-miner things.
 * **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
+* **ultraprison.gangs.admin** - Admin permission to manage gangs.
