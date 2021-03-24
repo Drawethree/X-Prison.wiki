@@ -8,7 +8,7 @@ I do apologize for any issue you encounter. Fortunately, I am here to help you a
 
 ***
 ## Q: Does this plugin also have its own scoreboard system ?
-No it does not. I have added several PAPI Placeholders that should be helpful for your players to be displayed via your own scoreboard system (FeatherBoard for example)
+No it does not. There are tons of MVdW/PAPI placeholders that should be helpful for your players to be displayed via your own scoreboard system (FeatherBoard for example)
 
 ***
 ## Q: Does this require any dependencies ?
