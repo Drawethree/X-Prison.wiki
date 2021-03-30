@@ -1,3 +1,4 @@
+```yaml
 messages:
   not_enough_tokens: "&e&l(!) &eYou don't have enough tokens"
   your_tokens: "&eYour Tokens: %tokens%"
@@ -41,3 +42,4 @@ tokens:
 next-reset-weekly: 0
 display-token-messages: true
 top_update_interval: 10
+```
