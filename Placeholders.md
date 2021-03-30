@@ -34,6 +34,6 @@
 
 ## From version 1.3.0-BETA
 * **%ultraprison_gang_name%** - Display name of a gang where player currently is
-
+* **%ultraprison_gang_value%** -Display value of gang where player currently is
 
 _Need another placeholders? Contact me on **Discord**!_
