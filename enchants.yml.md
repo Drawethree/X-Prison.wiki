@@ -1,5 +1,7 @@
 ```yaml
 open-menu-on-right-click-block: false
+allow-enchants-outside-mine-regions: false
+refund-percentage: 50.0
 enchant_menu:
   title: "&7Enchants Menu"
   empty_slots: STAINED_GLASS_PANE:7
@@ -18,21 +20,42 @@ enchant_menu:
       - "&7&o(( &f&oMiddle-Click&7&o to add 100 levels ))"
       - " "
       - "&c&lYou must have at least Level %pickaxe_level% on your pickaxe"
+  help_item:
+    material: NAME_TAG
+    slot: 15
+    name: "&6&lHOW IT WORKS?"
+    lore:
+      - " "
+      - "&6&l* &eLeft-Click &8» &7Buy 1 Level"
+      - " "
+      - "&6&l* &eRight-Click &8» &7Buy 10 Levels"
+      - " "
+      - "&6&l* &eMiddle-Click &8» &7Buy 100 Levels"
+      - " "
+      - "&7&o(( &f&oClick&7&o on the enchant to buy ))"
+  disenchant_item:
+    material: FLINT_AND_STEEL
+    slot: 11
+    name: "&c&lDISENCHANTING"
+    lore:
+      - " "
+      - "&6&l* &eClick to open Disenchant GUI"
+      - " "
 disenchant_menu:
   title: "&7Disenchant Menu"
   empty_slots: STAINED_GLASS_PANE:7
   lines: 6
-  pickaxe_slot: 12
+  pickaxe_slot: 13
   item:
     lore:
       - "&6&l* &eCurrent Level: &f%current_level%"
-      - "&6&l* &eRefunded Price: &f%cost%"
+      - "&6&l* &eRefunded Price: &f%refund%"
       - " "
       - "&7&o(( &f&oLeft-Click&7&o to refund 1 level ))"
       - "&7&o(( &f&oRight-Click&7&o to refund 10 levels ))"
   help_item:
     material: NAME_TAG
-    slot: 14
+    slot: 15
     name: "&6&lHOW IT WORKS?"
     lore:
       - " "
@@ -75,6 +98,7 @@ messages:
   pickaxe_given: "&e&lENCHANT &8» &fYou have given pickaxe to &e%player%"
   pickaxe_received: "&e&lENCHANT &8» &fYou have received pickaxe from &e%sender%"
   pickaxe_inventory_full: "&e&lENCHANT &8» &e%player% &chas full inventory!"
+  prestige_finder: "&e&lPRESTIGE FINDER &8» &7You've just found a &fX%prestige% Prestige Level &7while mining."
 enchants:
   '1':
     RawName: "efficiency"
@@ -85,7 +109,8 @@ enchants:
     Increase-Cost-by: 10
     Max: 500
     Cost: 10
-    Description: '&7&o(( Ability to mine blocks faster ))'
+    Description:
+     - '&7&o(( Ability to mine blocks faster ))'
     Refund:
       Enabled: false
       InGuiSlot: 27
@@ -98,7 +123,8 @@ enchants:
     Increase-Cost-by: 75
     Max: 300
     Cost: 75
-    Description: '&7&o(( Prevents your pickaxe from breaking while mining ))'
+    Description:
+     - '&7&o(( Prevents your pickaxe from breaking while mining ))'
     Refund:
       Enabled: false
       InGuiSlot: 28
@@ -112,7 +138,8 @@ enchants:
     Max: -1
     Chance: 100
     Cost: 75
-    Description: '&7&o(( Ability to receive more blocks while mining ))'
+    Description:
+     - '&7&o(( Ability to receive more blocks while mining ))'
     Refund:
       Enabled: false
       InGuiSlot: 29
@@ -126,7 +153,8 @@ enchants:
     Max: 5
     Chance: 5
     Cost: 2500
-    Description: '&7&o(( Ability to swing your pickaxe faster while mining ))'
+    Description:
+     - '&7&o(( Ability to swing your pickaxe faster while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 30
@@ -139,7 +167,8 @@ enchants:
     Increase-Cost-by: 10000
     Max: 2
     Cost: 10000
-    Description: '&7&o(( Ability to move faster while holding your pickaxe ))'
+    Description:
+     - '&7&o(( Ability to move faster while holding your pickaxe ))'
     Refund:
       Enabled: true
       InGuiSlot: 31
@@ -152,7 +181,8 @@ enchants:
     Increase-Cost-by: 5000
     Max: 5
     Cost: 5000
-    Description: '&7&o(( Ability to jump higher while holding your pickaxe ))'
+    Description:
+     - '&7&o(( Ability to jump higher while holding your pickaxe ))'
     Refund:
       Enabled: true
       InGuiSlot: 32
@@ -165,7 +195,8 @@ enchants:
     Increase-Cost-by: 0
     Max: 1
     Cost: 10000
-    Description: '&7&o(( Ability to see in the dark while mining ))'
+    Description:
+     - '&7&o(( Ability to see in the dark while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 33
@@ -179,7 +210,8 @@ enchants:
     Max: 250
     Chance: 9.0E-5
     Cost: 350
-    Description: '&7&o(( Ability to receive x2 Tokens And Money for short time ))'
+    Description:
+     - '&7&o(( Ability to receive x2 Tokens And Money for short time ))'
     Refund:
       Enabled: true
       InGuiSlot: 34
@@ -194,7 +226,8 @@ enchants:
     Max: 500
     Chance: 0.2
     Cost: 125
-    Description: '&7&o(( Explodes nearby blocks while mining ))'
+    Description:
+     - '&7&o(( Explodes nearby blocks while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 35
@@ -208,7 +241,8 @@ enchants:
     Increase-Cost-by: 200
     Max: 500
     Cost: 200
-    Description: '&7&o(( Ability to break full layer of your mine while mining))'
+    Description:
+     - '&7&o(( Ability to break full layer of your mine while mining))'
     Refund:
       Enabled: true
       InGuiSlot: 36
@@ -225,7 +259,8 @@ enchants:
     Min-Money: 1000000000000
     Cost: 25
     Messages-Enabled: true
-    Description: '&7&o(( Chance to give to everyone online money while mining ))'
+    Description:
+     - '&7&o(( Chance to give to everyone online money while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 37
@@ -241,7 +276,8 @@ enchants:
     Max-Money: 5000000000000
     Min-Money: 2500000000000
     Cost: 35
-    Description: '&7&o(( Ability to receive more money while mining ))'
+    Description:
+     - '&7&o(( Ability to receive more money while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 38
@@ -258,7 +294,8 @@ enchants:
     Min-Tokens: 5000
     Cost: 25
     Messages-Enabled: true
-    Description: '&7&o(( Chance to give to everyone online tokens while mining ))'
+    Description:
+     - '&7&o(( Chance to give to everyone online tokens while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 39
@@ -274,7 +311,8 @@ enchants:
     Max-Tokens: 75
     Min-Tokens: 35
     Cost: 12
-    Description: '&7&o(( Ability to gain more tokens while mining ))'
+    Description:
+     - '&7&o(( Ability to gain more tokens while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 40
@@ -288,7 +326,8 @@ enchants:
     Max: 250
     Chance: 9.0E-5
     Cost: 350
-    Description: '&7&o(( Ability to find crate keys while mining ))'
+    Description:
+     - '&7&o(( Ability to find crate keys while mining ))'
     Commands:
       - cc give physical Coal 1 %player%
       - cc give physical Iron 1 %player%
@@ -311,7 +350,8 @@ enchants:
     Increase-Cost-by: 175
     Max: 500
     Cost: 175
-    Description: '&7&o(( Ability to find prestige levels while mining. ))'
+    Description:
+     - '&7&o(( Ability to find prestige levels while mining. ))'
     Refund:
       Enabled: true
       InGuiSlot: 42
@@ -326,7 +366,8 @@ enchants:
     Max: 750
     Chance: 5.0E-6
     Cost: 225
-    Description: '&7&o(( Ability to give everyone global boosters while mining ))'
+    Description:
+     - '&7&o(( Ability to give everyone global boosters while mining ))'
     Commands:
       - tempGlobalMultiplier 0.1 5 minutes
       - tempGlobalMultiplier 0.09 5 minutes
@@ -351,7 +392,8 @@ enchants:
     Max: 250
     Chance: 9.0E-5
     Cost: 350
-    Description: '&7&o(( Ability to give everyone crate keys while mining ))'
+    Description:
+     - '&7&o(( Ability to give everyone crate keys while mining ))'
     Pickaxe-Level-Required: 1
     Commands:
       - cc giveall physical Token 1
@@ -372,7 +414,8 @@ enchants:
     Max: 1
     Chance: 1.0
     Cost: 1000
-    Description: '&7&o(( Ability to sell all items while mining ))'
+    Description:
+     - '&7&o(( Ability to sell all items while mining ))'
     Pickaxe-Level-Required: 1
     Refund:
       Enabled: true
@@ -387,7 +430,8 @@ enchants:
     Max: 250
     Chance: 9.0E-5
     Cost: 5000
-    Description: '&7&o(( Ability to find store vouchers while mining ))'
+    Description:
+     - '&7&o(( Ability to find store vouchers while mining ))'
     Pickaxe-Level-Required: 1
     Refund:
       Enabled: true
