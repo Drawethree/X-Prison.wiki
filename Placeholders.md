@@ -36,4 +36,7 @@
 * **%ultraprison_gang_name%** - Display name of a gang where player currently is
 * **%ultraprison_gang_value%** -Display value of gang where player currently is
 
+## From version 1.3.18
+* **%ultraprison_next_rank_cost_formatted%** - Display formatted cost of next rank (1.0k)
+
 _Need another placeholders? Contact me on **Discord**!_
