@@ -1,6 +1,8 @@
 ```yaml
 max-gang-members: 5
 gang-top-update: 1
+max-gang-name-length: 10
+color-codes-in-gang-name: true
 messages:
   no-permission: "&e&lGANGS &8» &cYou do not have permission!"
   gang-already-exists: "&e&lGANGS &8» &cGang with that name or similar name already exists!"
@@ -30,11 +32,13 @@ messages:
   gang-value-add: "&e&lGANGS &8» &aYou have added %value% to %gang%."
   gang-value-remove: "&e&lGANGS &8» &aYou have removed %value% from %gang%."
   gang-player-kicked: "&e&lGANGS &8» &7Player %player% was kicked from gang!"
-  gang-kicked: "&e&lGANGS &8» &cYou have been removed from gang %gang%!"
+  gang-kicked: "&e&lGANGS &8»  &cYou have been removed from gang %gang%!"
   gang-full: "&e&lGANGS &8» &cYour gang is full!"
   gang-chat-off: "&e&lGANGS &8» &7You have toggled gang chat &cOFF"
   gang-chat-on: "&e&lGANGS &8» &7You have toggled gang chat &aON"
   gang-top-updating: "&e&lGANGS &8» &cPlease wait, gang top is updating!"
+  gang-name-long: "&e&lGANGS &8» &cGang name must contain max 10 characters."
+  gang-name-colors: "&e&lGANGS &8» &cGang name must not contain colors."
 gang-help-menu:
   - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
   - "&e&lGANG HELP MENU "
