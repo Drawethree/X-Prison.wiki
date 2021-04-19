@@ -21,7 +21,8 @@ enchant_menu:
       - " "
       - "&c&lYou must have at least Level %pickaxe_level% on your pickaxe"
   help_item:
-    material: NAME_TAG
+    material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2YzY2E0ZjdjOTJkZGUzYTc3ZWM1MTBhNzRiYThjMmU4ZDBlYzdiODBmMGUzNDhjYzZkZGRkNmI0NThiZCJ9fX0=
     slot: 15
     name: "&6&lHOW IT WORKS?"
     lore:
@@ -34,7 +35,8 @@ enchant_menu:
       - " "
       - "&7&o(( &f&oClick&7&o on the enchant to buy ))"
   disenchant_item:
-    material: FLINT_AND_STEEL
+    material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTg5NTBkMWEwYjhjY2YwNjNlNzUxOWZlMzY5Y2FkMTVjY2UzMjA1NmZhNDcyYTk5YWEzMGI1ZmI0NDhmZjYxNCJ9fX0=
     slot: 11
     name: "&c&lDISENCHANTING"
     lore:
@@ -54,7 +56,8 @@ disenchant_menu:
       - "&7&o(( &f&oLeft-Click&7&o to refund 1 level ))"
       - "&7&o(( &f&oRight-Click&7&o to refund 10 levels ))"
   help_item:
-    material: NAME_TAG
+    material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2YzY2E0ZjdjOTJkZGUzYTc3ZWM1MTBhNzRiYThjMmU4ZDBlYzdiODBmMGUzNDhjYzZkZGRkNmI0NThiZCJ9fX0=
     slot: 15
     name: "&6&lHOW IT WORKS?"
     lore:
@@ -103,35 +106,38 @@ enchants:
   '1':
     RawName: "efficiency"
     Name: '&aEfficiency'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 27
     Increase-Cost-by: 10
     Max: 500
     Cost: 10
     Description:
-     - '&7&o(( Ability to mine blocks faster ))'
+      - '&7&o(( Ability to mine blocks faster ))'
     Refund:
       Enabled: false
       InGuiSlot: 27
   '2':
     RawName: "unbreaking"
     Name: '&bUnbreaking'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 28
     Increase-Cost-by: 75
     Max: 300
     Cost: 75
     Description:
-     - '&7&o(( Prevents your pickaxe from breaking while mining ))'
+      - '&7&o(( Prevents your pickaxe from breaking while mining ))'
     Refund:
       Enabled: false
       InGuiSlot: 28
   '3':
     RawName: "fortune"
     Name: '&cFortune'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 29
     Increase-Cost-by: 75
@@ -139,14 +145,15 @@ enchants:
     Chance: 100
     Cost: 75
     Description:
-     - '&7&o(( Ability to receive more blocks while mining ))'
+      - '&7&o(( Ability to receive more blocks while mining ))'
     Refund:
       Enabled: false
       InGuiSlot: 29
   '4':
     RawName: "haste"
     Name: '&dHaste'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 30
     Increase-Cost-by: 2500
@@ -154,56 +161,60 @@ enchants:
     Chance: 5
     Cost: 2500
     Description:
-     - '&7&o(( Ability to swing your pickaxe faster while mining ))'
+      - '&7&o(( Ability to swing your pickaxe faster while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 30
   '5':
     RawName: "speed"
     Name: '&aSpeed'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 31
     Increase-Cost-by: 10000
     Max: 2
     Cost: 10000
     Description:
-     - '&7&o(( Ability to move faster while holding your pickaxe ))'
+      - '&7&o(( Ability to move faster while holding your pickaxe ))'
     Refund:
       Enabled: true
       InGuiSlot: 31
   '6':
     RawName: "jumpboost"
     Name: '&bJump Boost'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 32
     Increase-Cost-by: 5000
     Max: 5
     Cost: 5000
     Description:
-     - '&7&o(( Ability to jump higher while holding your pickaxe ))'
+      - '&7&o(( Ability to jump higher while holding your pickaxe ))'
     Refund:
       Enabled: true
       InGuiSlot: 32
   '7':
     RawName: "nightvision"
     Name: '&cNight Vision'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 33
     Increase-Cost-by: 0
     Max: 1
     Cost: 10000
     Description:
-     - '&7&o(( Ability to see in the dark while mining ))'
+      - '&7&o(( Ability to see in the dark while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 33
   '8':
     RawName: "luckybooster"
     Name: '&cLucky Booster'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 34
     Increase-Cost-by: 350
@@ -211,14 +222,15 @@ enchants:
     Chance: 9.0E-5
     Cost: 350
     Description:
-     - '&7&o(( Ability to receive x2 Tokens And Money for short time ))'
+      - '&7&o(( Ability to receive x2 Tokens And Money for short time ))'
     Refund:
       Enabled: true
       InGuiSlot: 34
   '9':
     RawName: "explosive"
     Name: '&aExplosive'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 35
     Increase-Cost-by: 125
@@ -227,14 +239,15 @@ enchants:
     Chance: 0.2
     Cost: 125
     Description:
-     - '&7&o(( Explodes nearby blocks while mining ))'
+      - '&7&o(( Explodes nearby blocks while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 35
   '10':
     RawName: "layer"
     Name: '&bLayer'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     Chance: 9.0E-5
     InGuiSlot: 36
@@ -242,14 +255,15 @@ enchants:
     Max: 500
     Cost: 200
     Description:
-     - '&7&o(( Ability to break full layer of your mine while mining))'
+      - '&7&o(( Ability to break full layer of your mine while mining))'
     Refund:
       Enabled: true
       InGuiSlot: 36
   '11':
     RawName: "charity"
     Name: '&cCharity'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 37
     Increase-Cost-by: 25
@@ -260,14 +274,15 @@ enchants:
     Cost: 25
     Messages-Enabled: true
     Description:
-     - '&7&o(( Chance to give to everyone online money while mining ))'
+      - '&7&o(( Chance to give to everyone online money while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 37
   '12':
     RawName: "salary"
     Name: '&dSalary'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 38
     Increase-Cost-by: 35
@@ -277,14 +292,15 @@ enchants:
     Min-Money: 2500000000000
     Cost: 35
     Description:
-     - '&7&o(( Ability to receive more money while mining ))'
+      - '&7&o(( Ability to receive more money while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 38
   '13':
     RawName: "blessing"
     Name: '&eBlessing'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 39
     Increase-Cost-by: 25
@@ -295,14 +311,15 @@ enchants:
     Cost: 25
     Messages-Enabled: true
     Description:
-     - '&7&o(( Chance to give to everyone online tokens while mining ))'
+      - '&7&o(( Chance to give to everyone online tokens while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 39
   '14':
     RawName: "tokenator"
     Name: '&aTokenator'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 40
     Increase-Cost-by: 6
@@ -312,14 +329,15 @@ enchants:
     Min-Tokens: 35
     Cost: 12
     Description:
-     - '&7&o(( Ability to gain more tokens while mining ))'
+      - '&7&o(( Ability to gain more tokens while mining ))'
     Refund:
       Enabled: true
       InGuiSlot: 40
   '15':
     RawName: "keyfinder"
     Name: '&bKey Finder'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 41
     Increase-Cost-by: 350
@@ -327,7 +345,7 @@ enchants:
     Chance: 9.0E-5
     Cost: 350
     Description:
-     - '&7&o(( Ability to find crate keys while mining ))'
+      - '&7&o(( Ability to find crate keys while mining ))'
     Commands:
       - cc give physical Coal 1 %player%
       - cc give physical Iron 1 %player%
@@ -342,7 +360,8 @@ enchants:
   '16':
     RawName: "prestigefinder"
     Name: '&aPrestige Finder'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     Min-Levels: 1
     Max-Levels: 10
@@ -351,7 +370,7 @@ enchants:
     Max: 500
     Cost: 175
     Description:
-     - '&7&o(( Ability to find prestige levels while mining. ))'
+      - '&7&o(( Ability to find prestige levels while mining. ))'
     Refund:
       Enabled: true
       InGuiSlot: 42
@@ -359,7 +378,8 @@ enchants:
   '17':
     RawName: "blockbooster"
     Name: '&dBlock Booster'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 43
     Increase-Cost-by: 225
@@ -367,7 +387,7 @@ enchants:
     Chance: 5.0E-6
     Cost: 225
     Description:
-     - '&7&o(( Ability to give everyone global boosters while mining ))'
+      - '&7&o(( Ability to give everyone global boosters while mining ))'
     Commands:
       - tempGlobalMultiplier 0.1 5 minutes
       - tempGlobalMultiplier 0.09 5 minutes
@@ -385,7 +405,8 @@ enchants:
   '18':
     RawName: "keyalls"
     Name: '&cKeyalls'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 44
     Increase-Cost-by: 350
@@ -393,7 +414,7 @@ enchants:
     Chance: 9.0E-5
     Cost: 350
     Description:
-     - '&7&o(( Ability to give everyone crate keys while mining ))'
+      - '&7&o(( Ability to give everyone crate keys while mining ))'
     Pickaxe-Level-Required: 1
     Commands:
       - cc giveall physical Token 1
@@ -407,7 +428,8 @@ enchants:
   '19':
     RawName: "autosell"
     Name: '&eAutosell'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 45
     Increase-Cost-by: 0
@@ -415,7 +437,7 @@ enchants:
     Chance: 1.0
     Cost: 1000
     Description:
-     - '&7&o(( Ability to sell all items while mining ))'
+      - '&7&o(( Ability to sell all items while mining ))'
     Pickaxe-Level-Required: 1
     Refund:
       Enabled: true
@@ -423,7 +445,8 @@ enchants:
   '20':
     RawName: "voucher"
     Name: '&bVoucher Finder'
-    Material: BOOK
+    Material: PLAYER_HEAD
+    Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY4M2RhZTZkMTMyZjUyZWZhNTVlOThjMTgxZGVmNTQwMzY3MmZkZWMyY2JjZjQ3OTMxNDJjYjBlNTliZDAifX19
     Enabled: true
     InGuiSlot: 46
     Increase-Cost-by: 5000
@@ -431,7 +454,7 @@ enchants:
     Chance: 9.0E-5
     Cost: 5000
     Description:
-     - '&7&o(( Ability to find store vouchers while mining ))'
+      - '&7&o(( Ability to find store vouchers while mining ))'
     Pickaxe-Level-Required: 1
     Refund:
       Enabled: true
