@@ -6,6 +6,8 @@
 * UltraPrisonPlayerEnchantEvent
 * UltraPrisonPlayerGemsReceiveEvent
 * UltraPrisonPlayerTokensReceiveEvent
+* UltraPrisonPlayerRankUpEvent
+* UltraPrisonPlayerPrestigeEvent
 * UltraPrisonBlockBreakEvent
 * UltraPrisonAutoSellEvent
 * GangCreateEvent
