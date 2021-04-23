@@ -3,6 +3,7 @@ max-gang-members: 5
 gang-top-update: 1
 max-gang-name-length: 10
 color-codes-in-gang-name: true
+gang-chat-priority: LOW
 messages:
   no-permission: "&e&lGANGS &8» &cYou do not have permission!"
   gang-already-exists: "&e&lGANGS &8» &cGang with that name or similar name already exists!"
