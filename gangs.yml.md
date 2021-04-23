@@ -14,7 +14,7 @@ messages:
   gang-cant-invite: "&e&lGANGS &8» &cThat player is already in some gang!"
   gang-invite-success: "&e&lGANGS &8» &aYou have successfully invited player %player% to join your gang!"
   gang-invite-pending: "&e&lGANGS &8» &cThat player has already some gang invite pending!"
-  gang-invite-received: "&e&lGANGS &8» &aYou have been invited to join %gang% gang! Type /gang accept %gang% to join within next 5 minutes."
+  gang-invite-received: "&e&lGANGS &8» &aYou have been invited to join %gang% &agang! Type &e/gang accept &ato join within next &e5 minutes&a."
   gang-player-left: "&e&lGANGS &8» &cPlayer %player% has left your gang."
   gang-player-joined: "&e&lGANGS &8» &aPlayer %player% has joined your gang."
   gang-joined: "&e&lGANGS &8» &aYou have joined Gang %gang%"
