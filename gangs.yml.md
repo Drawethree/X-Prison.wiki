@@ -36,6 +36,7 @@ messages:
   gang-full: "&e&lGANGS &8» &cYour gang is full!"
   gang-chat-off: "&e&lGANGS &8» &7You have toggled gang chat &cOFF"
   gang-chat-on: "&e&lGANGS &8» &7You have toggled gang chat &aON"
+  gang-chat-format: "&e&l[GC] &f%player% &8» &f%message%"
   gang-top-updating: "&e&lGANGS &8» &cPlease wait, gang top is updating!"
   gang-name-long: "&e&lGANGS &8» &cGang name must contain max 10 characters."
   gang-name-colors: "&e&lGANGS &8» &cGang name must not contain colors."
