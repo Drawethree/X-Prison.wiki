@@ -9,8 +9,12 @@ ranks: {}
  #donor: 0.7
  #vip: 0.5
  #default: 0.1
+use-luckperms-groups: true
 global-multiplier:
+  max: 10.0
   multiplier: 0.0
   timeLeft: -1
 rank-multiplier-update-time: 5
+player-multiplier:
+  max: 10.0
 ```
