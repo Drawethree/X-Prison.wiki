@@ -39,4 +39,7 @@
 ## From version 1.3.18
 * **%ultraprison_next_rank_cost_formatted%** - Display formatted cost of next rank (1.0k)
 
+## From version 1.3.30
+* **%ultraprison_prestige_id%** - Display ID (numeric value) of player's prestige
+
 _Need another placeholders? Contact me on **Discord**!_
