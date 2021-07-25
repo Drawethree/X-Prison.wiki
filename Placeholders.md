@@ -1,4 +1,6 @@
 # PAPI / MVdW Placeholders
+
+## From version 1.0
 * **%ultraprison_tokens%** - Display player's tokens as raw number
 * **%ultraprison_gems%** - Display player's gems
 * **%ultraprison_tokens_formatted%** - Display player's tokens in formatted String
@@ -48,7 +50,5 @@
 * **%ultraprison_gang_leader_name%** - Returns gang leader name if player has gang, otherwise returns empty string.
 * **%ultraprison_gang_members_amount%** - Returns number, amount of members in player's gang if player has gang, otherwise returns empty string.
 * **%ultraprison_gang_members_online%** - Returns number, amount of online members in player's gang if player has gang, otherwise returns empty string.
-
-
 
 _Need another placeholders? Contact me on **Discord**!_
