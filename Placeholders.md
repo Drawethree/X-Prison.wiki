@@ -42,4 +42,13 @@
 ## From version 1.3.30
 * **%ultraprison_prestige_id%** - Display ID (numeric value) of player's prestige
 
+## From version 1.4.1-BETA
+* **%ultraprison_gang_has_gang%** - Returns "Yes" if player has gang, or "No" if does not.
+* **%ultraprison_gang_is_leader%** - Returns "Yes" if player has gang and is a leader of it, otherwise returns "No" if player has gang and is not leader, or returns empty string.
+* **%ultraprison_gang_leader_name%** - Returns gang leader name if player has gang, otherwise returns empty string.
+* **%ultraprison_gang_members_amount%** - Returns number, amount of members in player's gang if player has gang, otherwise returns empty string.
+* **%ultraprison_gang_members_online%** - Returns number, amount of online members in player's gang if player has gang, otherwise returns empty string.
+
+
+
 _Need another placeholders? Contact me on **Discord**!_
