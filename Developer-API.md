@@ -23,9 +23,12 @@
 ```java
 package me.drawethree.ultraprisoncore.autosell.api;
 
-import org.bukkit.block.Block;
+import me.drawethree.ultraprisoncore.autosell.SellRegion;
+import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.codemc.worldguardwrapper.region.IWrappedRegion;
+
+import java.util.Collection;
 
 public interface UltraPrisonAutoSellAPI {
 
@@ -39,11 +42,11 @@ public interface UltraPrisonAutoSellAPI {
 
     /**
      * Method to get price for broken block in specified mine region
-     * @param region IWrappedRegion
-     * @param block Block
+     * @param regionName Name of region
+     * @param material Type of block
      * @return Price for broken block
      */
-    double getPriceForBrokenBlock(IWrappedRegion region, Block block);
+    double getPriceForBlock(String regionName, Material material);
 
     /**
      * Method to get if player has autosell enabled
@@ -51,10 +54,51 @@ public interface UltraPrisonAutoSellAPI {
      * @return true if player has autosell enabled, otherwise false
      */
     boolean hasAutoSellEnabled(Player p);
+
+    /**
+     * Method to get all sell regions
+     *
+     * @return Collection of all loaded and active Sell Regions
+     */
+    Collection<SellRegion> getSellRegions();
+
+    /**
+     * Method to get SellRegion at specified location
+     *
+     * @return Sell Region at given location or null if not present.
+     */
+    SellRegion getSellRegionAtLocation(Location location);
 }
 ```
 
 ***
+
+## AutoMiner
+```java
+package me.drawethree.ultraprisoncore.autominer.api;
+
+import org.bukkit.entity.Player;
+
+public interface UltraPrisonAutoMinerAPI {
+
+	/**
+	 * Returns true if player is in autominer region, otherwise return false
+	 *
+	 * @param player Player
+	 * @return returns true if player is in autominer region, otherwise return false
+	 */
+	boolean isInAutoMinerRegion(Player player);
+
+	/**
+	 * Returns remaining autominer time in seconds for specific player
+	 *
+	 * @param player Player
+	 * @return time in seconds left for specific player autominer
+	 */
+	int getAutoMinerTime(Player player);
+}
+
+```
 
 ## Enchants
 ```java
@@ -104,6 +148,15 @@ public interface UltraPrisonEnchantsAPI {
     ItemStack addEnchant(ItemStack item, Player p, int id, int level);
 
     /**
+     * Method to add custom enchant to ItemStack
+     * @param item ItemStack
+     * @param id Enchant ID
+     * @param level Enchant Level
+     * @return modified ItemStack
+     */
+    ItemStack addEnchant(ItemStack item, int id, int level);
+
+    /**
      * Method to remove custom enchant from ItemStack
      * @param item ItemStack
      * @param p Player
@@ -113,12 +166,19 @@ public interface UltraPrisonEnchantsAPI {
     ItemStack removeEnchant(ItemStack item, Player p, int id);
 
     /**
-     * @deprecated NOT CURRENTLY WORKING!
-     * Method to register new enchantment
-     * @param enchantment Enchant
-     * @return true if enchant was registered properly
+     * Method to get Enchant by ID
+     * @param id enchant id
+     * @return UltraPrisonEnchantment
      */
-    boolean registerEnchant(UltraPrisonEnchantment enchantment);
+    UltraPrisonEnchantment getById(int id);
+
+    /**
+     * Method to get Enchant by ID
+     * @param rawName enchant rawname
+     * @return UltraPrisonEnchantment
+     */
+    UltraPrisonEnchantment getByName(String rawName);
+
 }
 ```
 
@@ -227,7 +287,7 @@ import me.drawethree.ultraprisoncore.ranks.rank.Prestige;
 import me.drawethree.ultraprisoncore.ranks.rank.Rank;
 import org.bukkit.entity.Player;
 
-public interface UltraPrisonRankupAPI {
+public interface UltraPrisonRanksAPI {
 
 	/**
 	 * Method to get player Rank
@@ -239,6 +299,7 @@ public interface UltraPrisonRankupAPI {
 
 	/**
 	 * Method to get player Prestige
+	 *
 	 * @param p Player
 	 * @return Prestige
 	 */
@@ -246,6 +307,7 @@ public interface UltraPrisonRankupAPI {
 
 	/**
 	 * Method to get next player rank
+	 *
 	 * @param player Player
 	 * @return null if he has max rank, otherwise next Rank
 	 */
@@ -253,10 +315,36 @@ public interface UltraPrisonRankupAPI {
 
 	/**
 	 * Method to get player's rankup progress
+	 *
 	 * @param player Player
 	 * @return int 0-100 percentage
 	 */
 	int getRankupProgress(Player player);
+
+	/**
+	 * Sets a rank to online player
+	 *
+	 * @param player Player
+	 * @param rank   Rank
+	 */
+	void setPlayerRank(Player player, Rank rank);
+
+	/**
+	 * Sets a prestige to online player
+	 *
+	 * @param player   Player
+	 * @param prestige Prestige
+	 */
+	void setPlayerPrestige(Player player, Prestige prestige);
+
+	/**
+	 * Sets a prestige to online player
+	 *
+	 * @param player   Player
+	 * @param prestige Prestige
+	 */
+	void setPlayerPrestige(Player player, long prestige);
+
 }
 ```
 ***
@@ -326,6 +414,46 @@ public interface UltraPrisonGangsAPI {
     Optional<Gang> getByName(String name);
 }
 ```
+
+***
+
+## PickaxeLevels
+```java
+package me.drawethree.ultraprisoncore.pickaxelevels.api;
+
+import me.drawethree.ultraprisoncore.pickaxelevels.model.PickaxeLevel;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public interface UltraPrisonPickaxeLevelsAPI {
+
+	/**
+	 * Method to get PickaxeLevel of itemstack
+	 *
+	 * @param item ItemStack
+	 * @return instance of PickaxeLevel
+	 */
+	PickaxeLevel getPickaxeLevel(ItemStack item);
+
+	/**
+	 * Method to get PickaxeLevel of Player
+	 *
+	 * @param player Player
+	 * @return instance of PickaxeLevel
+	 */
+	PickaxeLevel getPickaxeLevel(Player player);
+
+	/**
+	 * Method to set PickaxeLevel of itemstack
+	 *
+	 * @param player Player
+	 * @param item   ItemStack to change
+	 * @param level  PickaxeLevel to set
+	 */
+	void setPickaxeLevel(Player player, ItemStack item, PickaxeLevel level);
+}
+```
+
 
 
 
