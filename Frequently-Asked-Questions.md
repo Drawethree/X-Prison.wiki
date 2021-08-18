@@ -12,7 +12,7 @@ No it does not. There are tons of MVdW/PAPI placeholders that should be helpful 
 
 ***
 ## Q: Does this require any dependencies ?
-Yes it does. Its required to have WorldEdit, WorldGuard and Vault installed on your server.
+Yes it does. Its required to have WorldEdit, WorldGuard, Vault and helper installed on your server.
 
 ***
 ## Q: Plugin was not loaded and some SQL error appeared on console.
@@ -20,7 +20,7 @@ Please check if you have set the right SQL credentials in config.yml. Then reloa
 
 ***
 ## Q: Does this plugin also have its own prison mines system ?
-No it does not. I recommend using another plugin (JetsPrisonMines for example) to implement your own prison mines system.
+No it does not. I recommend using another plugin to implement your own prison mines system.
 
 ***
 ## Q: Can you add a new custom enchant ?
@@ -30,7 +30,3 @@ Actually, You can create your own custom enchants! See [this](https://github.com
 ***
 ## Q: How can I hook into Essentials Kits to give my players your custom enchants ?
 Please download our [Essentials Kits Addon](https://www.spigotmc.org/resources/87804/) and follow the setup guide on plugin's page.
-
-***
-## Q: Can you add support for xx plugin ?
-Yes sure! If the plugin has decent API I would love to add support for more plugins. I will not be adding support for MineResetLite because the plugin is really bad coded as has no API.
