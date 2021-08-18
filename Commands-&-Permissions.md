@@ -28,9 +28,10 @@ _{} - Optional argument_
 * **/gems pay [player] [amount]** - Player command to pay other player specified amount of gems.
 * **/gems help** - Display command help.
 ## Multipliers
-* **/gmulti [multiplier] [duration_in_minutes]** - Admin command to set the global multiplier for all online players.
-* **/pmulti [player] [multiplier] [duration_in_minutes]** - Admin command to set a player multiplier.
-* **/multi** - Player command to see his current active multipliers.
+* **/gmulti [sell/token] [multiplier] [duration] [time_unit]** - Admin command to set the global sell/token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
+* **/sellmulti [player] [multiplier] [duration] [time_unit]** - Admin command to set the player's sell multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
+* **/tokenmulti [player] [multiplier] [duration] [time_unit]** - Admin command to set the player's token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
+* **/multi** - Player command to display all currently active multipliers
 ## Ranks & Prestiges
 * **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
 * **/maxrankup** - Attempt to buy maximal rank player can afford.
