@@ -14,6 +14,7 @@ _{} - Optional argument_
 * **/sellprice [price]** - Sets the sell price for item your are holding in your hand and for the mine region you currently are in.
 * **/sellall** - Player command to sell all inventory contents. They must be in prison mine!
 ## Enchants
+* **/givefirstjoinpickaxe {player}** - Admin command to give first join pickaxe defined in enchants.yml to specific player.
 * **/givepickaxe {player} [enchant:rawName=level,enchant:rawName=level...]** - Admin command to give pickaxes with custom enchants. (Eg. /givepickaxe Drawethree fortune=10,efficiency=50)
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
 * **/explosive** - Toggle explosive enchant.
