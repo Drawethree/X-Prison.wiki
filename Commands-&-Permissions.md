@@ -30,6 +30,7 @@ _{} - Optional argument_
 * **/gems help** - Display command help.
 ## Multipliers
 * **/gmulti [sell/token] [multiplier] [duration] [time_unit]** - Admin command to set the global sell/token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
+* **/gmulti [sell/token] reset** - Admin command to reset the global sell/token multiplier
 * **/sellmulti [player] [multiplier] [duration] [time_unit]** - Admin command to set the player's sell multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 * **/tokenmulti [player] [multiplier] [duration] [time_unit]** - Admin command to set the player's token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 * **/multi** - Player command to display all currently active multipliers
