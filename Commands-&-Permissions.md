@@ -66,6 +66,17 @@ _{} - Optional argument_
 * **/gang admin add [player] [gang]** - Force-add player to a specific gang
 * **/gang admin remove [player] [gang]** - Force-remove player from a specific gang
 * **/gang admin disband [gang]** - Force-disband a gang
+## Mines
+* **/mines create [name]** - Create a new mine
+* **/mines delete [name]** - Deletes a mine
+* **/mines reset [name]** - Force a mine to reset based on its reset type (instant/gradual)
+* **/mines panel [name]**- Opens a Panel (Setup GUI) for specific mine
+* **/mines save [name]** - Force save a mine
+* **/mines addblock [name]** - Adds a block you hold in hand into specified mine
+* **/mines settp [name]** - Sets a teleport location for specific mine
+* **/mines tp [name]** - Teleports you to a mine
+* **/mines list** - Shows you all mines in GUI
+* **/mines tool** - Gives you a selection tool to create a mine
 
 ***
 
