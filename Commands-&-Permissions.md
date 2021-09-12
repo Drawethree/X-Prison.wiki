@@ -73,6 +73,7 @@ _{} - Optional argument_
 _Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by opped users._
 * **ultraprison.value** - Player permission to display value of his pickaxe.
 * **ultraprison.gems.admin** - Admin permission to manage gems.
+* **ultraprison.mines.admin** - Admin permission to manage mines.
 * **ultraprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
 * **ultraprison.autosell.toggle** - Player permission to toggle /autosell
 * **ultraprison.tokens.admin** - Admin permission to manage tokens.
