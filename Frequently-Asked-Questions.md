@@ -1,6 +1,6 @@
 ***
 ## Q: What server versions are supported ?
-Ultra Prison Core is supported on Minecraft server versions **1.8.8**, **1.8.9**, **1.9.x**, **1.10.x**, **1.11.x**, **1.12.x**, **1.13.x**, **1.14.x**, **1.15.x** and **1.16.x** . On other version plugin was not tested so its not supported.
+Ultra Prison Core is supported on Minecraft server versions **1.8.8**, **1.8.9**, **1.9.x**, **1.10.x**, **1.11.x**, **1.12.x**, **1.13.x**, **1.14.x**, **1.15.x**, **1.16.x** and **1.17.x** . On other version plugin was not tested so its not supported.
 
 ***
 ## Q: I have issue! Where can I report it ?
@@ -20,9 +20,9 @@ Please check if you have set the right SQL credentials in config.yml. Then reloa
 
 ***
 ## Q: Does this plugin also have its own prison mines system ?
-No it does not. I recommend using another plugin to implement your own prison mines system.
-
+Yes it does. Our mine system has very easy GUI-like setup JetsPrisonMines and its optimised. 
 ***
+
 ## Q: Can you add a new custom enchant ?
 Yes sure! I am waiting for that kind of question. Just create a ticket on Discord and describe me your idea :)
 Actually, You can create your own custom enchants! See [this](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants) thread.
