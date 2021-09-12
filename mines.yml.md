@@ -1,0 +1,32 @@
+```yaml
+messages:
+  no_permission: "&c&l(!) &fYou do not have a permission to do that!"
+  selection_valid: "&aYour selection is valid. You can now create a mine by &e/mines create <name>"
+  selection_invalid: "&cYour selection is invalid. Please make a selection via our selection tool &e/mines tool"
+  selection_point_set: "&aPoint %position% set to: %location%"
+  selection_tool_given: "&aYou were given x1 Selection Tool!"
+  mine_exists: "&cMine with such name already exists!"
+  mine_not_exists: "&cMine with such name does not exist!"
+  mine_created: "&aMine %mine% has been created! Use &e/mine panel %mine% &ato edit it."
+  mine_deleted: "&aMine %mine% has been deleted!"
+  mine_teleport: "&aYou have been teleported to mine %mine%!"
+  mine_no_teleport_location: "&cMine %mine% does not have teleport location set!"
+  mine_no_item_in_hand: "&cYou must have some item in hand!"
+  mine_block_added: "&aYou have addded &e%block% &ato &e%mine%&a! Please set its percentages in &e/mine panel %mine%"
+  mine_teleport_set: "&aYou have set the teleport location for Mine %mine%!"
+  mine_resetting: "&c&l(!) &aMine %mine% will be reset in &e5 seconds&a!"
+  mine_reset: "&aMine %mine% was reset."
+  mine_saved: "&aMine %mine% saved."
+  mine_already_reset: "&cMine %mine% is already resetting!"
+  mine_hologram_create: "&aHologram %type% for mine %mine% created at your location."
+  mine_hologram_delete: "&aHologram %type% for mine %mine% was removed"
+holograms:
+  blocks_left:
+    - " "
+    - "&7-- &aThere are &b%blocks%% &ablocks left in mine &b%mine% &7--"
+    - " "
+  blocks_mined:
+    - " "
+    - "&7-- &b%blocks% blocks &ahave been mined &7--"
+    - " "
+```
