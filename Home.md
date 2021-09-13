@@ -10,6 +10,7 @@
 * [Home](https://github.com/Drawethree/UltraPrisonCore/wiki)
 * [Features](https://github.com/Drawethree/UltraPrisonCore/wiki/Features)
 * [Setup](https://github.com/Drawethree/UltraPrisonCore/wiki/Setup)
+* [Mines Migration](https://github.com/Drawethree/UltraPrisonCore/wiki/Migrating-Mines)
 * [Commands & Permissions](https://github.com/Drawethree/UltraPrisonCore/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/UltraPrisonCore/wiki/Placeholders)
 * [Refund Policy](https://github.com/Drawethree/UltraPrisonCore/blob/main/refund-policy.pdf)
