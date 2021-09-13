@@ -50,5 +50,8 @@
 ![Image11](https://imgur.com/CMQKaDU.png)
 ![Image12](https://imgur.com/O66be3T.png)
 ![Image13](https://imgur.com/8AiwJ8F.gif)
-
+![Image14](https://imgur.com/0xKwkv2.png)
+![Image15](https://imgur.com/K59T531.gif)
+![Image16](https://imgur.com/6jrcQzs.gif)
+![Image17](https://imgur.com/24Yvgpn.gif)
 
