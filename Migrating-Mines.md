@@ -6,8 +6,6 @@ Supported plugins: **JetsPrisonMines**
 
 # JetsPrisonMines
 * /mines migrate JetsPrisonMines
-# MineResetLite
-* /mines migrate MineResetLite
 ### Migrates
 * Region
 * Teleport Location
@@ -15,6 +13,22 @@ Supported plugins: **JetsPrisonMines**
 * Reset percentage
 * Reset type
 * Reset broadcast
+* Mine Effects
 ### Does not Migrate
 * Holograms
+
+# MineResetLite
+* /mines migrate MineResetLite
+### Migrates
+* Region
+* Teleport Location
+* Mine blocks
+### Does not Migrate (MRL does not have these features)
+* Holograms
+* Reset percentage (50% as default)
+* Reset type (Gradual as default)
+* Reset broadcast (true as default)
+* Mine Effects (none as default)
+
+
 
