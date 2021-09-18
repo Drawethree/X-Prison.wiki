@@ -6,6 +6,8 @@ Supported plugins: **JetsPrisonMines**
 
 # JetsPrisonMines
 * /mines migrate JetsPrisonMines
+# MineResetLite
+* /mines migrate MineResetLite
 ### Migrates
 * Region
 * Teleport Location
