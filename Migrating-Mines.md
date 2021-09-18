@@ -1,5 +1,5 @@
 # How to migrate mines from other plugins
-Supported plugins: **JetsPrisonMines**
+Supported plugins: **JetsPrisonMines, MineResetLite**
 * Each migration is done via command **/mines migrate [plugin]**
 * During migration process, you can see if migration was completed, failed or skipped.
 * Please not not all settings can be migrated - UPC can migrate only things that can be accessed by APIs.
