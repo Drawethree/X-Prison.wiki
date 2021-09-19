@@ -74,7 +74,7 @@ _{} - Optional argument_
 * **/mines save [name]** - Force save a mine
 * **/mines addblock [name]** - Adds a block you hold in hand into specified mine
 * **/mines settp [name]** - Sets a teleport location for specific mine
-* **/mines tp [name]** - Teleports you to a mine
+* **/mines tp [name]** - Teleports you to a mine (Requires ultraprison.mines.tp.[name] permission)
 * **/mines list** - Shows you all mines in GUI
 * **/mines tool** - Gives you a selection tool to create a mine
 
