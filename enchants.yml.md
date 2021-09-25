@@ -7,6 +7,7 @@ enchant_menu:
   empty_slots: STAINED_GLASS_PANE:7
   lines: 6
   pickaxe_slot: 13
+  pickaxe_enabled: true
   item:
     lore:
       - "&7%description%"
@@ -18,9 +19,11 @@ enchant_menu:
       - "&7&o(( &f&oLeft-Click&7&o to add 1 level ))"
       - "&7&o(( &f&oRight-Click&7&o to add 10 levels ))"
       - "&7&o(( &f&oMiddle-Click&7&o to add 100 levels ))"
+      - "&7&o(( &f&oPress 'Q'&7&o to buy as much as you can afford ))"
       - " "
       - "&c&lYou must have at least Level %pickaxe_level% on your pickaxe"
   help_item:
+    enabled: true
     material: NAME_TAG
     #If you would like to use Base64 custom player skulls, just uncomment this line an change the Material above to PLAYER_HEAD
     #Base64: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2YzY2E0ZjdjOTJkZGUzYTc3ZWM1MTBhNzRiYThjMmU4ZDBlYzdiODBmMGUzNDhjYzZkZGRkNmI0NThiZCJ9fX0=
@@ -34,8 +37,11 @@ enchant_menu:
       - " "
       - "&6&l* &eMiddle-Click &8» &7Buy 100 Levels"
       - " "
+      - "&6&l* &ePress Q &8» &7Buy MAX you can afford"
+      - " "
       - "&7&o(( &f&oClick&7&o on the enchant to buy ))"
   disenchant_item:
+    enabled: true
     material: FLINT_AND_STEEL
     slot: 11
     name: "&c&lDISENCHANTING"
@@ -48,6 +54,7 @@ disenchant_menu:
   empty_slots: STAINED_GLASS_PANE:7
   lines: 6
   pickaxe_slot: 13
+  pickaxe_enabled: true
   item:
     lore:
       - "&6&l* &eCurrent Level: &f%current_level%"
@@ -55,7 +62,10 @@ disenchant_menu:
       - " "
       - "&7&o(( &f&oLeft-Click&7&o to refund 1 level ))"
       - "&7&o(( &f&oRight-Click&7&o to refund 10 levels ))"
+      - "&7&o(( &f&oMiddle-Click&7&o to refund 100 levels ))"
+      - "&7&o(( &f&oPress 'Q'&7&o to refund ALL levels ))"
   help_item:
+    enabled: true
     material: NAME_TAG
     slot: 15
     name: "&6&lHOW IT WORKS?"
@@ -67,6 +77,7 @@ disenchant_menu:
       - " "
       - "&6&l* &eMiddle-Click &8» &7-100 Levels"
       - " "
+      - "&6&l* &e'Q' &8» &7-ALL Levels"
       - "&7&o(( &f&oClick&7&o on the enchant name to disenchant ))"
 messages:
   no_pickaxe_found: "&cYou do not have any diamond pickaxe!"
@@ -101,6 +112,7 @@ messages:
   pickaxe_received: "&e&lENCHANT &8» &fYou have received pickaxe from &e%sender%"
   pickaxe_inventory_full: "&e&lENCHANT &8» &e%player% &chas full inventory!"
   prestige_finder: "&e&lPRESTIGE FINDER &8» &7You've just found a &fX%prestige% Prestige Level &7while mining."
+  transaction_in_progress: "&e&lENCHANT &8» &cPlease wait for your other transaction to complete."
 enchants:
   '1':
     RawName: "efficiency"
@@ -116,7 +128,7 @@ enchants:
     Description:
       - '&7&o(( Ability to mine blocks faster ))'
     Refund:
-      Enabled: false
+      Enabled: true
       InGuiSlot: 27
   '2':
     RawName: "unbreaking"
@@ -130,7 +142,7 @@ enchants:
     Description:
       - '&7&o(( Prevents your pickaxe from breaking while mining ))'
     Refund:
-      Enabled: false
+      Enabled: true
       InGuiSlot: 28
   '3':
     RawName: "fortune"
@@ -145,7 +157,7 @@ enchants:
     Description:
       - '&7&o(( Ability to receive more blocks while mining ))'
     Refund:
-      Enabled: false
+      Enabled: true
       InGuiSlot: 29
   '4':
     RawName: "haste"
@@ -354,6 +366,7 @@ enchants:
     Increase-Cost-by: 175
     Max: 500
     Cost: 175
+    Command: "prestigeadmin add %player% %amount%"
     Description:
       - '&7&o(( Ability to find prestige levels while mining. ))'
     Refund:
@@ -421,6 +434,7 @@ enchants:
     Description:
       - '&7&o(( Ability to sell all items while mining ))'
     Pickaxe-Level-Required: 1
+    Messages-Enabled: true
     Refund:
       Enabled: true
       InGuiSlot: 45
