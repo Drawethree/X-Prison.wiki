@@ -8,7 +8,7 @@ _{} - Optional argument_
 * **/prison cleardb** - Clear all players data of the plugin from SQL database. Use with caution.
 ## Auto Miner
 * **/autominer** - Shows a remaining time of player's auto-miner
-* **/adminautominer give [player] [time_in_seconds]** - Admin command to give a player autominer time in seconds.
+* **/adminautominer give [player] [time] [time_unit]** - Admin command to give a player autominer time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 ## Auto Sell
 * **/autosell** - Toggle auto-sell mode.
 * **/sellprice [price]** - Sets the sell price for item your are holding in your hand and for the mine region you currently are in.
