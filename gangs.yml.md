@@ -4,6 +4,9 @@ gang-top-update: 1
 max-gang-name-length: 10
 color-codes-in-gang-name: true
 gang-chat-priority: LOW
+placeholders:
+  gang-without: '&c✗'
+  gang-in-gang: '&9%gang%'
 messages:
   no-permission: "&e&lGANGS &8» &cYou do not have permission!"
   gang-already-exists: "&e&lGANGS &8» &cGang with that name or similar name already exists!"
@@ -41,6 +44,9 @@ messages:
   gang-top-updating: "&e&lGANGS &8» &cPlease wait, gang top is updating!"
   gang-name-long: "&e&lGANGS &8» &cGang name must contain max 10 characters."
   gang-name-colors: "&e&lGANGS &8» &cGang name must not contain colors."
+  gang-rename: "&e&lGANGS &8» &aYour Gang was renamed to %gang%."
+  gang-force-rename: "&e&lGANGS &8» &aYou have renamed %player%'s gang to %gang%"
+  gang-name-restricted: "&e&lGANGS &8» &cThat name contains restricted words!"
 gang-help-menu:
   - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
   - "&e&lGANG HELP MENU "
@@ -49,6 +55,7 @@ gang-help-menu:
   - "&e/gang invite [player]"
   - "&e/gang kick [player]"
   - "&e/gang info [player]"
+  - "&e/gang rename [new_gang_name]"
   - "&e/gang chat"
   - "&e/gang top"
   - "&e/gang accept"
@@ -63,6 +70,7 @@ gang-admin-help-menu:
   - "&e/gang value remove [gang] [value]"
   - "&e/gang admin add [player] [gang]"
   - "&e/gang admin remove [player] [gang]"
+  - "&e/gang admin rename [player] [new_gang_name]"
   - "&e/gang admin disband [gang]"
   - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
 gang-info-format:
@@ -79,4 +87,6 @@ gang-top-format:
   - "{FOR_EACH_GANG} &f&l#%position%. &e%gang% &8» &7%value% Points"
   - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
 gang-disband-gui-title: "Disband your gang?"
+restricted-names:
+  - shit
 ```
