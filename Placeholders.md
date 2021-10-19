@@ -47,4 +47,10 @@
 * **%ultraprison_gang_members_amount%** - Returns number, amount of members in player's gang if player has gang, otherwise returns empty string.
 * **%ultraprison_gang_members_online%** - Returns number, amount of online members in player's gang if player has gang, otherwise returns empty string.
 
+## Mines Placeholders
+* **%ultraprison_mine_[mine_name]_blocks_left%** - Display current amount of blocks left in specific mine.
+* **%ultraprison_mine_[mine_name]_blocks_left_percentage%** - Display current percentage of blocks left in specific mine. (eg 50.49, without '%')
+
+
+
 _Need another placeholders? Contact me on **Discord**!_
