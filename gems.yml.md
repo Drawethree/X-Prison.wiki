@@ -11,6 +11,7 @@ messages:
   not_gems_item: "&cThis is not a gem item!"
   gems_redeem: "&e&l(!) &eYou redeemed &f%gems% &egem(s)"
   gems_send: "&eYou have sent %gems% to %player%"
+  gems_cant_send_to_yourself: "&c&l(!) &cYou can't send gems to yourself."
   gems_received: "&eYou received %gems% from %player%."
   not_a_number: "&c%input% is not a number!"
   player_not_online: "&cPlayer &e%player% &cis not online!"
@@ -19,4 +20,10 @@ messages:
   top_spacer_line_bottom: "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
   top_updating: "&c&lLeaderboard is currently updating..."
   top_weekly_reset: "&7&oTime Left: %time%"
+gems:
+  item:
+    material: EMERALD
+    name: "&a&l%amount% &2&lGEMS"
+    lore:
+      - "&7Right-Click to Redeem"
 ```
