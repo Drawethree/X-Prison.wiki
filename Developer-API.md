@@ -4,16 +4,21 @@
 # Events
 
 * UltraPrisonPlayerEnchantEvent
-* UltraPrisonPlayerGemsReceiveEvent
-* UltraPrisonPlayerTokensReceiveEvent
-* UltraPrisonPlayerRankUpEvent
-* UltraPrisonPlayerPrestigeEvent
+* PlayerGemsReceiveEvent
+* PlayerTokensReceiveEvent
+* PlayerRankUpEvent
+* PlayerPrestigeEvent
 * UltraPrisonBlockBreakEvent
 * UltraPrisonAutoSellEvent
+* UltraPrisonSellAllEvent
 * GangCreateEvent
 * GangDisbandEvent
 * GangJoinEvent
 * GangLeaveEvent
+* MineCreateEvent
+* MineDeleteEvent
+* MinePreResetEvent
+* MinePostResetEvent
 
 # API
 
