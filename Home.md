@@ -25,6 +25,7 @@
 * [_gems.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/gems.yml)
 * [_multipliers.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/multipliers.yml)
 * [_ranks.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/ranks.yml)
+* [_prestiges.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/prestiges.yml)
 * [_tokens.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/tokens.yml)
 * [_pickaxe-levels.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/pickaxe-levels.yml)
 * [_gangs.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/gangs.yml)
