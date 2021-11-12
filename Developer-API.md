@@ -312,9 +312,7 @@ public interface UltraPrisonMultipliersAPI {
 ```java
 package me.drawethree.ultraprisoncore.ranks.api;
 
-
-import me.drawethree.ultraprisoncore.ranks.rank.Prestige;
-import me.drawethree.ultraprisoncore.ranks.rank.Rank;
+import me.drawethree.ultraprisoncore.ranks.model.Rank;
 import org.bukkit.entity.Player;
 
 public interface UltraPrisonRanksAPI {
@@ -326,14 +324,6 @@ public interface UltraPrisonRanksAPI {
 	 * @return Rank
 	 */
 	Rank getPlayerRank(Player p);
-
-	/**
-	 * Method to get player Prestige
-	 *
-	 * @param p Player
-	 * @return Prestige
-	 */
-	Prestige getPlayerPrestige(Player p);
 
 	/**
 	 * Method to get next player rank
@@ -359,6 +349,27 @@ public interface UltraPrisonRanksAPI {
 	 */
 	void setPlayerRank(Player player, Rank rank);
 
+}
+```
+***
+
+
+## Prestiges
+package me.drawethree.ultraprisoncore.prestiges.api;
+
+import me.drawethree.ultraprisoncore.prestiges.model.Prestige;
+import org.bukkit.entity.Player;
+
+public interface UltraPrisonPrestigesAPI {
+
+	/**
+	 * Method to get player Prestige
+	 *
+	 * @param p Player
+	 * @return Prestige
+	 */
+	Prestige getPlayerPrestige(Player p);
+
 	/**
 	 * Sets a prestige to online player
 	 *
@@ -378,6 +389,7 @@ public interface UltraPrisonRanksAPI {
 }
 ```
 ***
+
 
 ## Tokens
 ```java
