@@ -21,8 +21,13 @@ Please check if you have set the right SQL credentials in config.yml. Then reloa
 ***
 ## Q: Does this plugin also have its own prison mines system ?
 Yes it does. Our mine system has very easy GUI-like setup JetsPrisonMines and its optimised. 
-***
 
+***
+## Q: Blocks are not breaking when trying to mine with pickaxe, what should I do ?
+If you have any custom enchants applied to your tool, please double check if you have correctly set-up your WorldGuard region.
+Block breaking with custom enchants is allowed only in WorldGuard regions starting with "mine" prefix.
+
+***
 ## Q: Can you add a new custom enchant ?
 Yes sure! I am waiting for that kind of question. Just create a ticket on Discord and describe me your idea :)
 Actually, You can create your own custom enchants! See [this](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants) thread.
