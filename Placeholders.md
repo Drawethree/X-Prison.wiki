@@ -22,18 +22,22 @@
 * **%ultraprison_rank%** - Display player's current prison rank prefix
 * **%ultraprison_next_rank%** - Display next rank of player
 * **%ultraprison_rankup_progress%** - Display rankup/prestige progress in percentage
-* **%ultraprison_prestige%** - Display player's current prestige
+* **%ultraprison_rankup_progress_bar%** - Displays progress bar of current rankup / prestige progress.
 * **%ultraprison_next_rank_cost%** - Display cost of next rank for player, or display cost of next prestige if player has max rank. (1,000.00)
-* **%ultraprison_pickaxe_level%** - Display level of pickaxe that player is currently holding.
-* **%ultraprison_pickaxe_progress%** - Displays progress bar of current pickaxe level of pickaxe that player is currently holding.\
-* **%ultraprison_prestige_id%** - Display ID (numeric value) of player's prestige
 * **%ultraprison_next_rank_cost_formatted%** - Display formatted cost of next rank (1.0k)
+
+## Prestige Placeholders
+* **%ultraprison_prestige%** - Display player's current prestige
+* **%ultraprison_prestige_id%** - Display ID (numeric value) of player's prestige
 
 ## Multiplier Placeholders
 * **%ultraprison_multiplier_sell%** - Display player's sell multiplier
 * **%ultraprison_multiplier_token%** - Display player's token multiplier
 * **%ultraprison_multiplier_global_sell%** - Display global sell multiplier
 * **%ultraprison_multiplier_global_token%** - Display global token multiplier
+
+## Pickaxe Levels Placeholders
+* **%ultraprison_pickaxe_progress%** - Displays progress bar of current pickaxe level of pickaxe that player is currently holding.
 
 ## Autominer Placeholders
 * **%ultraprison_autominer_time%** - Display player's auto-miner time left
