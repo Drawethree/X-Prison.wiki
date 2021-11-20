@@ -4,8 +4,12 @@
 # Events
 
 * UltraPrisonPlayerEnchantEvent
+* PlayerAutomineEvent
+* PlayerAutoMinerTimeReceiveEvent
+* PlayerGemsLostEvent
 * PlayerGemsReceiveEvent
 * PlayerTokensReceiveEvent
+* PlayerTokensLostEvent
 * PlayerRankUpEvent
 * PlayerPrestigeEvent
 * UltraPrisonBlockBreakEvent
@@ -19,6 +23,8 @@
 * MineDeleteEvent
 * MinePreResetEvent
 * MinePostResetEvent
+* PlayerMultiplierReceiveEvent
+* PlayerMultiplierExpireEvent
 
 # API
 
@@ -30,7 +36,7 @@ package me.drawethree.ultraprisoncore.autosell.api;
 
 import me.drawethree.ultraprisoncore.autosell.SellRegion;
 import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
@@ -48,10 +54,10 @@ public interface UltraPrisonAutoSellAPI {
     /**
      * Method to get price for broken block in specified mine region
      * @param regionName Name of region
-     * @param material Type of block
+     * @param block Block
      * @return Price for broken block
      */
-    double getPriceForBlock(String regionName, Material material);
+    double getPriceForBlock(String regionName, Block block);
 
     /**
      * Method to get if player has autosell enabled
@@ -102,7 +108,6 @@ public interface UltraPrisonAutoMinerAPI {
 	 */
 	int getAutoMinerTime(Player player);
 }
-
 ```
 
 ## Enchants
@@ -143,32 +148,21 @@ public interface UltraPrisonEnchantsAPI {
     int getEnchantLevel(ItemStack item, int id);
 
     /**
-     * Method to add custom enchant to ItemStack
-     * @param item ItemStack
-     * @param p Player
-     * @param id Enchant ID
-     * @param level Enchant Level
-     * @return modified ItemStack
-     */
-    ItemStack addEnchant(ItemStack item, Player p, int id, int level);
-
-    /**
-     * Method to add custom enchant to ItemStack
+	 * Method to set enchant with specific level to ItemStack
      * @param item ItemStack
      * @param id Enchant ID
      * @param level Enchant Level
      * @return modified ItemStack
      */
-    ItemStack addEnchant(ItemStack item, int id, int level);
+	ItemStack setEnchantLevel(ItemStack item, int id, int level);
 
     /**
      * Method to remove custom enchant from ItemStack
      * @param item ItemStack
-     * @param p Player
      * @param id Enchant ID
      * @return modified ItemStack
      */
-    ItemStack removeEnchant(ItemStack item, Player p, int id);
+	ItemStack removeEnchant(ItemStack item, int id);
 
     /**
      * Method to get Enchant by ID
@@ -193,6 +187,7 @@ public interface UltraPrisonEnchantsAPI {
 ```java
 package me.drawethree.ultraprisoncore.gems.api;
 
+import me.drawethree.ultraprisoncore.api.enums.ReceiveCause;
 import org.bukkit.OfflinePlayer;
 
 public interface UltraPrisonGemsAPI {
@@ -222,10 +217,12 @@ public interface UltraPrisonGemsAPI {
 
 	/**
 	 * Method to add gems to player
-	 * @param p
-	 * @param amount
+	 * @param p Player
+	 * @param amount amount
+	 * @param cause - Represents why player get these gemes
 	 */
-	void addGems(OfflinePlayer p, long amount);
+	void addGems(OfflinePlayer p, long amount, ReceiveCause cause);
+
 }
 ```
 
@@ -312,6 +309,7 @@ public interface UltraPrisonMultipliersAPI {
 ```java
 package me.drawethree.ultraprisoncore.ranks.api;
 
+
 import me.drawethree.ultraprisoncore.ranks.model.Rank;
 import org.bukkit.entity.Player;
 
@@ -350,12 +348,15 @@ public interface UltraPrisonRanksAPI {
 	void setPlayerRank(Player player, Rank rank);
 
 }
+
 ```
 ***
 
 
 ## Prestiges
+```java
 package me.drawethree.ultraprisoncore.prestiges.api;
+
 
 import me.drawethree.ultraprisoncore.prestiges.model.Prestige;
 import org.bukkit.entity.Player;
@@ -387,6 +388,7 @@ public interface UltraPrisonPrestigesAPI {
 	void setPlayerPrestige(Player player, long prestige);
 
 }
+
 ```
 ***
 
@@ -395,6 +397,8 @@ public interface UltraPrisonPrestigesAPI {
 ```java
 package me.drawethree.ultraprisoncore.tokens.api;
 
+import me.drawethree.ultraprisoncore.api.enums.LostCause;
+import me.drawethree.ultraprisoncore.api.enums.ReceiveCause;
 import org.bukkit.OfflinePlayer;
 
 public interface UltraPrisonTokensAPI {
@@ -416,25 +420,30 @@ public interface UltraPrisonTokensAPI {
      */
     boolean hasEnough(OfflinePlayer p, long amount);
 
-    /**
-     * Method to remove tokens from player
-     * @param p Player
-     * @param amount amount
-     */
-    void removeTokens(OfflinePlayer p, long amount);
+	/**
+	 * Method to remove tokens from player
+	 *
+	 * @param p      Player
+	 * @param amount amount
+	 */
+	void removeTokens(OfflinePlayer p, long amount, LostCause cause);
 
     /**
      * Method to add tokens to player
      * @param p Player
      * @param amount amount
+     * @param cause - Represents why player get these tokens
      */
-    void addTokens(OfflinePlayer p, long amount);
+    void addTokens(OfflinePlayer p, long amount, ReceiveCause cause);
 }
+
 ```
 
 ## Gangs
 ```java
-import me.drawethree.ultraprisoncore.gangs.models.Gang;
+package me.drawethree.ultraprisoncore.gangs.api;
+
+import me.drawethree.ultraprisoncore.gangs.model.Gang;
 import org.bukkit.OfflinePlayer;
 
 import java.util.Optional;
@@ -493,6 +502,66 @@ public interface UltraPrisonPickaxeLevelsAPI {
 	 * @param level  PickaxeLevel to set
 	 */
 	void setPickaxeLevel(Player player, ItemStack item, PickaxeLevel level);
+}
+```
+
+***
+
+## Mines
+```java
+package me.drawethree.ultraprisoncore.mines.api;
+
+import me.drawethree.ultraprisoncore.mines.model.mine.Mine;
+import org.bukkit.Location;
+
+public interface UltraPrisonMinesAPI {
+
+	/**
+	 * Gets a mine by name
+	 * @param name String
+	 * @return Mine.class
+	 */
+	Mine getMineByName(String name);
+
+	/**
+	 * Gets a mine by location
+	 * @param loc Location
+	 * @return Mine.class
+	 */
+	Mine getMineAtLocation(Location loc);
+}
+```
+
+***
+
+## History
+```java
+package me.drawethree.ultraprisoncore.history.api;
+
+import me.drawethree.ultraprisoncore.UltraPrisonModule;
+import me.drawethree.ultraprisoncore.history.model.HistoryLine;
+import org.bukkit.OfflinePlayer;
+
+import java.util.List;
+
+public interface UltraPrisonHistoryAPI {
+
+	/**
+	 * Gets players history
+	 *
+	 * @param player Player
+	 * @return List containing all HistoryLine.class of Player
+	 */
+	List<HistoryLine> getPlayerHistory(OfflinePlayer player);
+
+	/**
+	 * Creates a new history line for player
+	 *
+	 * @param player  Player
+	 * @param context Context of the history
+	 * @param module  UltraPrisonModule associated with the history
+	 */
+	void createHistoryLine(OfflinePlayer player, UltraPrisonModule module, String context);
 }
 ```
 
