@@ -1,4 +1,5 @@
 ```yaml
+debug-mode: false
 database_type: SQLite
 mysql:
   host: localhost
@@ -10,12 +11,15 @@ modules:
   tokens: true
   gems: true
   ranks: true
+  prestiges: true
   multipliers: true
   enchants: true
   autosell: true
   autominer: true
   pickaxe_levels: true
   gangs: true
+  mines: true
+  history: true
 supported-pickaxes:
   - DIAMOND_PICKAXE
 main-command-aliases:
