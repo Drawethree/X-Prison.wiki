@@ -95,3 +95,4 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.autominer.admin** - Admin permission to manage auto-miner things.
 * **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
 * **ultraprison.gangs.admin** - Admin permission to manage gangs.
+* **ultraprison.gangs.create** - Player permission to create a gang.
