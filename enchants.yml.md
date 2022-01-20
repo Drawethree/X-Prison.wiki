@@ -168,7 +168,6 @@ enchants:
     InGuiSlot: 30
     Increase-Cost-by: 2500
     Max: 5
-    Chance: 5
     Cost: 2500
     Description:
       - '&7&o(( Ability to swing your pickaxe faster while mining ))'
@@ -245,6 +244,8 @@ enchants:
     Cost: 125
     Description:
       - '&7&o(( Explodes nearby blocks while mining ))'
+    Count-Blocks-Broken: true
+    Sounds: true
     Refund:
       Enabled: true
       InGuiSlot: 35
@@ -260,6 +261,7 @@ enchants:
     Cost: 200
     Description:
       - '&7&o(( Ability to break full layer of your mine while mining))'
+    Count-Blocks-Broken: true
     Refund:
       Enabled: true
       InGuiSlot: 36
@@ -385,18 +387,7 @@ enchants:
     Chance: 5.0E-6
     Cost: 225
     Description:
-      - '&7&o(( Ability to give everyone global boosters while mining ))'
-    Commands:
-      - tempGlobalMultiplier 0.1 5 minutes
-      - tempGlobalMultiplier 0.09 5 minutes
-      - tempGlobalMultiplier 0.08 5 minutes
-      - tempGlobalMultiplier 0.07 5 minutes
-      - tempGlobalMultiplier 0.06 5 minutes
-      - tempGlobalMultiplier 0.05 5 minutes
-      - tempGlobalMultiplier 0.04 5 minutes
-      - tempGlobalMultiplier 0.03 5 minutes
-      - tempGlobalMultiplier 0.02 5 minutes
-      - tempGlobalMultiplier 0.01 5 minutes
+      - '&7&o(( Ability to receive x2 Blocks for 1 Minute while mining))'
     Refund:
       Enabled: true
       InGuiSlot: 43
@@ -484,9 +475,44 @@ enchants:
     Description:
       - '&7&o(( Ability to break whole mine while mining ))'
     Pickaxe-Level-Required: 1
+    Count-Blocks-Broken: true
     Refund:
       Enabled: true
       InGuiSlot: 47
+  '22':
+    RawName: "gemfinder"
+    Name: '&aGem Finder'
+    Material: BOOK
+    Enabled: true
+    InGuiSlot: 48
+    Increase-Cost-by: 6
+    Max: 1500
+    Chance: 0.06666
+    Max-Gems: 75
+    Min-Gems: 35
+    Cost: 12
+    Description:
+      - '&7&o(( Ability to find gems while mining ))'
+    Refund:
+      Enabled: true
+      InGuiSlot: 48
+  '23':
+    RawName: "gang-value-finder"
+    Name: '&eGang Value Finder'
+    Material: BOOK
+    Enabled: true
+    InGuiSlot: 49
+    Increase-Cost-by: 6
+    Max: 1500
+    Chance: 0.06666
+    Max-Value: 5
+    Min-Value: 1
+    Cost: 12
+    Description:
+      - '&7&o(( Ability to find gang value while mining ))'
+    Refund:
+      Enabled: true
+      InGuiSlot: 49
 Pickaxe:
   lore:
     - '&8&m------------------------'
@@ -514,6 +540,8 @@ Pickaxe:
     - '%Enchant-19%'
     - '%Enchant-20%'
     - '%Enchant-21%'
+    - '%Enchant-22%'
+    - '%Enchant-23%'
 first-join-pickaxe:
   enabled: true
   name: "&e%player%'s Pickaxe"
