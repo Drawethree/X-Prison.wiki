@@ -1,5 +1,5 @@
 ## Detailed Features
-* **20 Custom Enchants**
+* **23 Custom Enchants**
 * * _Efficiency_
 * * _Unbreaking_
 * * _Fortune_
@@ -20,7 +20,11 @@
 * * _Keyalls_
 * * _Voucher Finder_
 * * _Auto Sell_
+* * _Nuke_
+* * _Gem Finder_
+* * _Gang Value Finder_
 
+* Well optimized **Mines** system, with gradual and instant resets to create mines for your players!
 * **Gangs** system to let your players dominate the server!
 * **Pickaxe Leveling System** to let your players to progress and earn reward whilst mining!
 * **Auto-Miner** region for AFK players to receive Money & Tokens!
@@ -33,7 +37,6 @@
 * **Easily reset your players data and start a new season!**
 * **Give your players fancy multipliers for tokens and money!**
 * _And really **lot,lot,lot of more**... better to see by yourself ;)_
-
 
 
 ## Boring Stuff
