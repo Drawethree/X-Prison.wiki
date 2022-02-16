@@ -54,6 +54,8 @@
 ## Mines Placeholders
 * **%ultraprison_mine_[mine_name]_blocks_left%** - Display current amount of blocks left in specific mine.
 * **%ultraprison_mine_[mine_name]_blocks_left_percentage%** - Display current percentage of blocks left in specific mine. (eg 50.49, without '%')
+* **%ultraprison_mine_[mine_name]_reset_time%** - Displays formatted time for next mine reset. (eg. 1h 30m 50s)
+
 
 
 
