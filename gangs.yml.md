@@ -1,16 +1,22 @@
 ```yaml
+# Maximum amount of players in a gang
 max-gang-members: 5
+# Frequency of updating /gang top
 gang-top-update: 1
+# Maximum allowed length of gang name
 max-gang-name-length: 10
+# Should gang names contain colors?
 color-codes-in-gang-name: true
+# EventPriority for listening for gang chat (Do not touch if you do now know)
 gang-chat-priority: LOW
+# PAPI/MVdW Placeholders replacements
 placeholders:
   gang-without: '&c✗'
   gang-in-gang: '&9%gang%'
 messages:
   no-permission: "&e&lGANGS &8» &cYou do not have permission!"
   gang-already-exists: "&e&lGANGS &8» &cGang with that name or similar name already exists!"
-  gang-not-exists: "&e&lGANGS &8» &cGang with that name or does not exist!"
+  gang-not-exists: "&e&lGANGS &8» &cGang with that name does not exist!"
   gang-created: "&e&lGANGS &8» &aYou have created gang &e%name%&a!"
   not-in-gang: "&e&lGANGS &8» &cYou are not in gang!"
   gang-not-owner: "&e&lGANGS &8» &cOnly gang leader is allowed to do that!"
@@ -87,6 +93,7 @@ gang-top-format:
   - "{FOR_EACH_GANG} &f&l#%position%. &e%gang% &8» &7%value% Points"
   - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
 gang-disband-gui-title: "Disband your gang?"
+# What words should not a gang name contain
 restricted-names:
   - shit
 ```
