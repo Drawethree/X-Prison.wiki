@@ -2,12 +2,13 @@
 messages:
   no_permission: "&c&l(!) &fYou do not have permission to do that!"
   not_enough_gems: "&e&l(!) &eYou don't have enough gems"
+  cooldown: "&cPlease wait %time% seconds before executing this command again."
   your_gems: "&eYour Gems: %gems%"
   other_gems: "&e%player%'s gems: %gems%"
   withdraw_successful: "&aYou have withdrawn &e%value%x %amount% gems!"
-  admin_set_gems: "&aSuccessfuly set &e%player%'s &agems to &e%gems%."
-  admin_give_gems: "&aSuccessfuly given &e%gems% &agems to &e%player%."
-  admin_remove_gems: "&aSuccessfuly removed &e%gems% &agems from &e%player%."
+  admin_set_gems: "&aSuccessfully set &e%player%'s &agems to &e%gems%."
+  admin_give_gems: "&aSuccessfully given &e%gems% &agems to &e%player%."
+  admin_remove_gems: "&aSuccessfully removed &e%gems% &agems from &e%player%."
   not_gems_item: "&cThis is not a gem item!"
   gems_redeem: "&e&l(!) &eYou redeemed &f%gems% &egem(s)"
   gems_send: "&eYou have sent %gems% to %player%"
@@ -22,10 +23,13 @@ messages:
   top_weekly_reset: "&7&oTime Left: %time%"
   gems_received_mining: "&a&lGEMS &8» &7You found &6%amount% Gems &7while mining"
   gems_received_console: "&a&lGEMS &8» &7You have received &f%gems% Gems&7."
+# Physical item settings
 gems:
   item:
     material: EMERALD
     name: "&a&l%amount% &2&lGEMS"
     lore:
       - "&7Right-Click to Redeem"
+# Cooldown in seconds to check other player's gems balances (/gems <player>)
+gems-command-cooldown: 5
 ```
