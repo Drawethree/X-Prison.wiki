@@ -4,6 +4,7 @@ messages:
   not_enough_tokens: "&e&l(!) &eYou don't have enough tokens"
   your_tokens: "&eYour Tokens: %tokens%"
   other_tokens: "&e%player%'s Tokens: %tokens%"
+  cooldown: "&cPlease wait %time% seconds before executing this command again."
   your_blocks: "&eYour Blocks: %blocks%"
   other_blocks: "&e%player%'s Blocks: %blocks%"
   withdraw_successful: "&aYou have withdrawn &e%value%x %amount% Tokens!"
@@ -16,6 +17,7 @@ messages:
   not_token_item: "&cThis is not a token item!"
   tokens_redeem: "&e&l(!) &eYou redeemed &f%tokens% &etoken(s)"
   tokens_send: "&eYou have sent %tokens% to %player%"
+  tokens_cant_send_to_yourself: "&c&l(!) &cYou can't send tokens to yourself."
   tokens_received: "&eYou received %tokens% from %player%."
   tokens_received_console: "&e&lTOKENS &8» &7You have received &f%tokens% tokens&7."
   not_a_number: "&c%input% is not a number!"
@@ -29,19 +31,29 @@ messages:
 tokens:
   breaking:
     chance: 5.0
+    # Maximum amount of tokens to receive
     max: 5
+    # Minimum amount of tokens to receive
     min: 1
+  # Physical token item settings
   item:
     material: SUNFLOWER
     name: "&e&l%amount% TOKENS"
     lore:
       - "&7Right-Click to Redeem"
+# LuckyBlocks settings for rewards
 lucky-blocks:
   SPONGE:
     - tokens give %player% 1000
+# This value determines when will the next weekly top reset be. Updated automatically with /resetblockstopweekly command
 next-reset-weekly: 0
+# Should players receive token messages when mining?
 display-token-messages: true
+# Interval in minutes for updating /tokens top
 top_update_interval: 10
+# Cooldown in seconds to check other player's tokens balances (/tokens <player>)
+# Applies also for /blocks <player>
+tokens-command-cooldown: 5
 tokens-top-format:
   - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
   - "&e&lTOKENS TOP"
