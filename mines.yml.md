@@ -20,15 +20,31 @@ messages:
   mine_already_reset: "&cMine %mine% is already resetting!"
   mine_hologram_create: "&aHologram %type% for mine %mine% created at your location."
   mine_hologram_delete: "&aHologram %type% for mine %mine% was removed"
+  mine_migration_invalid_plugin: "&cYou have specified plugin we do not currently allow migration from."
+  mine_migration_plugin_not_present: "&cCannot contact %plugin%'s API. Migration aborted."
+  mine_migration_started: "&7Started migrating all mines from %plugin%...."
+  mine_migration_completed: "&7Migration of all mines from plugin %plugin% was completed."
+  mine_migration_result: "&7Result: &a%completed% Completed, &e%skipped% Skipped, &c%failed% Failed."
+  mine_migration_mine_started: "&7Started migrating Mine %mine% from %plugin%."
+  mine_migration_mine_skipped: "&eMigration of Mine %mine% from %plugin% was skipped. There is already mine with such name."
+  mine_migration_mine_failed: "&cMigration of Mine %mine% from %plugin% failed."
+  mine_migration_mine_completed: "&aMigration of Mine %mine% from %plugin% was completed."
+  mine_all_reset_success: "&aAll mines were reset."
+  mine_all_reset_started: "&aStarted reset of all mines."
+  mine_renamed: "&aMine &e%mine% &awas renamed to &e%new_name%&a."
+# Mine holograms settings
 holograms:
+  # How should blocks left hologram look like.
   blocks_left:
     - " "
     - "&7-- &aThere are &b%blocks%% &ablocks left in mine &b%mine% &7--"
     - " "
+  # How should blocks mined hologram look like.
   blocks_mined:
     - " "
     - "&7-- &b%blocks% blocks &ahave been mined &7--"
     - " "
+  # How should time left hologram look like.
   timed_reset:
     - " "
     - "&7-- &b%time% &aleft till next reset &7--"
