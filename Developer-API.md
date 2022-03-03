@@ -25,6 +25,9 @@
 * MinePostResetEvent
 * PlayerMultiplierReceiveEvent
 * PlayerMultiplierExpireEvent
+* LayerTriggerEvent
+* NukeTriggerEvent
+* ExplosionTriggerEvent
 
 # API
 
