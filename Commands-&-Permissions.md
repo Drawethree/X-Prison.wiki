@@ -69,6 +69,7 @@ _{} - Optional argument_
 ## Mines
 * **/mines create [name]** - Create a new mine
 * **/mines delete [name]** - Deletes a mine
+* **/mines redefine [name]** - Redefines mine region for a mine
 * **/mines rename [name] [new_name]** - Renames a mine
 * **/mines reset [name]** - Force a mine to reset based on its reset type (instant/gradual)
 * **/mines panel [name]**- Opens a Panel (Setup GUI) for specific mine
