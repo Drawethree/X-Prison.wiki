@@ -85,11 +85,9 @@ _{} - Optional argument_
 # Permissions
 _Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by opped users._
 * **ultraprison.value** - Player permission to display value of his pickaxe.
-* **ultraprison.gems.admin** - Admin permission to manage gems.
 * **ultraprison.mines.admin** - Admin permission to manage mines.
 * **ultraprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
 * **ultraprison.autosell.toggle** - Player permission to toggle /autosell
-* **ultraprison.tokens.admin** - Admin permission to manage tokens.
 * **ultraprison.multiplier.{}** - Player permission to receive rank multipliers.
 * **ultraprison.admin** - Admin permission to reload plugin or reset databases.
 * **ultraprison.tokens.admin** - Admin permission to manage tokens.
@@ -98,3 +96,10 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
 * **ultraprison.gangs.admin** - Admin permission to manage gangs.
 * **ultraprison.gangs.create** - Player permission to create a gang.
+
+## Tokens
+* **ultraprison.tokens.admin** - Admin permission to manage tokens.
+* **ultraprison.tokens.admin** - Admin permission to manage tokens.
+* **ultraprison.tokens.admin** - Admin permission to manage tokens.
+## Gems
+* **ultraprison.gems.admin** - Admin permission to manage gems.
