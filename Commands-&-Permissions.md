@@ -90,7 +90,6 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.autosell.toggle** - Player permission to toggle /autosell
 * **ultraprison.multiplier.{}** - Player permission to receive rank multipliers.
 * **ultraprison.admin** - Admin permission to reload plugin or reset databases.
-* **ultraprison.tokens.admin** - Admin permission to manage tokens.
 * **ultraprison.ranks.admin** - Admin permission to manage ranks & prestiges.
 * **ultraprison.autominer.admin** - Admin permission to manage auto-miner things.
 * **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
@@ -98,8 +97,16 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.gangs.create** - Player permission to create a gang.
 
 ## Tokens
-* **ultraprison.tokens.admin** - Admin permission to manage tokens.
-* **ultraprison.tokens.admin** - Admin permission to manage tokens.
-* **ultraprison.tokens.admin** - Admin permission to manage tokens.
+* **ultraprison.tokens.admin** - Admin permission
+* **ultraprison.tokens.command.give** - Permission to give tokens to a player
+* **ultraprison.tokens.command.pay** - Permission to allow sending of tokens between players
+* **ultraprison.tokens.command.remove** - Permission to remove tokens from a player
+* **ultraprison.tokens.command.set** - Permission to set tokens of a player 
+* **ultraprison.tokens.command.withdraw** - Permission to withdraw tokens to physical item
 ## Gems
-* **ultraprison.gems.admin** - Admin permission to manage gems.
+* **ultraprison.gems.admin** - Admin permission
+* **ultraprison.gems.command.give** - Permission to give gems to a player
+* **ultraprison.gems.command.pay** - Permission to allow sending of gems between players
+* **ultraprison.gems.command.remove** - Permission to remove gems from a player
+* **ultraprison.gems.command.set** - Permission to set gems of a player 
+* **ultraprison.gems.command.withdraw** - Permission to withdraw gems to physical item
