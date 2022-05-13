@@ -39,3 +39,9 @@ Actually, You can create your own custom enchants! See [this](https://github.com
 ***
 ## Q: How can I hook into Essentials Kits to give my players your custom enchants ?
 Please download our [Essentials Kits Addon](https://www.spigotmc.org/resources/87804/) and follow the setup guide on plugin's page.
+
+
+***
+## Q: I am unable to start the plugin. Its showing red in plugins list.
+Please make sure that you have all required dependencies such as WorldEdit, WorldGuard, Vault and helper installed on your server. If the plugin does not still load, please make sure you have all dependencies up-to-date for your server version and also economy provider installed such as EssentialsEconomy for Vault. 
+
