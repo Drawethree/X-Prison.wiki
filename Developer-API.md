@@ -89,7 +89,7 @@ public interface UltraPrisonAutoSellAPI {
 
 ## AutoMiner
 ```java
-package me.drawethree.ultraprisoncore.autominer.api;
+package dev.drawethree.ultraprisoncore.autominer.api;
 
 import org.bukkit.entity.Player;
 
@@ -111,6 +111,7 @@ public interface UltraPrisonAutoMinerAPI {
 	 */
 	int getAutoMinerTime(Player player);
 }
+
 ```
 
 ## Enchants
