@@ -28,6 +28,7 @@ _{} - Optional argument_
 * **/gems set [player] [amount]** - Admin command to set specified amount of gems to player.
 * **/gems pay [player] [amount]** - Player command to pay other player specified amount of gems.
 * **/gems help** - Display command help.
+* **/gemsmessage** - Turn off messages when you receive gems from mining.
 ## Multipliers
 * **/gmulti [sell/token] [multiplier] [duration] [time_unit]** - Admin command to set the global sell/token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 * **/gmulti [sell/token] reset** - Admin command to reset the global sell/token multiplier
