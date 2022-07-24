@@ -46,4 +46,8 @@ gems-command-aliases:
 gems-top-command-aliases:
   - blocktop
   - blockstop
+# Aliases for /gemsmessage command
+gems-message-command-aliases:
+  - gemmessage
+  - gemsmessage
 ```
