@@ -85,17 +85,7 @@ _{} - Optional argument_
 
 # Permissions
 _Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by opped users._
-* **ultraprison.value** - Player permission to display value of his pickaxe.
-* **ultraprison.mines.admin** - Admin permission to manage mines.
-* **ultraprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
-* **ultraprison.autosell.toggle** - Player permission to toggle /autosell
-* **ultraprison.multiplier.{}** - Player permission to receive rank multipliers.
 * **ultraprison.admin** - Admin permission to reload plugin or reset databases.
-* **ultraprison.ranks.admin** - Admin permission to manage ranks & prestiges.
-* **ultraprison.autominer.admin** - Admin permission to manage auto-miner things.
-* **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
-* **ultraprison.gangs.admin** - Admin permission to manage gangs.
-* **ultraprison.gangs.create** - Player permission to create a gang.
 
 ## Tokens
 * **ultraprison.tokens.admin** - Admin permission
@@ -111,3 +101,22 @@ _Note: There are no more permissions yet. I will add any permission on request, 
 * **ultraprison.gems.command.remove** - Permission to remove gems from a player
 * **ultraprison.gems.command.set** - Permission to set gems of a player 
 * **ultraprison.gems.command.withdraw** - Permission to withdraw gems to physical item
+## Ranks
+* **ultraprison.ranks.admin** - Admin permission to manage ranks & prestiges.
+* **ultraprison.ranks.maxrankup** - Permission to run /maxrankup command
+## Prestiges
+* **ultraprison.prestiges.admin** - Admin permission to manage ranks & prestiges.
+* **ultraprison.prestiges.maxprestige** - Permission to run /maxprestige command
+## Mines
+* **ultraprison.mines.admin** - Admin permission to manage mines.
+## Gangs
+* **ultraprison.gangs.admin** - Admin permission to manage gangs.
+* **ultraprison.gangs.create** - Player permission to create a gang.
+## Multipliers
+* **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
+* **ultraprison.multiplier.{rank}** - Player permission to receive rank multipliers.
+## AutoSell
+* **ultraprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
+* **ultraprison.autosell.toggle** - Player permission to toggle /autosell
+## AutoMiner
+* **ultraprison.autominer.admin** - Admin permission to manage auto-miner things.
