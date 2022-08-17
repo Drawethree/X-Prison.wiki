@@ -2,7 +2,6 @@
 ### If you would like to see how to create your own custom enchant head over [here](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants)
 
 # Events
-
 * UltraPrisonPlayerEnchantEvent
 * PlayerAutomineEvent
 * PlayerAutoMinerTimeReceiveEvent
@@ -31,6 +30,8 @@
 
 # API
 
+To access API please use UltraPrisonCore#getInstance.
+From UltraPrisonCore's instance, get respective module, and then call #getApi on it to access API eg UltraPrisonCore#getInstance#getEnchants#getApi
 ***
 
 ## Auto-Sell
@@ -71,6 +72,15 @@ public interface UltraPrisonAutoSellAPI {
 	 * @return Price for block
 	 */
 	double getPriceForBlock(Block block);
+
+	/**
+	 * Sells the given blocks
+	 *
+	 * @param player Player
+	 * @param blocks List of blocks
+	 */
+	void sellBlocks(Player player, List<Block> blocks);
+
 
 	/**
 	 * Method to get if player has autosell enabled
