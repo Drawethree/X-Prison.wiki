@@ -1,0 +1,30 @@
+![UPC Logo](https://imgur.com/YJcKngs.png)
+### General
+* [Home](https://github.com/Drawethree/UltraPrisonCore/wiki)
+* [Features](https://github.com/Drawethree/UltraPrisonCore/wiki/Features)
+* [Setup](https://github.com/Drawethree/UltraPrisonCore/wiki/Setup)
+* [Mines Migration](https://github.com/Drawethree/UltraPrisonCore/wiki/Migrating-Mines)
+* [Commands & Permissions](https://github.com/Drawethree/UltraPrisonCore/wiki/Commands-&-Permissions)
+* [Placeholders](https://github.com/Drawethree/UltraPrisonCore/wiki/Placeholders)
+### Default Configs
+* [_config.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/config.yml)
+* [_autominer.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/autominer.yml)
+* [_autosell.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/autosell.yml)
+* [_block-rewards.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/block-rewards.yml)
+* [_enchants.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/enchants.yml)
+* [_gems.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/gems.yml)
+* [_multipliers.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/multipliers.yml)
+* [_ranks.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/ranks.yml)
+* [_prestiges.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/prestiges.yml)
+* [_tokens.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/tokens.yml)
+* [_pickaxe-levels.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/pickaxe-levels.yml)
+* [_gangs.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/gangs.yml)
+* [_mines.yml_](https://github.com/Drawethree/UltraPrisonCore/wiki/mines.yml)
+### Support
+* [FAQ](https://github.com/Drawethree/UltraPrisonCore/wiki/Frequently-Asked-Questions)
+### For Developers
+* [Developer API](https://github.com/Drawethree/UltraPrisonCore/wiki/Developer-API)
+* [Creating Custom Enchants](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants)
+### Others
+* [Refund Policy](https://github.com/Drawethree/UltraPrisonCore/blob/main/refund-policy.pdf)
+* [Terms of Service](https://github.com/Drawethree/UltraPrisonCore/blob/main/terms-of-service.pdf)
