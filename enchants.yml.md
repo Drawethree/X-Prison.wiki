@@ -285,6 +285,8 @@ enchants:
     Description:
       - '&7&o(( Explodes nearby blocks while mining ))'
     Count-Blocks-Broken: true
+    # Type of explosion. Supports 'CUBE' and 'SPHERE'
+    Explosion-Type: CUBE
     Sounds: true
     Refund:
       Enabled: true
