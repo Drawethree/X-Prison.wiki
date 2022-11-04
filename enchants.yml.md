@@ -1,4 +1,40 @@
 ```yaml
+messages:
+  no_pickaxe_found: "&cYou do not have any diamond pickaxe!"
+  enchant_max_level: "&e&l(!) &eYou have already maxed out this enchantment"
+  enchant_max_level_exceed: "&e&l(!) &eThis transaction would exceed the max level for this enchant."
+  enchant_min_level_exceed: "&e&l(!) &eThis transaction would exceed the min level for this enchant."
+  not_enough_tokens: "&cYou do not have enough tokens!"
+  enchant_bought: "&e&lENCHANT &8» &c&l-%tokens% TOKENS"
+  enchant_bought_multiple: "&e&lENCHANT &8» &7You have bought &f%amount% &7levels of %enchant%&r &7for &f%tokens% &7tokens."
+  enchant_refunded: "&e&lREFUND &8» &7You have refunded &f%amount% &7levels of %enchant%"
+  enchant_tokens_back: "&e&lREFUND &8» &7You have received &f%tokens% &7tokens back."
+  enchant_cant_disenchant: "&c&l(!) &cThis enchant can't be disenchanted."
+  enchant_no_level: "&e&l(!) &cYou do not have this enchant!"
+  charity_other: "&a&l+ $%amount% &7(From %player%'s Charity)"
+  charity_your: "&a&l+ $%amount% &7(From Your Charity)"
+  blessing_other: "&6&l+ %amount% TOKENS &7(From %player%'s Blessing)"
+  blessing_your: "&6&l+ %amount% TOKENS &7(From Your Blessing)"
+  layer_disabled: "&e&l(!) &7You've &c&lDISABLED &7layer."
+  layer_enabled: "&e&l(!) &7You've &a&lENABLED &7layer."
+  lucky_booster_on: "&e&lENCHANT &8» &fLucky Mode &7has &Aactivated&7, &FX2 Money & Tokens &7for &a&l5:00"
+  lucky_booster_off: "&e&lENCHANT &8» &fLucky Mode &7has &cDeactivated&7."
+  block_booster_on: "&e&lENCHANT &8» &fBlock Booster &7has &Aactivated&7, &FX2 Blocks &7for &a&l5:00"
+  block_booster_off: "&e&lENCHANT &8» &fBlock Booster &7has &cDeactivated&7."
+  lucky_mode_timeleft: "&e&lENCHANT &8» &fLucky Mode Activated&7 For: &a&l%timeleft%&7."
+  lucky_mode_disabled: "&e&lENCHANT &8» &fLucky Mode &CDisabled&7."
+  explosive_disabled: "&e&l(!) &7You've &c&lDISABLED &7explosive."
+  explosive_enabled: "&e&l(!) &7You've &a&lENABLED &7explosive."
+  value_no_permission: "&e&lVALUE &8» &7No Permission, Unlock at &fstore.ultraprison.net&7."
+  value_no_pickaxe: "&e&lVALUE &8» &7You must hold an pickaxe in your hand."
+  value_value: "&e&lVALUE &8» &f%player%'s &7Pickaxe Value: &f%tokens% Tokens&7."
+  value_cooldown: "&e&lVALUE &8» &7Please wait &f%time% Seconds&7 before using this command again."
+  pickaxe_given: "&e&lENCHANT &8» &fYou have given pickaxe to &e%player%"
+  pickaxe_received: "&e&lENCHANT &8» &fYou have received pickaxe from &e%sender%"
+  pickaxe_inventory_full: "&e&lENCHANT &8» &e%player% &chas full inventory!"
+  prestige_finder: "&e&lPRESTIGE FINDER &8» &7You've just found a &fX%prestige% Prestige Level &7while mining."
+  transaction_in_progress: "&e&lENCHANT &8» &cPlease wait for your other transaction to complete."
+  pickaxe_level_required: "&e&lENCHANT &8» &cYou need to have at least &ePickaxe Level %pickaxe_level%&c in order to enchant this!"
 # Should we keep UPC Enchanted pickaxes in players inventory when they die?
 keep-pickaxes-on-death: true
 # Should players be able to open enchanting menu on right clicking a block ?
@@ -97,49 +133,16 @@ disenchant_menu:
       - " "
       - "&6&l* &e'Q' &8» &7-ALL Levels"
       - "&7&o(( &f&oClick&7&o on the enchant name to disenchant ))"
-messages:
-  no_pickaxe_found: "&cYou do not have any diamond pickaxe!"
-  enchant_max_level: "&e&l(!) &eYou have already maxed out this enchantment"
-  enchant_max_level_exceed: "&e&l(!) &eThis transaction would exceed the max level for this enchant."
-  enchant_min_level_exceed: "&e&l(!) &eThis transaction would exceed the min level for this enchant."
-  not_enough_tokens: "&cYou do not have enough tokens!"
-  enchant_bought: "&e&lENCHANT &8» &c&l-%tokens% TOKENS"
-  enchant_bought_multiple: "&e&lENCHANT &8» &7You have bought &f%amount% &7levels of %enchant%&r &7for &f%tokens% &7tokens."
-  enchant_refunded: "&e&lREFUND &8» &7You have refunded &f%amount% &7levels of %enchant%"
-  enchant_tokens_back: "&e&lREFUND &8» &7You have received &f%tokens% &7tokens back."
-  enchant_cant_disenchant: "&c&l(!) &cThis enchant can't be disenchanted."
-  enchant_no_level: "&e&l(!) &cYou do not have this enchant!"
-  charity_other: "&a&l+ $%amount% &7(From %player%'s Charity)"
-  charity_your: "&a&l+ $%amount% &7(From Your Charity)"
-  blessing_other: "&6&l+ %amount% TOKENS &7(From %player%'s Blessing)"
-  blessing_your: "&6&l+ %amount% TOKENS &7(From Your Blessing)"
-  layer_disabled: "&e&l(!) &7You've &c&lDISABLED &7layer."
-  layer_enabled: "&e&l(!) &7You've &a&lENABLED &7layer."
-  lucky_booster_on: "&e&lENCHANT &8» &fLucky Mode &7has &Aactivated&7, &FX2 Money & Tokens &7for &a&l5:00"
-  lucky_booster_off: "&e&lENCHANT &8» &fLucky Mode &7has &cDeactivated&7."
-  block_booster_on: "&e&lENCHANT &8» &fBlock Booster &7has &Aactivated&7, &FX2 Blocks &7for &a&l5:00"
-  block_booster_off: "&e&lENCHANT &8» &fBlock Booster &7has &cDeactivated&7."
-  lucky_mode_timeleft: "&e&lENCHANT &8» &fLucky Mode Activated&7 For: &a&l%timeleft%&7."
-  lucky_mode_disabled: "&e&lENCHANT &8» &fLucky Mode &CDisabled&7."
-  explosive_disabled: "&e&l(!) &7You've &c&lDISABLED &7explosive."
-  explosive_enabled: "&e&l(!) &7You've &a&lENABLED &7explosive."
-  value_no_permission: "&e&lVALUE &8» &7No Permission, Unlock at &fstore.ultraprison.net&7."
-  value_no_pickaxe: "&e&lVALUE &8» &7You must hold an pickaxe in your hand."
-  value_value: "&e&lVALUE &8» &f%player%'s &7Pickaxe Value: &f%tokens% Tokens&7."
-  value_cooldown: "&e&lVALUE &8» &7Please wait &f%time% Seconds&7 before using this command again."
-  pickaxe_given: "&e&lENCHANT &8» &fYou have given pickaxe to &e%player%"
-  pickaxe_received: "&e&lENCHANT &8» &fYou have received pickaxe from &e%sender%"
-  pickaxe_inventory_full: "&e&lENCHANT &8» &e%player% &chas full inventory!"
-  prestige_finder: "&e&lPRESTIGE FINDER &8» &7You've just found a &fX%prestige% Prestige Level &7while mining."
-  transaction_in_progress: "&e&lENCHANT &8» &cPlease wait for your other transaction to complete."
 # All available UPC  Enchants settings.
 enchants:
   # Enchant ID
   '1':
     # Raw name of the enchant for some commands.
     RawName: "efficiency"
-    # Displayname in chat / gui of the enchant
+    # Displayname in chat / lore of the enchant
     Name: '&aEfficiency'
+    # Name in Enchant / Disenchant GUI
+    GuiName: '&aEfficiency'
     # Representative icon of enchant in GUI
     Material: BOOK
     #If you would like to use Base64 custom player skulls, just uncomment this line an change the Material above to PLAYER_HEAD
@@ -168,6 +171,7 @@ enchants:
   '2':
     RawName: "unbreaking"
     Name: '&bUnbreaking'
+    GuiName: '&bUnbreaking'
     Material: BOOK
     Enabled: true
     InGuiSlot: 28
@@ -183,12 +187,21 @@ enchants:
   '3':
     RawName: "fortune"
     Name: '&cFortune'
+    GuiName: '&cFortune'
     Material: BOOK
     Enabled: true
     InGuiSlot: 29
     Increase-Cost-by: 75
     Max: -1
     Cost: 75
+    Whitelist:
+      - STONE
+      - COBBLESTONE
+      - IRON_ORE
+      - DIAMOND_ORE
+      - GOLD_ORE
+      - QUARTZ_ORE
+      - COAL_ORE
     Description:
       - '&7&o(( Ability to receive more blocks while mining ))'
     Refund:
@@ -198,6 +211,7 @@ enchants:
   '4':
     RawName: "haste"
     Name: '&dHaste'
+    GuiName: '&dHaste'
     Material: BOOK
     Enabled: true
     InGuiSlot: 30
@@ -213,6 +227,7 @@ enchants:
   '5':
     RawName: "speed"
     Name: '&aSpeed'
+    GuiName: '&aSpeed'
     Material: BOOK
     Enabled: true
     InGuiSlot: 31
@@ -228,6 +243,7 @@ enchants:
   '6':
     RawName: "jumpboost"
     Name: '&bJump Boost'
+    GuiName: '&bJump Boost'
     Material: BOOK
     Enabled: true
     InGuiSlot: 32
@@ -243,6 +259,7 @@ enchants:
   '7':
     RawName: "nightvision"
     Name: '&cNight Vision'
+    GuiName: '&cNight Vision'
     Material: BOOK
     Enabled: true
     InGuiSlot: 33
@@ -258,12 +275,13 @@ enchants:
   '8':
     RawName: "luckybooster"
     Name: '&cLucky Booster'
+    GuiName: '&cLucky Booster'
     Material: BOOK
     Enabled: true
     InGuiSlot: 34
     Increase-Cost-by: 350
-    Max: 250
-    Chance: 9.0E-5
+    Max: 500
+    Chance: 0.2
     Cost: 350
     Description:
       - '&7&o(( Ability to receive x2 Tokens And Money for short time ))'
@@ -274,6 +292,7 @@ enchants:
   '9':
     RawName: "explosive"
     Name: '&aExplosive'
+    GuiName: '&aExplosive'
     Material: BOOK
     Enabled: true
     InGuiSlot: 35
@@ -285,7 +304,6 @@ enchants:
     Description:
       - '&7&o(( Explodes nearby blocks while mining ))'
     Count-Blocks-Broken: true
-    # Type of explosion. Supports 'CUBE' and 'SPHERE'
     Explosion-Type: CUBE
     Sounds: true
     Refund:
@@ -295,9 +313,10 @@ enchants:
   '10':
     RawName: "layer"
     Name: '&bLayer'
+    GuiName: '&bLayer'
     Material: BOOK
     Enabled: true
-    Chance: 9.0E-5
+    Chance: 0.2
     InGuiSlot: 36
     Increase-Cost-by: 200
     Max: 500
@@ -312,14 +331,14 @@ enchants:
   '11':
     RawName: "charity"
     Name: '&cCharity'
+    GuiName: '&cCharity'
     Material: BOOK
     Enabled: true
     InGuiSlot: 37
     Increase-Cost-by: 25
-    Max: 750
-    Chance: 6.66E-5
-    Max-Money: 5000000000000
-    Min-Money: 1000000000000
+    Max: 500
+    Chance: 0.2
+    Amount-To-Give: "level * 1000"
     Cost: 25
     Messages-Enabled: true
     Description:
@@ -331,14 +350,14 @@ enchants:
   '12':
     RawName: "salary"
     Name: '&dSalary'
+    GuiName: '&dSalary'
     Material: BOOK
     Enabled: true
     InGuiSlot: 38
     Increase-Cost-by: 35
     Max: 500
-    Chance: 7.5E-4
-    Max-Money: 5000000000000
-    Min-Money: 2500000000000
+    Chance: 0.2
+    Amount-To-Give: "level * 1000"
     Cost: 35
     Description:
       - '&7&o(( Ability to receive more money while mining ))'
@@ -349,14 +368,14 @@ enchants:
   '13':
     RawName: "blessing"
     Name: '&eBlessing'
+    GuiName: '&eBlessing'
     Material: BOOK
     Enabled: true
     InGuiSlot: 39
     Increase-Cost-by: 25
-    Max: 750
-    Chance: 6.66E-5
-    Max-Tokens: 15000
-    Min-Tokens: 5000
+    Max: 500
+    Chance: 0.2
+    Amount-To-Give: "level * 2"
     Cost: 25
     Messages-Enabled: true
     Description:
@@ -368,14 +387,14 @@ enchants:
   '14':
     RawName: "tokenator"
     Name: '&aTokenator'
+    GuiName: '&aTokenator'
     Material: BOOK
     Enabled: true
     InGuiSlot: 40
     Increase-Cost-by: 6
-    Max: 1500
-    Chance: 0.06666
-    Max-Tokens: 75
-    Min-Tokens: 35
+    Max: 500
+    Chance: 0.2
+    Amount-To-Give: "level * 2"
     Cost: 12
     Description:
       - '&7&o(( Ability to gain more tokens while mining ))'
@@ -386,12 +405,13 @@ enchants:
   '15':
     RawName: "keyfinder"
     Name: '&bKey Finder'
+    GuiName: '&bKey Finder'
     Material: BOOK
     Enabled: true
     InGuiSlot: 41
     Increase-Cost-by: 350
-    Max: 250
-    Chance: 9.0E-5
+    Max: 500
+    Chance: 0.2
     Cost: 350
     Description:
       - '&7&o(( Ability to find crate keys while mining ))'
@@ -410,13 +430,14 @@ enchants:
   '16':
     RawName: "prestigefinder"
     Name: '&aPrestige Finder'
+    GuiName: '&aPrestige Finder'
     Material: BOOK
     Enabled: true
-    Min-Levels: 1
-    Max-Levels: 10
+    Amount-To-Give: "level"
     InGuiSlot: 42
     Increase-Cost-by: 175
     Max: 500
+    Chance: 0.2
     Cost: 175
     Command: "prestigeadmin add %player% %amount%"
     Description:
@@ -425,17 +446,17 @@ enchants:
       Enabled: true
       InGuiSlot: 42
       Percentage: 50.0
-    Chance: 4.0E-7
   '17':
     RawName: "blockbooster"
     Name: '&dBlock Booster'
+    GuiName: '&dBlock Booster'
     Material: BOOK
     Enabled: true
     InGuiSlot: 43
     Increase-Cost-by: 225
-    Max: 750
-    Chance: 5.0E-6
-    Cost: 225
+    Max: 500
+    Chance: 0.2
+    Cost: 500
     Description:
       - '&7&o(( Ability to receive x2 Blocks for 1 Minute while mining))'
     Refund:
@@ -445,12 +466,13 @@ enchants:
   '18':
     RawName: "keyalls"
     Name: '&cKeyalls'
+    GuiName: '&cKeyalls'
     Material: BOOK
     Enabled: true
     InGuiSlot: 44
     Increase-Cost-by: 350
-    Max: 250
-    Chance: 9.0E-5
+    Max: 500
+    Chance: 0.2
     Cost: 350
     Description:
       - '&7&o(( Ability to give everyone crate keys while mining ))'
@@ -468,12 +490,13 @@ enchants:
   '19':
     RawName: "autosell"
     Name: '&eAutosell'
+    GuiName: '&eAutosell'
     Material: BOOK
     Enabled: true
     InGuiSlot: 45
     Increase-Cost-by: 0
     Max: 1
-    Chance: 1.0
+    Chance: 25.0
     Cost: 1000
     Description:
       - '&7&o(( Ability to sell all items while mining ))'
@@ -486,12 +509,13 @@ enchants:
   '20':
     RawName: "voucher"
     Name: '&bVoucher Finder'
+    GuiName: '&bVoucher Finder'
     Material: BOOK
     Enabled: true
     InGuiSlot: 46
     Increase-Cost-by: 5000
-    Max: 250
-    Chance: 9.0E-5
+    Max: 500
+    Chance: 0.2
     Cost: 5000
     Description:
       - '&7&o(( Ability to find store vouchers while mining ))'
@@ -519,12 +543,13 @@ enchants:
   '21':
     RawName: "nuke"
     Name: '&cNuke'
+    GuiName: '&cNuke'
     Material: BOOK
     Enabled: true
     InGuiSlot: 47
     Increase-Cost-by: 0
-    Max: 100
-    Chance: 0.001
+    Max: 500
+    Chance: 0.2
     Cost: 1000
     Description:
       - '&7&o(( Ability to break whole mine while mining ))'
@@ -537,14 +562,14 @@ enchants:
   '22':
     RawName: "gemfinder"
     Name: '&aGem Finder'
+    GuiName: '&aGem Finder'
     Material: BOOK
     Enabled: true
     InGuiSlot: 48
     Increase-Cost-by: 6
-    Max: 1500
-    Chance: 0.06666
-    Max-Gems: 75
-    Min-Gems: 35
+    Max: 500
+    Chance: 0.2
+    Amount-To-Give: "level * 2"
     Cost: 12
     Description:
       - '&7&o(( Ability to find gems while mining ))'
@@ -555,14 +580,14 @@ enchants:
   '23':
     RawName: "gang-value-finder"
     Name: '&eGang Value Finder'
+    GuiName: '&eGang Value Finder'
     Material: BOOK
     Enabled: true
     InGuiSlot: 49
     Increase-Cost-by: 6
-    Max: 1500
-    Chance: 0.06666
-    Max-Value: 5
-    Min-Value: 1
+    Max: 500
+    Chance: 0.2
+    Amount-To-Give: "level * 2"
     Cost: 12
     Description:
       - '&7&o(( Ability to find gang value while mining ))'
