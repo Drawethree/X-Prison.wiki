@@ -1,37 +1,33 @@
 ## You can only use API and events of modules you have enabled in your config.yml!
 ### If you would like to see how to create your own custom enchant head over [here](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants)
 
-# Events
-* UltraPrisonPlayerEnchantEvent
-* PlayerAutomineEvent
-* PlayerAutoMinerTimeReceiveEvent
-* PlayerGemsLostEvent
-* PlayerGemsReceiveEvent
-* PlayerTokensReceiveEvent
-* PlayerTokensLostEvent
-* PlayerRankUpEvent
-* PlayerPrestigeEvent
-* UltraPrisonBlockBreakEvent
-* UltraPrisonAutoSellEvent
-* UltraPrisonSellAllEvent
-* GangCreateEvent
-* GangDisbandEvent
-* GangJoinEvent
-* GangLeaveEvent
-* MineCreateEvent
-* MineDeleteEvent
-* MinePreResetEvent
-* MinePostResetEvent
-* PlayerMultiplierReceiveEvent
-* PlayerMultiplierExpireEvent
-* LayerTriggerEvent
-* NukeTriggerEvent
-* ExplosionTriggerEvent
+# Events class hierarchy
+* UltraPrisonEvent
+* * UltraPrisonPlayerEvent
+* * * GangJoinEvent
+* * * GangLeaveEvent
+* * * PlayerAutoMinerTimeModifyEvent 
+* * * PlayerAutomineEvent 
+* * * PlayerTokensLostEvent
+* * * PlayerTokensReceiveEvent
+* * * PlayerGemsLostEvent
+* * * PlayerGemsReceiveEvent
+* * * PlayerMultiplierReceiveEvent
+* * * PlayerPrestigeEvent
+* * * PlayerRankUpEvent
+* * * UltraPrisonAutoSellEvent
+* * * UltraPrisonSellAllEvent
+* * * UltraPrisonBlockBreakEvent
+* * * UltraPrisonPlayerEnchantEvent
+* * * UltraPrisonPlayerEnchantTriggerEvent
+* * * * ExplosionTriggerEvent
+* * * * LayerTriggerEvent
+* * * * NukeTriggerEvent
 
 # API
 
-To access API please use UltraPrisonCore#getInstance.
-From UltraPrisonCore's instance, get respective module, and then call #getApi on it to access API eg UltraPrisonCore#getInstance#getEnchants#getApi
+To access API please use UltraPrisonCore#getInstance to grab the instance of UPC.
+From UltraPrisonCore's instance, get respective module via getter, and then call #getApi on it to access API eg UltraPrisonCore#getInstance#getEnchants#getApi
 ***
 
 ## Auto-Sell
@@ -45,6 +41,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
+import java.util.List;
 
 public interface UltraPrisonAutoSellAPI {
 
@@ -80,7 +77,6 @@ public interface UltraPrisonAutoSellAPI {
 	 * @param blocks List of blocks
 	 */
 	void sellBlocks(Player player, List<Block> blocks);
-
 
 	/**
 	 * Method to get if player has autosell enabled
@@ -139,7 +135,7 @@ public interface UltraPrisonAutoMinerAPI {
 ```java
 package dev.drawethree.ultraprisoncore.enchants.api;
 
-import dev.drawethree.ultraprisoncore.enchants.enchants.UltraPrisonEnchantment;
+import dev.drawethree.ultraprisoncore.enchants.model.UltraPrisonEnchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -208,6 +204,23 @@ public interface UltraPrisonEnchantsAPI {
 	 * @return UltraPrisonEnchantment
 	 */
 	UltraPrisonEnchantment getByName(String rawName);
+
+	/**
+	 * Registers a specific {@link UltraPrisonEnchantment}
+	 *
+	 * @param enchantment
+	 * @return
+	 */
+	boolean registerEnchant(UltraPrisonEnchantment enchantment);
+
+	/**
+	 * Unregisters a specific {@link UltraPrisonEnchantment}
+	 *
+	 * @param enchantment
+	 * @return
+	 */
+	boolean unregisterEnchant(UltraPrisonEnchantment enchantment);
+
 }
 ```
 
@@ -215,9 +228,9 @@ public interface UltraPrisonEnchantsAPI {
 
 ## Gems
 ```java
-package me.drawethree.ultraprisoncore.gems.api;
+package dev.drawethree.ultraprisoncore.gems.api;
 
-import me.drawethree.ultraprisoncore.api.enums.ReceiveCause;
+import dev.drawethree.ultraprisoncore.api.enums.ReceiveCause;
 import org.bukkit.OfflinePlayer;
 
 public interface UltraPrisonGemsAPI {
@@ -232,7 +245,8 @@ public interface UltraPrisonGemsAPI {
 
 	/**
 	 * Method to check if player has more or equal gems than specified amount
-	 * @param p Player
+	 *
+	 * @param p      Player
 	 * @param amount amount
 	 * @return true if player has more or equal gems
 	 */
@@ -240,32 +254,36 @@ public interface UltraPrisonGemsAPI {
 
 	/**
 	 * Method to remove gems from player
-	 * @param p Player
+	 *
+	 * @param p      Player
 	 * @param amount amount
 	 */
 	void removeGems(OfflinePlayer p, long amount);
 
 	/**
 	 * Method to add gems to player
-	 * @param p Player
+	 *
+	 * @param p      Player
 	 * @param amount amount
-	 * @param cause - Represents why player get these gemes
+	 * @param cause  - Represents why player get these gemes
 	 */
 	void addGems(OfflinePlayer p, long amount, ReceiveCause cause);
 
+
 }
+
 ```
 
 ***
 
 ## Multipliers
 ```java
-package me.drawethree.ultraprisoncore.multipliers.api;
+package dev.drawethree.ultraprisoncore.multipliers.api;
 
-import me.drawethree.ultraprisoncore.multipliers.enums.MultiplierType;
-import me.drawethree.ultraprisoncore.multipliers.multiplier.GlobalMultiplier;
-import me.drawethree.ultraprisoncore.multipliers.multiplier.Multiplier;
-import me.drawethree.ultraprisoncore.multipliers.multiplier.PlayerMultiplier;
+import dev.drawethree.ultraprisoncore.multipliers.enums.MultiplierType;
+import dev.drawethree.ultraprisoncore.multipliers.multiplier.GlobalMultiplier;
+import dev.drawethree.ultraprisoncore.multipliers.multiplier.Multiplier;
+import dev.drawethree.ultraprisoncore.multipliers.multiplier.PlayerMultiplier;
 import org.bukkit.entity.Player;
 
 public interface UltraPrisonMultipliersAPI {
@@ -274,14 +292,14 @@ public interface UltraPrisonMultipliersAPI {
 	/**
 	 * Method to get current global sell multiplier
 	 *
-	 * @return global multiplier value
+	 * @return GlobalMultiplier
 	 */
 	GlobalMultiplier getGlobalSellMultiplier();
 
 	/**
 	 * Method to get current global token multiplier
 	 *
-	 * @return global multiplier value
+	 * @return GlobalMultiplier
 	 */
 	GlobalMultiplier getGlobalTokenMultiplier();
 
@@ -289,7 +307,7 @@ public interface UltraPrisonMultipliersAPI {
 	 * Method to get player's sell multiplier
 	 *
 	 * @param p Player
-	 * @return vote multiplier
+	 * @return PlayerMultiplier
 	 */
 	PlayerMultiplier getSellMultiplier(Player p);
 
@@ -297,7 +315,7 @@ public interface UltraPrisonMultipliersAPI {
 	 * Method to get player's token multiplier
 	 *
 	 * @param p Player
-	 * @return vote multiplier
+	 * @return PlayerMultiplier
 	 */
 	PlayerMultiplier getTokenMultiplier(Player p);
 
@@ -305,7 +323,7 @@ public interface UltraPrisonMultipliersAPI {
 	 * Method to get player's rank multiplier
 	 *
 	 * @param p Player
-	 * @return rank multiplier
+	 * @return Multiplier
 	 */
 	Multiplier getRankMultiplier(Player p);
 
@@ -313,7 +331,7 @@ public interface UltraPrisonMultipliersAPI {
 	 * Method to get overall player's multiplier based on multiplier type (SELL / TOKENS)
 	 *
 	 * @param p              Player
-	 * @param multiplierType MultiplierType.SELL or MultiplierType.TOKENS
+	 * @param multiplierType MultiplierType
 	 * @return overall player's multiplier
 	 */
 	double getPlayerMultiplier(Player p, MultiplierType multiplierType);
@@ -323,7 +341,7 @@ public interface UltraPrisonMultipliersAPI {
 	 *
 	 * @param p       Player
 	 * @param deposit original amount to deposit
-	 * @param type    MultiplierType.SELL or MultiplierType.TOKENS
+	 * @param type    MultiplierType
 	 * @return new amount to deposit
 	 */
 	default double getTotalToDeposit(Player p, double deposit, MultiplierType type) {
@@ -331,17 +349,20 @@ public interface UltraPrisonMultipliersAPI {
 	}
 
 }
+
 ```
 
 ***
 
 ## Ranks
 ```java
-package me.drawethree.ultraprisoncore.ranks.api;
+package dev.drawethree.ultraprisoncore.ranks.api;
 
 
-import me.drawethree.ultraprisoncore.ranks.model.Rank;
+import dev.drawethree.ultraprisoncore.ranks.model.Rank;
 import org.bukkit.entity.Player;
+
+import java.util.Optional;
 
 public interface UltraPrisonRanksAPI {
 
@@ -359,7 +380,7 @@ public interface UltraPrisonRanksAPI {
 	 * @param player Player
 	 * @return null if he has max rank, otherwise next Rank
 	 */
-	Rank getNextPlayerRank(Player player);
+	Optional<Rank> getNextPlayerRank(Player player);
 
 	/**
 	 * Method to get player's rankup progress
@@ -385,10 +406,10 @@ public interface UltraPrisonRanksAPI {
 
 ## Prestiges
 ```java
-package me.drawethree.ultraprisoncore.prestiges.api;
+package dev.drawethree.ultraprisoncore.prestiges.api;
 
 
-import me.drawethree.ultraprisoncore.prestiges.model.Prestige;
+import dev.drawethree.ultraprisoncore.prestiges.model.Prestige;
 import org.bukkit.entity.Player;
 
 public interface UltraPrisonPrestigesAPI {
@@ -425,30 +446,31 @@ public interface UltraPrisonPrestigesAPI {
 
 ## Tokens
 ```java
-package me.drawethree.ultraprisoncore.tokens.api;
+package dev.drawethree.ultraprisoncore.tokens.api;
 
-import me.drawethree.ultraprisoncore.api.enums.LostCause;
-import me.drawethree.ultraprisoncore.api.enums.ReceiveCause;
+import dev.drawethree.ultraprisoncore.api.enums.LostCause;
+import dev.drawethree.ultraprisoncore.api.enums.ReceiveCause;
 import org.bukkit.OfflinePlayer;
 
 public interface UltraPrisonTokensAPI {
 
 
-    /**
-     * Method to get player's tokens
-     *
-     * @param p Player
-     * @return amount of player's tokens
-     */
-    long getPlayerTokens(OfflinePlayer p);
+	/**
+	 * Method to get player's tokens
+	 *
+	 * @param p Player
+	 * @return amount of player's tokens
+	 */
+	long getPlayerTokens(OfflinePlayer p);
 
-    /**
-     * Method to check if player has more or equal tokens than specified amount
-     * @param p Player
-     * @param amount amount
-     * @return true if player has more or equal tokens than amount
-     */
-    boolean hasEnough(OfflinePlayer p, long amount);
+	/**
+	 * Method to check if player has more or equal tokens than specified amount
+	 *
+	 * @param p      Player
+	 * @param amount amount
+	 * @return true if player has more or equal tokens than amount
+	 */
+	boolean hasEnough(OfflinePlayer p, long amount);
 
 	/**
 	 * Method to remove tokens from player
@@ -458,13 +480,16 @@ public interface UltraPrisonTokensAPI {
 	 */
 	void removeTokens(OfflinePlayer p, long amount, LostCause cause);
 
-    /**
-     * Method to add tokens to player
-     * @param p Player
-     * @param amount amount
-     * @param cause - Represents why player get these tokens
-     */
-    void addTokens(OfflinePlayer p, long amount, ReceiveCause cause);
+	/**
+	 * Method to add tokens to player
+	 *
+	 * @param p      Player
+	 * @param amount amount
+	 * @param cause  - Represents why player get these tokens
+	 */
+	void addTokens(OfflinePlayer p, long amount, ReceiveCause cause);
+
+
 }
 
 ```
@@ -503,6 +528,8 @@ public interface UltraPrisonGangsAPI {
 	 * @return List of gangs
 	 */
 	Collection<Gang> getAllGangs();
+
+
 }
 ```
 
@@ -570,21 +597,23 @@ public interface UltraPrisonPickaxeLevelsAPI {
 	String getProgressBar(Player player);
 
 }
+
 ```
 
 ***
 
 ## Mines
 ```java
-package me.drawethree.ultraprisoncore.mines.api;
+package dev.drawethree.ultraprisoncore.mines.api;
 
-import me.drawethree.ultraprisoncore.mines.model.mine.Mine;
+import dev.drawethree.ultraprisoncore.mines.model.mine.Mine;
 import org.bukkit.Location;
 
 public interface UltraPrisonMinesAPI {
 
 	/**
 	 * Gets a mine by name
+	 *
 	 * @param name String
 	 * @return Mine.class
 	 */
@@ -592,21 +621,23 @@ public interface UltraPrisonMinesAPI {
 
 	/**
 	 * Gets a mine by location
+	 *
 	 * @param loc Location
 	 * @return Mine.class
 	 */
 	Mine getMineAtLocation(Location loc);
 }
+
 ```
 
 ***
 
 ## History
 ```java
-package me.drawethree.ultraprisoncore.history.api;
+package dev.drawethree.ultraprisoncore.history.api;
 
-import me.drawethree.ultraprisoncore.UltraPrisonModule;
-import me.drawethree.ultraprisoncore.history.model.HistoryLine;
+import dev.drawethree.ultraprisoncore.UltraPrisonModule;
+import dev.drawethree.ultraprisoncore.history.model.HistoryLine;
 import org.bukkit.OfflinePlayer;
 
 import java.util.List;
@@ -630,6 +661,7 @@ public interface UltraPrisonHistoryAPI {
 	 */
 	void createHistoryLine(OfflinePlayer player, UltraPrisonModule module, String context);
 }
+
 ```
 
 
