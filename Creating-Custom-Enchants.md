@@ -5,6 +5,11 @@ Please see example how to create your custom enchants [here](https://github.com/
 
 ## Main class example
 ```java
+package me.drawethree.ultraprisontestenchant;
+
+import dev.drawethree.ultraprisoncore.UltraPrisonCore;
+import dev.drawethree.ultraprisoncore.enchants.UltraPrisonEnchants;
+import dev.drawethree.ultraprisoncore.enchants.api.UltraPrisonEnchantsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -13,25 +18,40 @@ import org.bukkit.plugin.java.JavaPlugin;
  */
 public final class UltraPrisonTestEnchant extends JavaPlugin {
 
+    private static final String UPC_PLUGIN_NAME = "UltraPrisonCore";
+
     private TestEnchant enchant;
+
+    private UltraPrisonEnchantsAPI api;
 
     @Override
     public void onEnable() {
 
-        //Firstly check if we have UltraPrisonCore loaded. Make sure to add depend: [UltraPrisonCore] into plugin.yml!
-
-        if (Bukkit.getPluginManager().getPlugin("UltraPrisonCore") == null) {
+        // Check if we have UltraPrisonCore plugin enabled
+        if (!Bukkit.getPluginManager().isPluginEnabled(UPC_PLUGIN_NAME)) {
             this.getLogger().warning("Unable to hook into UltraPrisonCore! Disabling...");
             this.getServer().getPluginManager().disablePlugin(this);
             return;
         }
 
+        UltraPrisonCore ultraPrisonCore = UltraPrisonCore.getInstance();
 
-        //Create our custom enchant
+        // Check if we have enchants module enabled
+        if (!ultraPrisonCore.isModuleEnabled(UltraPrisonEnchants.MODULE_NAME)) {
+            this.getLogger().warning("Enchants module is disabled! Disabling...");
+            this.getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+
+        // Get the API for Enchants module
+        this.api = ultraPrisonCore.getEnchants().getApi();
+
+        //Create new instance of our custom enchant
         this.enchant = new TestEnchant();
 
-        //Register it
-        this.enchant.register();
+        //Register it via API
+        this.api.registerEnchant(this.enchant);
 
         //You are done. Have fun with your custom enchants! :)
 
@@ -39,16 +59,20 @@ public final class UltraPrisonTestEnchant extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        //You do not have to unregister the enchant. UltraPrisonCore will handle that for you :)
+        // Unregistering of enchant when we disable the plugin
+        this.api.unregisterEnchant(this.enchant);
     }
 }
+
 ```
 
 ## TestEnchant class example
 
 ```java
-import me.drawethree.ultraprisoncore.enchants.UltraPrisonEnchants;
-import me.drawethree.ultraprisoncore.enchants.enchants.UltraPrisonEnchantment;
+package me.drawethree.ultraprisontestenchant;
+
+import dev.drawethree.ultraprisoncore.enchants.UltraPrisonEnchants;
+import dev.drawethree.ultraprisoncore.enchants.model.UltraPrisonEnchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
@@ -56,14 +80,14 @@ import org.bukkit.inventory.ItemStack;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Class name of your custom enchant. When creating custom enchants please make sure that your class extends 'UltraPrisonEnchantment'
+ * Class representing your custom enchant. When creating custom enchants please make sure that your class extends 'UltraPrisonEnchantment'
  */
 public class TestEnchant extends UltraPrisonEnchantment {
 
     /**
      * Class attribute chance - Represent the chance of triggering the enchant
      */
-    private final double chance;
+    private double chance;
 
     /**
      * Constructor of your custom enchant. You can load any parameters after calling super() constructors. Make sure to include unique id!
@@ -71,7 +95,7 @@ public class TestEnchant extends UltraPrisonEnchantment {
      */
     public TestEnchant() {
         super(UltraPrisonEnchants.getInstance(), 99);
-        this.chance = this.plugin.getConfig().get().getDouble("enchants." + id + ".Chance");
+        this.chance = this.plugin.getEnchantsConfig().getYamlConfig().getDouble("enchants." + id + ".Chance");
     }
 
     /**
@@ -110,6 +134,14 @@ public class TestEnchant extends UltraPrisonEnchantment {
         if (this.chance * enchantLevel >= ThreadLocalRandom.current().nextDouble(100)) {
             e.getPlayer().sendMessage("You have triggered the enchant!");
         }
+    }
+
+    /**
+     * This method is called when UltraPrisonCore is reloaded, it should reload every needed attribute from config.
+     */
+    @Override
+    public void reload() {
+        this.chance = this.plugin.getEnchantsConfig().getYamlConfig().getDouble("enchants." + id + ".Chance");
     }
 
     /**
