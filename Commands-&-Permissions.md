@@ -17,8 +17,6 @@ _{} - Optional argument_
 * **/givefirstjoinpickaxe {player}** - Admin command to give first join pickaxe defined in enchants.yml to specific player.
 * **/givepickaxe {player} [enchant:rawName=level,enchant:rawName=level...]** - Admin command to give pickaxes with custom enchants. (Eg. /givepickaxe Drawethree fortune=10,efficiency=50)
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
-* **/explosive** - Toggle explosive enchant.
-* **/layer** - Toggle layer enchant.
 * **/value** - Display all users value of player's current pickaxe in hand. There is by default 30 seconds cooldown for players.
 ## Gems
 * **/gems {player}** - Command to show your or other player's gems.
