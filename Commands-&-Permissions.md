@@ -4,8 +4,6 @@
 _[] - Required argument_
 _{} - Optional argument_
 
-* **/prison reload** - Reloads the plugin.
-* **/prison cleardb** - Clear all players data of the plugin from SQL database. Use with caution.
 ## Auto Miner
 * **/autominer** - Shows a remaining time of player's auto-miner
 * **/adminautominer [give/remove] [player] [time] [time_unit]** - Admin command to give/remove player autominer time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
@@ -75,7 +73,7 @@ _{} - Optional argument_
 * **/mines save [name]** - Force save a mine
 * **/mines addblock [name]** - Adds a block you hold in hand into specified mine
 * **/mines settp [name]** - Sets a teleport location for specific mine
-* **/mines tp [name]** - Teleports you to a mine (Requires ultraprison.mines.tp.[name] permission)
+* **/mines tp [name]** - Teleports you to a mine (Requires xprison.mines.tp.[name] permission)
 * **/mines list** - Shows you all mines in GUI
 * **/mines tool** - Gives you a selection tool to create a mine
 
@@ -83,38 +81,38 @@ _{} - Optional argument_
 
 # Permissions
 _Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by opped users._
-* **ultraprison.admin** - Admin permission to reload plugin or reset databases.
+* **xprison.admin** - Admin permission to reload plugin or reset databases.
 
 ## Tokens
-* **ultraprison.tokens.admin** - Admin permission
-* **ultraprison.tokens.command.give** - Permission to give tokens to a player
-* **ultraprison.tokens.command.pay** - Permission to allow sending of tokens between players
-* **ultraprison.tokens.command.remove** - Permission to remove tokens from a player
-* **ultraprison.tokens.command.set** - Permission to set tokens of a player 
-* **ultraprison.tokens.command.withdraw** - Permission to withdraw tokens to physical item
+* **xprison.tokens.admin** - Admin permission
+* **xprison.tokens.command.give** - Permission to give tokens to a player
+* **xprison.tokens.command.pay** - Permission to allow sending of tokens between players
+* **xprison.tokens.command.remove** - Permission to remove tokens from a player
+* **xprison.tokens.command.set** - Permission to set tokens of a player 
+* **xprison.tokens.command.withdraw** - Permission to withdraw tokens to physical item
 ## Gems
-* **ultraprison.gems.admin** - Admin permission
-* **ultraprison.gems.command.give** - Permission to give gems to a player
-* **ultraprison.gems.command.pay** - Permission to allow sending of gems between players
-* **ultraprison.gems.command.remove** - Permission to remove gems from a player
-* **ultraprison.gems.command.set** - Permission to set gems of a player 
-* **ultraprison.gems.command.withdraw** - Permission to withdraw gems to physical item
+* **xprison.gems.admin** - Admin permission
+* **xprison.gems.command.give** - Permission to give gems to a player
+* **xprison.gems.command.pay** - Permission to allow sending of gems between players
+* **xprison.gems.command.remove** - Permission to remove gems from a player
+* **xprison.gems.command.set** - Permission to set gems of a player 
+* **xprison.gems.command.withdraw** - Permission to withdraw gems to physical item
 ## Ranks
-* **ultraprison.ranks.admin** - Admin permission to manage ranks & prestiges.
-* **ultraprison.ranks.maxrankup** - Permission to run /maxrankup command
+* **xprison.ranks.admin** - Admin permission to manage ranks & prestiges.
+* **xprison.ranks.maxrankup** - Permission to run /maxrankup command
 ## Prestiges
-* **ultraprison.prestiges.admin** - Admin permission to manage ranks & prestiges.
-* **ultraprison.prestiges.maxprestige** - Permission to run /maxprestige command
+* **xprison.prestiges.admin** - Admin permission to manage ranks & prestiges.
+* **xprison.prestiges.maxprestige** - Permission to run /maxprestige command
 ## Mines
-* **ultraprison.mines.admin** - Admin permission to manage mines.
+* **xprison.mines.admin** - Admin permission to manage mines.
 ## Gangs
-* **ultraprison.gangs.admin** - Admin permission to manage gangs.
-* **ultraprison.gangs.create** - Player permission to create a gang.
+* **xprison.gangs.admin** - Admin permission to manage gangs.
+* **xprison.gangs.create** - Player permission to create a gang.
 ## Multipliers
-* **ultraprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
-* **ultraprison.multiplier.{rank}** - Player permission to receive rank multipliers.
+* **xprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
+* **xprison.multiplier.{rank}** - Player permission to receive rank multipliers.
 ## AutoSell
-* **ultraprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
-* **ultraprison.autosell.toggle** - Player permission to toggle /autosell
+* **xprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
+* **xprison.autosell.toggle** - Player permission to toggle /autosell
 ## AutoMiner
-* **ultraprison.autominer.admin** - Admin permission to manage auto-miner things.
+* **xprison.autominer.admin** - Admin permission to manage auto-miner things.
