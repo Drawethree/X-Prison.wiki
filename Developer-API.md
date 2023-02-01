@@ -1,5 +1,5 @@
 ## You can only use API and events of modules you have enabled in your config.yml!
-### If you would like to see how to create your own custom enchant head over [here](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants)
+### If you would like to see how to create your own custom enchant head over [here](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants)
 
 # Events class hierarchy
 * XPrisonEvent
