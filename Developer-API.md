@@ -2,8 +2,8 @@
 ### If you would like to see how to create your own custom enchant head over [here](https://github.com/Drawethree/UltraPrisonCore/wiki/Creating-Custom-Enchants)
 
 # Events class hierarchy
-* UltraPrisonEvent
-* * UltraPrisonPlayerEvent
+* XPrisonEvent
+* * XPrisonPlayerEvent
 * * * GangJoinEvent
 * * * GangLeaveEvent
 * * * PlayerAutoMinerTimeModifyEvent 
@@ -15,26 +15,26 @@
 * * * PlayerMultiplierReceiveEvent
 * * * PlayerPrestigeEvent
 * * * PlayerRankUpEvent
-* * * UltraPrisonAutoSellEvent
-* * * UltraPrisonSellAllEvent
-* * * UltraPrisonBlockBreakEvent
-* * * UltraPrisonPlayerEnchantEvent
-* * * UltraPrisonPlayerEnchantTriggerEvent
+* * * XPrisonAutoSellEvent
+* * * XPrisonSellAllEvent
+* * * XBlockBreakEvent
+* * * XPlayerEnchantEvent
+* * * XPlayerEnchantTriggerEvent
 * * * * ExplosionTriggerEvent
 * * * * LayerTriggerEvent
 * * * * NukeTriggerEvent
 
 # API
 
-To access API please use UltraPrisonCore#getInstance to grab the instance of UPC.
-From UltraPrisonCore's instance, get respective module via getter, and then call #getApi on it to access API eg UltraPrisonCore#getInstance#getEnchants#getApi
+To access API please use XPrison#getInstance to grab the instance of UPC.
+From XPrison's instance, get respective module via getter, and then call #getApi on it to access API eg XPrison#getInstance#getEnchants#getApi
 ***
 
 ## Auto-Sell
 ```java
-package dev.drawethree.ultraprisoncore.autosell.api;
+package dev.drawethree.xprison.autosell.api;
 
-import dev.drawethree.ultraprisoncore.autosell.model.SellRegion;
+import dev.drawethree.xprison.autosell.model.SellRegion;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -43,7 +43,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Collection;
 import java.util.List;
 
-public interface UltraPrisonAutoSellAPI {
+public interface XPrisonAutoSellAPI {
 
 	/**
 	 * Method to get current earnings of player
@@ -100,17 +100,18 @@ public interface UltraPrisonAutoSellAPI {
 	 */
 	SellRegion getSellRegionAtLocation(Location location);
 }
+
 ```
 
 ***
 
 ## AutoMiner
 ```java
-package dev.drawethree.ultraprisoncore.autominer.api;
+package dev.drawethree.xprison.autominer.api;
 
 import org.bukkit.entity.Player;
 
-public interface UltraPrisonAutoMinerAPI {
+public interface XPrisonAutoMinerAPI {
 
 	/**
 	 * Returns true if player is in autominer region, otherwise return false
@@ -129,19 +130,20 @@ public interface UltraPrisonAutoMinerAPI {
 	int getAutoMinerTime(Player player);
 }
 
+
 ```
 
 ## Enchants
 ```java
-package dev.drawethree.ultraprisoncore.enchants.api;
+package dev.drawethree.xprison.enchants.api;
 
-import dev.drawethree.ultraprisoncore.enchants.model.UltraPrisonEnchantment;
+import dev.drawethree.xprison.enchants.model.XPrisonEnchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Map;
 
-public interface UltraPrisonEnchantsAPI {
+public interface XPrisonEnchantsAPI {
 
 
 	/**
@@ -150,90 +152,91 @@ public interface UltraPrisonEnchantsAPI {
 	 * @param itemStack ItemStack
 	 * @return
 	 */
-	Map<UltraPrisonEnchantment, Integer> getEnchants(ItemStack itemStack);
+	Map<XPrisonEnchantment, Integer> getEnchants(ItemStack itemStack);
 
 	/**
 	 * Method to check if item has specific enchant
 	 *
 	 * @param item        {@link ItemStack}
-	 * @param enchantment {@link UltraPrisonEnchantment}
+	 * @param enchantment {@link XPrisonEnchantment}
 	 * @return true if item has enchant
 	 */
-	boolean hasEnchant(ItemStack item, UltraPrisonEnchantment enchantment);
+	boolean hasEnchant(ItemStack item, XPrisonEnchantment enchantment);
 
 	/**
 	 * Method to get enchant level of specific ItemStack
 	 *
 	 * @param item        ItemStack
-	 * @param enchantment {@link UltraPrisonEnchantment}
+	 * @param enchantment {@link XPrisonEnchantment}
 	 * @return 0 if enchant was not found, otherwise level of enchant
 	 */
-	int getEnchantLevel(ItemStack item, UltraPrisonEnchantment enchantment);
+	int getEnchantLevel(ItemStack item, XPrisonEnchantment enchantment);
 
 	/**
 	 * Method to set enchant with specific level to pickaxe
 	 *
 	 * @param item        pickaxe
-	 * @param enchantment {@link UltraPrisonEnchantment}
+	 * @param enchantment {@link XPrisonEnchantment}
 	 * @param level       Enchant Level
 	 * @return modified ItemStack
 	 */
-	ItemStack setEnchantLevel(Player player, ItemStack item, UltraPrisonEnchantment enchantment, int level);
+	ItemStack setEnchantLevel(Player player, ItemStack item, XPrisonEnchantment enchantment, int level);
 
 	/**
 	 * Method to remove enchant from pickaxe
 	 *
 	 * @param item        ItemStack pickaxe
-	 * @param enchantment {@link UltraPrisonEnchantment}
+	 * @param enchantment {@link XPrisonEnchantment}
 	 * @return modified ItemStack
 	 */
-	ItemStack removeEnchant(Player player, ItemStack item, UltraPrisonEnchantment enchantment);
+	ItemStack removeEnchant(Player player, ItemStack item, XPrisonEnchantment enchantment);
 
 	/**
 	 * Method to get Enchant by ID
 	 *
 	 * @param id enchant id
-	 * @return UltraPrisonEnchantment
+	 * @return XPrisonEnchantment
 	 */
-	UltraPrisonEnchantment getById(int id);
+	XPrisonEnchantment getById(int id);
 
 	/**
 	 * Method to get Enchant by ID
 	 *
 	 * @param rawName enchant rawname
-	 * @return UltraPrisonEnchantment
+	 * @return XPrisonEnchantment
 	 */
-	UltraPrisonEnchantment getByName(String rawName);
+	XPrisonEnchantment getByName(String rawName);
 
 	/**
-	 * Registers a specific {@link UltraPrisonEnchantment}
+	 * Registers a specific {@link XPrisonEnchantment}
 	 *
 	 * @param enchantment
 	 * @return
 	 */
-	boolean registerEnchant(UltraPrisonEnchantment enchantment);
+	boolean registerEnchant(XPrisonEnchantment enchantment);
 
 	/**
-	 * Unregisters a specific {@link UltraPrisonEnchantment}
+	 * Unregisters a specific {@link XPrisonEnchantment}
 	 *
 	 * @param enchantment
 	 * @return
 	 */
-	boolean unregisterEnchant(UltraPrisonEnchantment enchantment);
+	boolean unregisterEnchant(XPrisonEnchantment enchantment);
 
 }
+
 ```
 
 ***
 
 ## Gems
 ```java
-package dev.drawethree.ultraprisoncore.gems.api;
+package dev.drawethree.xprison.gems.api;
 
-import dev.drawethree.ultraprisoncore.api.enums.ReceiveCause;
+import dev.drawethree.xprison.api.enums.ReceiveCause;
 import org.bukkit.OfflinePlayer;
 
-public interface UltraPrisonGemsAPI {
+public interface XPrisonGemsAPI {
 
 	/**
 	 * Method to get player gems
@@ -268,8 +271,6 @@ public interface UltraPrisonGemsAPI {
 	 * @param cause  - Represents why player get these gemes
 	 */
 	void addGems(OfflinePlayer p, long amount, ReceiveCause cause);
-
-
 }
 
 ```
@@ -278,15 +279,15 @@ public interface UltraPrisonGemsAPI {
 
 ## Multipliers
 ```java
-package dev.drawethree.ultraprisoncore.multipliers.api;
+package dev.drawethree.xprison.multipliers.api;
 
-import dev.drawethree.ultraprisoncore.multipliers.enums.MultiplierType;
-import dev.drawethree.ultraprisoncore.multipliers.multiplier.GlobalMultiplier;
-import dev.drawethree.ultraprisoncore.multipliers.multiplier.Multiplier;
-import dev.drawethree.ultraprisoncore.multipliers.multiplier.PlayerMultiplier;
+import dev.drawethree.xprison.multipliers.enums.MultiplierType;
+import dev.drawethree.xprison.multipliers.multiplier.GlobalMultiplier;
+import dev.drawethree.xprison.multipliers.multiplier.Multiplier;
+import dev.drawethree.xprison.multipliers.multiplier.PlayerMultiplier;
 import org.bukkit.entity.Player;
 
-public interface UltraPrisonMultipliersAPI {
+public interface XPrisonMultipliersAPI {
 
 
 	/**
@@ -350,21 +351,22 @@ public interface UltraPrisonMultipliersAPI {
 
 }
 
+
 ```
 
 ***
 
 ## Ranks
 ```java
-package dev.drawethree.ultraprisoncore.ranks.api;
+package dev.drawethree.xprison.ranks.api;
 
 
-import dev.drawethree.ultraprisoncore.ranks.model.Rank;
+import dev.drawethree.xprison.ranks.model.Rank;
 import org.bukkit.entity.Player;
 
 import java.util.Optional;
 
-public interface UltraPrisonRanksAPI {
+public interface XPrisonRanksAPI {
 
 	/**
 	 * Method to get player Rank
@@ -400,19 +402,20 @@ public interface UltraPrisonRanksAPI {
 
 }
 
+
 ```
 ***
 
 
 ## Prestiges
 ```java
-package dev.drawethree.ultraprisoncore.prestiges.api;
+package dev.drawethree.xprison.prestiges.api;
 
 
-import dev.drawethree.ultraprisoncore.prestiges.model.Prestige;
+import dev.drawethree.xprison.prestiges.model.Prestige;
 import org.bukkit.entity.Player;
 
-public interface UltraPrisonPrestigesAPI {
+public interface XPrisonPrestigesAPI {
 
 	/**
 	 * Method to get player Prestige
@@ -446,13 +449,13 @@ public interface UltraPrisonPrestigesAPI {
 
 ## Tokens
 ```java
-package dev.drawethree.ultraprisoncore.tokens.api;
+package dev.drawethree.xprison.tokens.api;
 
-import dev.drawethree.ultraprisoncore.api.enums.LostCause;
-import dev.drawethree.ultraprisoncore.api.enums.ReceiveCause;
+import dev.drawethree.xprison.api.enums.LostCause;
+import dev.drawethree.xprison.api.enums.ReceiveCause;
 import org.bukkit.OfflinePlayer;
 
-public interface UltraPrisonTokensAPI {
+public interface XPrisonTokensAPI {
 
 
 	/**
@@ -496,15 +499,15 @@ public interface UltraPrisonTokensAPI {
 
 ## Gangs
 ```java
-package dev.drawethree.ultraprisoncore.gangs.api;
+package dev.drawethree.xprison.gangs.api;
 
-import dev.drawethree.ultraprisoncore.gangs.model.Gang;
+import dev.drawethree.xprison.gangs.model.Gang;
 import org.bukkit.OfflinePlayer;
 
 import java.util.Collection;
 import java.util.Optional;
 
-public interface UltraPrisonGangsAPI {
+public interface XPrisonGangsAPI {
 
 	/**
 	 * Method to get Gang from player
@@ -531,21 +534,22 @@ public interface UltraPrisonGangsAPI {
 
 
 }
+
 ```
 
 ***
 
 ## PickaxeLevels
 ```java
-package dev.drawethree.ultraprisoncore.pickaxelevels.api;
+package dev.drawethree.xprison.pickaxelevels.api;
 
-import dev.drawethree.ultraprisoncore.pickaxelevels.model.PickaxeLevel;
+import dev.drawethree.xprison.pickaxelevels.model.PickaxeLevel;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
 
-public interface UltraPrisonPickaxeLevelsAPI {
+public interface XPrisonPickaxeLevelsAPI {
 
 	/**
 	 * Method to get PickaxeLevel of itemstack
@@ -598,18 +602,19 @@ public interface UltraPrisonPickaxeLevelsAPI {
 
 }
 
+
 ```
 
 ***
 
 ## Mines
 ```java
-package dev.drawethree.ultraprisoncore.mines.api;
+package dev.drawethree.xprison.mines.api;
 
-import dev.drawethree.ultraprisoncore.mines.model.mine.Mine;
+import dev.drawethree.xprison.mines.model.mine.Mine;
 import org.bukkit.Location;
 
-public interface UltraPrisonMinesAPI {
+public interface XPrisonMinesAPI {
 
 	/**
 	 * Gets a mine by name
@@ -634,15 +639,15 @@ public interface UltraPrisonMinesAPI {
 
 ## History
 ```java
-package dev.drawethree.ultraprisoncore.history.api;
+package dev.drawethree.xprison.history.api;
 
-import dev.drawethree.ultraprisoncore.UltraPrisonModule;
-import dev.drawethree.ultraprisoncore.history.model.HistoryLine;
+import dev.drawethree.xprison.XPrisonModule;
+import dev.drawethree.xprison.history.model.HistoryLine;
 import org.bukkit.OfflinePlayer;
 
 import java.util.List;
 
-public interface UltraPrisonHistoryAPI {
+public interface XPrisonHistoryAPI {
 
 	/**
 	 * Gets players history
@@ -657,10 +662,11 @@ public interface UltraPrisonHistoryAPI {
 	 *
 	 * @param player  Player
 	 * @param context Context of the history
-	 * @param module  UltraPrisonModule associated with the history
+	 * @param module  XPrisonModule associated with the history
 	 */
-	void createHistoryLine(OfflinePlayer player, UltraPrisonModule module, String context);
+	void createHistoryLine(OfflinePlayer player, XPrisonModule module, String context);
 }
+
 
 ```
 
