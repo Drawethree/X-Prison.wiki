@@ -1,4 +1,4 @@
-![X-Prison Header](https://imgur.com/rCu0Zag.png)
+![X-Prison Header](https://imgur.com/Hrv0YkI.png)
 # X-Prison
 ![Issues](https://img.shields.io/github/issues/Drawethree/X-Prison?label=Issues&logo=GitHub)
 ![Discord](https://img.shields.io/discord/505846258867372033?label=Discord&logo=Discord)
