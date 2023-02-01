@@ -39,21 +39,5 @@
 * [Creating Custom Enchants](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants)
 
 # Screenshots
-![Image1](https://imgur.com/kjV0J0q.png)
-![Image2](https://imgur.com/DZJObrk.gif)
-![Image3](https://imgur.com/qsCN537.png)
-![Image4](https://imgur.com/u5I0GV1.gif)
-![Image5](https://imgur.com/BybrcSS.png)
-![Image6](https://imgur.com/xgWWIc9.gif)
-![Image7](https://imgur.com/E8xoU6H.png)
-![Image8](https://imgur.com/wIRrvtF.gif)
-![Image9](https://imgur.com/1BGVvyQ.png)
-![Image10](https://imgur.com/LDmSdfc.png)
-![Image11](https://imgur.com/CMQKaDU.png)
-![Image12](https://imgur.com/O66be3T.png)
-![Image13](https://imgur.com/8AiwJ8F.gif)
-![Image14](https://imgur.com/0xKwkv2.png)
-![Image15](https://imgur.com/K59T531.gif)
-![Image16](https://imgur.com/6jrcQzs.gif)
-![Image17](https://imgur.com/24Yvgpn.gif)
+![Image1](https://imgur.com/LdQmnhk.png)
 
