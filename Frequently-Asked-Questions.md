@@ -1,10 +1,10 @@
 ***
 ## Q: What server versions are supported ?
-X-Prison is supported on Minecraft server versions **1.8.8**, **1.8.9**, **1.9.x**, **1.10.x**, **1.11.x**, **1.12.x**, **1.13.x**, **1.14.x**, **1.15.x**, **1.16.x**, **1.17.x**, **1.18.X** and **1.19.X** . On other version plugin was not tested so its not supported.
+X-Prison is supported on Minecraft server versions **1.12.x** -> **1.21.x**. Other versions are not supported.
 
 ***
 ## Q: I have issue! Where can I report it ?
-I do apologize for any issue you encounter. Fortunately, I am here to help you as quickly as I can. Please report the issues [**here**](https://github.com/Drawethree/X-Prison/issues), or contact me on [**My Discord**](https://discord.gg/N5jyxg35PD) server.
+I do apologize for any issue you encounter. Fortunately, I am here to help you as quickly as I can. Please report the issues [**here**](https://github.com/Drawethree/X-Prison/issues), or contact me on [**My Discord**](https://discord.gg/ZeSkmEC6mG) server.
 
 ***
 ## Q: Does this plugin also have its own scoreboard system ?
