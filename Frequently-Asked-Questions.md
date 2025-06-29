@@ -24,7 +24,7 @@ Please check if you have set the right SQL credentials in config.yml. Then reloa
 
 ***
 ## Q: Does this plugin also have its own prison mines system ?
-Yes it does. Our mine system has very easy GUI-like setup JetsPrisonMines and its optimised. 
+Yes it does. Our mine system has very easy GUI setup and its optimised. 
 
 ***
 ## Q: Blocks are not breaking when trying to mine with pickaxe, what should I do ?
@@ -33,13 +33,7 @@ Block breaking with custom enchants is allowed only in WorldGuard regions starti
 
 ***
 ## Q: Can you add a new custom enchant ?
-Yes sure! I am waiting for that kind of question. Just create a ticket on Discord and describe me your idea :)
-Actually, You can create your own custom enchants! See [this](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants) thread.
-
-***
-## Q: How can I hook into Essentials Kits to give my players your custom enchants ?
-Please download our [Essentials Kits Addon](https://www.spigotmc.org/resources/87804/) and follow the setup guide on plugin's page.
-
+Yes sure! Just create a ticket on Discord and describe me your idea :)
 
 ***
 ## Q: I am unable to start the plugin. Its showing red in plugins list.
