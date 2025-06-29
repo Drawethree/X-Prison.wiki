@@ -1,12 +1,11 @@
 # Installing plugin to your server:
-1. Download **latest version** of UltraPrisonCore
+1. Download **latest version** of X-Prison
 1. Download **[helper](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar)**, **WorldEdit**, **WorldGuard** and **Vault** plugins, as they are **required** as dependencies. Don't worry about **helper **plugin, its just a library :)
-1. Extract **UltraPrisonCore-X.X.X.jar** to _/plugins_ folder of your Minecraft Server
+1. Extract **X-Prison-X.X.X.jar** to _/plugins_ folder of your Minecraft Server
 1. **Restart/Reload** the server
-1. After restart, please select your database system _/plugins/UltraPrisonCore/config.yml_. You can either use **SQLite** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
+1. After restart, please select your database system _/plugins/X-Prison/config.yml_. You can either use **SQLite** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
 
-* _Note: Java 8 and above is required_
-* _Note: If you would like to use Essentials Kits along with custom enchants from this plugin, please see [Essentials Kits Addon](https://www.spigotmc.org/resources/87804/)_
+* _Note: Java 17 and above is required_
 
 # Setting up the plugin:
 * _Note: There are lot of useful commands to gain the best from the plugin. Definitely check out Command wiki page!_
