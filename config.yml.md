@@ -36,6 +36,8 @@ modules:
   gangs: true
   mines: true
   history: true
+  bombs: true
+  blocks: true
 # List of supported pickaxes by UPC Enchants
 supported-pickaxes:
   - DIAMOND_PICKAXE
