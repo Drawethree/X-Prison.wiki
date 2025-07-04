@@ -4,6 +4,8 @@
 _[] - Required argument_
 _{} - Optional argument_
 
+## NEW Bombs
+* **/bombs give [player] [bomb_type] [amount]** - Gives a player specific bomb
 ## Auto Miner
 * **/autominer** - Shows a remaining time of player's auto-miner
 * **/adminautominer [give/remove] [player] [time] [time_unit]** - Admin command to give/remove player autominer time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
