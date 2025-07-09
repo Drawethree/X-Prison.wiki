@@ -8,8 +8,10 @@
   "increaseCostBy": 25,
   "maxLevel": 500,
   "chance": 0.2,
+  "currency": "TOKENS",
   "amountToGive": "level * 2",
   "initialCost": 25,
+  "pickaxeLevelRequired": 1,
   "messagesEnabled": true,
   "refund": {
     "enabled": true,
@@ -25,5 +27,4 @@
     ]
   }
 }
-
 ```
