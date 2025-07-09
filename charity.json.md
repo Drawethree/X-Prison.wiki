@@ -10,6 +10,8 @@
   "chance": 0.2,
   "amountToGive": "level * 1000",
   "initialCost": 25,
+  "currency": "TOKENS",
+  "pickaxeLevelRequired": 1,
   "messagesEnabled": true,
   "refund": {
     "enabled": true,
