@@ -9,6 +9,8 @@
   "maxLevel": 500,
   "chance": 0.2,
   "initialCost": 500,
+  "currency": "TOKENS",
+  "pickaxeLevelRequired": 1,
   "refund": {
     "enabled": true,
     "guiSlot": 43,
@@ -23,5 +25,4 @@
     ]
   }
 }
-
 ```
