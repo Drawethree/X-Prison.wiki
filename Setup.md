@@ -13,6 +13,6 @@
 
 1. Create **prison mines** by **/mines create [name]**. Before doing so, you need to have a **selection** ready using **/mines tool**. After you create a mine, **add some blocks** (contents) to it by **holding a block in your hand** and running **/mines addblock [name]** command. After adding blocks, open up a **mine panel** by **/mines panel [name]** and perform detailed GUI setup.
 1. **For each** of your **prison mines**, create also **WorldGuard** region by _/rg define [name]_. After region is created, please make sure to set flag **'upc-enchants'** to **ALLOW** by running command _/rg flag [name] upc-enchants ALLOW_, otherwise enchants will not be able to work in this region.
-1. **For each** of your **prison mines**, do **/sellprice [price]** with a **block in your hand** that is mined from that mine to configure **selling prices of items**. **You must be standing in mine region to do this!**
+1. Setup sellprices of blocks by **/sellprice [price]** with a **block in your hand** to configure **selling prices of items**.
 1. If you would like to use **autominer region**, please create **WorldGuard** region called how would you like. Then visit **autominer.yml** configuration and **update** values.
 1. Do not forget to **check all configuration files** and change messages to your liking! There is also lot of predefined stuff that you can change, add, or delete.
