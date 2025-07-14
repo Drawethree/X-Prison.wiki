@@ -2,8 +2,6 @@
 # X-Prison
 ![Discord](https://img.shields.io/discord/1387881708581290257?label=Discord&logo=Discord)
 
-**X-Prison** is a an **ultimate solution** for your prison server. This core contains **everything** that should be on each prison server. By including **Prison Mines System**, **20+ Custom Enchants**, **Gangs**, **Auto-Sell**, **Auto-Miner** region, **Pickaxe Levels**, **Tokens & Gems** currencies, **Ranks & Prestiges**, **Multipliers** and a lot of more, its one of the **best prison cores** on the market.
-
 # Pages
 ### General
 * [Home](https://github.com/Drawethree/X-Prison/wiki)
