@@ -6,19 +6,22 @@
   "name": "&bJump Boost",
   "enabled": true,
   "increaseCostBy": 5000,
-  "maxLevel": 5,
-  "initialCost": 5000,
+  "maxLevel": 3,
+  "initialCost": 10000,
+  "currency": "TOKENS",
   "refund": {
     "enabled": true,
-    "guiSlot": 32,
-    "percentage": 50.0
+    "guiSlot": 24,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&bJump Boost",
     "material": "LEATHER_BOOTS",
-    "slot": 32,
+    "customModelData": 0,
+    "slot": 24,
     "description": [
-      "&7&o(( Ability to jump higher while holding your pickaxe ))"
+      "&7Grants the ability to jump higher",
+      "&7while holding your pickaxe."
     ]
   }
 }
