@@ -5,25 +5,30 @@
   "rawName": "layer",
   "name": "&bLayer",
   "enabled": true,
-  "chance": 0.2,
-  "increaseCostBy": 200,
-  "maxLevel": 500,
-  "initialCost": 200,
+  "chance": 0.1,
+  "increaseCostBy": 400,
+  "maxLevel": 250,
+  "initialCost": 1000,
   "countBlocksBroken": true,
+  "currency": "GEMS",
   "useEvents": false,
+  "pickaxeLevelRequired": 10,
   "refund": {
     "enabled": true,
-    "guiSlot": 36,
-    "percentage": 50.0
+    "guiSlot": 20,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&bLayer",
     "material": "HOPPER",
-    "slot": 36,
+    "customModelData": 0,
+    "slot": 20,
     "description": [
-      "&7&o(( Ability to break full layer of your mine while mining))"
+      "&7Breaks an entire layer of blocks",
+      "&7at once while mining."
     ]
   }
 }
+
 
 ```
