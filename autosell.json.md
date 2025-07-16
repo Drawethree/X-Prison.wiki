@@ -7,25 +7,27 @@
   "enabled": true,
   "increaseCostBy": 0,
   "maxLevel": 1,
-  "chance": 25.0,
-  "initialCost": 1000,
+  "chance": 10.0,
+  "initialCost": 250000,
   "currency": "TOKENS",
-  "pickaxeLevelRequired": 1,
+  "pickaxeLevelRequired": 10,
   "messagesEnabled": true,
   "refund": {
     "enabled": true,
-    "guiSlot": 45,
-    "percentage": 50.0
+    "guiSlot": 34,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&eAutosell",
     "material": "BOOK",
     "customModelData": 0,
-    "slot": 45,
+    "slot": 34,
     "description": [
-      "&7&o(( Ability to sell all items while mining ))"
+      "&7Automatically sells all mined items",
+      "&7directly to the shop as you mine."
     ]
   }
 }
+
 
 ```
