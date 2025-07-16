@@ -5,26 +5,29 @@
   "rawName": "nuke",
   "name": "&cNuke",
   "enabled": true,
-  "increaseCostBy": 0,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "initialCost": 1000,
-  "pickaxeLevelRequired": 1,
+  "increaseCostBy": 500,
+  "maxLevel": 100,
+  "chance": 0.05,
+  "initialCost": 5000,
+  "pickaxeLevelRequired": 10,
   "removeBlocks": true,
   "countBlocksBroken": true,
   "useEvents": false,
+  "currency": "GEMS",
   "message": "&e&lENCHANT &8» &7You got &2&l$&a%money% &7from &c&lNuke &7activation.",
   "refund": {
     "enabled": true,
-    "guiSlot": 47,
-    "percentage": 50.0
+    "guiSlot": 29,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&cNuke",
     "material": "TNT",
-    "slot": 47,
+    "customModelData": 0,
+    "slot": 29,
     "description": [
-      "&7&o(( Ability to break whole mine while mining ))"
+      "&7Unleashes a massive explosion,",
+      "&7breaking your entire mine instantly."
     ]
   }
 }
