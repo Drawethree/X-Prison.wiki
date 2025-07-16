@@ -5,21 +5,25 @@
   "rawName": "unbreaking",
   "name": "&bUnbreaking",
   "enabled": true,
-  "increaseCostBy": 75,
-  "maxLevel": 300,
-  "initialCost": 75,
+  "increaseCostBy": 50,
+  "maxLevel": 250,
+  "initialCost": 50,
+  "currency": "TOKENS",
   "refund": {
     "enabled": true,
-    "guiSlot": 28,
-    "percentage": 50.0
+    "guiSlot": 20,
+    "percentage": 45.0
   },
   "gui": {
     "name": "&bUnbreaking",
     "material": "PRISMARINE_CRYSTALS",
-    "slot": 28,
+    "customModelData": 0,
+    "slot": 20,
     "description": [
-      "&7&o(( Prevents your pickaxe from breaking while mining ))"
+      "&7Prevents your pickaxe from losing durability",
+      "&7while mining."
     ]
   }
 }
+
 ```
