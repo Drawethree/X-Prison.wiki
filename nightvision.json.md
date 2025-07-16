@@ -8,19 +8,23 @@
   "increaseCostBy": 0,
   "maxLevel": 1,
   "initialCost": 10000,
+  "currency": "TOKENS",
   "refund": {
     "enabled": true,
-    "guiSlot": 33,
-    "percentage": 50.0
+    "guiSlot": 25,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&cNight Vision",
     "material": "POTION",
-    "slot": 33,
+    "customModelData": 0,
+    "slot": 25,
     "description": [
-      "&7&o(( Ability to see in the dark while mining ))"
+      "&7Grants the ability to see clearly",
+      "&7in the darkest caves while mining."
     ]
   }
 }
+
 
 ```
