@@ -1,4 +1,4 @@
-``json
+```json
 {
   "class": "dev.drawethree.xprison.enchant.LuckyBlockEnchant",
   "id": 102,
