@@ -6,24 +6,29 @@
   "name": "&aPrestige Finder",
   "enabled": true,
   "amountToGive": "level",
-  "increaseCostBy": 175,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "initialCost": 175,
+  "increaseCostBy": 100,
+  "maxLevel": 250,
+  "chance": 0.1,
+  "initialCost": 500,
+  "pickaxeLevelRequired": 10,
+  "currency": "GEMS",
   "command": "prestigeadmin add %player% %amount%",
   "refund": {
     "enabled": true,
-    "guiSlot": 42,
-    "percentage": 50.0
+    "guiSlot": 23,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&aPrestige Finder",
     "material": "ENDER_EYE",
-    "slot": 42,
+    "customModelData": 0,
+    "slot": 23,
     "description": [
-      "&7&o(( Ability to find prestige levels while mining. ))"
+      "&7Increases your chance to discover",
+      "&7prestige levels while mining."
     ]
   }
 }
+
 
 ```
