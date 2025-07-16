@@ -5,10 +5,11 @@
   "rawName": "keyfinder",
   "name": "&bKey Finder",
   "enabled": true,
-  "increaseCostBy": 350,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "initialCost": 350,
+  "increaseCostBy": 500,
+  "currency": "GEMS",
+  "maxLevel": 100,
+  "chance": 0.05,
+  "initialCost": 5000,
   "commands": [
     "cc give physical Coal 1 %player%",
     "cc give physical Iron 1 %player%",
@@ -20,16 +21,19 @@
   ],
   "refund": {
     "enabled": true,
-    "guiSlot": 41,
-    "percentage": 50.0
+    "guiSlot": 22,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&bKey Finder",
     "material": "TRIPWIRE_HOOK",
-    "slot": 41,
+    "customModelData": 0,
+    "slot": 22,
     "description": [
-      "&7&o(( Ability to find crate keys while mining ))"
+      "&7Increases your chance to find",
+      "&7crate keys while mining."
     ]
   }
 }
+
 ```
