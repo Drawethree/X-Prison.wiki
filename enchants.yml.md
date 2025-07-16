@@ -44,6 +44,10 @@ messages:
     Level &fwhile mining.'
   transaction_in_progress: '&e&lENCHANT &8» &fPlease wait for your other transaction
     to complete.'
+  enchant_status_locked: '&7Locked Enchant'
+  enchant_status_unlocked: '&7Unlocked Enchant'
+  enchant_status_max: '&7Maxed Enchant'
+  enchant_passive: "Passive"
 # Should we keep UPC Enchanted pickaxes in players inventory when they die?
 keep-pickaxes-on-death: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
@@ -53,37 +57,58 @@ open-enchant-menu-action: "RIGHT_CLICK_AIR,RIGHT_CLICK_BLOCK"
 # Enchant Menu Settings
 enchant_menu:
   # GUI Name
-  title: '&8Custom Enchantments'
+  title: '&8Pickaxe Menu'
   # Filler items
   empty_slots: GRAY_STAINED_GLASS_PANE
   # Number of GUI rows
   lines: 6
   # Slot where player's pickaxe should be displayed
-  pickaxe_slot: 13
+  pickaxe_slot: 4
   # Should we show player's pickaxe in GUI ?
   pickaxe_enabled: true
   # Displaying Enchant Info
   item:
     lore:
+      - '%status%'
+      - ' '
+      - '&eDescription'
       - '&7%description%'
-      - ''
-      - '&eInfos'
-      - ' &e▎ &fPrice: &e%cost% %currency%'
+      - ' '
+      - '&eInformation'
       - ' &e▎ &fLevel: &e%current_level% / %max_level%'
+      - ' &e▎ &fBase Activation Chance: &e%base_chance%'
+      - ' &e▎ &fYour Activation Chance: &e%chance%'
+      - ' &e▎ &fNext Activation Chance: &e%next_chance%'
       - ''
-      - '&eOther'
-      - ' &e▎ &fChance: &e%chance%%'
-      - ''
-      - '&eInfo'
+      - '&eUpgrades'
+      - ' &e▎ &fPrice: &e%cost% %currency%'
       - ' &e▎ &fPress &e&lQ &fto purchase as many levels of this'
       - ' &e▎ &fenchantment as you can afford.'
       - ''
-      - '&7&o(( Your pickaxe level must be &f&o%pickaxe_level% &7&o))'
+      - '&7Unlocks at Pickaxe Level &f&o%pickaxe_level%'
+      - ''
+      - '&7&oClick to upgrade'
+  # Token enchants item
+  token-enchants-item:
+    material: SUNFLOWER
+    slot: 48
+    custom_model_data: 0
+    name: '&e&lToken Enchants'
+    lore:
+      - '&7Click to view this category'
+  # Gem enchants item
+  gem-enchants-item:
+    material: EMERALD
+    slot: 50
+    custom_model_data: 0
+    name: '&a&lGem Enchants'
+    lore:
+      - '&7Click to view this category'
   # Help item settings
   help_item:
     enabled: true
     material: BOOK
-    slot: 11
+    slot: 2
     custom_model_data: 0
     name: '&e&lHOW IT WORKS?'
     lore:
@@ -101,60 +126,81 @@ enchant_menu:
     enabled: true
     material: ANVIL
     custom_model_data: 0
-    slot: 15
+    slot: 6
     name: '&e&lENCHANTMENT REFUND'
     lore:
       - '&7&o(( Click here to open ))'
 # Disenchant menu settings
 disenchant_menu:
   # GUI Name
-  title: '&8Refund Enchantments'
+  title: '&8Disenchant Menu'
   # Filler items
   empty_slots: GRAY_STAINED_GLASS_PANE
   # Number of GUI rows
   lines: 6
   # Player's pickaxe GUI slot
-  pickaxe_slot: 13
+  pickaxe_slot: 4
   # Should we show player's pickaxe in Disenchant GUI ?
   pickaxe_enabled: true
   # Displaying Enchant Info
   item:
     lore:
-      - '&7%description%'
-      - ''
-      - ' &e▎ &fLevel: &e%current_level%'
-      - ' &e▎ &fRefunded: &e%refund% %currency%'
+      - '%status%'
       - ' '
-      - '&eInfo'
+      - '&eDescription'
+      - '&7%description%'
+      - ' '
+      - '&eInformation'
+      - ' &e▎ &fLevel: &e%current_level% / %max_level%'
+      - ' &e▎ &fBase Activation Chance: &e%base_chance%'
+      - ' &e▎ &fYour Activation Chance: &e%chance%'
+      - ' '
+      - '&eDisenchant 1 Level'
+      - ' &e▎ &fYou will receive: &e%refund% %currency%'
       - ' &e▎ &fPress &e&lQ &fto refund as many levels'
       - ' &e▎ &fof this enchantment as you can.'
-      - ''
-      - '&7&o(( Click here to refund ))'
+      - ' '
+      - '&7&oClick to disenchant'
   # Help Item settings
   help_item:
     enabled: true
     material: NAME_TAG
-    slot: 11
+    slot: 2
     name: '&e&lHOW IT WORKS?'
     custom_model_data: 0
     lore:
       - '&7&o(( Here you can find how to'
-      - '&7&osell enchantment levels ))'
+      - '&7&odisenchant enchantments ))'
       - ''
-      - '&e&l* &eLeft-Click &8» &fSell 1 Level'
-      - '&e&l* &eRight-Click &8» &fSell 10 Levels'
-      - '&e&l* &eMiddle-Click &8» &fSell 100 Levels'
-      - '&e&l* &ePress Q &8» &fSell MAX you can afford'
+      - '&e&l* &eLeft-Click &8» &fDisenchant 1 Level'
+      - '&e&l* &eRight-Click &8» &fDisenchant 10 Levels'
+      - '&e&l* &eMiddle-Click &8» &fDisenchant 100 Levels'
+      - '&e&l* &ePress Q &8» &fDisenchant MAX'
       - ' '
-      - '&7&o(( Click on the enchant to sell ))'
+      - '&7&o(( Click on the enchant to disenchant ))'
+    # Token enchants item
+  token-enchants-item:
+    material: SUNFLOWER
+    slot: 48
+    custom_model_data: 0
+    name: '&e&lToken Enchants'
+    lore:
+      - '&7Click to view this category'
+  # Gem enchants item
+  gem-enchants-item:
+    material: EMERALD
+    slot: 50
+    custom_model_data: 0
+    name: '&a&lGem Enchants'
+    lore:
+      - '&7Click to view this category'
 # Format of every pickaxe that has UPC Enchants on it
 # %Enchant-X% represents the name + level of specific enchant (X = id)
 Pickaxe:
   # NUMBER = All levels as numbers
   # ROMAN = All levels as roman numbers
   # FIXED = First 10 levels as roman,
-  level-format: ROMAN
-  excluded-format: '&7[&c-&7] &8%Enchant% %Level%'
+  level-format: NUMBER
   lore:
     - ''
     - '&eInformations'
@@ -162,7 +208,7 @@ Pickaxe:
     - ' &e&l▎ &fLevel: &e%PickaxeLevel% &8[%PickaxeProgress%&8]'
     - ' &e&l▎ &fExp: &e%Blocks% / %Blocks_Required%'
     - ''
-    - '&eEnchantments'
+    - '&e&lToken Enchants'
     - ' &e&l▎ %Enchant-1%'
     - ' &e&l▎ %Enchant-2%'
     - ' &e&l▎ %Enchant-3%'
@@ -171,20 +217,22 @@ Pickaxe:
     - ' &e&l▎ %Enchant-6%'
     - ' &e&l▎ %Enchant-7%'
     - ' &e&l▎ %Enchant-8%'
-    - ' &e&l▎ %Enchant-9%'
-    - ' &e&l▎ %Enchant-10%'
     - ' &e&l▎ %Enchant-11%'
     - ' &e&l▎ %Enchant-12%'
     - ' &e&l▎ %Enchant-13%'
     - ' &e&l▎ %Enchant-14%'
+    - ' &e&l▎ %Enchant-19%'
+    - ' &e&l▎ %Enchant-22%'
+    - ' '
+    - '&a&lGem Enchants'
+    - ' &e&l▎ %Enchant-9%'
+    - ' &e&l▎ %Enchant-10%'
     - ' &e&l▎ %Enchant-15%'
     - ' &e&l▎ %Enchant-16%'
     - ' &e&l▎ %Enchant-17%'
     - ' &e&l▎ %Enchant-18%'
-    - ' &e&l▎ %Enchant-19%'
     - ' &e&l▎ %Enchant-20%'
     - ' &e&l▎ %Enchant-21%'
-    - ' &e&l▎ %Enchant-22%'
     - ' &e&l▎ %Enchant-23%'
 # First Join Pickaxe Settings
 first-join-pickaxe:
