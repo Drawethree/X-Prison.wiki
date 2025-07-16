@@ -5,22 +5,24 @@
   "rawName": "tokenator",
   "name": "&aTokenator",
   "enabled": true,
-  "increaseCostBy": 6,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "amountToGive": "level * 2",
-  "initialCost": 12,
+  "increaseCostBy": 8,
+  "maxLevel": 350,
+  "chance": 0.15,
+  "amountToGive": "level * 1.5",
+  "currency": "TOKENS",
+  "initialCost": 20,
   "refund": {
     "enabled": true,
-    "guiSlot": 40,
-    "percentage": 50.0
+    "guiSlot": 32,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&aTokenator",
     "material": "SUNFLOWER",
-    "slot": 40,
+    "slot": 32,
     "description": [
-      "&7&o(( Ability to gain more tokens while mining ))"
+      "&7Boosts the amount of tokens",
+      "&7you earn while mining."
     ]
   }
 }
