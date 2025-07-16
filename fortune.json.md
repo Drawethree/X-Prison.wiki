@@ -5,24 +5,28 @@
   "rawName": "fortune",
   "name": "&cFortune",
   "enabled": true,
-  "increaseCostBy": 75,
-  "maxLevel": -1,
-  "initialCost": 75,
+  "increaseCostBy": 150,
+  "maxLevel": 100,
+  "initialCost": 1500,
+  "currency": "TOKENS",
   "blacklist": [
     "BEDROCK"
   ],
   "refund": {
     "enabled": true,
-    "guiSlot": 29,
-    "percentage": 50.0
+    "guiSlot": 21,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&cFortune",
     "material": "DIAMOND",
-    "slot": 29,
+    "customModelData": 0,
+    "slot": 21,
     "description": [
-      "&7&o(( Ability to receive more blocks while mining ))"
+      "&7Increases the number of blocks you receive",
+      "&7from each mined block."
     ]
   }
 }
+
 ```
