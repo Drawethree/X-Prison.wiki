@@ -5,20 +5,23 @@
   "rawName": "speed",
   "name": "&aSpeed",
   "enabled": true,
-  "increaseCostBy": 10000,
-  "maxLevel": 2,
-  "initialCost": 10000,
+  "increaseCostBy": 7500,
+  "maxLevel": 3,
+  "initialCost": 7500,
+  "currency": "TOKENS",
   "refund": {
     "enabled": true,
-    "guiSlot": 31,
-    "percentage": 50.0
+    "guiSlot": 23,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&aSpeed",
     "material": "SUGAR",
-    "slot": 31,
+    "customModelData": 0,
+    "slot": 23,
     "description": [
-      "&7&o(( Ability to move faster while holding your pickaxe ))"
+      "&7Grants increased movement speed",
+      "&7while holding your pickaxe."
     ]
   }
 }
