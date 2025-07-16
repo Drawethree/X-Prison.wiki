@@ -5,11 +5,12 @@
   "rawName": "keyalls",
   "name": "&cKeyalls",
   "enabled": true,
-  "increaseCostBy": 350,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "initialCost": 350,
-  "pickaxeLevelRequired": 1,
+  "increaseCostBy": 500,
+  "maxLevel": 100,
+  "chance": 0.05,
+  "initialCost": 5000,
+  "currency": "GEMS",
+  "pickaxeLevelRequired": 5,
   "commands": [
     "cc giveall physical Token 1",
     "cc giveall physical Token 2",
@@ -19,15 +20,17 @@
   ],
   "refund": {
     "enabled": true,
-    "guiSlot": 44,
-    "percentage": 50.0
+    "guiSlot": 25,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&cKeyalls",
     "material": "REDSTONE",
-    "slot": 44,
+    "customModelData": 0,
+    "slot": 25,
     "description": [
-      "&7&o(( Ability to give everyone crate keys while mining ))"
+      "&7Grants a chance to distribute",
+      "&7crate keys to all online players while mining."
     ]
   }
 }
