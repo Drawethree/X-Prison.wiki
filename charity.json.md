@@ -5,25 +5,26 @@
   "rawName": "charity",
   "name": "&cCharity",
   "enabled": true,
-  "increaseCostBy": 25,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "amountToGive": "level * 1000",
-  "initialCost": 25,
+  "increaseCostBy": 250,
+  "maxLevel": 250,
+  "chance": 0.05,
   "currency": "TOKENS",
-  "pickaxeLevelRequired": 1,
+  "amountToGive": "level * 500",
+  "initialCost": 1000,
   "messagesEnabled": true,
   "refund": {
     "enabled": true,
-    "guiSlot": 37,
-    "percentage": 50.0
+    "guiSlot": 29,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&cCharity",
     "material": "SLIME_BALL",
-    "slot": 37,
+    "customModelData": 0,
+    "slot": 29,
     "description": [
-      "&7&o(( Chance to give to everyone online money while mining ))"
+      "&7Chance to reward all online players",
+      "&7with &cmoney &7as you mine."
     ]
   }
 }
