@@ -5,24 +5,26 @@
   "rawName": "blockbooster",
   "name": "&dBlock Booster",
   "enabled": true,
-  "increaseCostBy": 225,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "initialCost": 500,
-  "currency": "TOKENS",
-  "pickaxeLevelRequired": 1,
+  "increaseCostBy": 750,
+  "maxLevel": 100,
+  "chance": 0.05,
+  "currency": "GEMS",
+  "initialCost": 25000,
   "refund": {
     "enabled": true,
-    "guiSlot": 43,
-    "percentage": 50.0
+    "guiSlot": 24,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&dBlock Booster",
     "material": "ENCHANTING_TABLE",
-    "slot": 43,
+    "customModelData": 0,
+    "slot": 24,
     "description": [
-      "&7&o(( Ability to receive x2 Blocks for 1 Minute while mining))"
+      "&7Chance to activate a &dx2 Block Boost &7for",
+      "&71 minute while mining."
     ]
   }
 }
+
 ```
