@@ -5,20 +5,23 @@
   "rawName": "efficiency",
   "name": "&aEfficiency",
   "enabled": true,
-  "increaseCostBy": 10,
-  "maxLevel": 500,
-  "initialCost": 10,
+  "increaseCostBy": 50,
+  "maxLevel": 250,
+  "currency": "TOKENS",
+  "initialCost": 500,
   "refund": {
     "enabled": true,
-    "guiSlot": 27,
-    "percentage": 50.0
+    "guiSlot": 19,
+    "percentage": 30.0
   },
   "gui": {
     "name": "&aEfficiency",
     "material": "PRISMARINE_SHARD",
-    "slot": 27,
+    "customModelData": 0,
+    "slot": 19,
     "description": [
-      "&7&o(( Ability to mine blocks faster ))"
+      "&7Increases your mining speed, letting you",
+      "&7break blocks &ainstantly &7as it levels up."
     ]
   }
 }
