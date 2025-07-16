@@ -5,22 +5,26 @@
   "rawName": "gang-value-finder",
   "name": "&eGang Value Finder",
   "enabled": true,
-  "increaseCostBy": 6,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "amountToGive": "level * 2",
-  "initialCost": 12,
+  "increaseCostBy": 25,
+  "maxLevel": 250,
+  "chance": 0.05,
+  "amountToGive": "level * 1",
+  "currency": "GEMS",
+  "pickaxeLevelRequired": 10,
+  "initialCost": 500,
   "refund": {
     "enabled": true,
-    "guiSlot": 49,
-    "percentage": 50.0
+    "guiSlot": 28,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&eGang Value Finder",
     "material": "GOLD_INGOT",
-    "slot": 49,
+    "customModelData": 0,
+    "slot": 28,
     "description": [
-      "&7&o(( Ability to find gang value while mining ))"
+      "&7Grants a chance to uncover &eGang Value",
+      "&7while mining blocks."
     ]
   }
 }
