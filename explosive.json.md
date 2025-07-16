@@ -5,26 +5,29 @@
   "rawName": "explosive",
   "name": "&aExplosive",
   "enabled": true,
-  "increaseCostBy": 125,
-  "cooldown": 0,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "initialCost": 125,
+  "increaseCostBy": 500,
+  "cooldown": 1,
+  "maxLevel": 200,
+  "chance": 0.05,
+  "currency": "GEMS",
+  "initialCost": 10000,
   "countBlocksBroken": true,
-  "explosionType": "CUBE",
+  "explosionType": "SPHERE",
   "sounds": true,
   "useEvents": false,
   "refund": {
     "enabled": true,
-    "guiSlot": 35,
-    "percentage": 50.0
+    "guiSlot": 19,
+    "percentage": 35.0
   },
   "gui": {
     "name": "&aExplosive",
     "material": "TNT",
-    "slot": 35,
+    "customModelData": 0,
+    "slot": 19,
     "description": [
-      "&7&o(( Explodes nearby blocks while mining ))"
+      "&7Gives a chance to &acause explosions",
+      "&7that destroy nearby blocks while mining."
     ]
   }
 }
