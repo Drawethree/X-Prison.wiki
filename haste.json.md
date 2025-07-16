@@ -8,19 +8,23 @@
   "increaseCostBy": 2500,
   "maxLevel": 5,
   "initialCost": 2500,
+  "currency": "TOKENS",
   "refund": {
     "enabled": true,
-    "guiSlot": 30,
-    "percentage": 50.0
+    "guiSlot": 22,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&dHaste",
     "material": "GHAST_TEAR",
-    "slot": 30,
+    "customModelData": 0,
+    "slot": 22,
     "description": [
-      "&7&o(( Ability to swing your pickaxe faster while mining ))"
+      "&7Increases your pickaxe swing speed,",
+      "&7letting you mine faster."
     ]
   }
 }
+
 
 ```
