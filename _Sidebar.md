@@ -37,6 +37,7 @@
 * [_jumpboost.json_](https://github.com/Drawethree/X-Prison/wiki/jumpboost.json)
 * [_keyalls.json_](https://github.com/Drawethree/X-Prison/wiki/keyalls.json)
 * [_keyfinder.json_](https://github.com/Drawethree/X-Prison/wiki/keyfinder.json)
+* [_laserbeam.json_](https://github.com/Drawethree/X-Prison/wiki/laserbeam.json)
 * [_layer.json_](https://github.com/Drawethree/X-Prison/wiki/layer.json)
 * [_nightvision.json_](https://github.com/Drawethree/X-Prison/wiki/nightvision.json)
 * [_nuke.json_](https://github.com/Drawethree/X-Prison/wiki/nuke.json)
