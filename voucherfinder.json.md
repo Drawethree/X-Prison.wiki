@@ -9,18 +9,20 @@
   "maxLevel": 500,
   "chance": 0.2,
   "initialCost": 5000,
-  "pickaxeLevelRequired": 1,
+  "currency": "GEMS",
   "refund": {
     "enabled": true,
-    "guiSlot": 46,
+    "guiSlot": 30,
     "percentage": 50.0
   },
   "gui": {
     "name": "&bVoucher Finder",
     "material": "BEACON",
-    "slot": 46,
+    "customModelData": 0,
+    "slot": 30,
     "description": [
-      "&7&o(( Ability to find store vouchers while mining ))"
+      "&7Increases your chance to discover",
+      "&7store vouchers while mining."
     ]
   },
   "commands": [
@@ -46,4 +48,5 @@
     }
   ]
 }
+
 ```
