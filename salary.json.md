@@ -5,22 +5,25 @@
   "rawName": "salary",
   "name": "&dSalary",
   "enabled": true,
-  "increaseCostBy": 35,
-  "maxLevel": 500,
-  "chance": 0.2,
-  "amountToGive": "level * 1000",
-  "initialCost": 35,
+  "increaseCostBy": 50,
+  "maxLevel": 300,
+  "chance": 0.15,
+  "amountToGive": "level * 500",
+  "currency": "TOKENS",
+  "initialCost": 100,
   "refund": {
     "enabled": true,
-    "guiSlot": 38,
-    "percentage": 50.0
+    "guiSlot": 30,
+    "percentage": 40.0
   },
   "gui": {
     "name": "&dSalary",
     "material": "PAPER",
-    "slot": 38,
+    "customModelData": 0,
+    "slot": 30,
     "description": [
-      "&7&o(( Ability to receive more money while mining ))"
+      "&7Increases the amount of money",
+      "&7you earn while mining."
     ]
   }
 }
