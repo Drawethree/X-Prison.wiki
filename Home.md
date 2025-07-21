@@ -27,6 +27,7 @@
 * [_pickaxe-levels.yml_](https://github.com/Drawethree/X-Prison/wiki/pickaxe-levels.yml)
 * [_gangs.yml_](https://github.com/Drawethree/X-Prison/wiki/gangs.yml)
 * [_mines.yml_](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
+* [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
 
 ### Default Enchant Configs
 * [_autosell.json_](https://github.com/Drawethree/X-Prison/wiki/autosell.json)
