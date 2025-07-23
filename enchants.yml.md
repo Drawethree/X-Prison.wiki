@@ -11,7 +11,7 @@ messages:
   not_enough: '&e&lENCHANT &8» &fYou do not have enough %currency%!'
   enchant_bought: '&e&lENCHANT &8» &fYou have spent &e%amount% &f%currency%'
   enchant_bought_multiple: '&e&lENCHANT &8» &fYou have bought &e%amount% &flevels
-    of %enchant%&r &ffor &e%amount% &f%currency%'
+    of %enchant%&r &ffor &e%cost% &f%currency%'
   enchant_refunded: '&e&lREFUND &8» &fYou have refunded &e%amount% &flevels of %enchant%'
   enchant_refund_amount: '&e&lREFUND &8» &fYou have received &e%amount% &f%currency% back'
   enchant_cant_disenchant: '&e&lENCHANT &8» &fThis enchant can''t be disenchanted.'
@@ -88,22 +88,32 @@ enchant_menu:
       - '&7Unlocks at Pickaxe Level &f&o%pickaxe_level%'
       - ''
       - '&7&oClick to upgrade'
-  # Token enchants item
-  token-enchants-item:
-    material: SUNFLOWER
-    slot: 48
-    custom_model_data: 0
-    name: '&e&lToken Enchants'
-    lore:
-      - '&7Click to view this category'
-  # Gem enchants item
-  gem-enchants-item:
-    material: EMERALD
-    slot: 50
-    custom_model_data: 0
-    name: '&a&lGem Enchants'
-    lore:
-      - '&7Click to view this category'
+  # Currency items
+  currency-enchants-items:
+    tokens:
+      enabled: true
+      material: SUNFLOWER
+      slot: 48
+      custom_model_data: 0
+      name: '&e&lToken Enchants'
+      lore:
+        - '&7Click to view this category'
+    gems:
+      enabled: true
+      material: EMERALD
+      slot: 49
+      custom_model_data: 0
+      name: '&a&lGem Enchants'
+      lore:
+        - '&7Click to view this category'
+    money:
+      enabled: true
+      material: PAPER
+      slot: 50
+      custom_model_data: 100
+      name: '&6&lMoney Enchants'
+      lore:
+        - '&7Click to view this category'
   # Help item settings
   help_item:
     enabled: true
@@ -178,22 +188,31 @@ disenchant_menu:
       - '&e&l* &ePress Q &8» &fDisenchant MAX'
       - ' '
       - '&7&o(( Click on the enchant to disenchant ))'
-    # Token enchants item
-  token-enchants-item:
-    material: SUNFLOWER
-    slot: 48
-    custom_model_data: 0
-    name: '&e&lToken Enchants'
-    lore:
-      - '&7Click to view this category'
-  # Gem enchants item
-  gem-enchants-item:
-    material: EMERALD
-    slot: 50
-    custom_model_data: 0
-    name: '&a&lGem Enchants'
-    lore:
-      - '&7Click to view this category'
+  currency-enchants-items:
+    tokens:
+      enabled: true
+      material: SUNFLOWER
+      slot: 48
+      custom_model_data: 0
+      name: '&e&lToken Enchants'
+      lore:
+        - '&7Click to view this category'
+    gems:
+      enabled: true
+      material: EMERALD
+      slot: 49
+      custom_model_data: 0
+      name: '&a&lGem Enchants'
+      lore:
+        - '&7Click to view this category'
+    money:
+      enabled: true
+      material: PAPER
+      slot: 50
+      custom_model_data: 100
+      name: '&6&lMoney Enchants'
+      lore:
+        - '&7Click to view this category'
 # Format of every pickaxe that has UPC Enchants on it
 # %Enchant-X% represents the name + level of specific enchant (X = id)
 Pickaxe:
