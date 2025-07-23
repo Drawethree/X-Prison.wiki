@@ -1,4 +1,5 @@
 ```yaml
+# Messages shown to players for various currency-related actions
 messages:
   invalid_currency: '&e&lCURRENCIES &8» &fInvalid currency name.'
   no_permission: '&e&lCURRENCIES &8» &fYou do not have permission to do that!'
@@ -18,23 +19,26 @@ messages:
   player_not_online: '&e&lPRISON &8» &fPlayer &e%player%  &fis not online!'
   currency_message_disabled: '&e&lCURRENCIES &8» &f%currency% Messages &e&lOFF'
   currency_message_enabled: '&e&lCURRENCIES &8» &f%currency% Messages &e&lON'
+# Configuration for each available currency
 currencies:
   money:
-    starting-amount: 1000000
-    display-name: "Money"
-    format: "#,##0.##"
-    short-format: false
-    trim-zeros: true
-    prefix: "$"
-    suffix: ""
-    physical-item:
-      material: PAPER
-      custom_model_data: 0
-      name: '&e%amount% &fMoney'
+    starting-amount: 1000000  # Initial balance for new players
+    max-amount: 1000000000000000  # Max allowed currency
+    display-name: "Money"  # Shown in GUI or messages
+    format: "#,##0.##"  # Number formatting
+    short-format: true  # Enables short formatting like 1M, 1B
+    trim-zeros: true  # Removes trailing zeros
+    prefix: "$"  # Added before the amount
+    suffix: ""  # Added after the amount
+    physical-item:  # Configuration for redeemable item
+      material: PAPER  # Item type
+      custom_model_data: 0  # Custom model data for resource packs
+      name: '&e%amount% &fMoney'  # Display name
       lore:
-        - '&e➥ &fRight-Click to Redeem'
+        - '&e➥ &fRight-Click to Redeem'  # Description/lore line
   tokens:
     starting-amount: 1000000
+    max-amount: 1000000000000000
     display-name: "Tokens"
     format: "#.##"
     short-format: true
@@ -49,6 +53,7 @@ currencies:
         - '&e➥ &fRight-Click to Redeem'
   gems:
     starting-amount: 1000000
+    max-amount: 1000000000000000
     display-name: "Gems"
     format: "#.##"
     short-format: true
@@ -61,6 +66,8 @@ currencies:
       name: '&e%amount% &fGems'
       lore:
         - '&8➥ &fRight-Click to redeem'
+
+# Help menu shown to players
 currency-help-menu:
   - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
   - '&e&l%currency% Help'
@@ -69,6 +76,8 @@ currency-help-menu:
   - '&e/%currency% pay [player] [amount]'
   - '&e/%currency% withdraw [amount]'
   - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
+
+# Help menu for admins
 currency-admin-help-menu:
   - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
   - '&e&l%currency% Admin Help'
@@ -77,9 +86,9 @@ currency-admin-help-menu:
   - '&e/%currency% give [player] [amount]'
   - '&e/%currency% remove [player] [amount]'
   - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-currency-command-aliases:
-  - currency
-  - curr
+
+# How often player data is saved (in seconds)
 player_data_save_interval: 60
+
 
 ```
