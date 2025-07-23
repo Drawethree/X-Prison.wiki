@@ -1,8 +1,10 @@
 ```yaml
 # Should plugin show debug messages?
 debug-mode: false
-# Database type (SQLite, MySQL)
-database_type: SQLite
+# Should plugin send your server data to bStats ? (https://bstats.org/)
+enable-metrics: false
+# Database type (H2, SQLite, MySQL)
+database_type: H2
 # MySQL connection details
 mysql:
   host: localhost
@@ -24,8 +26,8 @@ connection_properties:
   character_encoding: "utf8"
 # Enabling / Disabling of specific modules
 modules:
-  tokens: true
-  gems: true
+  currencies: true
+  blocks: true
   ranks: true
   prestiges: true
   multipliers: true
@@ -35,9 +37,15 @@ modules:
   pickaxe_levels: true
   gangs: true
   mines: true
-  history: true
   bombs: true
-  blocks: true
+  history: true
+  mining_stats: true
+# Item migrator config
+item-migrator:
+  enabled: true
+  bind:
+    join: true
+    inventory: false
 # List of supported pickaxes by UPC Enchants
 supported-pickaxes:
   - DIAMOND_PICKAXE
