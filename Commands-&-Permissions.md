@@ -4,7 +4,15 @@
 _[] - Required argument_
 _{} - Optional argument_
 
-## NEW Bombs
+## Currencies
+* **/[currency] {player}** - Display your or other player's currency.
+* **/[currency] give [player] [amount]** - Admin command to give player specified amount of currency .
+* **/[currency] remove [player] [amount]** - Admin command to remove specified amount of currency from player.
+* **/[currency] set [player] [amount]** - Admin command to set specified amount of currency to player.
+* **/[currency] pay [player] [amount]** - Player command to pay other player specified amount of currency.
+* **/[currency] withdraw [amount] [value]** - Player command to withdraw currency and turn them into physical item.
+* **/[currency] help** - Display command help.
+## Bombs
 * **/bombs give [player] [bomb_type] [amount]** - Gives a player specific bomb
 ## Auto Miner
 * **/autominer** - Shows a remaining time of player's auto-miner
@@ -18,15 +26,6 @@ _{} - Optional argument_
 * **/givepickaxe {player} [enchant:rawName=level,enchant:rawName=level...]** - Admin command to give pickaxes with custom enchants. (Eg. /givepickaxe Drawethree fortune=10,efficiency=50)
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
 * **/value** - Display all users value of player's current pickaxe in hand. There is by default 30 seconds cooldown for players.
-## Gems
-* **/gems {player}** - Command to show your or other player's gems.
-* **/gemstop** - Display leaderboard of gems.
-* **/gems give [player] [amount]** - Admin command to give player specified amount of gems.
-* **/gems remove [player] [amount]** - Admin command to remove specified amount of gems from player.
-* **/gems set [player] [amount]** - Admin command to set specified amount of gems to player.
-* **/gems pay [player] [amount]** - Player command to pay other player specified amount of gems.
-* **/gems help** - Display command help.
-* **/gemsmessage** - Turn off messages when you receive gems from mining.
 ## Multipliers
 * **/gmulti [sell/token] [multiplier] [duration] [time_unit]** - Admin command to set the global sell/token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 * **/gmulti [sell/token] reset** - Admin command to reset the global sell/token multiplier
@@ -43,15 +42,6 @@ _{} - Optional argument_
 * **/prestigeadmin add [player] [amount]** - Add prestige levels to player.
 * **/prestigeadmin set [player] [amount]** - Set prestige levels to player.
 * **/prestigeadmin remove [player] [amount]** - Remove prestige levels from player.
-## Tokens
-* **/tokens {player}** - Display your or other player's tokens.
-* **/tokenmessage** - Turn off messages when you receive tokens from enchants.
-* **/tokens give [player] [amount]** - Admin command to give player specified amount of tokens.
-* **/tokens remove [player] [amount]** - Admin command to remove specified amount of tokens from player.
-* **/tokens set [player] [amount]** - Admin command to set specified amount of tokens to player.
-* **/tokens pay [player] [amount]** - Player command to pay other player specified amount of tokens.
-* **/tokens withdraw [amount] [value]** - Player command to withdraw tokens and turn them into physical item.
-* **/tokens help** - Display command help.
 ## Gangs
 * **/gang create [name]** - Create a new gang with specified name
 * **/gang invite [player]** - Invite a player to your gang
@@ -85,20 +75,13 @@ _{} - Optional argument_
 _Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by opped users._
 * **xprison.admin** - Admin permission to reload plugin or reset databases.
 
-## Tokens
-* **xprison.tokens.admin** - Admin permission
-* **xprison.tokens.command.give** - Permission to give tokens to a player
-* **xprison.tokens.command.pay** - Permission to allow sending of tokens between players
-* **xprison.tokens.command.remove** - Permission to remove tokens from a player
-* **xprison.tokens.command.set** - Permission to set tokens of a player 
-* **xprison.tokens.command.withdraw** - Permission to withdraw tokens to physical item
-## Gems
-* **xprison.gems.admin** - Admin permission
-* **xprison.gems.command.give** - Permission to give gems to a player
-* **xprison.gems.command.pay** - Permission to allow sending of gems between players
-* **xprison.gems.command.remove** - Permission to remove gems from a player
-* **xprison.gems.command.set** - Permission to set gems of a player 
-* **xprison.gems.command.withdraw** - Permission to withdraw gems to physical item
+## Currencies
+* **xprison.currency.admin** - Admin permission
+* **xprison.currency.command.give** - Permission to give currency to a player
+* **xprison.currency.command.pay** - Permission to allow sending of currency between players
+* **xprison.currency.command.remove** - Permission to remove currency from a player
+* **xprison.currency.command.set** - Permission to set currency of a player 
+* **xprison.currency.command.withdraw** - Permission to withdraw currency to physical item
 ## Ranks
 * **xprison.ranks.admin** - Admin permission to manage ranks & prestiges.
 * **xprison.ranks.maxrankup** - Permission to run /maxrankup command
