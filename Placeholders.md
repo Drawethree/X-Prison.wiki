@@ -7,6 +7,12 @@
 * **%xprison_currency_[currency_name]_bal%** - Display current balance (formatted based on currency config)
 * **%xprison_currency_[currency_name]_bal_raw%** - Display current balance (raw number)
 
+## Blocks Placeholders
+* **%xprison_blocks%** - Display player's total blocks mined as raw number
+* **%xprison_blocks_1%** - Display player's blocks mined as raw number (1000)
+* **%xprison_blocks_2%** - Display player's blocks mined with comma separation (1,000)
+* **%xprison_blocks_3%** - Display player's blocks mined with format (1.0k)
+
 ## Ranks Placeholders
 * **%xprison_rank%** - Display player's current prison rank prefix
 * **%xprison_next_rank%** - Display next rank of player
