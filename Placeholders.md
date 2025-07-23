@@ -1,22 +1,11 @@
 # PAPI / MVdW Placeholders
 
-## Tokens Placeholders
-* **%xprison_tokens%** - Display player's tokens as raw number
-* **%xprison_tokens_formatted%** - Display player's tokens in formatted String
-* **%xprison_blocks%** - Display player's total blocks mined as raw number
-* **%xprison_tokens_1%** - Display player's tokens as raw number (1000)
-* **%xprison_tokens_2%** - Display player's tokens with comma separation (1,000)
-* **%xprison_tokens_3%** - Display player's tokens with format (1.0k)
-* **%xprison_blocks_1%** - Display player's blocks mined as raw number (1000)
-* **%xprison_blocks_2%** - Display player's blocks mined with comma separation (1,000)
-* **%xprison_blocks_3%** - Display player's blocks mined with format (1.0k)
-
-## Gems Placeholders
-* **%xprison_gems%** - Display player's gems
-* **%xprison_gems_formatted%** - Display player's gems in formatted String
-* **%xprison_gems_1%** - Display player's gems as raw number (1000)
-* **%xprison_gems_2%** - Display player's gems with comma separation (1,000)
-* **%xprison_gems_3%** - Display player's gems with format (1.0k)
+## Currency Placeholders
+* **%xprison_currency_[currency_name]_display_name%** - Display currency display name
+* **%xprison_currency_[currency_name]_prefix** - Display currency prefix
+* **%xprison_currency_[currency_name]_suffix%** - Display currency suffix
+* **%xprison_currency_[currency_name]_bal%** - Display current balance (formatted based on currency config)
+* **%xprison_currency_[currency_name]_bal_raw%** - Display current balance (raw number)
 
 ## Ranks Placeholders
 * **%xprison_rank%** - Display player's current prison rank prefix
@@ -55,8 +44,5 @@
 * **%xprison_mine_[mine_name]_blocks_left%** - Display current amount of blocks left in specific mine.
 * **%xprison_mine_[mine_name]_blocks_left_percentage%** - Display current percentage of blocks left in specific mine. (eg 50.49, without '%')
 * **%xprison_mine_[mine_name]_reset_time%** - Displays formatted time for next mine reset. (eg. 1h 30m 50s)
-
-
-
 
 _Need another placeholders? Contact me on **Discord**!_
