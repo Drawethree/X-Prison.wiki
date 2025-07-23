@@ -3,9 +3,9 @@ messages:
   cooldown: '&ePlease wait %time% seconds before executing this command again.'
   your_blocks: '&e&lBLOCKS &8» &fYou mined &e%blocks% &fBlocks'
   other_blocks: '&e&lBLOCKS &8» &e%player% &fmined &e%blocks% &fBlocks'
-  admin_set_blocks: '&e&lTOKENS &8» &fSuccessfuly set &e%blocks%''s &fblocks to &e%blocks%.'
-  admin_give_blocks: '&e&lTOKENS &8» &fSuccessfuly given &e%blocks% &fblocks to &e%player%.'
-  admin_remove_blocks: '&e&lTOKENS &8» &fSuccessfuly removed &e%blocks% &fblocks from
+  admin_set_blocks: '&e&lBLOCKS &8» &fSuccessfuly set &e%blocks%''s &fblocks to &e%blocks%.'
+  admin_give_blocks: '&e&lBLOCKS &8» &fSuccessfuly given &e%blocks% &fblocks to &e%player%.'
+  admin_remove_blocks: '&e&lBLOCKS &8» &fSuccessfuly removed &e%blocks% &fblocks from
     &e%player%.'
   lucky_block_mined: '&e&lLUCKY BLOCK &8» &fYou have mined a &e&lLUCKY BLOCK &fand
     received &e%amount% Tokens!'
