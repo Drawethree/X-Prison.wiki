@@ -1,9 +1,9 @@
 # Installing plugin to your server:
 1. Download **latest version** of X-Prison
-1. Download **[helper](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar)**, **WorldGuard** and **Vault** plugins, as they are **required** as dependencies. Don't worry about **helper **plugin, its just a library :) Also for **Vault**, you are expected to use some Economy plugin like **Essentials** or **CMI**
+1. Download **[helper](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar)**, **WorldGuard** plugins, as they are **required** as dependencies. Don't worry about **helper **plugin, its just a library :) 
 1. Extract **X-Prison-X.X.X.jar** to _/plugins_ folder of your Minecraft Server
 1. **Restart/Reload** the server
-1. After restart, please select your database system _/plugins/X-Prison/config.yml_. You can either use **SQLite** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
+1. After restart, please select your database system _/plugins/X-Prison/config.yml_. You can either use **H2** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
 
 * _Note: Java 17 and above is required_
 
