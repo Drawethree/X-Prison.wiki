@@ -1,45 +1,35 @@
 ```yaml
 messages:
-  sell_multi: "&eSell Multiplier - x%multiplier% &7(&a%duration%&7)"
-  token_multi: "&eToken Multiplier - x%multiplier% &7(&a%duration%&7)"
-  rank_multi: "&eRank Multiplier - x%multiplier% &7(&aPERMAMENT&7)"
-  global_sell_multi: "&eGlobal Sell Multiplier - x%multiplier% &7(&a%duration%&7)"
-  global_token_multi: "&eGlobal Token Multiplier - x%multiplier% &7(&a%duration%&7)"
-  sell_multi_apply: "&e&l(!) &7You've &a&lENABLED &7Sell Multiplier x%multiplier% for %time%."
-  token_multi_apply: "&e&l(!) &7You've &a&lENABLED &7Token Multiplier x%multiplier% for %time%."
-  sell_multi_reset: "&e&l(!) &cYour sell multiplier was reset."
-  token_multi_reset: "&e&l(!) &cYour token multiplier was reset."
+  multi_received: '&e&lMULTIPLIER &8» &7You''ve &e&lENABLED &7%currency% Multiplier x%multiplier% for %time%.'
+  multi_reset: '&e&lMULTIPLIER &8» &cYour %currency% Multiplier was reset.'
 # Rank Multipliers settings
-ranks: { }
-  #ultra: 1.0
-  #donor: 0.7
-  #vip: 0.5
-#default: 0.1
-# Should the plugins check for LuckPerms groups instead of ultraprison permissions?
+ranks:
+  god:
+    tokens: 0.8
+    gems: 0.8
+    money: 0.8
+  demigod:
+    tokens: 0.8
+    gems: 0.8
+    money: 0.8
+  premium:
+    tokens: 0.8
+    gems: 0.8
+    money: 0.8
+# Should the plugins check for LuckPerms groups instead of Xprison permissions?
 use-luckperms-groups: true
-# GlobalMultiplier settings
-global-multiplier:
-  sell:
-    # Maximum x of Global Sell Multiplier that can be active
-    max: 10.0
-    # Current Global Sell Multiplier
-    multiplier: 0.0
-    # Time when Global Sell Multiplier ends
-    timeLeft: -1
-  tokens:
-    # Maximum x of Global Token Multiplier that can be active
-    max: 10.0
-    # Current Global Token Multiplier
-    multiplier: 0.0
-    # Time when Global Token Multiplier ends
-    timeLeft: -1
-# Interval for refreshing online players rank mulipliers
+# Interval for refreshing online players rank mulipliers in minutes
 rank-multiplier-update-time: 5
-# Maximum player sell multiplier
-sell-multiplier:
-  max: 10.0
-# Maximum player token multiplier
-token-multiplier:
-  max: 10.0
+currency-multipliers:
+  money:
+    global-max: 10.0
+    player-max: 10.0
+  tokens:
+    global-max: 5.0
+    player-max: 7.5
+  gems:
+    global-max: 5.0
+    player-max: 7.5
+
 
 ```
