@@ -27,11 +27,10 @@ _{} - Optional argument_
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
 * **/value** - Display all users value of player's current pickaxe in hand. There is by default 30 seconds cooldown for players.
 ## Multipliers
-* **/gmulti [sell/token] [multiplier] [duration] [time_unit]** - Admin command to set the global sell/token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
-* **/gmulti [sell/token] reset** - Admin command to reset the global sell/token multiplier
-* **/sellmulti [player] [multiplier] [duration] [time_unit]** - Admin command to set the player's sell multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
-* **/tokenmulti [player] [multiplier] [duration] [time_unit]** - Admin command to set the player's token multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
-* **/multi** - Player command to display all currently active multipliers
+* **/gmulti [currency] [multiplier] [duration] [time_unit]** - Admin command to set the global currency multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
+* **/gmulti [currency] reset** - Admin command to reset the global multiplier
+* **/pmulti [player] [currency] [multiplier] [duration] [time_unit]** - Admin command to set the player's currency multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
+* **/pmulti [player] [currency] reset** - Admin command to reset the player's currency multiplier
 ## Ranks & Prestiges
 * **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
 * **/maxrankup** - Attempt to buy maximal rank player can afford.
