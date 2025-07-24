@@ -26,10 +26,8 @@
 * **%xprison_prestige_id%** - Display ID (numeric value) of player's prestige
 
 ## Multiplier Placeholders
-* **%xprison_multiplier_sell%** - Display player's sell multiplier
-* **%xprison_multiplier_token%** - Display player's token multiplier
-* **%xprison_multiplier_global_sell%** - Display global sell multiplier
-* **%xprison_multiplier_global_token%** - Display global token multiplier
+* **%xprison_multiplier_player_[currency]%** - Display player's multiplier based on currency name
+* **%xprison_multiplier_global_[currency]%** - Display global multiplier for currency
 
 ## Pickaxe Levels Placeholders
 * **%xprison_pickaxe_progress%** - Displays progress bar of current pickaxe level of pickaxe that player is currently holding.
