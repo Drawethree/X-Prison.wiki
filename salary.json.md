@@ -10,6 +10,7 @@
   "chance": 0.15,
   "amountToGive": "level * 500",
   "currency": "TOKENS",
+  "currencyToGive": "MONEY",
   "initialCost": 100,
   "refund": {
     "enabled": true,
