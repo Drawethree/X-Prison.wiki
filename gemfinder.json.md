@@ -12,6 +12,7 @@
   "pickaxeLevelRequired": 10,
   "amountToGive": "level * 1",
   "initialCost": 500,
+  "currencyToGive": "GEMS",
   "refund": {
     "enabled": true,
     "guiSlot": 33,
