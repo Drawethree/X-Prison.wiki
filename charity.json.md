@@ -12,6 +12,7 @@
   "amountToGive": "level * 500",
   "initialCost": 1000,
   "messagesEnabled": true,
+  "currencyToGive": "MONEY",
   "refund": {
     "enabled": true,
     "guiSlot": 29,
