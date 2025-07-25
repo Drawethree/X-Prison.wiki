@@ -5,20 +5,23 @@
   "rawName": "fly",
   "name": "&cFly",
   "enabled": true,
-  "increaseCostBy": 350,
+  "increaseCostBy": 0,
   "maxLevel": 1,
-  "initialCost": 10000,
+  "currency": "TOKENS",
+  "initialCost": 500000,
   "refund": {
     "enabled": true,
-    "guiSlot": 34,
-    "percentage": 50.0
+    "guiSlot": 28,
+    "percentage": 30.0
   },
   "gui": {
     "name": "&cFly",
     "material": "FEATHER",
-    "slot": 34,
+    "customModelData": 0,
+    "slot": 28,
     "description": [
-      "&7&o(( Ability to fly while holding pickaxe ))"
+      "&7Grants the ability to &cfly &7while holding",
+      "&7your pickaxe."
     ]
   }
 }
