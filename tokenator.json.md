@@ -11,6 +11,7 @@
   "amountToGive": "level * 1.5",
   "currency": "TOKENS",
   "initialCost": 20,
+  "currencyToGive": "TOKENS",
   "refund": {
     "enabled": true,
     "guiSlot": 32,
