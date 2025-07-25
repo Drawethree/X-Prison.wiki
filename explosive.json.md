@@ -11,10 +11,12 @@
   "chance": 0.05,
   "currency": "GEMS",
   "initialCost": 10000,
-  "countBlocksBroken": true,
+  "countBlocksBroken": false,
   "explosionType": "SPHERE",
+  "currencyToGive": "MONEY",
+  "message": "&e&lENCHANT &8» &7You got &e&l%amount% %currency% &7from &c&lExplosive &7activation.",
   "sounds": true,
-  "useEvents": false,
+  "useEvents": true,
   "refund": {
     "enabled": true,
     "guiSlot": 19,
@@ -31,5 +33,6 @@
     ]
   }
 }
+
 
 ```
