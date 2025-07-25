@@ -9,10 +9,12 @@
   "increaseCostBy": 400,
   "maxLevel": 250,
   "initialCost": 1000,
-  "countBlocksBroken": true,
+  "countBlocksBroken": false,
   "currency": "GEMS",
-  "useEvents": false,
-  "pickaxeLevelRequired": 10,
+  "useEvents": true,
+  "currencyToGive": "TOKENS",
+  "message": "&e&lENCHANT &8» &7You got &e&l%amount% %currency% &7from &c&lLayer &7activation.",
+  "pickaxeLevelRequired": 1,
   "refund": {
     "enabled": true,
     "guiSlot": 20,
@@ -29,6 +31,5 @@
     ]
   }
 }
-
 
 ```
