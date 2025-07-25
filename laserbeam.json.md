@@ -9,11 +9,12 @@
   "maxLevel": 100,
   "chance": 0.001,
   "initialCost": 20000,
-  "pickaxeLevelRequired": 10,
+  "pickaxeLevelRequired": 1,
   "currency": "GEMS",
   "beamLength": 3,
-  "countBlocksBroken": true,
-  "useEvents": false,
+  "countBlocksBroken": false,
+  "message": "&e&lENCHANT &8» &7You got &e&l%amount% %currency% &7from &c&lLaser &7activation.",
+  "useEvents": true,
   "refund": {
     "enabled": true,
     "guiSlot": 21,
@@ -31,5 +32,6 @@
     ]
   }
 }
+
 
 ```
