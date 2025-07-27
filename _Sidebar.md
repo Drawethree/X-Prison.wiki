@@ -17,6 +17,7 @@
 * [_ranks.yml_](https://github.com/Drawethree/X-Prison/wiki/ranks.yml)
 * [_prestiges.yml_](https://github.com/Drawethree/X-Prison/wiki/prestiges.yml)
 * [_pickaxe-levels.yml_](https://github.com/Drawethree/X-Prison/wiki/pickaxe-levels.yml)
+* [_pickaxe-skins.yml_](https://github.com/Drawethree/X-Prison/wiki/pickaxe-levels.yml)
 * [_gangs.yml_](https://github.com/Drawethree/X-Prison/wiki/gangs.yml)
 * [_mines.yml_](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
 * [_bombs.yml_](https://github.com/Drawethree/X-Prison/wiki/bombs.yml)
