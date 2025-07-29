@@ -53,6 +53,7 @@
 * [_tokenator.json_](https://github.com/Drawethree/X-Prison/wiki/tokenator.json)
 * [_unbreaking.json_](https://github.com/Drawethree/X-Prison/wiki/unbreaking.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
+* [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
 
 ### Support
 * [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions)
