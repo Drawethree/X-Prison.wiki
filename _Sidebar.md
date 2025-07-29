@@ -48,6 +48,7 @@
 * [_tokenator.json_](https://github.com/Drawethree/X-Prison/wiki/tokenator.json)
 * [_unbreaking.json_](https://github.com/Drawethree/X-Prison/wiki/unbreaking.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
+* [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
 
 ### Default Enchant Configs - Addons
 * [_clusterbomb.json_](https://github.com/Drawethree/X-Prison/wiki/clusterbomb.json)
