@@ -45,7 +45,7 @@
 * [_prestigefinder.json_](https://github.com/Drawethree/X-Prison/wiki/prestigefinder.json)
 * [_salary.json_](https://github.com/Drawethree/X-Prison/wiki/salary.json)
 * [_speed.json_](https://github.com/Drawethree/X-Prison/wiki/speed.json)
-* [_tokenator.json_](https://github.com/Drawethree/X-Prison/wiki/tokenator.json)
+* [_tokenfinder.json_](https://github.com/Drawethree/X-Prison/wiki/tokenator.json)
 * [_unbreaking.json_](https://github.com/Drawethree/X-Prison/wiki/unbreaking.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
 * [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
