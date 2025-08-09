@@ -7,28 +7,19 @@ bombs-command-aliases:
   - bombs
 # All bomb types
 bombs:
-  # Bomb type name
   tiny:
-    # Explosion Radius
     radius: 3
-    # Sound played when bomb is dropped
     drop_sound: ENTITY_TNT_PRIMED
-    # Sound played when bomb has exploded
     explode_sound: ENTITY_GENERIC_EXPLODE
-    # Delay of explosion in seconds
     explosion_delay: 3
-    # Bomb Item configuration
     item:
-      # Type of item
-      material: FIRE_CHARGE
-      # Display name
-      name: "&a&lTINY &cBomb"
-      # Lore
+      material: TNT
+      name: "<gradient:#00ff00:#7fff00><bold>TINY </gradient><gradient:#ff0000:#800000>Bomb</gradient>"
       lore:
         - " "
-        - "&7&oDrop it and run away!"
+        - "<gray><italic>Drop it and run away!</italic>"
         - " "
-        - "&7Creates explosion in 3x3 radius."
+        - "<gray>Creates explosion in 3x3 radius."
         - " "
       custom_model_data: 0
   small:
@@ -37,12 +28,12 @@ bombs:
     explode_sound: ENTITY_GENERIC_EXPLODE
     explosion_delay: 3
     item:
-      material: BLAZE_POWDER
-      name: "&e&lSMALL &cBomb"
+      material: TNT
+      name: "<gradient:#ffff00:#ffa500><bold>SMALL </gradient><gradient:#ff0000:#800000>Bomb</gradient>"
       lore:
         - " "
-        - "&7A slightly stronger blast."
-        - "&7Creates explosion in 5x5 radius."
+        - "<gray>A slightly stronger blast."
+        - "<gray>Creates explosion in 5x5 radius."
         - " "
       custom_model_data: 0
   normal:
@@ -52,11 +43,11 @@ bombs:
     explosion_delay: 3
     item:
       material: TNT
-      name: "&e&lNORMAL &cBomb"
+      name: "<gradient:#ffff00:#ffd700><bold>NORMAL </gradient><gradient:#ff0000:#800000>Bomb</gradient>"
       lore:
         - " "
-        - "&7Moderate explosive power."
-        - "&7Creates explosion in 7x7 radius."
+        - "<gray>Moderate explosive power."
+        - "<gray>Creates explosion in 7x7 radius."
         - " "
       custom_model_data: 0
   large:
@@ -65,12 +56,12 @@ bombs:
     explode_sound: ENTITY_GENERIC_EXPLODE
     explosion_delay: 3
     item:
-      material: MAGMA_CREAM
-      name: "&c&lLARGE &cBomb"
+      material: TNT
+      name: "<gradient:#ff0000:#8b0000><bold>LARGE </gradient><gradient:#ff0000:#8b0000>Bomb</gradient>"
       lore:
         - " "
-        - "&7Big boom, big range."
-        - "&7Creates explosion in 10x10 radius."
+        - "<gray>Big boom, big range."
+        - "<gray>Creates explosion in 10x10 radius."
         - " "
       custom_model_data: 0
   mega:
@@ -80,20 +71,21 @@ bombs:
     explosion_delay: 3
     item:
       material: NETHER_STAR
-      name: "&4&lMEGA &cBomb"
+      name: "<gradient:#8b0000:#ff0000><bold>MEGA </gradient><gradient:#ff0000:#8b0000>Bomb</gradient>"
       lore:
         - " "
-        - "&cCatastrophic power — run far!"
-        - "&7Creates explosion in 15x15 radius."
+        - "<red>Catastrophic power — run far!"
+        - "<gray>Creates explosion in 15x15 radius."
         - " "
       custom_model_data: 0
 # Messages
 messages:
-  player_offline: "&c&lBOMBS &8» &e%player% &7is not online!"
-  bomb_given: "&c&lBOMBS &8» &7You have given &ex%amount%&r %item% &7to &e%player%&7!"
-  bomb_received: "&c&lBOMBS &8» &7You have received &ex%amount%&r %item%&7!"
-  bomb_invalid_type: "&c&lBOMBS &8» &c%type% &7is not a valid bomb!"
-  no-permission: "&c&lBOMBS &8» &cInsufficient permissions!"
-  items_sold: "&c&lBOMBS &8» &7Items auto-sold for &e$%price%&7."
-  cooldown: "&c&lBOMBS &8» &cYou can drop next bomb in %time% seconds."
+  player_offline: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <yellow>%player% <gray>is not online!"
+  bomb_given: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>You have given <yellow>x%amount% <reset> %item% <gray>to <yellow>%player%<gray>!"
+  bomb_received: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>You have received <yellow>x%amount% <reset>%item%<gray>!"
+  bomb_invalid_type: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>%type% <gray>is not a valid bomb!"
+  no-permission: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>Insufficient permissions!"
+  items_sold: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>Items auto-sold for <yellow>%price%<gray>."
+  cooldown: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>You can drop next bomb in %time% seconds."
+
 ```
