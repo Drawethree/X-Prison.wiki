@@ -1,4 +1,4 @@
-```yaml
+```
 # Settings for auto-miner regions
 auto-miner-regions:
   # WorldGuard region name
@@ -14,17 +14,16 @@ auto-miner-regions:
     # Amount of blocks broken added to player every cycle
     blocks-broken: 5
 messages:
-  auto_miner_time_remove: '&e&lAUTOMINER &8» &7You have removed &f%time% %timeunit%
-    &7from &f%player%&7.'
-  not_enough_tokens: '&e&lAUTOMINER &8» &eYou do not have enough tokens! (Needed:
-    %tokens%)'
-  not_a_number: '&e&lAUTOMINER &8» &e%input% is not a number!'
-  player_not_online: '&e&lAUTOMINER &8» &fPlayer &e%player% &&fis not online!'
-  autominer_disabled: '&e&lAUTOMINER &8» &fYou''ve &e&lDISABLED &fAutoMiner.'
-  autominer_enabled: '&e&lAUTOMINER &8» &fYou''ve &e&lENABLED &fAutoMiner.'
+  auto_miner_time_remove: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <gray>You have removed <white>%time% %timeunit% <gray>from <white>%player%<gray>.'
+  not_enough_tokens: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <yellow>You do not have enough tokens! (Needed: %tokens%)'
+  not_a_number: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <yellow>%input% is not a number!'
+  player_not_online: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <white>Player <yellow>%player% <red>is not online!'
+  autominer_disabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <white>You''ve <yellow><bold>DISABLED</bold> <white>AutoMiner.'
+  autominer_enabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <white>You''ve <yellow><bold>ENABLED</bold> <white>AutoMiner.'
   auto_miner_enabled: ''
   auto_miner_disabled: ''
   auto_miner_no_pickaxe: ''
-  auto_miner_time: '&e&lAUTOMINER &8» &fYou have &e%time% of Auto-Miner time.'
-  auto_miner_time_add: '&e&lAUTOMINER &8» &fYou added &e%time% %timeunit% &fto &e%player%&7.'
+  auto_miner_time: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <white>You have <yellow>%time% <gray>of Auto-Miner time.'
+  auto_miner_time_add: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOMINER</bold></gradient> <dark_gray>»</dark_gray> <white>You added <yellow>%time% %timeunit% <white>to <yellow>%player%<gray>.'
+
 ```
