@@ -8,9 +8,10 @@ main-command-aliases:
 
 # Messages displayed to players for various events or errors.
 messages:
-  no-permission: '&e&lSKINS &8» &cYou don''t have permission to activate this skin!'
-  no-pickaxe: '&e&lSKINS &8» &cYou must be holding a pickaxe.'
-  skin-activated: '&e&lSKINS &8» &7You have activated skin %skin%!'
+  no-permission: '<yellow><bold>SKINS <dark_gray>» <red>You don''t have permission to activate this skin!'
+  no-pickaxe: '<yellow><bold>SKINS <dark_gray>» <red>You must be holding a pickaxe.'
+  skin-activated: '<yellow><bold>SKINS <dark_gray>» <gray>You have activated skin <#ffdd00>%skin%!</#ffdd00>'
+
 
 # Sound effects used by the plugin for user feedback.
 # These sounds are triggered by specific actions or responses.
@@ -29,117 +30,118 @@ sounds:
 # - permission: Required permission to unlock the skin
 skins:
   plasma:
-    name: "&3&lPlasma Surge"
+    name: '<gradient:#00ffff:#008b8b><bold>Plasma Surge</bold></gradient>'
     description:
-      - "&7This skin boosts your gain of"
-      - "&b&lall major currencies &7while mining."
-      - " "
-      - "&6Money &f1.8x"
-      - "&6Tokens &f2.2x"
-      - "&6Gems &f1.5x"
+      - '<gray>This skin boosts your gain of'
+      - '<aqua><bold>all major currencies <gray>while mining.'
+      - ' '
+      - '<gold>Money <white>1.8x'
+      - '<gold>Tokens <white>2.2x'
+      - '<gold>Gems <white>1.5x'
     custom-model-data: 110
     multipliers:
       money: 1.8
       tokens: 2.2
       gems: 1.5
-    permission: "pickaxeskins.skin.plasma"
+    permission: pickaxeskins.skin.plasma
 
   corrupted:
-    name: "&8&lCorrupted Soul"
+    name: '<gradient:#555555:#222222><bold>Corrupted Soul</bold></gradient>'
     description:
-      - "&7This skin boosts your gain of"
-      - "&b&lall major currencies &7while mining."
-      - " "
-      - "&6Money &f2.1x"
-      - "&6Tokens &f2.6x"
-      - "&6Gems &f1.9x"
+      - '<gray>This skin boosts your gain of'
+      - '<aqua><bold>all major currencies <gray>while mining.'
+      - ' '
+      - '<gold>Money <white>2.1x'
+      - '<gold>Tokens <white>2.6x'
+      - '<gold>Gems <white>1.9x'
     custom-model-data: 111
     multipliers:
       money: 2.1
       tokens: 2.6
       gems: 1.9
-    permission: "pickaxeskins.skin.corrupted"
+    permission: pickaxeskins.skin.corrupted
 
   celestial:
-    name: "&f&lCelestial Beam"
+    name: '<gradient:#ffffff:#add8e6><bold>Celestial Beam</bold></gradient>'
     description:
-      - "&7This skin boosts your gain of"
-      - "&b&lall major currencies &7while mining."
-      - " "
-      - "&6Money &f2.6x"
-      - "&6Tokens &f3.1x"
-      - "&6Gems &f2.3x"
+      - '<gray>This skin boosts your gain of'
+      - '<aqua><bold>all major currencies <gray>while mining.'
+      - ' '
+      - '<gold>Money <white>2.6x'
+      - '<gold>Tokens <white>3.1x'
+      - '<gold>Gems <white>2.3x'
     custom-model-data: 112
     multipliers:
       money: 2.6
       tokens: 3.1
       gems: 2.3
-    permission: "pickaxeskins.skin.celestial"
+    permission: pickaxeskins.skin.celestial
 
   storm:
-    name: "&9&lStorm Bringer"
+    name: '<gradient:#0000ff:#1e90ff><bold>Storm Bringer</bold></gradient>'
     description:
-      - "&7This skin boosts your gain of"
-      - "&b&lall major currencies &7while mining."
-      - " "
-      - "&6Money &f2.0x"
-      - "&6Tokens &f2.9x"
-      - "&6Gems &f1.8x"
+      - '<gray>This skin boosts your gain of'
+      - '<aqua><bold>all major currencies <gray>while mining.'
+      - ' '
+      - '<gold>Money <white>2.0x'
+      - '<gold>Tokens <white>2.9x'
+      - '<gold>Gems <white>1.8x'
     custom-model-data: 113
     multipliers:
       money: 2.0
       tokens: 2.9
       gems: 1.8
-    permission: "pickaxeskins.skin.storm"
+    permission: pickaxeskins.skin.storm
 
   infernal:
-    name: "&c&lInfernal Blaze"
+    name: '<gradient:#ff0000:#8b0000><bold>Infernal Blaze</bold></gradient>'
     description:
-      - "&7This skin boosts your gain of"
-      - "&b&lall major currencies &7while mining."
-      - " "
-      - "&6Money &f2.7x"
-      - "&6Tokens &f3.2x"
-      - "&6Gems &f2.4x"
+      - '<gray>This skin boosts your gain of'
+      - '<aqua><bold>all major currencies <gray>while mining.'
+      - ' '
+      - '<gold>Money <white>2.7x'
+      - '<gold>Tokens <white>3.2x'
+      - '<gold>Gems <white>2.4x'
     custom-model-data: 114
     multipliers:
       money: 2.7
       tokens: 3.2
       gems: 2.4
-    permission: "pickaxeskins.skin.infernal"
+    permission: pickaxeskins.skin.infernal
 
   galactic:
-    name: "&d&lGalactic Hammer"
+    name: '<gradient:#dda0dd:#800080><bold>Galactic Hammer</bold></gradient>'
     description:
-      - "&7This skin boosts your gain of"
-      - "&b&lall major currencies &7while mining."
-      - " "
-      - "&6Money &f3.2x"
-      - "&6Tokens &f3.8x"
-      - "&6Gems &f3.0x"
+      - '<gray>This skin boosts your gain of'
+      - '<aqua><bold>all major currencies <gray>while mining.'
+      - ' '
+      - '<gold>Money <white>3.2x'
+      - '<gold>Tokens <white>3.8x'
+      - '<gold>Gems <white>3.0x'
     custom-model-data: 115
     multipliers:
       money: 3.2
       tokens: 3.8
       gems: 3.0
-    permission: "pickaxeskins.skin.galactic"
+    permission: pickaxeskins.skin.galactic
 
 # GUI configuration for the pickaxe skins menu
 skins-gui:
   rows: 4                                # Number of rows in the GUI (max 6). 4 rows = 36 slots
-  title: "&d&lPICKAXE SKINS"             # Title of the GUI (supports color codes)
+  title: '<gradient:#9b59b6:#8e44ad><bold>PICKAXE SKINS</bold></gradient> '             # Title of the GUI (supports color codes)
   filler: BLACK_STAINED_GLASS_PANE       # Material used for filler items in unused slots
   skins-slots: [12,13,14,21,22,23]       # Specific slot positions where skins are displayed (0-based index)
   items:
     info-item:
       slot: 4                            # Slot index for the info/help item
-      name: "&d&lInformation"            # Name of the item in the GUI
+      name: '<light_purple><bold>Information'       # Name of the item in the GUI
       material: ENCHANTED_BOOK           # Item material used
       custom_model_data: 0               # Optional model data (0 = vanilla)
       lore:
-        - " "
-        - "&7Pickaxe Skins grant you powerful perks"
-        - "&7that last the entire season"
-        - " "
-        - "&7Check them out &d&lbelow"
+        - ' '
+        - '<gray>Pickaxe Skins grant you powerful perks'
+        - '<gray>that last the entire season'
+        - ' '
+        - '<gray>Check them out <light_purple><bold>below'
+
 ```
