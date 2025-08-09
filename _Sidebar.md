@@ -23,6 +23,7 @@
 * [_bombs.yml_](https://github.com/Drawethree/X-Prison/wiki/bombs.yml)
 * [_blocks.yml_](https://github.com/Drawethree/X-Prison/wiki/blocks.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
+* [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
 ### Default Enchant Configs
 * [_autosell.json_](https://github.com/Drawethree/X-Prison/wiki/autosell.json)
 * [_blessing.json_](https://github.com/Drawethree/X-Prison/wiki/blessing.json)
