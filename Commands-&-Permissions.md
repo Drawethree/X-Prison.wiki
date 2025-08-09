@@ -43,6 +43,7 @@ _{} - Optional argument_
 * **/prestigeadmin remove [player] [amount]** - Remove prestige levels from player.
 * **/rebirth** - Attempts to rebirth
 * **/rebirth set [player] [rebirth]** - Admin command to set player to specific rebirth
+* **/rebirth reset [player]** - Resets player rebirth
 * **/rebirth info** - Shows current rebirth
 ## Gangs
 * **/gang create [name]** - Create a new gang with specified name
