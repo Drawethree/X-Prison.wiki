@@ -1,14 +1,12 @@
 ```yaml
 messages:
-  cooldown: '&ePlease wait %time% seconds before executing this command again.'
-  your_blocks: '&e&lBLOCKS &8» &fYou mined &e%blocks% &fBlocks'
-  other_blocks: '&e&lBLOCKS &8» &e%player% &fmined &e%blocks% &fBlocks'
-  admin_set_blocks: '&e&lBLOCKS &8» &fSuccessfuly set &e%blocks%''s &fblocks to &e%blocks%.'
-  admin_give_blocks: '&e&lBLOCKS &8» &fSuccessfuly given &e%blocks% &fblocks to &e%player%.'
-  admin_remove_blocks: '&e&lBLOCKS &8» &fSuccessfuly removed &e%blocks% &fblocks from
-    &e%player%.'
-  lucky_block_mined: '&e&lLUCKY BLOCK &8» &fYou have mined a &e&lLUCKY BLOCK &fand
-    received &e%amount% Tokens!'
+  cooldown: '<yellow>Please wait %time% seconds before executing this command again.'
+  your_blocks: '<gradient:#FFFF00:#FFD700:#FFA500><bold>BLOCKS</bold></gradient> <dark_gray>»</dark_gray> <white>You mined <yellow>%blocks%</yellow> <white>Blocks'
+  other_blocks: '<gradient:#FFFF00:#FFD700:#FFA500><bold>BLOCKS</bold></gradient> <dark_gray>»</dark_gray> <yellow>%player%</yellow> <white>mined <yellow>%blocks%</yellow> <white>Blocks'
+  admin_set_blocks: '<gradient:#FFFF00:#FFD700:#FFA500><bold>BLOCKS</bold></gradient> <dark_gray>»</dark_gray> <white>Successfully set <yellow>%blocks%</yellow>''s <white>blocks to <yellow>%blocks%</yellow>.'
+  admin_give_blocks: '<gradient:#FFFF00:#FFD700:#FFA500><bold>BLOCKS</bold></gradient> <dark_gray>»</dark_gray> <white>Successfully given <yellow>%blocks%</yellow> <white>blocks to <yellow>%player%</yellow>.'
+  admin_remove_blocks: '<gradient:#FFFF00:#FFD700:#FFA500><bold>BLOCKS</bold></gradient> <dark_gray>»</dark_gray> <white>Successfully removed <yellow>%blocks%</yellow> <white>blocks from <yellow>%player%</yellow>.'
+  lucky_block_mined: '<gradient:#FFFF00:#FFD700:#FFA500><bold>LUCKY BLOCK</bold></gradient> <dark_gray>»</dark_gray> <white>You have mined a <yellow><bold>LUCKY BLOCK</bold></yellow> <white>and received <yellow>%amount%</yellow> Tokens!'
 # LuckyBlocks settings for rewards
 lucky-blocks:
   SPONGE:
@@ -22,15 +20,15 @@ blocks-command-cooldown: 5
 # Amount of players displayed in top lists
 top_players_amount: 10
 blocks-top-format:
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-  - '&e&lBLOCKS TOP'
-  - '{FOR_EACH_PLAYER} &f&l#%position%. &e%player% &8» &f%blocks% Blocks'
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>BLOCKS TOP</bold>'
+  - '{FOR_EACH_PLAYER} <white><bold>#%position%.</bold> <yellow>%player% <dark_gray>»</dark_gray> <white>%blocks% Blocks'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 blocks-top-weekly-format:
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-  - '&e&lBLOCKS TOP WEEKLY'
-  - '{FOR_EACH_PLAYER} &f&l#%position%. &e%player% &8» &f%blocks% Blocks'
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>BLOCKS TOP WEEKLY</bold>'
+  - '{FOR_EACH_PLAYER} <white><bold>#%position%.</bold> <yellow>%player% <dark_gray>»</dark_gray> <white>%blocks% Blocks'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 # Aliases for /blockstop command
 blocks-top-command-aliases:
   - blockstop
