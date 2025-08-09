@@ -1,7 +1,7 @@
 ```yaml
 messages:
-  multi_received: '&e&lMULTIPLIER &8» &7You''ve &e&lENABLED &7%currency% Multiplier x%multiplier% for %time%.'
-  multi_reset: '&e&lMULTIPLIER &8» &cYour %currency% Multiplier was reset.'
+ multi_received: "<gradient:#FFD700:#FFAA00><bold>MULTIPLIER</bold> <dark_gray>»</dark_gray></gradient> <gray>You've <gradient:#FFD700:#FFAA00><bold>ENABLED</bold></gradient> <gray>%currency% Multiplier x%multiplier% for %time%."
+ multi_reset: "<gradient:#FFD700:#FFAA00><bold>MULTIPLIER</bold> <dark_gray>»</dark_gray></gradient> <red>Your %currency% Multiplier was reset."
 # Rank Multipliers settings
 ranks:
   god:
@@ -30,6 +30,4 @@ currency-multipliers:
   gems:
     global-max: 5.0
     player-max: 7.5
-
-
 ```
