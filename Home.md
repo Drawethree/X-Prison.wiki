@@ -28,6 +28,7 @@
 * [_gangs.yml_](https://github.com/Drawethree/X-Prison/wiki/gangs.yml)
 * [_mines.yml_](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
+* [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
 
 ### Default Enchant Configs
 * [_autosell.json_](https://github.com/Drawethree/X-Prison/wiki/autosell.json)
