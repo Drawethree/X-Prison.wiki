@@ -13,87 +13,88 @@ gang-chat-priority: LOW
 gang-friendly-fire: false
 # PAPI/MVdW Placeholders replacements
 placeholders:
-  gang-without: '&c✗'
-  gang-in-gang: '&9%gang%'
+  gang-without: '<red>No'
+  gang-in-gang: '<yellow>%gang%'
 messages:
-  no-permission: "&e&lGANGS &8» &cYou do not have permission!"
-  gang-already-exists: "&e&lGANGS &8» &cGang with that name or similar name already exists!"
-  gang-not-exists: "&e&lGANGS &8» &cGang with that name does not exist!"
-  gang-created: "&e&lGANGS &8» &aYou have created gang &e%name%&a!"
-  not-in-gang: "&e&lGANGS &8» &cYou are not in gang!"
-  gang-not-owner: "&e&lGANGS &8» &cOnly gang leader is allowed to do that!"
-  gang-cant-invite: "&e&lGANGS &8» &cThat player is already in some gang!"
-  gang-invite-success: "&e&lGANGS &8» &aYou have successfully invited player %player% to join your gang!"
-  gang-invite-pending: "&e&lGANGS &8» &cThat player has already some gang invite pending!"
-  gang-invite-received: "&e&lGANGS &8» &aYou have been invited to join %gang% &agang! Type &e/gang accept %gang% &ato join within next &e5 minutes&a."
-  gang-player-left: "&e&lGANGS &8» &cPlayer %player% has left your gang."
-  gang-player-joined: "&e&lGANGS &8» &aPlayer %player% has joined your gang."
-  gang-joined: "&e&lGANGS &8» &aYou have joined Gang %gang%"
-  gang-left: "&e&lGANGS &8» &cYou have left Gang %gang%"
-  gang-cant-create: "&e&lGANGS &8» &cPlease leave your current gang in order to create a new one."
-  gang-cant-join: "&e&lGANGS &8» &cPlease leave your current gang in order to join a new one."
-  gang-please-disband: "&e&lGANGS &8» &cPlease disband your gang via /gang disband in order to leave."
-  gang-player-not-in-gang: "&e&lGANGS &8» &cThat player is not in gang!"
-  gang-disbanded: "&e&lGANGS &8» &cYour gang has been disbanded!"
-  player-not-online: "&e&lGANGS &8» &cThat player is not online!"
-  gang-no-invite-pending: "&e&lGANGS &8» &cYou have not been invited to this gang!"
-  gang-create-broadcast: "&e&lGANGS &8» &a%player% has created a gang %gang%"
-  gang-disband-broadcast: "&e&lGANGS &8» &c%gang% has been disbanded"
-  gang-invalid-name: "&e&lGANGS &8» &cPlease provide a valid gang name."
-  invalid-value: "&e&lGANGS &8» &cPlease provide positive value."
-  gang-value-add: "&e&lGANGS &8» &aYou have added %value% to %gang%."
-  gang-value-remove: "&e&lGANGS &8» &aYou have removed %value% from %gang%."
-  gang-player-kicked: "&e&lGANGS &8» &7Player %player% was kicked from gang!"
-  gang-kicked: "&e&lGANGS &8»  &cYou have been removed from gang %gang%!"
-  gang-full: "&e&lGANGS &8» &cYour gang is full!"
-  gang-chat-off: "&e&lGANGS &8» &7You have toggled gang chat &cOFF"
-  gang-chat-on: "&e&lGANGS &8» &7You have toggled gang chat &aON"
-  gang-chat-format: "&e&l[GC] &f%player% &8» &f%message%"
-  gang-top-updating: "&e&lGANGS &8» &cPlease wait, gang top is updating!"
-  gang-name-long: "&e&lGANGS &8» &cGang name must contain max 10 characters."
-  gang-name-colors: "&e&lGANGS &8» &cGang name must not contain colors."
-  gang-rename: "&e&lGANGS &8» &aYour Gang was renamed to %gang%."
-  gang-force-rename: "&e&lGANGS &8» &aYou have renamed %old_gang%'s gang to %gang%"
-  gang-name-restricted: "&e&lGANGS &8» &cThat name contains restricted words!"
+  no-permission: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You do not have permission!'
+  gang-already-exists: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang with that name or similar name already exists!'
+  gang-not-exists: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang with that name does not exist!'
+  gang-created: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have created gang <yellow>%name%<white>!'
+  not-in-gang: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You are not in gang!'
+  gang-not-owner: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Only gang leader is allowed to do that!'
+  gang-cant-invite: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That player is already in some gang!'
+  gang-invite-success: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have successfully invited player %player% to join your gang!'
+  gang-invite-pending: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That player has already some gang invite pending!'
+  gang-invite-received: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have been invited to join %gang% <white>gang! Type <yellow>/gang accept <white>to join within next <yellow>5 minutes<white>.'
+  gang-player-left: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Player %player% has left your gang.'
+  gang-player-joined: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>Player %player% has joined your gang.'
+  gang-joined: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have joined Gang %gang%'
+  gang-left: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You have left Gang %gang%'
+  gang-cant-create: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please leave your current gang in order to create a new one.'
+  gang-cant-join: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please leave your current gang in order to join a new one.'
+  gang-please-disband: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please disband your gang via /gang disband in order to leave.'
+  gang-player-not-in-gang: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That player is not in gang!'
+  gang-disbanded: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Your gang has been disbanded!'
+  player-not-online: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That player is not online!'
+  gang-no-invite-pending: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You have no pending gang invites!'
+  gang-create-broadcast: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>%player% has created a gang %gang%'
+  gang-disband-broadcast: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>%gang% has been disbanded'
+  gang-invalid-name: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please provide a valid gang name.'
+  invalid-value: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please provide positive value.'
+  gang-value-add: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have added %value% to %gang%.'
+  gang-value-remove: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have removed %value% from %gang%.'
+  gang-player-kicked: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <gray>Player %player% was kicked from gang!'
+  gang-kicked: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You have been removed from gang %gang%!'
+  gang-full: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Your gang is full!'
+  gang-chat-off: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <gray>You have toggled gang chat <yellow>OFF'
+  gang-chat-on: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <gray>You have toggled gang chat <white>ON'
+  gang-chat-format: '<gradient:#ff0000:#ff5555><bold>[GC]</bold></gradient> <white>%player% <dark_gray>»</dark_gray> <white>%message%'
+  gang-top-updating: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please wait, gang top is updating!'
+  gang-name-long: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang name must contain max 10 characters.'
+  gang-name-colors: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang name must not contain colors.'
+  gang-rename: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>Your Gang was renamed to %gang%.'
+  gang-force-rename: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have renamed %player%''s gang to %gang%'
+  gang-name-restricted: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That name contains restricted words!'
 gang-help-menu:
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
-  - "&e&lGANG HELP MENU "
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
-  - "&e/gang create [name]"
-  - "&e/gang invite [player]"
-  - "&e/gang kick [player]"
-  - "&e/gang info [player]"
-  - "&e/gang rename [new_gang_name]"
-  - "&e/gang chat"
-  - "&e/gang top"
-  - "&e/gang accept [gang]"
-  - "&e/gang leave"
-  - "&e/gang disband"
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>GANG HELP MENU'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow>/gang create [name]'
+  - '<yellow>/gang invite [player]'
+  - '<yellow>/gang kick [player]'
+  - '<yellow>/gang info [player]'
+  - '<yellow>/gang rename [new_gang_name]'
+  - '<yellow>/gang chat'
+  - '<yellow>/gang top'
+  - '<yellow>/gang accept'
+  - '<yellow>/gang leave'
+  - '<yellow>/gang disband'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 gang-admin-help-menu:
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
-  - "&e&lGANG ADMIN HELP MENU "
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
-  - "&e/gang value add [gang] [value]"
-  - "&e/gang value remove [gang] [value]"
-  - "&e/gang admin join [player] [gang]"
-  - "&e/gang admin kick [player] [gang]"
-  - "&e/gang admin rename [gang] [new_gang_name]"
-  - "&e/gang admin disband [gang]"
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>GANG ADMIN HELP MENU'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow>/gang value add [gang] [value]'
+  - '<yellow>/gang value remove [gang] [value]'
+  - '<yellow>/gang admin add [player] [gang]'
+  - '<yellow>/gang admin remove [player] [gang]'
+  - '<yellow>/gang admin rename [player] [new_gang_name]'
+  - '<yellow>/gang admin disband [gang]'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 gang-info-format:
-  - " "
-  - "&8» &e%gang% &7Gang"
-  - "&8» &7Owner: &e%gang_owner%"
-  - "&8» &7Members: &e%gang_members%"
-  - "&8» &7Value: &e%gang_value%"
-  - "&8» &7Top Placement: &e%gang_top%"
-  - " "
+  - '<dark_gray><strikethrough>-------------------------------'
+  - '<yellow>● <yellow>%gang% <white>Gang'
+  - '<yellow>● <white>Owner <dark_gray>» <yellow>%gang_owner%'
+  - '<yellow>● <white>Members <dark_gray>» <yellow>%gang_members%'
+  - '<yellow>● <white>Value <dark_gray>» <yellow>%gang_value%'
+  - '<yellow>● <white>Top Placement <dark_gray>» <yellow>%gang_top%'
+  - '<dark_gray><strikethrough>-------------------------------'
 gang-top-format:
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
-  - "&e&lGANG TOP"
-  - "{FOR_EACH_GANG} &f&l#%position%. &e%gang% &8» &7%value% Points"
-  - "&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------"
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>Gang Toplist'
+  - '<yellow><strikethrough>'
+  - '{FOR_EACH_GANG} <yellow>● <white>%position%. <yellow>%gang% <dark_gray>» <white>%value% <yellow>Values'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 gang-disband-gui-title: "Disband your gang?"
 # What words should not a gang name contain
 restricted-names:
