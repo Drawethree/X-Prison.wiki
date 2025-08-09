@@ -1,27 +1,29 @@
 ```yaml
 # Messages shown to players for various currency-related actions
 messages:
-  invalid_currency: '&e&lCURRENCIES &8» &fInvalid currency name.'
-  no_permission: '&e&lCURRENCIES &8» &fYou do not have permission to do that!'
-  not_enough_currency: '&e&lCURRENCIES &8» &fYou don''t have enough %currency%'
-  your_currency: '&e&lCURRENCIES &8» &fYou have &e%amount% &f%currency%'
-  other_currency: '&e&lCURRENCIES &8» &e%player%''s %currency%: %amount%'
-  withdraw_successful: '&e&lCURRENCIES &8» &fYou have withdrawn &e%amount% %currency%!'
-  admin_set_currency: '&e&lCURRENCIES &8» &fSuccessfuly set &e%player%''s %currency% to &e%amount%.'
-  admin_give_currency: '&e&lCURRENCIES  &8» &fSuccessfuly given &e%amount% %currency% to &e%player%.'
-  admin_remove_currency: '&e&lCURRENCIES &8» &fSuccessfuly removed &e%amount% %currency% from &e%player%.'
-  currency_redeem: '&e&lCURRENCIES &8» &eYou redeemed &f%amount% %currency%'
-  currency_send: '&e&lCURRENCIES &8» &eYou have sent &f%amount% %currency% &eto &f%player%'
-  currency_cant_send_to_yourself: '&e&lCURRENCIES &8» &fYou can''t send currency to yourself.'
-  currency_received: '&e&lCURRENCIES &8» &eYou received &f%amount% %currency% &efrom &f%player%.'
-  currency_received_console: '&e&lCURRENCIES &8» &fYou have received &f%amount% %currency%.'
-  not_a_number: '&e&lCURRENCIES &8» &f%input% is not a number!'
-  player_not_online: '&e&lPRISON &8» &fPlayer &e%player%  &fis not online!'
-  currency_message_disabled: '&e&lCURRENCIES &8» &f%currency% Messages &e&lOFF'
-  currency_message_enabled: '&e&lCURRENCIES &8» &f%currency% Messages &e&lON'
+  invalid_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Invalid currency name.'
+  no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>You do not have permission to do that!'
+  not_enough_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>You don''t have enough %currency%'
+  your_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>You have <yellow>%amount% <white>%currency%'
+  other_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <yellow>%player%''s %currency%: %amount%'
+  not_withdrawal_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <red>%currency% is not withdrawable!'
+  withdraw_successful: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>You have withdrawn <yellow>%amount% %currency%!'
+  admin_set_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Successfuly set <yellow>%player%''s %currency% to <yellow>%amount%.'
+  admin_give_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Successfuly given <yellow>%amount% %currency% to <yellow>%player%.'
+  admin_remove_currency: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Successfuly removed <yellow>%amount% %currency% from <yellow>%player%.'
+  currency_redeem: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <yellow>You redeemed <white>%amount% %currency%'
+  currency_send: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <yellow>You have sent <white>%amount% %currency% <yellow>to <white>%player%'
+  currency_cant_send_to_yourself: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>You can''t send currency to yourself.'
+  currency_received: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <yellow>You received <white>%amount% %currency% <yellow>from <white>%player%.'
+  currency_received_console: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>You have received <white>%amount% %currency%.'
+  not_a_number: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>%input% is not a number!'
+  player_not_online: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRISON</bold></gradient> <dark_gray>»</dark_gray> <white>Player <yellow>%player% <white>is not online!'
+  currency_message_disabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>%currency% Messages <yellow><bold>OFF'
+  currency_message_enabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>%currency% Messages <yellow><bold>ON'
 # Configuration for each available currency
 currencies:
   money:
+    enabled: true
     starting-amount: 1000000  # Initial balance for new players
     max-amount: 1000000000000000  # Max allowed currency
     display-name: "Money"  # Shown in GUI or messages
@@ -33,10 +35,11 @@ currencies:
     physical-item:  # Configuration for redeemable item
       material: PAPER  # Item type
       custom_model_data: 0  # Custom model data for resource packs
-      name: '&e%amount% &fMoney'  # Display name
+      name: '<gradient:#FFFF00:#FFD700:#FFA500>%amount% <bold>Money</bold></gradient>' # Display name
       lore:
-        - '&e➥ &fRight-Click to Redeem'  # Description/lore line
+        - '<yellow>➥ <white>Right-Click to Redeem'  # Description/lore line
   tokens:
+    enabled: true
     starting-amount: 1000000
     max-amount: 1000000000000000
     display-name: "Tokens"
@@ -48,10 +51,11 @@ currencies:
     physical-item:
       material: SUNFLOWER
       custom_model_data: 0
-      name: '&e%amount% &fTokens'
+      name: '<gradient:#FFFF00:#FFD700:#FFA500>%amount% <bold>Tokens</bold></gradient>'
       lore:
-        - '&e➥ &fRight-Click to Redeem'
+        - '<yellow>➥ <white>Right-Click to Redeem'
   gems:
+    enabled: true
     starting-amount: 1000000
     max-amount: 1000000000000000
     display-name: "Gems"
@@ -63,32 +67,30 @@ currencies:
     physical-item:
       custom_model_data: 0
       material: EMERALD
-      name: '&e%amount% &fGems'
+      name: '<gradient:#FFFF00:#FFD700:#FFA500>%amount% <bold>Gems</bold></gradient>'
       lore:
-        - '&8➥ &fRight-Click to redeem'
-
+        - '<yellow>➥ <white>Right-Click to redeem'
 # Help menu shown to players
 currency-help-menu:
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-  - '&e&l%currency% Help'
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-  - '&e/%currency% balance [player]'
-  - '&e/%currency% pay [player] [amount]'
-  - '&e/%currency% withdraw [amount]'
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>%currency% Help'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow>/%currency% balance [player]'
+  - '<yellow>/%currency% pay [player] [amount]'
+  - '<yellow>/%currency% withdraw [amount]'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+
 
 # Help menu for admins
 currency-admin-help-menu:
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-  - '&e&l%currency% Admin Help'
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-  - '&e/%currency% set [player] [amount]'
-  - '&e/%currency% give [player] [amount]'
-  - '&e/%currency% remove [player] [amount]'
-  - '&e&m-------&f&m-------&e&m--------&f&m--------&e&m--------&f&m-------&e&m-------'
-
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow><bold>%currency% Admin Help'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
+  - '<yellow>/%currency% set [player] [amount]'
+  - '<yellow>/%currency% give [player] [amount]'
+  - '<yellow>/%currency% remove [player] [amount]'
+  - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 # How often player data is saved (in seconds)
 player_data_save_interval: 60
-
 
 ```
