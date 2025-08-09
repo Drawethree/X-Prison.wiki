@@ -31,7 +31,7 @@ _{} - Optional argument_
 * **/gmulti [currency] reset** - Admin command to reset the global multiplier
 * **/pmulti [player] [currency] [multiplier] [duration] [time_unit]** - Admin command to set the player's currency multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 * **/pmulti [player] [currency] reset** - Admin command to reset the player's currency multiplier
-## Ranks & Prestiges
+## Ranks & Prestiges & Rebirths
 * **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
 * **/maxrankup** - Attempt to buy maximal rank player can afford.
 * **/setrank [player] [rank_id]** - Admin command to force-set rank of online player.
@@ -41,6 +41,9 @@ _{} - Optional argument_
 * **/prestigeadmin add [player] [amount]** - Add prestige levels to player.
 * **/prestigeadmin set [player] [amount]** - Set prestige levels to player.
 * **/prestigeadmin remove [player] [amount]** - Remove prestige levels from player.
+* **/rebirth** - Attempts to rebirth
+* **/rebirth set [player] [rebirth]** - Admin command to set player to specific rebirth
+* **/rebirth info** - Shows current rebirth
 ## Gangs
 * **/gang create [name]** - Create a new gang with specified name
 * **/gang invite [player]** - Invite a player to your gang
