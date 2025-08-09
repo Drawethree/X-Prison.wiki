@@ -1,4 +1,4 @@
-```yaml
+```
 # Should plugin show debug messages?
 debug-mode: false
 # Should plugin send your server data to bStats ? (https://bstats.org/)
@@ -30,11 +30,13 @@ modules:
   blocks: true
   ranks: true
   prestiges: true
+  rebirths: true
   multipliers: true
   enchants: true
   autosell: true
   autominer: true
   pickaxe_levels: true
+  pickaxe_skins: true
   gangs: true
   mines: true
   bombs: true
