@@ -25,6 +25,9 @@
 * **%xprison_prestige%** - Display player's current prestige
 * **%xprison_prestige_id%** - Display ID (numeric value) of player's prestige
 
+## Rebirth Placeholders
+* **%xprison_rebirth%** - Display player's current rebirth prefix
+
 ## Multiplier Placeholders
 * **%xprison_multiplier_player_[currency]%** - Display player's multiplier based on currency name
 * **%xprison_multiplier_global_[currency]%** - Display global multiplier for currency
