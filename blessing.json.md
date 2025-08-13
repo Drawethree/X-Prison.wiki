@@ -5,7 +5,7 @@
   "rawName": "blessing",
   "name": "&eBlessing",
   "enabled": true,
-  "increaseCostBy": 250,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 250,
   "chance": 0.05,
   "currency": "TOKENS",
