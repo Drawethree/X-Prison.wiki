@@ -55,6 +55,8 @@
 * [_unbreaking.json_](https://github.com/Drawethree/X-Prison/wiki/unbreaking.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
 * [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
+* [_custom-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-enchant.json)
+
 
 ### Support
 * [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions)
