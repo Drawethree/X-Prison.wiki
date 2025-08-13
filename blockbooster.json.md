@@ -5,7 +5,7 @@
   "rawName": "blockbooster",
   "name": "&dBlock Booster",
   "enabled": true,
-  "increaseCostBy": 750,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 100,
   "chance": 0.05,
   "currency": "GEMS",
