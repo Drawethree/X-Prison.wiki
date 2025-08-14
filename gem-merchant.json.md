@@ -1,0 +1,33 @@
+```json
+{
+  "class": "dev.drawethree.xprison.enchants.model.impl.CurrencyMerchantEnchant",
+  "id": 29,
+  "rawName": "gemmerchant",
+  "name": "<aqua>Gem Merchant</aqua>",
+  "enabled": true,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 100,
+  "chance": 1.0,
+  "currency": "TOKENS",
+  "multiplierExpression": "1 + (level * 0.05)",
+  "targetCurrency": "GEMS",
+  "pickaxeLevelRequired": 1,
+  "initialCost": 50,
+  "refund": {
+    "enabled": true,
+    "guiSlot": 38,
+    "percentage": 50.0
+  },
+  "gui": {
+    "name": "<dark_green>Gem Merchant</dark_green>",
+    "material": "EMERALD_BLOCK",
+    "slot": 38,
+    "description": [
+      "<gray>Multiplies the amount of gems gained</gray>",
+      "<gray>by <green>Gem Finder</green> based on level.</gray>",
+      "<gray>Higher levels increases the multiplier to</gray> <green>6x</green> <gray>at Level 100.</gray>"
+    ]
+  }
+}
+
+```
