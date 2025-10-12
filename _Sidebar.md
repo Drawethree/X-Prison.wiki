@@ -53,6 +53,8 @@
 * [_gem-merchant.json_](https://github.com/Drawethree/X-Prison/wiki/gem-merchant.json)
 * [_token-merchant.json_](https://github.com/Drawethree/X-Prison/wiki/token-merchant.json)
 * [_custom-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-enchant.json)
+* [_custom-currency-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-currency-enchant.json)
+
 
 
 ### Default Enchant Configs - Addons
