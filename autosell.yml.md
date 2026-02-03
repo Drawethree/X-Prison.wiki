@@ -3,7 +3,11 @@ messages:
   autosell_enable: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <gray>You''ve <yellow><bold>ENABLED</bold> <gray>Autosell.'
   autosell_disable: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <gray>You''ve <red><bold>DISABLED</bold> <gray>Autosell.'
   sell_all_complete: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SELLALL</bold></gradient> <dark_gray>»</dark_gray> <gray>You''ve sold your inventory for <yellow>%price%'
+  not_in_region: '&e&l(!) &cYou must be in region to use /sellall'
+  invalid_region: '&e&l(!) &cYou have specified invalid region.'
   no_permission_autosell_toggle: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to toggle autosell feature!'
+  no_permission_sell: '&e&l(!) &cYou do not have permission to sell in this region!
+    (%perm%)'
 # Should be autosell enabled automatically on player join?
 enable-autosell-automatically: true
 
@@ -20,8 +24,8 @@ inventory_full_notification:
     - '<white>Type /sellall to sell your inventory</white>'
   chat: '<red><bold>(!)</bold> <yellow>Your inventory is full! Type /sellall to sell your inventory'
 
-# Sell prices defined here
-sell-prices:
+# Global Sell prices defined here
+global-sell-prices:
   COPPER_ORE: 100.0
   DEEPSLATE_LAPIS_ORE: 8000.0
   EMERALD_ORE: 10000.0
@@ -45,8 +49,10 @@ sell-prices:
   REDSTONE_BLOCK: 500000.0
   DEEPSLATE_GOLD_ORE: 500.0
   IRON_BLOCK: 150000.0
-
+# Per region sell prices defined here
+per-region-sell-prices: {}
 # Currency this module works with (eg. Money, Tokens, Gems)
 currency: "money"
+
 
 ```
