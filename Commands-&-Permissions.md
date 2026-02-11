@@ -14,16 +14,17 @@ _{} - Optional argument_
 * **/[currency] help** - Display command help.
 ## Bombs
 * **/bombs give [player] [bomb_type] [amount]** - Gives a player specific bomb
+* **/bombs list** - Displays a list of available bombs
 ## Auto Miner
 * **/autominer** - Shows a remaining time of player's auto-miner
 * **/adminautominer [give/remove] [player] [time] [time_unit]** - Admin command to give/remove player autominer time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
 ## Auto Sell (Not enabled if UltraBackpacks is in use)
 * **/autosell** - Toggle auto-sell mode.
-* **/sellprice [price]** - Sets the sell price for item your are holding in your hand and for the mine region you currently are in.
+* **/sellprice [price] [mine]** - Sets the sell price for item your are holding in your hand and for the mine region.
 * **/sellall** - Player command to sell all inventory contents. They must be in prison mine!
 ## Enchants
 * **/givefirstjoinpickaxe {player}** - Admin command to give first join pickaxe defined in enchants.yml to specific player.
-* **/givepickaxe {player} [enchant:rawName=level,enchant:rawName=level...]** - Admin command to give pickaxes with custom enchants. (Eg. /givepickaxe Drawethree fortune=10,efficiency=50)
+* **/createpickaxe** - Admin command to create pickaxes with custom enchants.
 * **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
 * **/value** - Display all users value of player's current pickaxe in hand. There is by default 30 seconds cooldown for players.
 ## Multipliers
@@ -35,12 +36,14 @@ _{} - Optional argument_
 * **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
 * **/maxrankup** - Attempt to buy maximal rank player can afford.
 * **/setrank [player] [rank_id]** - Admin command to force-set rank of online player.
+
 * **/prestige** - Attempt to prestige. If player has enough money for next prestige, prestige will be successful.
 * **/maxprestige** - Attempt to buy maximal prestige player can afford.
 * **/prestigetop** - Display leaderboard of prestiges.
 * **/prestigeadmin add [player] [amount]** - Add prestige levels to player.
 * **/prestigeadmin set [player] [amount]** - Set prestige levels to player.
 * **/prestigeadmin remove [player] [amount]** - Remove prestige levels from player.
+
 * **/rebirth** - Attempts to rebirth
 * **/rebirth set [player] [rebirth]** - Admin command to set player to specific rebirth
 * **/rebirth reset [player]** - Resets player rebirth
@@ -52,7 +55,7 @@ _{} - Optional argument_
 * **/gang info [player/gang]**- Displays info about gang
 * **/gang chat** - Toggles your gang chat mode
 * **/gang top** - Displays Top 10 Gangs
-* **/gang accept** - Accept invitation to a gang (join a gang)
+* **/gang accept [gang_name]** - Accept current invitation to a gang / specific invitation
 * **/gang value add [gang] [value]** - Add points to a gang
 * **/gang value remove [gang] [value]** - Remove points from a gang
 * **/gang admin add [player] [gang]** - Force-add player to a specific gang
@@ -75,7 +78,7 @@ _{} - Optional argument_
 ***
 
 # Permissions
-_Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by opped users._
+_Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by OPped users._
 * **xprison.admin** - Admin permission to reload plugin or reset databases.
 
 ## Currencies
