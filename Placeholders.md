@@ -1,5 +1,8 @@
 # PAPI / MVdW Placeholders
 
+## Core Placeholders
+* **%xprison_prefix%** - Display plugin prefix as configured in config.yml
+
 ## Currency Placeholders
 * **%xprison_currency_[currency_name]_display_name%** - Display currency display name
 * **%xprison_currency_[currency_name]_prefix** - Display currency prefix
