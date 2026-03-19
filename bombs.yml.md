@@ -1,6 +1,11 @@
 ```yaml
 # Cooldown in seconds between throwing another bomb
 bomb-throw-cooldown: 3
+# Events that will cause the bomb to explode
+# PlayerInteractEvent -> Will cause the bomb to explode on right click air / block
+# PlayerDropItemEvent -> Will cause the bomb to explode when it is dropped by player
+bomb-trigger-events:
+  - PlayerInteractEvent
 # Command aliases for /bombs command
 bombs-command-aliases:
   - bomb
@@ -85,7 +90,7 @@ messages:
   bomb_received: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>You have received <yellow>x%amount% <reset>%item%<gray>!"
   bomb_invalid_type: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>%type% <gray>is not a valid bomb!"
   no-permission: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>Insufficient permissions!"
-  items_sold: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>Items auto-sold for <yellow>%price%<gray>."
+  items_sold: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>Auto-sold %amount% items for <yellow>%price%<gray>."
   cooldown: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>You can drop next bomb in %time% seconds."
 
 ```
