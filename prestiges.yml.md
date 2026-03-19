@@ -52,75 +52,15 @@ unlimited_prestiges:
   rewards:
     10:
       - 'tokens give %player% 10'
-    100:
-      - 'tokens give %player% 100'
-    1000:
-      - 'tokens give %player% 1000'
-    10000:
-      - 'tokens give %player% 10000'
 # Manual prestige settings
 Prestige:
   '0':
     Prefix: <white><bold>P0</bold></white>
-  '1':
-    Prefix: <dark_green><bold>P1</bold></dark_green>
-    Cost: 10000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '2':
-    Prefix: <dark_aqua><bold>P2</bold></dark_aqua>
-    Cost: 20000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '3':
-    Prefix: <dark_red><bold>P3</bold></dark_red>
-    Cost: 30000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '4':
-    Prefix: <dark_purple><bold>P4</bold></dark_purple>
-    Cost: 40000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '5':
-    Prefix: <gold><bold>P5</bold></gold>
-    Cost: 50000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '6':
-    Prefix: <yellow><bold>P6</bold></yellow>
-    Cost: 60000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '7':
-    Prefix: <green><bold>P7</bold></green>
-    Cost: 70000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '8':
-    Prefix: <aqua><bold>P8</bold></aqua>
-    Cost: 80000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '9':
-    Prefix: <red><bold>P9</bold></red>
-    Cost: 90000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
-  '10':
-    Prefix: <light_purple><bold>P10</bold></light_purple>
-    Cost: 100000000
-    CMD:
-      - pmine forceexpand %player%
-      - pmine forceupgrade %player% A
+  #'1':
+    #Prefix: <dark_green><bold>P1</bold></dark_green>
+    #Cost: 10000000
+    #CMD:
+      #- pmine forceexpand %player%
+      #- pmine forceupgrade %player% A
 
 ```
