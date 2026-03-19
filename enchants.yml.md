@@ -40,6 +40,7 @@ messages:
   enchant_status_max: '<gray>Maxed Enchant'
   enchant_passive: '<white>Passive'
   enchant_max_enchants: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have maximum amount of enchants applied!'
+  world_disabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You can''t use pickaxe in this world!</red>'
 # Maximum number of enchants on a pickaxe, -1 = UNLIMITED
 max-enchants: -1
 # Should we keep UPC Enchanted pickaxes in players inventory when they die?
@@ -262,4 +263,8 @@ first-join-pickaxe:
     - fly 1
     - tokenfinder 1
     - gemfinder 1
+# Worlds where enchants are disabled
+disabled-worlds:
+  - world_nether
+  - world_the_end
 ```
