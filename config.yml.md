@@ -1,6 +1,10 @@
 ```
 # Should plugin show debug messages?
 debug-mode: false
+# Should plugin log all SQL queries?
+debug-sql-queries: false
+# Should plugin use mini message for all messages/texts/prefixes ?
+use-minimessage: true
 # Should plugin send your server data to bStats ? (https://bstats.org/)
 enable-metrics: false
 # Database type (H2, SQLite, MySQL)
@@ -55,4 +59,6 @@ supported-pickaxes:
 main-command-aliases:
   - xprison
   - prison
+# Plugin prefix, usable via PAPI %xprison_prefix%, can be used across all messages
+prefix: "<dark_gray>[</dark_gray><gradient:#f7b733:#fc4a1a><bold>X-PRISON</bold></gradient><dark_gray>]</dark_gray> <gray>»</gray> "
 ```
