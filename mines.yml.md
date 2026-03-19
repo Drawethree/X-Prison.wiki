@@ -7,13 +7,13 @@ messages:
   selection_tool_given: "<gradient:#FFD700:#FFAA00>You were given x1 Selection Tool!</gradient>"
   mine_exists: "<gradient:#FFD700:#FFAA00>Mine with such name already exists!</gradient>"
   mine_not_exists: "<gradient:#FFD700:#FFAA00>Mine with such name does not exist!</gradient>"
-  mine_created: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>has been created! Use <yellow>/mine panel %mine%</yellow> <gray>to edit it."
+  mine_created: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>has been created! Use <yellow>/mines panel %mine%</yellow> <gray>to edit it."
   mine_redefined: "<gradient:#FFD700:#FFAA00>You have redefined mine region for mine <yellow>%mine%</gradient>."
   mine_deleted: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>has been deleted!"
   mine_teleport: "<gradient:#FFD700:#FFAA00>You have been teleported to mine <yellow>%mine%!</gradient>"
   mine_no_teleport_location: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>does not have teleport location set!"
   mine_no_item_in_hand: "<gradient:#FFD700:#FFAA00>You must have some item in hand!</gradient>"
-  mine_block_added: "<gradient:#FFD700:#FFAA00>You have added <yellow>%block%</gradient> <gray>to <yellow>%mine%</yellow>! Please set its percentages in <yellow>/mine panel %mine%"
+  mine_block_added: "<gradient:#FFD700:#FFAA00>You have added <yellow>%block%</gradient> <gray>to <yellow>%mine%</yellow>! Please set its percentages in <yellow>/mines panel %mine%"
   mine_teleport_set: "<gradient:#FFD700:#FFAA00>You have set the teleport location for Mine <yellow>%mine%!</gradient>"
   mine_resetting: "<gradient:#FFD700:#FFAA00><bold>(!)</bold> Mine <yellow>%mine%</gradient> <gray>will be reset in <yellow>5 seconds</yellow>!"
   mine_reset: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>was reset."
@@ -33,17 +33,24 @@ messages:
   mine_all_reset_success: "<gradient:#FFD700:#FFAA00>All mines were reset.</gradient>"
   mine_all_reset_started: "<gradient:#FFD700:#FFAA00>Started reset of all mines.</gradient>"
   mine_renamed: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>was renamed to <yellow>%new_name%</yellow>."
+region-settings:
+  auto-create-wg-region: true
+  name: "%mine%"
+  priority: 2
+  flags:
+    block-break: ALLOW
+    upc-enchants: ALLOW
 holograms:
   blocks_left:
     - ' '
-    - '<gray>-- <gold>There are <aqua>%blocks%% <gold>blocks left in mine <aqua>%mine% <gray>--'
+    - '&7-- &6There are &3%blocks%% &6blocks left in mine &3%mine% &7--'
     - ' '
   blocks_mined:
     - ' '
-    - '<gray>-- <aqua>%blocks% blocks <green>have been mined <gray>--'
+    - '&7-- &3%blocks% blocks &ahave been mined &7--'
     - ' '
   timed_reset:
     - ' '
-    - '<gray>-- <aqua>%time% <gold>left till next reset <gray>--'
+    - '&7-- &3%time% &6left till next reset &7--'
     - ' '
 ```
