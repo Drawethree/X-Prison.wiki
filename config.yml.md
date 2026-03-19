@@ -1,4 +1,4 @@
-```
+```yaml
 # Should plugin show debug messages?
 debug-mode: false
 # Should plugin log all SQL queries?
