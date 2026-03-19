@@ -44,87 +44,21 @@ skins:
       tokens: 2.2
       gems: 1.5
     permission: pickaxeskins.skin.plasma
-
-  corrupted:
-    name: '<gradient:#555555:#222222><bold>Corrupted Soul</bold></gradient>'
-    description:
-      - '<gray>This skin boosts your gain of'
-      - '<aqua><bold>all major currencies <gray>while mining.'
-      - ' '
-      - '<gold>Money <white>2.1x'
-      - '<gold>Tokens <white>2.6x'
-      - '<gold>Gems <white>1.9x'
-    custom-model-data: 111
-    multipliers:
-      money: 2.1
-      tokens: 2.6
-      gems: 1.9
-    permission: pickaxeskins.skin.corrupted
-
-  celestial:
-    name: '<gradient:#ffffff:#add8e6><bold>Celestial Beam</bold></gradient>'
-    description:
-      - '<gray>This skin boosts your gain of'
-      - '<aqua><bold>all major currencies <gray>while mining.'
-      - ' '
-      - '<gold>Money <white>2.6x'
-      - '<gold>Tokens <white>3.1x'
-      - '<gold>Gems <white>2.3x'
-    custom-model-data: 112
-    multipliers:
-      money: 2.6
-      tokens: 3.1
-      gems: 2.3
-    permission: pickaxeskins.skin.celestial
-
-  storm:
-    name: '<gradient:#0000ff:#1e90ff><bold>Storm Bringer</bold></gradient>'
-    description:
-      - '<gray>This skin boosts your gain of'
-      - '<aqua><bold>all major currencies <gray>while mining.'
-      - ' '
-      - '<gold>Money <white>2.0x'
-      - '<gold>Tokens <white>2.9x'
-      - '<gold>Gems <white>1.8x'
-    custom-model-data: 113
-    multipliers:
-      money: 2.0
-      tokens: 2.9
-      gems: 1.8
-    permission: pickaxeskins.skin.storm
-
-  infernal:
-    name: '<gradient:#ff0000:#8b0000><bold>Infernal Blaze</bold></gradient>'
-    description:
-      - '<gray>This skin boosts your gain of'
-      - '<aqua><bold>all major currencies <gray>while mining.'
-      - ' '
-      - '<gold>Money <white>2.7x'
-      - '<gold>Tokens <white>3.2x'
-      - '<gold>Gems <white>2.4x'
-    custom-model-data: 114
-    multipliers:
-      money: 2.7
-      tokens: 3.2
-      gems: 2.4
-    permission: pickaxeskins.skin.infernal
-
-  galactic:
-    name: '<gradient:#dda0dd:#800080><bold>Galactic Hammer</bold></gradient>'
-    description:
-      - '<gray>This skin boosts your gain of'
-      - '<aqua><bold>all major currencies <gray>while mining.'
-      - ' '
-      - '<gold>Money <white>3.2x'
-      - '<gold>Tokens <white>3.8x'
-      - '<gold>Gems <white>3.0x'
-    custom-model-data: 115
-    multipliers:
-      money: 3.2
-      tokens: 3.8
-      gems: 3.0
-    permission: pickaxeskins.skin.galactic
-
+  #corrupted:
+    #name: '<gradient:#555555:#222222><bold>Corrupted Soul</bold></gradient>'
+    #description:
+      #- '<gray>This skin boosts your gain of'
+      #- '<aqua><bold>all major currencies <gray>while mining.'
+      #- ' '
+      #- '<gold>Money <white>2.1x'
+      #- '<gold>Tokens <white>2.6x'
+      #- '<gold>Gems <white>1.9x'
+    #custom-model-data: 111
+    #multipliers:
+      #money: 2.1
+      #tokens: 2.6
+      #gems: 1.9
+    #permission: pickaxeskins.skin.corrupted
 # GUI configuration for the pickaxe skins menu
 skins-gui:
   rows: 4                                # Number of rows in the GUI (max 6). 4 rows = 36 slots
