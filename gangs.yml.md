@@ -37,6 +37,7 @@ messages:
   gang-disbanded: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Your gang has been disbanded!'
   player-not-online: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That player is not online!'
   gang-no-invite-pending: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You have no pending gang invites!'
+  gang-multiple-invites-pending: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>You have no multiple gang invites! Please use /gang accept <gang_name> to accept one of them.'
   gang-create-broadcast: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>%player% has created a gang %gang%'
   gang-disband-broadcast: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>%gang% has been disbanded'
   gang-invalid-name: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Please provide a valid gang name.'
