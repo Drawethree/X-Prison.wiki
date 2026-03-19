@@ -21,7 +21,7 @@ _{} - Optional argument_
 ## Auto Sell (Not enabled if UltraBackpacks is in use)
 * **/autosell** - Toggle auto-sell mode.
 * **/sellprice [price] [mine]** - Sets the sell price for item your are holding in your hand and for the mine region.
-* **/sellall** - Player command to sell all inventory contents. They must be in prison mine!
+* **/sellall** - Player command to sell all inventory contents. Prioritizes always per-region sell prices if player is standing in a region or global sell prices if now.
 ## Enchants
 * **/givefirstjoinpickaxe {player}** - Admin command to give first join pickaxe defined in enchants.yml to specific player.
 * **/createpickaxe** - Admin command to create pickaxes with custom enchants.
