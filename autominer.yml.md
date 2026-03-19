@@ -1,4 +1,4 @@
-```
+```yaml
 # Settings for auto-miner regions
 auto-miner-regions:
   # WorldGuard region name
