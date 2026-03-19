@@ -15,104 +15,44 @@ messages:
   invalid-rebirth: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <red>Invalid rebirth ID.</red>"
   no-rebirth: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <gray>You have not yet reborn.</gray>"
 rebirths:
-  1:
-    prefix: "<gradient:#55ff55:#00aa00>♻[REBIRTH 1]</gradient><gray>"
+  '0': # Default Rebirth
+    prefix: <gradient:#FFFF00:#FFD700:#FFA500><bold>R0</bold></gradient>
     requirements:
-      - type: "rank"
-        enabled: true
-        value: 26
-      - type: "prestige"
-        enabled: true
-        value: 10
-      - type: "currency"
-        enabled: true
-        currency: "money"
-        value: 10000000
-      - type: "currency"
-        enabled: true
-        currency: "tokens"
-        value: 10000000
+      - type: rank
+        enabled: false
+        value: 1 #Required Rank ID
+      - type: prestige
+        enabled: false
+        value: 0 #Required Prestige ID
+      - type: currency
+        enabled: false
+        currency: money
+        value: 10000000 #Required amount of money currency
+      - type: currency
+        enabled: false
+        currency: tokens
+        value: 10000000 #Required amount of tokens currency
     rewards:
       commands:
-        - "lp user %player% permission set xprison.rebirth1 true"
-  2:
-    prefix: "<gradient:#55ffff:#0088aa>♻[REBIRTH 2]</gradient><gray>"
-    requirements:
-      - type: "rank"
-        enabled: true
-        value: 26
-      - type: "prestige"
-        enabled: true
-        value: 10
-      - type: "currency"
-        enabled: true
-        currency: "money"
-        value: 20000000
-      - type: "currency"
-        enabled: true
-        currency: "tokens"
-        value: 20000000
-    rewards:
-      commands:
-        - "lp user %player% permission set xprison.rebirth2 true"
-  3:
-    prefix: "<gradient:#aaffaa:#44aa44>♻[REBIRTH 3]</gradient><gray>"
-    requirements:
-      - type: "rank"
-        enabled: true
-        value: 26
-      - type: "prestige"
-        enabled: true
-        value: 10
-      - type: "currency"
-        enabled: true
-        currency: "money"
-        value: 30000000
-      - type: "currency"
-        enabled: true
-        currency: "tokens"
-        value: 30000000
-    rewards:
-      commands:
-        - "lp user %player% permission set xprison.rebirth3 true"
-  4:
-    prefix: "<gradient:#ff88ff:#aa55aa>♻[REBIRTH 4]</gradient><gray>"
-    requirements:
-      - type: "rank"
-        enabled: true
-        value: 26
-      - type: "prestige"
-        enabled: true
-        value: 10
-      - type: "currency"
-        enabled: true
-        currency: "money"
-        value: 40000000
-      - type: "currency"
-        enabled: true
-        currency: "tokens"
-        value: 40000000
-    rewards:
-      commands:
-        - "lp user %player% permission set xprison.rebirth4 true"
-  5:
-    prefix: "<gradient:#ff5555:#aa0000>♻[REBIRTH 5]</gradient><gray>"
-    requirements:
-      - type: "rank"
-        enabled: true
-        value: 26
-      - type: "prestige"
-        enabled: true
-        value: 10
-      - type: "currency"
-        enabled: true
-        currency: "money"
-        value: 50000000
-      - type: "currency"
-        enabled: true
-        currency: "tokens"
-        value: 50000000
-    rewards:
-      commands:
-        - "lp user %player% permission set xprison.rebirth5 true"
+        - lp user %player% permission set xprison.rebirth0 true #Commands to be executed when player rebirths
+  #'1':
+    #prefix: <gradient:#FFFF00:#FFD700:#FFA500><bold>R1</bold></gradient>
+    #requirements:
+      #- type: rank
+        #enabled: true
+        #value: 26 #Required Rank ID
+      #- type: prestige
+        #enabled: true
+        #value: 10 #Required Prestige ID
+      #- type: currency
+        #enabled: true
+        #currency: money
+        #value: 10000000 #Required amount of money currency
+      #- type: currency
+        #enabled: true
+        #currency: tokens
+        #value: 10000000 #Required amount of tokens currency
+    #rewards:
+      #commands:
+        #- lp user %player% permission set xprison.rebirth1 true
 ```
