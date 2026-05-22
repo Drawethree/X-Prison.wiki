@@ -69,13 +69,13 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 
 | Command | Aliases | Permission | Description |
 |---------|---------|-----------|-------------|
-| `/enchantmenu` | `/enchmenu` | — | Open the enchant GUI for your held pickaxe |
-| `/disenchant` | `/dismenu`, `/de` | — | Open the disenchant/refund GUI |
-| `/createpickaxe [type]` | `/cpickaxe` | OP | Create a pickaxe with custom enchants |
-| `/givefirstjoinpickaxe [player]` | — | OP | Give the configured starter pickaxe |
+| `/enchantmenu` | `/enchmenu` | `xprison.enchantmenu` | Open the enchant GUI for your held pickaxe |
+| `/disenchant` | `/dismenu`, `/de` | `xprison.disenchant` | Open the disenchant/refund GUI |
+| `/createpickaxe [type]` | `/cpickaxe` | `xprison.enchants.admin` | Create a pickaxe with custom enchants |
+| `/givefirstjoinpickaxe [player]` | — | `xprison.enchants.admin` | Give the configured starter pickaxe |
 | `/value` | — | `xprison.value` | Show the value of your held pickaxe |
 
-The enchant menu can also be opened by right-clicking with your pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`).
+The enchant menu can also be opened by right-clicking with your pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`). Right-click also respects the `xprison.enchantmenu` permission.
 
 ---
 
@@ -93,7 +93,7 @@ The enchant menu can also be opened by right-clicking with your pickaxe (configu
 | `/mines settp <name>` | `xprison.mines.admin` | Set the teleport location for a mine |
 | `/mines reset <name>` | `xprison.mines.admin` | Force a manual mine reset |
 | `/mines save <name>` | `xprison.mines.admin` | Force-save a mine's configuration |
-| `/mines list` | `xprison.mines.admin` | List all mines in a GUI |
+| `/mines list` | `xprison.mines.list` | List all mines in a GUI (read-only; separate from admin) |
 | `/mines tp <name>` | `xprison.mines.tp.<name>` | Teleport to a mine |
 
 ---
@@ -112,7 +112,7 @@ The enchant menu can also be opened by right-clicking with your pickaxe (configu
 | `/gang disband` | — (gang owner) | Disband your gang |
 | `/gang rename <name>` | — (gang owner) | Rename your gang |
 | `/gang top` | — | View the gang leaderboard |
-| `/gang chat` | — | Toggle gang-only chat mode |
+| `/gang chat` | `xprison.gangs.chat` | Toggle gang-only chat mode |
 | `/gang value add <gang> <amount>` | `xprison.gangs.admin` | Add value to a gang |
 | `/gang value remove <gang> <amount>` | `xprison.gangs.admin` | Remove value from a gang |
 | `/gang admin add <player> <gang>` | `xprison.gangs.admin` | Force-add a player to a gang |
@@ -126,7 +126,7 @@ The enchant menu can also be opened by right-clicking with your pickaxe (configu
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/autosell` | `xprison.autosell.toggle` | Toggle auto-sell on or off |
-| `/sellall` | — | Manually sell all inventory contents |
+| `/sellall` | `xprison.sellall` | Manually sell all inventory contents |
 | `/sellprice <price> <mine>` | `xprison.autosell.admin` | Set the sell price for your held item in a mine region |
 | `/sellprice editor <region>` | `xprison.autosell.admin` | Open the sell price editor GUI for a region |
 | `/sellprice createregion` | `xprison.autosell.admin` | Create a sell region (must be standing in a WG region) |
@@ -137,7 +137,7 @@ The enchant menu can also be opened by right-clicking with your pickaxe (configu
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/autominer` | — | Check your remaining auto-miner time |
+| `/autominer` | `xprison.autominer.info` | Check your remaining auto-miner time |
 | `/adminautominer give <player> <amount> <unit>` | `xprison.autominer.admin` | Give auto-miner time to a player |
 | `/adminautominer remove <player> <amount> <unit>` | `xprison.autominer.admin` | Remove auto-miner time from a player |
 
@@ -162,7 +162,7 @@ Time units: `DAYS`, `HOURS`, `MINUTES`, `SECONDS`
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/blocks [player]` | — | View your or another player's total blocks mined |
+| `/blocks [player]` | `xprison.blocks.other` (for other players only) | View your or another player's total blocks mined |
 | `/blockstop` | — | View the all-time blocks leaderboard |
 | `/blockstopweekly` | — | View the weekly blocks leaderboard |
 | `/blocksadmin add <player> <amount>` | `xprison.blocks.admin` | Add blocks to a player's count |
@@ -187,7 +187,7 @@ The `/blockstop` command alias is configurable via `blockstop-command-aliases` i
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/pickaxeskins` | — | Open the pickaxe skins GUI (hold a pickaxe) |
+| `/pickaxeskins` | `xprison.pickaxeskins` | Open the pickaxe skins GUI (hold a pickaxe) |
 
 The command alias is configurable via `pickaxeskins-command-aliases` in `config.yml`.
 
@@ -207,11 +207,12 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 | Permission | Description |
 |-----------|-------------|
 | `xprison.admin` | Full plugin administration |
-| `xprison.mines.admin` | Manage mines |
+| `xprison.enchants.admin` | Use `/createpickaxe` and `/givefirstjoinpickaxe` |
+| `xprison.mines.admin` | Full mine management (create, delete, panel, etc.) |
 | `xprison.gangs.admin` | Admin override for gangs |
 | `xprison.currency.admin` | Give/remove/set all currencies |
 | `xprison.autominer.admin` | Manage auto-miner time |
-| `xprison.blocks.admin` | Admin block count management |
+| `xprison.blocks.admin` | Admin block count management; also bypasses blocks command cooldown |
 | `xprison.rebirth.admin` | Admin rebirth management |
 | `xprison.prestiges.admin` | Admin prestige management |
 | `xprison.ranks.admin` | Admin rank management |
@@ -220,15 +221,30 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 | `xprison.bombs.admin` | Give bombs to players |
 
 ### Player Features
+| Permission | Default | Description |
+|-----------|---------|-------------|
+| `xprison.enchantmenu` | `true` | Open the enchant GUI (right-click and `/enchantmenu`) |
+| `xprison.disenchant` | `true` | Open the disenchant/refund GUI (`/disenchant`) |
+| `xprison.sellall` | `true` | Use `/sellall` to sell inventory |
+| `xprison.autominer.info` | `true` | Use `/autominer` to check remaining time |
+| `xprison.pickaxeskins` | `true` | Open the pickaxe skins GUI |
+| `xprison.blocks.other` | `true` | Run `/blocks <player>` to view another player's count |
+| `xprison.mines.list` | `true` | Run `/mines list` to view the mine list (read-only) |
+| `xprison.gangs.chat` | `true` | Toggle and use gang chat (`/gang chat`) |
+| `xprison.autosell.toggle` | — | Allow toggling auto-sell on/off |
+| `xprison.gangs.create` | — | Allow creating a gang |
+| `xprison.ranks.maxrankup` | — | Allow `/maxrankup` |
+| `xprison.prestiges.maxprestige` | — | Allow `/maxprestige` |
+| `xprison.mines.tp.<name>` | — | Teleport to a specific mine |
+| `xprison.value` | — | Use the `/value` command |
+| `xprison.multiplier.<rank>` | — | Passive rank-based earnings multiplier |
+| `xprison.value.cooldown.bypass` | `false` | Bypass the `/value` command cooldown |
+| `xprison.enchants.bypass.worlds` | `false` | Use enchants in worlds listed under `disabled-worlds` |
+
+### Enchant Use Permissions (Optional)
 | Permission | Description |
 |-----------|-------------|
-| `xprison.autosell.toggle` | Allow toggling auto-sell |
-| `xprison.gangs.create` | Allow creating a gang |
-| `xprison.ranks.maxrankup` | Allow `/maxrankup` |
-| `xprison.prestiges.maxprestige` | Allow `/maxprestige` |
-| `xprison.mines.tp.<name>` | Teleport to a specific mine |
-| `xprison.value` | Use the `/value` command |
-| `xprison.multiplier.<rank>` | Passive rank-based earnings multiplier |
+| `xprison.enchants.use.<rawname>` | Gate a specific enchant by permission. When explicitly **denied** (`false`), the enchant silently skips for that player/group. When the node is **not set at all**, the enchant works normally for everyone. Example: denying `xprison.enchants.use.nuke` for the `default` group restricts Nuke to players who have it explicitly granted. Replace `<rawname>` with the enchant's `rawName` value from its JSON file (e.g. `nuke`, `explosive`, `tokenfinder`). |
 
 ### Per-Command Currency Permissions
 | Permission | Description |

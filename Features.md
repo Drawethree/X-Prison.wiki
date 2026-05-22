@@ -17,6 +17,10 @@ The core of X-Prison is a custom pickaxe enchantment system with **25+ built-in 
 
 Once an enchant is maxed out and has accumulated enough activations, players can prestige it (Shift+Left Click in the enchant menu). Prestiging resets the enchant level to 0 and permanently increases its reward multiplier. Each enchant has independently configurable prestige settings: maximum prestige tier, required activations formula (supports math expressions), and multiplier per tier.
 
+### Enchant Permission Gating
+
+Individual enchants can be restricted to specific LuckPerms groups or players using the `xprison.enchants.use.<rawname>` permission node. When the node is explicitly **denied** for a group, that group's members cannot trigger the enchant (it silently skips). When the node is not set at all, the enchant is unrestricted. This allows servers to gate powerful enchants (e.g. `xprison.enchants.use.nuke`) behind donor ranks or other progression milestones without modifying the enchant configuration files.
+
 ### Pickaxe Levels
 
 Pickaxes gain experience (blocks broken) and level up over time, unlocking higher-tier enchants. Level thresholds, required blocks, and rewards are configured in `pickaxe-levels.yml`.
