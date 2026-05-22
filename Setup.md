@@ -7,7 +7,7 @@
 | Requirement | Notes |
 |-------------|-------|
 | **Java 17+** | Required |
-| **Paper or Folia** | 1.13 – latest; Spigot is not officially supported |
+| **Paper, Spigot, or Folia** | 1.13 – latest |
 | **WorldEdit** | Required by WorldGuard |
 | **WorldGuard** | Required for mines and auto-sell regions |
 | **Vault** | Required for economy integration |

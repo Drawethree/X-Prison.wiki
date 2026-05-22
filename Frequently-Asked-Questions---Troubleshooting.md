@@ -6,7 +6,7 @@
 
 **Q: What Minecraft versions are supported?**
 
-X-Prison supports Paper and Folia from version **1.13 to the latest release**. Spigot may work but is not officially tested or supported.
+X-Prison supports Paper, Spigot, and Folia from version **1.13 to the latest release**.
 
 ---
 
