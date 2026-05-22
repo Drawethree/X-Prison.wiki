@@ -25,44 +25,45 @@
 * [_blocks.yml_](https://github.com/Drawethree/X-Prison/wiki/blocks.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
 * [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
-### Default Enchant Configs
-* [_autosell.json_](https://github.com/Drawethree/X-Prison/wiki/autosell.json)
-* [_blessing.json_](https://github.com/Drawethree/X-Prison/wiki/blessing.json)
-* [_blockbooster.json_](https://github.com/Drawethree/X-Prison/wiki/blockbooster.json)
-* [_charity.json_](https://github.com/Drawethree/X-Prison/wiki/charity.json)
+### Enchant Configs — Passive
 * [_efficiency.json_](https://github.com/Drawethree/X-Prison/wiki/efficiency.json)
-* [_explosive.json_](https://github.com/Drawethree/X-Prison/wiki/explosive.json)
-* [_fly.json_](https://github.com/Drawethree/X-Prison/wiki/fly.json)
 * [_fortune.json_](https://github.com/Drawethree/X-Prison/wiki/fortune.json)
-* [_gangvaluefinder.json_](https://github.com/Drawethree/X-Prison/wiki/gangvaluefinder.json)
-* [_gemfinder.json_](https://github.com/Drawethree/X-Prison/wiki/gemfinder.json)
-* [_haste.json_](https://github.com/Drawethree/X-Prison/wiki/haste.json)
-* [_jumpboost.json_](https://github.com/Drawethree/X-Prison/wiki/jumpboost.json)
-* [_keyalls.json_](https://github.com/Drawethree/X-Prison/wiki/keyalls.json)
-* [_keyfinder.json_](https://github.com/Drawethree/X-Prison/wiki/keyfinder.json)
-* [_laserbeam.json_](https://github.com/Drawethree/X-Prison/wiki/laserbeam.json)
-* [_layer.json_](https://github.com/Drawethree/X-Prison/wiki/layer.json)
-* [_nightvision.json_](https://github.com/Drawethree/X-Prison/wiki/nightvision.json)
-* [_nuke.json_](https://github.com/Drawethree/X-Prison/wiki/nuke.json)
-* [_prestigefinder.json_](https://github.com/Drawethree/X-Prison/wiki/prestigefinder.json)
-* [_salary.json_](https://github.com/Drawethree/X-Prison/wiki/salary.json)
-* [_speed.json_](https://github.com/Drawethree/X-Prison/wiki/speed.json)
-* [_tokenfinder.json_](https://github.com/Drawethree/X-Prison/wiki/tokenfinder.json)
 * [_unbreaking.json_](https://github.com/Drawethree/X-Prison/wiki/unbreaking.json)
+* [_haste.json_](https://github.com/Drawethree/X-Prison/wiki/haste.json)
+* [_speed.json_](https://github.com/Drawethree/X-Prison/wiki/speed.json)
+* [_fly.json_](https://github.com/Drawethree/X-Prison/wiki/fly.json)
+* [_nightvision.json_](https://github.com/Drawethree/X-Prison/wiki/nightvision.json)
+* [_jumpboost.json_](https://github.com/Drawethree/X-Prison/wiki/jumpboost.json)
+* [_autosell.json_](https://github.com/Drawethree/X-Prison/wiki/autosell.json)
+### Enchant Configs — Currency Rewards
+* [_tokenfinder.json_](https://github.com/Drawethree/X-Prison/wiki/tokenfinder.json)
+* [_gemfinder.json_](https://github.com/Drawethree/X-Prison/wiki/gemfinder.json)
+* [_salary.json_](https://github.com/Drawethree/X-Prison/wiki/salary.json)
+* [_charity.json_](https://github.com/Drawethree/X-Prison/wiki/charity.json)
+* [_blessing.json_](https://github.com/Drawethree/X-Prison/wiki/blessing.json)
+* [_gangvaluefinder.json_](https://github.com/Drawethree/X-Prison/wiki/gangvaluefinder.json)
+* [_prestigefinder.json_](https://github.com/Drawethree/X-Prison/wiki/prestigefinder.json)
+### Enchant Configs — Key & Item Rewards
+* [_keyfinder.json_](https://github.com/Drawethree/X-Prison/wiki/keyfinder.json)
+* [_keyalls.json_](https://github.com/Drawethree/X-Prison/wiki/keyalls.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
 * [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
+### Enchant Configs — Area of Effect
+* [_explosive.json_](https://github.com/Drawethree/X-Prison/wiki/explosive.json)
+* [_nuke.json_](https://github.com/Drawethree/X-Prison/wiki/nuke.json)
+* [_layer.json_](https://github.com/Drawethree/X-Prison/wiki/layer.json)
+* [_laserbeam.json_](https://github.com/Drawethree/X-Prison/wiki/laserbeam.json)
+### Enchant Configs — Multipliers
 * [_gem-merchant.json_](https://github.com/Drawethree/X-Prison/wiki/gem-merchant.json)
 * [_token-merchant.json_](https://github.com/Drawethree/X-Prison/wiki/token-merchant.json)
+* [_blockbooster.json_](https://github.com/Drawethree/X-Prison/wiki/blockbooster.json)
+### Enchant Configs — Templates
 * [_custom-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-enchant.json)
 * [_custom-currency-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-currency-enchant.json)
-
-
-
-### Default Enchant Configs - Addons
+### Enchant Configs — Addons
 * [_clusterbomb.json_](https://github.com/Drawethree/X-Prison/wiki/clusterbomb.json)
 * [_echobooster.json_](https://github.com/Drawethree/X-Prison/wiki/echobooster.json)
 * [_luckyblock.json_](https://github.com/Drawethree/X-Prison/wiki/luckyblock.json)
-
 ### Support
 * [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions)
 ### For Developers
