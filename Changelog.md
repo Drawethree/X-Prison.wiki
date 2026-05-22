@@ -2,6 +2,25 @@
 
 ---
 
+## 2026.2.2.1-BETA
+
+### New Features
+- **Expanded permissions** — 12 new permission nodes are now available across multiple modules, giving server admins fine-grained control over which players and groups can access specific features.
+  - `xprison.enchants.admin` — required to use `/createpickaxe` and `/givefirstjoinpickaxe`. Previously these commands required full server operator status, which made them impossible to grant via LuckPerms. Operators still have access.
+  - `xprison.value.cooldown.bypass` — bypass the `/value` command cooldown. Previously only server operators could skip this cooldown. Operators still have access.
+  - `xprison.enchantmenu` — open the enchant GUI via right-click or `/enchantmenu` command. Defaults to **true** (all players allowed).
+  - `xprison.disenchant` — open the disenchant/refund GUI via `/disenchant`. Defaults to **true**.
+  - `xprison.sellall` — use `/sellall` to manually sell the inventory. Defaults to **true**.
+  - `xprison.autominer.info` — use `/autominer` to check remaining auto-miner time. Defaults to **true**.
+  - `xprison.pickaxeskins` — open the pickaxe skins GUI. Defaults to **true**.
+  - `xprison.enchants.use.<rawname>` — gate a specific enchant by permission (e.g. `xprison.enchants.use.nuke` restricts Nuke to players with that node). The enchant silently skips for players without the node. If no node is set at all, the enchant remains unrestricted.
+  - `xprison.enchants.bypass.worlds` — use enchants in worlds listed under `disabled-worlds` in `enchants.yml`. Defaults to **false** (useful for staff testing).
+  - `xprison.blocks.other` — run `/blocks <player>` to view another player's block count. Self-lookup (`/blocks`) remains free for all. Defaults to **true**.
+  - `xprison.mines.list` — run `/mines list` to open the mine list view. Previously this required `xprison.mines.admin`; it is now a separate node so non-admin players can view the list. Defaults to **true**.
+  - `xprison.gangs.chat` — toggle and use gang chat via `/gang chat`. Defaults to **true**.
+
+---
+
 ## 2026.2.2.0-BETA
 
 ### Bug Fixes
