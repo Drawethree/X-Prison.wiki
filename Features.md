@@ -1,57 +1,186 @@
-Key Features:
+# Features
 
-✨25 Custom Pickaxe Enchants
-Give your players a unique edge with an extensive collection of custom pickaxe enchantments, enhancing mining gameplay beyond the vanilla limits.
+X-Prison is a fully modular prison plugin for Paper and Folia servers. Every feature listed below is its own module — any module can be disabled in `config.yml` if you prefer a different plugin for that responsibility.
 
-✨ Prison Mines
-Fully customizable and scalable prison mines to keep your players engaged and progressing through challenging, rewarding mining areas.
+---
 
-✨Auto Sell System
-Streamline your economy with an automated selling mechanism that converts mined blocks directly into currency — fast, efficient, and hassle-free.
+## Pickaxe Enchantment System
 
-✨Unlimited Currencies
-Create and manage multiple currencies tailored for different server needs, from tokens and credits to unique in-game money types.
+The core of X-Prison is a custom pickaxe enchantment system with **25+ built-in enchants** organized into categories: passive (always-on buffs), currency rewards, area-of-effect mining, key/item drops, and multipliers. Players upgrade enchants through an in-game GUI, spending configurable currencies.
 
-✨Ranks, Prestiges & Rebirths
-Deep progression mechanics including ranks, prestige levels, and rebirths, each adding new challenges, rewards, and incentives to keep players grinding.
+- Enchant levels, costs, and chances are fully configurable per enchant via JSON files
+- Left-click buys 1 level, right-click buys 10, middle-click buys 100, Q buys the maximum you can afford
+- Enchants can be refunded for a configurable percentage of their cost
+- Each enchant tracks activation history for the **Enchant Prestige System**
 
-✨Multipliers
-Boost player earnings and rewards with configurable multipliers at the player, rank, or global level — perfect for events or rewarding loyal players.
+### Enchant Prestige System
 
-✨Reward Systems
-Automated rewards based on blocks mined, rank-ups, prestiges, rebirths, or pickaxe levels, ensuring constant player motivation and satisfaction.
+Once an enchant is maxed out and has accumulated enough activations, players can prestige it (Shift+Left Click in the enchant menu). Prestiging resets the enchant level to 0 and permanently increases its reward multiplier. Each enchant has independently configurable prestige settings: maximum prestige tier, required activations formula (supports math expressions), and multiplier per tier.
 
-️✨Admin GUI
-Intuitive, easy-to-navigate admin GUI for quick configuration, management, and monitoring — no command-line hassle.
+### Pickaxe Levels
 
-✨Player History Tracking
-Track player progress and history in detail, enabling better moderation and enhanced gameplay analytics.
+Pickaxes gain experience (blocks broken) and level up over time, unlocking higher-tier enchants. Level thresholds, required blocks, and rewards are configured in `pickaxe-levels.yml`.
 
-✨Gangs System
-Introduce competitive or cooperative play with gangs, encouraging team strategies and social interaction on your server.
+### Pickaxe Skins
 
-✨ MiniMessage & Currency Plugin Support
-Seamlessly integrates with popular MiniMessage formatting and supports external currency plugins for ultimate flexibility.
+Players can apply cosmetic skins to their pickaxe that provide passive stat bonuses. Skins are configured in `pickaxe-skins.yml` and managed through a GUI.
 
-✨Mine Bombs
-Add explosive fun with mine bombs that can clear large areas quickly, providing a dynamic mining experience.
+### Config Auto-Update
 
-✨Pickaxe Levels
-Level up pickaxes as players mine, unlocking new perks and abilities that reward dedication and skill.
+When the plugin is updated, new keys in enchant JSON files are automatically merged into existing server configs — your customizations are never overwritten.
 
-✨Most Extensive Public Developer API
-Unlock endless customization possibilities with the most comprehensive public API ever released for a prison plugin — perfect for developers and addon creators.
+---
 
-✨Addon Manager
-Easily manage and install addons to expand functionality without complicating your core setup.
+## Prison Mines
 
+A complete mine management system with GUI setup:
 
-## Boring Stuff
-* Plugin is **frequently updated**. Updates contains **bug-fixes & new features**.
-* Plugin is compatible **ONLY** with **Papger / Spigot** from version **1.13 to latest**.
-* Plugin messages and features are **99% configurable**. Want something to be configurable ? Create a ticket on our **Discord**!
-* Plugin was tested on peak of **200+** players simultaneously mining. Plugin performed with **minimal CPU usage** as well with **19.75 - 20.00 TPS**.
-* Plugin has really **Big API**.
-* Each plugin module (Gangs,Tokens,Enchants...) can be disabled and you can use other plugins as a replacement for these modules, if you want.
-* Supports **PlaceholderAPI**.
-* Plugin requires **Vault**, **WorldGuard**and **helper** library as dependencies.
+- Create mine regions using a selection tool, then configure everything through the mine panel GUI
+- Each mine automatically gets a WorldGuard region
+- Configurable reset types: time-based, percentage-based, or manual
+- Gradual reset option (mines fill back in progressively)
+- Per-mine teleport locations with per-permission access (`xprison.mines.tp.<name>`)
+- Block composition is fully configurable with weighted percentages
+- PlaceholderAPI placeholders for each mine's block count and reset timer
+
+---
+
+## Ranks, Prestiges & Rebirths
+
+A three-tier progression system:
+
+| Tier | Command | Description |
+|------|---------|-------------|
+| Ranks | `/rankup`, `/maxrankup` | Progress through prison ranks by spending money |
+| Prestiges | `/prestige`, `/maxprestige` | Reset rank progress for a permanent prestige bonus |
+| Rebirths | `/rebirth` | Reset prestige progress for a rebirth tier bonus |
+
+Each tier has configurable cost requirements (supports large numbers and decimal values), rewards, and broadcast messages. Leaderboards are available for prestiges.
+
+---
+
+## Currency System
+
+Create any number of custom currencies (tokens, gems, crystals, etc.). Each currency gets its own:
+
+- Balance command (`/<currency> {player}`)
+- Admin give/remove/set commands
+- Player-to-player pay command
+- Physical item withdrawal (configurable)
+- PlaceholderAPI placeholders
+- Multiplier support (player and global)
+
+Default currencies included: **Tokens**, **Gems**, and **Money** (via Vault).
+
+---
+
+## Multipliers
+
+Apply temporary currency multipliers at the player or server level:
+
+- **Global multiplier** — affects all players' earnings for a currency
+- **Player multiplier** — affects a single player's earnings for a currency
+- **Rank multiplier** — passive bonus granted by permission node (`xprison.multiplier.<rank>`)
+- Supports any time unit: days, hours, minutes, seconds
+
+---
+
+## Auto-Sell System
+
+Automatically sells mined blocks as players mine, depositing money directly into their balance. Per-region sell prices are supported via WorldGuard regions — players standing in a mine region use that mine's prices, otherwise global prices apply. Can be toggled per player.
+
+---
+
+## Auto-Miner
+
+Grants players time-based automated mining. Admins can give or remove autominer time in any time unit. Supports a configurable autominer region (WorldGuard).
+
+---
+
+## Gangs
+
+A social competition system:
+
+- Players create and join gangs
+- Gang value accumulates through gameplay
+- Gang leaderboard (`/gang top`)
+- Gang chat toggle
+- Owner controls: invite, kick, disband, rename
+- Admin override commands for force-add, force-remove, force-disband
+
+---
+
+## Mine Bombs
+
+Throwable items that explode a section of a mine. Bomb types and radii are configurable in `bombs.yml`. Admins give bombs via `/bombs give`.
+
+---
+
+## Block Tracking
+
+Tracks total blocks mined per player with leaderboards:
+
+- All-time blocks leaderboard
+- Weekly blocks leaderboard (resettable)
+- Admin add/remove/set commands
+- PlaceholderAPI support with multiple format options (raw, comma-separated, abbreviated)
+
+---
+
+## Mining Stats
+
+Tracks detailed per-player mining statistics for analytics and display purposes. Configurable in `mining-stats.yml`.
+
+---
+
+## Player History
+
+An in-game GUI showing a player's progression history: ranks, prestiges, rebirths, and other milestones.
+
+---
+
+## Soft Integrations
+
+| Plugin | Purpose |
+|--------|---------|
+| **PlaceholderAPI** | Expose all plugin data to scoreboards, chat, etc. |
+| **LuckPerms** | Rank permissions and multiplier permission nodes |
+| **ItemsAdder** | Custom item support for pickaxe skins |
+| **UltraBackpacks** | Replaces the built-in auto-sell system when present |
+
+---
+
+## Developer API
+
+X-Prison exposes a comprehensive public API via the [X-PrisonAPI](https://github.com/Drawethree/X-PrisonAPI) project. Addon developers can:
+
+- Register custom enchantments
+- Listen to and cancel plugin events (rank-up, prestige, rebirth, enchant prestige, and more)
+- Read player data (blocks, currency, rank, prestige, rebirth)
+- Integrate with the enchant prestige system via `PrestigeableEnchant` interface and `XPrisonEnchantPrestigeEvent`
+
+---
+
+## Module Toggle
+
+Every module can be independently enabled or disabled in `config.yml` under the `modules:` section. Disabling a module stops it from loading entirely, so you can use external plugins as replacements for any feature.
+
+```yaml
+modules:
+  currencies: true
+  blocks: true
+  ranks: true
+  prestiges: true
+  rebirths: true
+  multipliers: true
+  enchants: true
+  autosell: true
+  autominer: true
+  pickaxe_levels: true
+  pickaxe_skins: true
+  gangs: true
+  mines: true
+  bombs: true
+  history: true
+  mining_stats: true
+```

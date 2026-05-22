@@ -1,109 +1,249 @@
-***
-# Commands
+# Commands & Permissions
 
-_[] - Required argument_
-_{} - Optional argument_
+**Argument notation:** `<required>` `[optional]`
 
-## Currencies
-* **/[currency] {player}** - Display your or other player's currency.
-* **/[currency] give [player] [amount]** - Admin command to give player specified amount of currency .
-* **/[currency] remove [player] [amount]** - Admin command to remove specified amount of currency from player.
-* **/[currency] set [player] [amount]** - Admin command to set specified amount of currency to player.
-* **/[currency] pay [player] [amount]** - Player command to pay other player specified amount of currency.
-* **/[currency] withdraw [amount] [value]** - Player command to withdraw currency and turn them into physical item.
-* **/[currency] help** - Display command help.
-## Bombs
-* **/bombs give [player] [bomb_type] [amount]** - Gives a player specific bomb
-* **/bombs list** - Displays a list of available bombs
-## Auto Miner
-* **/autominer** - Shows a remaining time of player's auto-miner
-* **/adminautominer [give/remove] [player] [time] [time_unit]** - Admin command to give/remove player autominer time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
-## Auto Sell (Not enabled if UltraBackpacks is in use)
-* **/autosell** - Toggle auto-sell mode.
-* **/sellprice [price] [mine]** - Sets the sell price for item your are holding in your hand and for the mine region.
-* **/sellall** - Player command to sell all inventory contents. Prioritizes always per-region sell prices if player is standing in a region or global sell prices if now.
-## Enchants
-* **/givefirstjoinpickaxe {player}** - Admin command to give first join pickaxe defined in enchants.yml to specific player.
-* **/createpickaxe** - Admin command to create pickaxes with custom enchants.
-* **/disenchant** - Opens up disenchanting GUI. Player needs to have pickaxe in hand.
-* **/value** - Display all users value of player's current pickaxe in hand. There is by default 30 seconds cooldown for players.
-## Multipliers
-* **/gmulti [currency] [multiplier] [duration] [time_unit]** - Admin command to set the global currency multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
-* **/gmulti [currency] reset** - Admin command to reset the global multiplier
-* **/pmulti [player] [currency] [multiplier] [duration] [time_unit]** - Admin command to set the player's currency multiplier for specified amount of time. Supported time units are: DAYS,HOURS,MINUTES,SECONDS
-* **/pmulti [player] [currency] reset** - Admin command to reset the player's currency multiplier
-## Ranks & Prestiges & Rebirths
-* **/rankup** - Attempt to rank-up. If player has enough money for next rank, rank-up will be successful.
-* **/maxrankup** - Attempt to buy maximal rank player can afford.
-* **/setrank [player] [rank_id]** - Admin command to force-set rank of online player.
+---
 
-* **/prestige** - Attempt to prestige. If player has enough money for next prestige, prestige will be successful.
-* **/maxprestige** - Attempt to buy maximal prestige player can afford.
-* **/prestigetop** - Display leaderboard of prestiges.
-* **/prestigeadmin add [player] [amount]** - Add prestige levels to player.
-* **/prestigeadmin set [player] [amount]** - Set prestige levels to player.
-* **/prestigeadmin remove [player] [amount]** - Remove prestige levels from player.
+## Plugin Administration
 
-* **/rebirth** - Attempts to rebirth
-* **/rebirth set [player] [rebirth]** - Admin command to set player to specific rebirth
-* **/rebirth reset [player]** - Resets player rebirth
-* **/rebirth info** - Shows current rebirth
-## Gangs
-* **/gang create [name]** - Create a new gang with specified name
-* **/gang invite [player]** - Invite a player to your gang
-* **/gang kick [player]** - Kick a player from your gang
-* **/gang info [player/gang]**- Displays info about gang
-* **/gang chat** - Toggles your gang chat mode
-* **/gang top** - Displays Top 10 Gangs
-* **/gang accept [gang_name]** - Accept current invitation to a gang / specific invitation
-* **/gang value add [gang] [value]** - Add points to a gang
-* **/gang value remove [gang] [value]** - Remove points from a gang
-* **/gang admin add [player] [gang]** - Force-add player to a specific gang
-* **/gang admin remove [player] [gang]** - Force-remove player from a specific gang
-* **/gang admin disband [gang]** - Force-disband a gang
-## Mines
-* **/mines create [name]** - Create a new mine
-* **/mines delete [name]** - Deletes a mine
-* **/mines redefine [name]** - Redefines mine region for a mine
-* **/mines rename [name] [new_name]** - Renames a mine
-* **/mines reset [name]** - Force a mine to reset based on its reset type (instant/gradual)
-* **/mines panel [name]**- Opens a Panel (Setup GUI) for specific mine
-* **/mines save [name]** - Force save a mine
-* **/mines addblock [name]** - Adds a block you hold in hand into specified mine
-* **/mines settp [name]** - Sets a teleport location for specific mine
-* **/mines tp [name]** - Teleports you to a mine (Requires xprison.mines.tp.[name] permission)
-* **/mines list** - Shows you all mines in GUI
-* **/mines tool** - Gives you a selection tool to create a mine
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/xprison reload [module\|all]` | `xprison.admin` | Reload the plugin or a specific module |
+| `/xprison help` | `xprison.admin` | Open the admin help GUI |
 
-***
+The main command also accepts `/prison` by default. Aliases are configurable via `main-command-aliases` in `config.yml`.
 
-# Permissions
-_Note: There are no more permissions yet. I will add any permission on request, lot of admin commands are executable only by OPped users._
-* **xprison.admin** - Admin permission to reload plugin or reset databases.
+---
 
 ## Currencies
-* **xprison.currency.admin** - Admin permission
-* **xprison.currency.command.give** - Permission to give currency to a player
-* **xprison.currency.command.pay** - Permission to allow sending of currency between players
-* **xprison.currency.command.remove** - Permission to remove currency from a player
-* **xprison.currency.command.set** - Permission to set currency of a player 
-* **xprison.currency.command.withdraw** - Permission to withdraw currency to physical item
+
+Each currency registers its own command using the currency's name (e.g. `/tokens`, `/gems`).
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/<currency> [player]` | — | Show your balance or another player's |
+| `/<currency> give <player> <amount>` | `xprison.currency.command.give` or `xprison.currency.admin` | Give currency to a player |
+| `/<currency> remove <player> <amount>` | `xprison.currency.command.remove` or `xprison.currency.admin` | Remove currency from a player |
+| `/<currency> set <player> <amount>` | `xprison.currency.command.set` or `xprison.currency.admin` | Set a player's exact balance |
+| `/<currency> pay <player> <amount>` | `xprison.currency.command.pay` | Send currency to another player |
+| `/<currency> withdraw <amount>` | `xprison.currency.command.withdraw` | Convert currency into a physical item |
+| `/<currency> help` | — | Show currency command help |
+
+---
+
 ## Ranks
-* **xprison.ranks.admin** - Admin permission to manage ranks & prestiges.
-* **xprison.ranks.maxrankup** - Permission to run /maxrankup command
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/rankup` | — | Purchase the next rank |
+| `/maxrankup` | `xprison.ranks.maxrankup` | Purchase the highest rank you can afford |
+| `/setrank <player> <rank_id>` | `xprison.ranks.admin` | Force-set a player's rank |
+
+---
+
 ## Prestiges
-* **xprison.prestiges.admin** - Admin permission to manage ranks & prestiges.
-* **xprison.prestiges.maxprestige** - Permission to run /maxprestige command
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/prestige` | — | Purchase the next prestige tier |
+| `/maxprestige` | `xprison.prestiges.maxprestige` | Purchase the highest prestige you can afford |
+| `/prestigetop` | — | View the prestige leaderboard |
+| `/prestigeadmin add <player> <amount>` | `xprison.prestiges.admin` | Add prestige levels to a player |
+| `/prestigeadmin set <player> <amount>` | `xprison.prestiges.admin` | Set a player's prestige level |
+| `/prestigeadmin remove <player> <amount>` | `xprison.prestiges.admin` | Remove prestige levels from a player |
+
+---
+
+## Rebirths
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/rebirth` | — | Execute a rebirth (if requirements are met) |
+| `/rebirth info` | — | Show your current rebirth level |
+| `/rebirth set <player> <level>` | `xprison.rebirth.command.set` or `xprison.rebirth.admin` | Set a player's rebirth level |
+| `/rebirth reset <player>` | `xprison.rebirth.command.reset` or `xprison.rebirth.admin` | Reset a player's rebirth to 0 |
+
+---
+
+## Enchants & Pickaxe
+
+| Command | Aliases | Permission | Description |
+|---------|---------|-----------|-------------|
+| `/enchantmenu` | `/enchmenu` | — | Open the enchant GUI for your held pickaxe |
+| `/disenchant` | `/dismenu`, `/de` | — | Open the disenchant/refund GUI |
+| `/createpickaxe [type]` | `/cpickaxe` | OP | Create a pickaxe with custom enchants |
+| `/givefirstjoinpickaxe [player]` | — | OP | Give the configured starter pickaxe |
+| `/value` | — | `xprison.value` | Show the value of your held pickaxe |
+
+The enchant menu can also be opened by right-clicking with your pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`).
+
+---
+
 ## Mines
-* **xprison.mines.admin** - Admin permission to manage mines.
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/mines tool` | `xprison.mines.admin` | Get the region selection wand |
+| `/mines create <name>` | `xprison.mines.admin` | Create a mine from your current selection |
+| `/mines delete <name>` | `xprison.mines.admin` | Delete a mine |
+| `/mines redefine <name>` | `xprison.mines.admin` | Redefine a mine's region boundaries |
+| `/mines rename <name> <new_name>` | `xprison.mines.admin` | Rename a mine |
+| `/mines panel <name>` | `xprison.mines.admin` | Open the mine configuration GUI |
+| `/mines addblock <name>` | `xprison.mines.admin` | Add the held block to a mine's block list |
+| `/mines settp <name>` | `xprison.mines.admin` | Set the teleport location for a mine |
+| `/mines reset <name>` | `xprison.mines.admin` | Force a manual mine reset |
+| `/mines save <name>` | `xprison.mines.admin` | Force-save a mine's configuration |
+| `/mines list` | `xprison.mines.admin` | List all mines in a GUI |
+| `/mines tp <name>` | `xprison.mines.tp.<name>` | Teleport to a mine |
+
+---
+
 ## Gangs
-* **xprison.gangs.admin** - Admin permission to manage gangs.
-* **xprison.gangs.create** - Player permission to create a gang.
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/gang help` | — | Show gang command help |
+| `/gang create <name>` | `xprison.gangs.create` | Create a new gang |
+| `/gang info [player\|gang]` | — | View gang information |
+| `/gang invite <player>` | — (gang owner) | Invite a player to your gang |
+| `/gang accept [gang_name]` | — | Accept a gang invitation |
+| `/gang leave` | — | Leave your current gang |
+| `/gang kick <player>` | — (gang owner) | Kick a player from your gang |
+| `/gang disband` | — (gang owner) | Disband your gang |
+| `/gang rename <name>` | — (gang owner) | Rename your gang |
+| `/gang top` | — | View the gang leaderboard |
+| `/gang chat` | — | Toggle gang-only chat mode |
+| `/gang value add <gang> <amount>` | `xprison.gangs.admin` | Add value to a gang |
+| `/gang value remove <gang> <amount>` | `xprison.gangs.admin` | Remove value from a gang |
+| `/gang admin add <player> <gang>` | `xprison.gangs.admin` | Force-add a player to a gang |
+| `/gang admin remove <player>` | `xprison.gangs.admin` | Force-remove a player from a gang |
+| `/gang admin disband <gang>` | `xprison.gangs.admin` | Force-disband a gang |
+
+---
+
+## Auto-Sell
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/autosell` | `xprison.autosell.toggle` | Toggle auto-sell on or off |
+| `/sellall` | — | Manually sell all inventory contents |
+| `/sellprice <price> <mine>` | `xprison.autosell.admin` | Set the sell price for your held item in a mine region |
+| `/sellprice editor <region>` | `xprison.autosell.admin` | Open the sell price editor GUI for a region |
+| `/sellprice createregion` | `xprison.autosell.admin` | Create a sell region (must be standing in a WG region) |
+
+---
+
+## Auto-Miner
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/autominer` | — | Check your remaining auto-miner time |
+| `/adminautominer give <player> <amount> <unit>` | `xprison.autominer.admin` | Give auto-miner time to a player |
+| `/adminautominer remove <player> <amount> <unit>` | `xprison.autominer.admin` | Remove auto-miner time from a player |
+
+Time units: `DAYS`, `HOURS`, `MINUTES`, `SECONDS`
+
+---
+
 ## Multipliers
-* **xprison.multipliers.admin** - Admin permission to manage multipliers (global/personal).
-* **xprison.multiplier.{rank}** - Player permission to receive rank multipliers.
-## AutoSell
-* **xprison.autosell.admin** - Admin permission to set sell price of item for specific mine and other auto-sell related things.
-* **xprison.autosell.toggle** - Player permission to toggle /autosell
-## AutoMiner
-* **xprison.autominer.admin** - Admin permission to manage auto-miner things.
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/gmulti <currency> <multiplier> <duration> <unit>` | `xprison.multipliers.admin` | Set a global currency multiplier |
+| `/gmulti <currency> reset` | `xprison.multipliers.admin` | Reset the global multiplier for a currency |
+| `/pmulti <player> <currency> <multiplier> <duration> <unit>` | `xprison.multipliers.admin` | Set a player-specific multiplier |
+| `/pmulti <player> <currency> reset` | `xprison.multipliers.admin` | Reset a player's multiplier |
+
+Time units: `DAYS`, `HOURS`, `MINUTES`, `SECONDS`
+
+---
+
+## Blocks
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/blocks [player]` | — | View your or another player's total blocks mined |
+| `/blockstop` | — | View the all-time blocks leaderboard |
+| `/blockstopweekly` | — | View the weekly blocks leaderboard |
+| `/blocksadmin add <player> <amount>` | `xprison.blocks.admin` | Add blocks to a player's count |
+| `/blocksadmin remove <player> <amount>` | `xprison.blocks.admin` | Remove blocks from a player's count |
+| `/blocksadmin set <player> <amount>` | `xprison.blocks.admin` | Set a player's block count |
+| `/blockstopweeklyreset` | `xprison.blocks.admin` | Reset the weekly leaderboard |
+
+The `/blockstop` command alias is configurable via `blockstop-command-aliases` in `config.yml`.
+
+---
+
+## Bombs
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/bombs give <player> <type> <amount>` | `xprison.bombs.admin` | Give a bomb to a player |
+| `/bombs list` | `xprison.bombs.admin` | List all configured bomb types |
+
+---
+
+## Pickaxe Skins
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/pickaxeskins` | — | Open the pickaxe skins GUI (hold a pickaxe) |
+
+The command alias is configurable via `pickaxeskins-command-aliases` in `config.yml`.
+
+---
+
+## History
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/history` | — | Open your progression history GUI |
+
+---
+
+## Permissions Reference
+
+### Administration
+| Permission | Description |
+|-----------|-------------|
+| `xprison.admin` | Full plugin administration |
+| `xprison.mines.admin` | Manage mines |
+| `xprison.gangs.admin` | Admin override for gangs |
+| `xprison.currency.admin` | Give/remove/set all currencies |
+| `xprison.autominer.admin` | Manage auto-miner time |
+| `xprison.blocks.admin` | Admin block count management |
+| `xprison.rebirth.admin` | Admin rebirth management |
+| `xprison.prestiges.admin` | Admin prestige management |
+| `xprison.ranks.admin` | Admin rank management |
+| `xprison.multipliers.admin` | Set global and player multipliers |
+| `xprison.autosell.admin` | Manage sell prices and regions |
+| `xprison.bombs.admin` | Give bombs to players |
+
+### Player Features
+| Permission | Description |
+|-----------|-------------|
+| `xprison.autosell.toggle` | Allow toggling auto-sell |
+| `xprison.gangs.create` | Allow creating a gang |
+| `xprison.ranks.maxrankup` | Allow `/maxrankup` |
+| `xprison.prestiges.maxprestige` | Allow `/maxprestige` |
+| `xprison.mines.tp.<name>` | Teleport to a specific mine |
+| `xprison.value` | Use the `/value` command |
+| `xprison.multiplier.<rank>` | Passive rank-based earnings multiplier |
+
+### Per-Command Currency Permissions
+| Permission | Description |
+|-----------|-------------|
+| `xprison.currency.command.give` | Give currency |
+| `xprison.currency.command.remove` | Remove currency |
+| `xprison.currency.command.set` | Set currency balance |
+| `xprison.currency.command.pay` | Pay currency to other players |
+| `xprison.currency.command.withdraw` | Withdraw currency as physical item |
+
+### Admin Menu Visibility
+| Permission | Description |
+|-----------|-------------|
+| `xprison.mainmenu.modules` | View modules in the admin GUI |
+| `xprison.mainmenu.debug` | View debug info in the admin GUI |
+| `xprison.mainmenu.addons` | View addons in the admin GUI |
+| `xprison.mainmenu.history` | View history in the admin GUI |
+| `xprison.mainmenu.reset` | View database reset option in the admin GUI |

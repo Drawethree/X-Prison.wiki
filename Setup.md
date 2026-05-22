@@ -1,19 +1,125 @@
-# Installing plugin to your server:
-1. Download **latest version** of X-Prison
-1. Download **[helper](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar)**, **WorldGuard** plugins, as they are **required** as dependencies. Don't worry about **helper **plugin, its just a library :) 
-1. Extract **X-Prison-X.X.X.jar** to _/plugins_ folder of your Minecraft Server
-1. **Restart/Reload** the server
-1. After restart, please select your database system _/plugins/X-Prison/config.yml_. You can either use **H2** as local database, or **MySQL** as remote database. If you wish to select **MySQL**, please set also your connection credentials in config section.
+# Setup Guide
 
-* _Note: Java 17 and above is required_
+---
 
-# Setting up the plugin:
-* _Note: There are lot of useful commands to gain the best from the plugin. Definitely check out Command wiki page!_
-* _Note: Most of the setup is done via configuration files._
+## Requirements
 
-1. Create **prison mines** by **/mines create [name]**. Before doing so, you need to have a **selection** ready using **/mines tool**. After you create a mine, **add some blocks** (contents) to it by **holding a block in your hand** and running **/mines addblock [name]** command. After adding blocks, open up a **mine panel** by **/mines panel [name]** and perform detailed GUI setup.
-1. **For each** of your **prison mines**, **WorldGuard** region is created automatically.
-1. Setup sellprices of blocks by **/sellprice [price] [mine]** with a **block in your hand** to configure **selling prices of items** or use the mine panels GUI.
-1. If you would like to use **autominer region**, please create **WorldGuard** region called how would you like. Then visit **autominer.yml** configuration and **update** values.
-1. Do not forget to **check all configuration files** and change messages to your liking! There is also lot of predefined stuff that you can change, add, or delete.
-1. You can enable / disable specific modules inside the config.yml (here are the main prison settings) and in separate .yml files you can define each module features and behavior. Happy setup!
+| Requirement | Notes |
+|-------------|-------|
+| **Java 17+** | Required |
+| **Paper or Folia** | 1.13 – latest; Spigot is not officially supported |
+| **WorldEdit** | Required by WorldGuard |
+| **WorldGuard** | Required for mines and auto-sell regions |
+| **Vault** | Required for economy integration |
+| **helper library** | Lightweight runtime library — download below |
+
+Download the **helper** library from the [lucko CI server](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar). It is just a library and has no commands or configuration of its own.
+
+You also need a **Vault economy provider** (e.g. EssentialsX, CMI) for money-based features to work.
+
+---
+
+## Installation
+
+1. Download the latest `X-Prison-*.jar` from your purchase platform.
+2. Place the jar in your server's `/plugins` folder alongside `helper.jar`, `WorldEdit.jar`, `WorldGuard.jar`, and `Vault.jar`.
+3. Restart your server (do not use `/reload`).
+4. Open `/plugins/X-Prison/config.yml` and choose your database:
+   - `H2` — local file-based database, works out of the box. Recommended for smaller servers.
+   - `MySQL` — set your host, port, database name, username, and password in the `mysql:` section.
+5. Restart the server again after configuring the database.
+
+---
+
+## First-Time Configuration
+
+After the first start, X-Prison generates all configuration files under `/plugins/X-Prison/`. Work through each section below.
+
+### 1. Enable or disable modules
+
+Open `config.yml` and review the `modules:` section. Set any module to `false` if you want to use an external plugin for that feature instead.
+
+### 2. Create your mines
+
+```
+/mines tool          → gives you the selection wand
+```
+
+Select two corner blocks of your mine region, then:
+
+```
+/mines create <name>    → creates the mine from your selection
+/mines addblock <name>  → add the block you are holding to the mine's block list
+/mines panel <name>     → opens the mine setup GUI (reset type, percentage, timer, etc.)
+/mines settp <name>     → set the teleport destination for this mine
+```
+
+Each mine automatically gets a WorldGuard region. Enchant effects (Explosive, Nuke, Layer, etc.) only trigger inside WorldGuard regions whose name starts with `mine`.
+
+### 3. Set sell prices
+
+Stand in a mine's WorldGuard region, hold the block you want to price, then:
+
+```
+/sellprice <price> <mine>     → set a per-block sell price for this mine
+/sellprice editor <region>    → open the sell price editor GUI for a region
+```
+
+### 4. Configure ranks and prestiges
+
+Edit `ranks.yml` and `prestiges.yml` to set up your progression tiers. Each rank and prestige entry defines the required money, commands to run on completion, and optional broadcast messages.
+
+### 5. Configure currencies
+
+Open `currencies.yml`. Each currency entry has a display name, prefix, suffix, formatting options, and starting balance. The default setup includes Tokens and Gems.
+
+### 6. Configure enchants
+
+Enchant settings live in `plugins/X-Prison/enchants/`. Each enchant is a separate JSON file. See the [Default Enchant Configs](https://github.com/Drawethree/X-Prison/wiki) pages for the full list of options per enchant.
+
+The `enchants.yml` file controls the enchant menu appearance, pickaxe lore format, and the first-join pickaxe.
+
+### 7. Give players a starting pickaxe
+
+The plugin can automatically give a configured pickaxe on first join:
+
+```yaml
+# enchants.yml
+first-join-pickaxe:
+  enabled: true
+  name: '<gray>[<gradient:#FFD700:#FFA500><bold>STARTER PICKAXE</bold></gradient><gray>]'
+  material: DIAMOND_PICKAXE
+  enchants:
+    - efficiency 10
+    - unbreaking 10
+    - fortune 10
+```
+
+Or give one manually: `/givefirstjoinpickaxe <player>`
+
+### 8. (Optional) Configure Auto-Miner
+
+Create a WorldGuard region for your auto-miner area, then set its name in `autominer.yml`. Use `/adminautominer give <player> <amount> HOURS` to give time to players.
+
+### 9. (Optional) Configure multipliers
+
+Rank-based multipliers use permission nodes: `xprison.multiplier.<rank_name>`. Add these permissions to your LuckPerms groups or equivalent. Admins can set temporary global or player multipliers with `/gmulti` and `/pmulti`.
+
+---
+
+## Reloading the Plugin
+
+```
+/xprison reload             → reload all modules
+/xprison reload <module>    → reload a specific module (e.g. enchants, mines, ranks)
+```
+
+Do not use Bukkit's `/reload` — it can cause database connection leaks.
+
+---
+
+## Troubleshooting
+
+See the [FAQ page](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions---Troubleshooting) for common issues.
+
+If you still need help, join the [Discord server](https://discord.gg/ZeSkmEC6mG) and open a support ticket.

@@ -1,175 +1,174 @@
-# Create your own Custom Enchant
-From version **1.1.12** of **UltraPrisonCore** you are able to create custom enchants. 
-With little of **Java Development knowledge** along with **Spigot API**, you should be able to easily create your own enchants. 
-Please see example how to create your custom enchants [here](https://github.com/Drawethree/UltraPrisonCore-TestEnchant)
+# Creating Custom Enchants
 
-## Main class example
-```java
-package me.drawethree.ultraprisontestenchant;
+X-Prison supports two types of custom enchantments:
 
-import dev.drawethree.ultraprisoncore.UltraPrisonCore;
-import dev.drawethree.ultraprisoncore.enchants.UltraPrisonEnchants;
-import dev.drawethree.ultraprisoncore.enchants.api.UltraPrisonEnchantsAPI;
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.java.JavaPlugin;
+- **JSON template enchants** — no Java required. Copy a template JSON, configure it, and it works out of the box. Suitable for most use cases.
+- **Java addon enchants** — full control via the Developer API. Requires Java knowledge and a separate plugin.
 
-/**
- * Main class of our plugin. Before creating a plugin, please make sure you have UltraPrisonCore and spigot in your classpath!
- */
-public final class UltraPrisonTestEnchant extends JavaPlugin {
+---
 
-    private static final String UPC_PLUGIN_NAME = "UltraPrisonCore";
+## Option 1: JSON Template Enchants (No Code Required)
 
-    private TestEnchant enchant;
+X-Prison ships with two template files you can copy and rename:
 
-    private UltraPrisonEnchantsAPI api;
+| Template | Use for |
+|----------|---------|
+| `custom-enchant.json` | Enchants that run console/player commands on activation |
+| `custom-currency-enchant.json` | Enchants that give a currency amount on activation |
 
-    @Override
-    public void onEnable() {
+**Steps:**
 
-        // Check if we have UltraPrisonCore plugin enabled
-        if (!Bukkit.getPluginManager().isPluginEnabled(UPC_PLUGIN_NAME)) {
-            this.getLogger().warning("Unable to hook into UltraPrisonCore! Disabling...");
-            this.getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+1. Copy `plugins/X-Prison/enchants/custom-enchant.json` (or `custom-currency-enchant.json`).
+2. Rename the copy to something unique, e.g. `myenchant.json`.
+3. Edit the JSON — at minimum change `id` (must be unique), `rawName`, `name`, and the `commands` or `currencyToGive`/`amountToGive` fields.
+4. Reload the enchants module: `/xprison reload enchants`.
 
-        UltraPrisonCore ultraPrisonCore = UltraPrisonCore.getInstance();
+See the [custom-enchant.json](https://github.com/Drawethree/X-Prison/wiki/custom-enchant.json) and [custom-currency-enchant.json](https://github.com/Drawethree/X-Prison/wiki/custom-currency-enchant.json) wiki pages for the full list of configurable fields.
 
-        // Check if we have enchants module enabled
-        if (!ultraPrisonCore.isModuleEnabled(UltraPrisonEnchants.MODULE_NAME)) {
-            this.getLogger().warning("Enchants module is disabled! Disabling...");
-            this.getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+---
 
+## Option 2: Java Addon Enchants
 
-        // Get the API for Enchants module
-        this.api = ultraPrisonCore.getEnchants().getApi();
+For enchants that need custom logic (e.g. teleporting the player, applying potion effects, playing sounds), create a separate plugin that hooks into X-Prison via the API.
 
-        //Create new instance of our custom enchant
-        this.enchant = new TestEnchant();
+### Requirements
 
-        //Register it via API
-        this.api.registerEnchant(this.enchant);
+- Java 17+
+- X-PrisonAPI on your compile classpath (see [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API))
+- Basic Spigot/Paper plugin development knowledge
 
-        //You are done. Have fun with your custom enchants! :)
-
-    }
-
-    @Override
-    public void onDisable() {
-        // Unregistering of enchant when we disable the plugin
-        this.api.unregisterEnchant(this.enchant);
-    }
-}
-
-```
-
-## TestEnchant class example
+### 1. Create your enchant class
 
 ```java
-package me.drawethree.ultraprisontestenchant;
-
-import dev.drawethree.ultraprisoncore.enchants.UltraPrisonEnchants;
-import dev.drawethree.ultraprisoncore.enchants.model.UltraPrisonEnchantment;
+import dev.drawethree.xprison.api.enchants.model.XPrisonEnchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.concurrent.ThreadLocalRandom;
+public class MyEnchant extends XPrisonEnchantment {
 
-/**
- * Class representing your custom enchant. When creating custom enchants please make sure that your class extends 'UltraPrisonEnchantment'
- */
-public class TestEnchant extends UltraPrisonEnchantment {
-
-    /**
-     * Class attribute chance - Represent the chance of triggering the enchant
-     */
-    private double chance;
-
-    /**
-     * Constructor of your custom enchant. You can load any parameters after calling super() constructors. Make sure to include unique id!
-     * Please make sure that enchants.yml config in UltraPrisonCore (not in this plugin) has this enchant properties in config!
-     */
-    public TestEnchant() {
-        super(UltraPrisonEnchants.getInstance(), 99);
-        this.chance = this.plugin.getEnchantsConfig().getYamlConfig().getDouble("enchants." + id + ".Chance");
+    // id must match the "id" field in your JSON config file
+    public MyEnchant() {
+        super(/* module instance */ XPrison.getInstance().getEnchants(), /* id */ 500);
     }
 
-    /**
-     * Overridden method what should be done when player equips pickaxe with this enchant
-     *
-     * @param p       Player who equipped
-     * @param pickAxe ItemStack of pickaxe that is held in hand
-     * @param level   level of enchant
-     */
     @Override
-    public void onEquip(Player p, ItemStack pickAxe, int level) {
-        p.sendMessage("You have equipped a pickaxe with TestEnchant!");
+    public void onEquip(Player player, ItemStack pickaxe, int level) {
+        // Called when the player equips the pickaxe
     }
 
-    /**
-     * Overridden method what should be done when player un-equips pickaxe with this enchant
-     *
-     * @param p       Player who equipped
-     * @param pickAxe ItemStack of pickaxe that is held in hand
-     * @param level   level of enchant
-     */
     @Override
-    public void onUnequip(Player p, ItemStack pickAxe, int level) {
-        p.sendMessage("You have unequipped a pickaxe with TestEnchant!");
+    public void onUnequip(Player player, ItemStack pickaxe, int level) {
+        // Called when the player removes the pickaxe
     }
 
-
-    /**
-     * Overridden method what should be done when player breaks a block in mine with this enchant
-     *
-     * @param e            BlockBreakEvent
-     * @param enchantLevel level of enchant
-     */
     @Override
-    public void onBlockBreak(BlockBreakEvent e, int enchantLevel) {
-        if (this.chance * enchantLevel >= ThreadLocalRandom.current().nextDouble(100)) {
-            e.getPlayer().sendMessage("You have triggered the enchant!");
-        }
+    public void onBlockBreak(BlockBreakEvent event, int level) {
+        // Called when the player breaks a block in a mine
+        // Add your enchant logic here
     }
 
-    /**
-     * This method is called when UltraPrisonCore is reloaded, it should reload every needed attribute from config.
-     */
     @Override
     public void reload() {
-        this.chance = this.plugin.getEnchantsConfig().getYamlConfig().getDouble("enchants." + id + ".Chance");
+        // Re-read any values from your config here
     }
 
-    /**
-     * Overridden method to get author who created this enchant.
-     *
-     * @return String - name of author
-     */
     @Override
     public String getAuthor() {
-        return "Drawethree";
+        return "YourName";
     }
 }
 ```
 
-## This is what you will add into enchants.yml of UltraPrisonCore
-```yaml
-  '99':
-    RawName: test
-    Name: '&bTest Enchant'
-    Material: BOOK
-    Enabled: true
-    InGuiSlot: 47
-    Increase-Cost-by: 5000
-    Max: 250
-    Chance: 9.0E-5
-    Cost: 5000
-    Description: '&7&o(( This is our custom enchant! ))'
-    Refund:
-      Enabled: true
-      InGuiSlot: 47
+### 2. Create the JSON config file
+
+Place a JSON file in `plugins/X-Prison/enchants/myenchant.json` with at minimum:
+
+```json
+{
+  "class": "com.yourplugin.MyEnchant",
+  "id": 500,
+  "rawName": "myenchant",
+  "name": "<aqua>My Enchant</aqua>",
+  "enabled": true,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 100,
+  "initialCost": 1000,
+  "currency": "TOKENS",
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
+  "refund": {
+    "enabled": true,
+    "guiSlot": 35,
+    "percentage": 40.0
+  },
+  "gui": {
+    "name": "<aqua>My Enchant</aqua>",
+    "material": "BOOK",
+    "customModelData": 0,
+    "slot": 35,
+    "description": [
+      "<gray>This is my custom enchant.</gray>"
+    ]
+  }
+}
 ```
+
+The `id` in the JSON must match the id passed to the `super()` constructor in your Java class.
+
+### 3. Register and unregister
+
+In your plugin's `onEnable` and `onDisable`:
+
+```java
+private MyEnchant enchant;
+
+@Override
+public void onEnable() {
+    enchant = new MyEnchant();
+    XPrison.getInstance().getAPI().getEnchantsAPI().registerEnchant(enchant);
+}
+
+@Override
+public void onDisable() {
+    XPrison.getInstance().getAPI().getEnchantsAPI().unregisterEnchant(enchant);
+}
+```
+
+### 4. Declare the dependency
+
+In your `plugin.yml`:
+
+```yaml
+depend: [X-Prison]
+```
+
+---
+
+## JSON Config Field Reference
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | int | Unique enchant ID — must not conflict with existing enchants |
+| `rawName` | string | Internal name used in commands (lowercase, no spaces) |
+| `name` | string | Display name (supports MiniMessage) |
+| `enabled` | boolean | Whether the enchant is active |
+| `maxLevel` | int | Maximum purchasable level |
+| `initialCost` | number | Cost of level 1 |
+| `increaseCostBy` | number or expression | How cost increases per level (`baseCost` and `level` variables available) |
+| `currency` | string | Currency name used to purchase this enchant |
+| `chance` | double | Base activation chance (used by built-in logic) |
+| `pickaxeLevelRequired` | int | Pickaxe level required to unlock |
+| `prestige.enabled` | boolean | Enable the prestige system for this enchant |
+| `prestige.maxPrestige` | int | Maximum number of times the enchant can be prestiged |
+| `prestige.requiredActivationsFormula` | expression | Math expression for required activations; `prestige` variable is current tier |
+| `prestige.multiplierPerPrestige` | double | Reward multiplier bonus added per prestige tier |
+| `refund.enabled` | boolean | Allow this enchant to be refunded |
+| `refund.percentage` | double | Percentage of cost returned on refund |
+| `gui.material` | string | Bukkit material name for the GUI item |
+| `gui.slot` | int | Inventory slot in the enchant GUI |
+| `gui.description` | string[] | Lore lines (supports MiniMessage) |
