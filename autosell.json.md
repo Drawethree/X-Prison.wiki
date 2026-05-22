@@ -3,30 +3,35 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.AutoSellEnchant",
   "id": 19,
   "rawName": "autosell",
-  "name": "&eAutosell",
+  "name": "<yellow>Autosell</yellow>",
   "enabled": true,
   "increaseCostBy": 0,
   "maxLevel": 1,
   "chance": 10.0,
-  "initialCost": 250000,
+  "initialCost": 100000,
   "currency": "TOKENS",
-  "pickaxeLevelRequired": 10,
+  "pickaxeLevelRequired": 1,
   "messagesEnabled": true,
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 34,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&eAutosell",
+    "name": "<yellow>Autosell</yellow>",
     "material": "BOOK",
     "customModelData": 0,
     "slot": 34,
     "description": [
-      "&7Automatically sells all mined items",
-      "&7directly to the shop as you mine."
+      "<gray>Automatically sells all mined items</gray>",
+      "<gray>directly to the shop as you mine.</gray>"
     ]
   }
 }
-
 ```

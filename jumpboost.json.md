@@ -3,28 +3,32 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.JumpBoostEnchant",
   "id": 6,
   "rawName": "jumpboost",
-  "name": "&bJump Boost",
+  "name": "<aqua>Jump Boost</aqua>",
   "enabled": true,
-  "increaseCostBy": 5000,
+  "increaseCostBy": "baseCost * pow(2, level)",
   "maxLevel": 3,
-  "initialCost": 10000,
+  "initialCost": 7500,
   "currency": "TOKENS",
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 24,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&bJump Boost",
+    "name": "<aqua>Jump Boost</aqua>",
     "material": "LEATHER_BOOTS",
     "customModelData": 0,
     "slot": 24,
     "description": [
-      "&7Grants the ability to jump higher",
-      "&7while holding your pickaxe."
+      "<gray>Grants the ability to jump higher</gray>",
+      "<gray>while holding your pickaxe.</gray>"
     ]
   }
 }
-
-
 ```

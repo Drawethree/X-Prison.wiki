@@ -3,30 +3,35 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.SalaryEnchant",
   "id": 12,
   "rawName": "salary",
-  "name": "&dSalary",
+  "name": "<light_purple>Salary</light_purple>",
   "enabled": true,
-  "increaseCostBy": 50,
-  "maxLevel": 300,
-  "chance": 0.15,
-  "amountToGive": "level * 500",
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 1000,
+  "chance": 0.0001,
+  "amountToGive": "level * 1000",
   "currency": "TOKENS",
   "currencyToGive": "MONEY",
-  "initialCost": 100,
+  "initialCost": 50,
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "2000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.25
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 30,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&dSalary",
+    "name": "<light_purple>Salary</light_purple>",
     "material": "PAPER",
     "customModelData": 0,
     "slot": 30,
     "description": [
-      "&7Increases the amount of money",
-      "&7you earn while mining."
+      "<gray>Increases the amount of money</gray>",
+      "<gray>you earn while mining.</gray>"
     ]
   }
 }
-
 ```

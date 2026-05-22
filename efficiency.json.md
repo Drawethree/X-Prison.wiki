@@ -3,27 +3,32 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.EfficiencyEnchant",
   "id": 1,
   "rawName": "efficiency",
-  "name": "&aEfficiency",
+  "name": "<green>Efficiency</green>",
   "enabled": true,
-  "increaseCostBy": 50,
-  "maxLevel": 250,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 500,
   "currency": "TOKENS",
-  "initialCost": 500,
+  "initialCost": 250,
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 19,
     "percentage": 30.0
   },
   "gui": {
-    "name": "&aEfficiency",
+    "name": "<green>Efficiency</green>",
     "material": "PRISMARINE_SHARD",
     "customModelData": 0,
     "slot": 19,
     "description": [
-      "&7Increases your mining speed, letting you",
-      "&7break blocks &ainstantly &7as it levels up."
+      "<gray>Increases your mining speed, letting you</gray>",
+      "<gray>break blocks </gray><green>instantly </green><gray>as it levels up.</gray>"
     ]
   }
 }
-
 ```

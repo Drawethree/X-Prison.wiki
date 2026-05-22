@@ -3,31 +3,35 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.BlessingEnchant",
   "id": 13,
   "rawName": "blessing",
-  "name": "&eBlessing",
+  "name": "<yellow>Blessing</yellow>",
   "enabled": true,
   "increaseCostBy": "baseCost * pow(1.05, level)",
-  "maxLevel": 250,
-  "chance": 0.05,
+  "maxLevel": 1000,
+  "chance": 0.0005,
   "currency": "TOKENS",
-  "amountToGive": "level * 1.5",
-  "initialCost": 1000,
+  "amountToGive": "level * 2000",
+  "initialCost": 500,
   "messagesEnabled": true,
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.2
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 31,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&eBlessing",
+    "name": "<yellow>Blessing</yellow>",
     "material": "CAMPFIRE",
     "customModelData": 0,
     "slot": 31,
     "description": [
-      "&7Grants a chance to reward all online players",
-      "&7with &etokens &7each time you mine."
+      "<gray>Grants a chance to reward all online players</gray>",
+      "<gray>with</gray> <yellow>tokens</yellow> <gray>each time you mine.</gray>"
     ]
   }
 }
-
-
 ```

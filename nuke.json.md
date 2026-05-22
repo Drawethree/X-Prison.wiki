@@ -3,34 +3,39 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.NukeEnchant",
   "id": 21,
   "rawName": "nuke",
-  "name": "&cNuke",
+  "name": "<red>Nuke</red>",
   "enabled": true,
-  "increaseCostBy": 500,
-  "maxLevel": 100,
-  "chance": 0.05,
-  "initialCost": 5000,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 1000,
+  "chance": 0.0002,
+  "initialCost": 2500,
   "pickaxeLevelRequired": 1,
   "removeBlocks": true,
   "countBlocksBroken": false,
   "useEvents": true,
   "currency": "GEMS",
   "currencyToGive": "TOKENS",
-  "message": "&e&lENCHANT &8» &7You got &e&l%amount% %currency% &7from &c&lNuke &7activation.",
+  "message": "<gradient:#FFD700:#FFEA00><bold>ENCHANT </bold></gradient><dark_gray>» </dark_gray><gray>You got <yellow><bold>%amount% %currency%</bold></yellow> <gray>from <red><bold>Nuke </bold></red>activation.</gray>",
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "2000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.2
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 29,
     "percentage": 35.0
   },
   "gui": {
-    "name": "&cNuke",
+    "name": "<red>Nuke</red>",
     "material": "TNT",
     "customModelData": 0,
     "slot": 29,
     "description": [
-      "&7Unleashes a massive explosion,",
-      "&7breaking your entire mine instantly."
+      "<gray>Unleashes a massive explosion,</gray>",
+      "<gray>breaking your entire mine instantly.</gray>"
     ]
   }
 }
-
 ```

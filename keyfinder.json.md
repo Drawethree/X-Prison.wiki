@@ -3,13 +3,13 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.KeyFinderEnchant",
   "id": 15,
   "rawName": "keyfinder",
-  "name": "&bKey Finder",
+  "name": "<blue>Key Finder</blue>",
   "enabled": true,
-  "increaseCostBy": 500,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
   "currency": "GEMS",
-  "maxLevel": 100,
-  "chance": 0.05,
-  "initialCost": 5000,
+  "maxLevel": 250,
+  "chance": 0.0002,
+  "initialCost": 2500,
   "commands": [
     "cc give physical Coal 1 %player%",
     "cc give physical Iron 1 %player%",
@@ -19,22 +19,26 @@
     "cc give physical Token 1 %player%",
     "cc give physical Token 2 %player%"
   ],
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 22,
     "percentage": 35.0
   },
   "gui": {
-    "name": "&bKey Finder",
+    "name": "<blue>Key Finder</blue>",
     "material": "TRIPWIRE_HOOK",
     "customModelData": 0,
     "slot": 22,
     "description": [
-      "&7Increases your chance to find",
-      "&7crate keys while mining."
+      "<gray>Increases your chance to find</gray>",
+      "<gray>crate keys while mining.</gray>"
     ]
   }
 }
-
-
 ```

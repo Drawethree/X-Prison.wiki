@@ -9,10 +9,16 @@
   "maxLevel": 100,
   "chance": 1.0,
   "currency": "TOKENS",
-  "multiplierExpression": "1 + (level * 0.05)",
+  "multiplierExpression": "1 + (level * 0.1)",
   "targetCurrency": "GEMS",
   "pickaxeLevelRequired": 1,
-  "initialCost": 50,
+  "initialCost": 25,
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 38,
@@ -25,9 +31,8 @@
     "description": [
       "<gray>Multiplies the amount of gems gained</gray>",
       "<gray>by <green>Gem Finder</green> based on level.</gray>",
-      "<gray>Higher levels increases the multiplier to</gray> <green>6x</green> <gray>at Level 100.</gray>"
+      "<gray>Higher levels increase the multiplier to</gray> <green>11x</green> <gray>at Level 100.</gray>"
     ]
   }
 }
-
 ```

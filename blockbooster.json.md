@@ -3,29 +3,33 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.BlockBoosterEnchant",
   "id": 17,
   "rawName": "blockbooster",
-  "name": "&dBlock Booster",
+  "name": "<light_purple>Block Booster</light_purple>",
   "enabled": true,
   "increaseCostBy": "baseCost * pow(1.05, level)",
-  "maxLevel": 100,
-  "chance": 0.05,
+  "maxLevel": 1000,
+  "chance": 0.00002,
   "currency": "GEMS",
-  "initialCost": 25000,
+  "initialCost": 12500,
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 24,
     "percentage": 35.0
   },
   "gui": {
-    "name": "&dBlock Booster",
+    "name": "<light_purple>Block Booster</light_purple>",
     "material": "ENCHANTING_TABLE",
     "customModelData": 0,
     "slot": 24,
     "description": [
-      "&7Chance to activate a &dx2 Block Boost &7for",
-      "&71 minute while mining."
+      "<gray>Chance to activate a </gray><light_purple>x2 Block Boost </light_purple><gray>for</gray>",
+      "<gray>5 minutes while mining.</gray>"
     ]
   }
 }
-
-
 ```

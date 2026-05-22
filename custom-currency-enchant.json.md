@@ -12,6 +12,12 @@
   "currency": "TOKENS",
   "initialCost": 20,
   "currencyToGive": "MONEY",
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "5000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.25
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 35,
@@ -32,5 +38,4 @@
     ]
   }
 }
-
 ```

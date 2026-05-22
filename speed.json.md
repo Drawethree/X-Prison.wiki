@@ -3,27 +3,32 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.SpeedEnchant",
   "id": 5,
   "rawName": "speed",
-  "name": "&aSpeed",
+  "name": "<green>Speed</green>",
   "enabled": true,
-  "increaseCostBy": 7500,
-  "maxLevel": 3,
-  "initialCost": 7500,
+  "increaseCostBy": "baseCost * pow(2, level)",
+  "maxLevel": 5,
+  "initialCost": 5000,
   "currency": "TOKENS",
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 23,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&aSpeed",
+    "name": "<green>Speed</green>",
     "material": "SUGAR",
     "customModelData": 0,
     "slot": 23,
     "description": [
-      "&7Grants increased movement speed",
-      "&7while holding your pickaxe."
+      "<gray>Grants increased movement speed</gray>",
+      "<gray>while holding your pickaxe.</gray>"
     ]
   }
 }
-
 ```

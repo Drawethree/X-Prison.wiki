@@ -1,31 +1,36 @@
 ```json
 {
-  "class": "dev.drawethree.xprison.enchants.model.impl.TokenatorEnchant",
+  "class": "dev.drawethree.xprison.enchants.model.impl.TokenFinderEnchant",
   "id": 14,
-  "rawName": "tokenator",
-  "name": "&aTokenator",
+  "rawName": "tokenfinder",
+  "name": "<yellow>Token Finder</yellow>",
   "enabled": true,
-  "increaseCostBy": 8,
-  "maxLevel": 350,
-  "chance": 0.15,
-  "amountToGive": "level * 1.5",
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 2000,
+  "chance": 1.0,
+  "amountToGive": "level * 2500",
   "currency": "TOKENS",
-  "initialCost": 20,
+  "initialCost": 10,
   "currencyToGive": "TOKENS",
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 10,
+    "requiredActivationsFormula": "5000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.25
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 32,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&aTokenator",
+    "name": "<yellow>Token Finder</yellow>",
     "material": "SUNFLOWER",
     "slot": 32,
     "description": [
-      "&7Boosts the amount of tokens",
-      "&7you earn while mining."
+      "<gray>Boosts the amount of tokens</gray>",
+      "<gray>you earn while mining.</gray>"
     ]
   }
 }
-
 ```

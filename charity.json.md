@@ -3,31 +3,36 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.CharityEnchant",
   "id": 11,
   "rawName": "charity",
-  "name": "&cCharity",
+  "name": "<red>Charity</red>",
   "enabled": true,
   "increaseCostBy": "baseCost * pow(1.05, level)",
-  "maxLevel": 250,
-  "chance": 0.05,
+  "maxLevel": 1000,
+  "chance": 0.005,
   "currency": "TOKENS",
   "amountToGive": "level * 500",
-  "initialCost": 1000,
+  "initialCost": 500,
   "messagesEnabled": true,
   "currencyToGive": "MONEY",
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.2
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 29,
     "percentage": 40.0
   },
   "gui": {
-    "name": "&cCharity",
+    "name": "<red>Charity</red>",
     "material": "SLIME_BALL",
     "customModelData": 0,
     "slot": 29,
     "description": [
-      "&7Chance to reward all online players",
-      "&7with &cmoney &7as you mine."
+      "<gray>Chance to reward all online players</gray>",
+      "<gray>with </gray><red>money </red><gray>as you mine.</gray>"
     ]
   }
 }
-
 ```

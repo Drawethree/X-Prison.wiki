@@ -3,35 +3,39 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.LaserBeamEnchant",
   "id": 26,
   "rawName": "laser",
-  "name": "&cLaser",
+  "name": "<red>Laser</red>",
   "enabled": true,
-  "increaseCostBy": 500,
-  "maxLevel": 100,
-  "chance": 0.001,
-  "initialCost": 20000,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 1000,
+  "chance": 0.0002,
+  "initialCost": 10000,
   "pickaxeLevelRequired": 1,
   "currency": "GEMS",
   "beamLength": 3,
   "countBlocksBroken": false,
-  "message": "&e&lENCHANT &8» &7You got &e&l%amount% %currency% &7from &c&lLaser &7activation.",
+  "message": "<gradient:#FFD700:#FFEA00><bold>ENCHANT</bold></gradient> <dark_gray>» </dark_gray><gray>You got <yellow><bold>%amount% %currency%</bold></yellow> <gray>from <red><bold>Laser </bold></red>activation.</gray>",
   "useEvents": true,
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "2000 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.2
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 21,
     "percentage": 30.0
   },
   "gui": {
-    "name": "&cLaser",
+    "name": "<red>Laser</red>",
     "material": "REDSTONE",
     "customModelData": 0,
     "slot": 21,
     "description": [
-      "&7Shoots a powerful laser in the direction",
-      "&7you’re mining, breaking blocks instantly.",
-      "&7Increases in strength and frequency as it levels up."
+      "<gray>Shoots a powerful laser in the direction</gray>",
+      "<gray>you're mining, breaking blocks instantly.</gray>",
+      "<gray>Increases in strength and frequency as it levels up.</gray>"
     ]
   }
 }
-
-
 ```

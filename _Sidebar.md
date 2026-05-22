@@ -6,6 +6,7 @@
 * [Mines Migration](https://github.com/Drawethree/X-Prison/wiki/Migrating-Mines)
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
+* [Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 ### Default Configs
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
 * [_autominer.yml_](https://github.com/Drawethree/X-Prison/wiki/autominer.yml)
@@ -46,7 +47,7 @@
 * [_prestigefinder.json_](https://github.com/Drawethree/X-Prison/wiki/prestigefinder.json)
 * [_salary.json_](https://github.com/Drawethree/X-Prison/wiki/salary.json)
 * [_speed.json_](https://github.com/Drawethree/X-Prison/wiki/speed.json)
-* [_tokenfinder.json_](https://github.com/Drawethree/X-Prison/wiki/tokenator.json)
+* [_tokenfinder.json_](https://github.com/Drawethree/X-Prison/wiki/tokenfinder.json)
 * [_unbreaking.json_](https://github.com/Drawethree/X-Prison/wiki/unbreaking.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
 * [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)

@@ -3,28 +3,32 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.UnbreakingEnchant",
   "id": 2,
   "rawName": "unbreaking",
-  "name": "&bUnbreaking",
+  "name": "<blue>Unbreaking</blue>",
   "enabled": true,
-  "increaseCostBy": 50,
-  "maxLevel": 250,
-  "initialCost": 50,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 500,
+  "initialCost": 25,
   "currency": "TOKENS",
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 20,
     "percentage": 45.0
   },
   "gui": {
-    "name": "&bUnbreaking",
+    "name": "<blue>Unbreaking</blue>",
     "material": "PRISMARINE_CRYSTALS",
     "customModelData": 0,
     "slot": 20,
     "description": [
-      "&7Prevents your pickaxe from losing durability",
-      "&7while mining."
+      "<gray>Prevents your pickaxe from losing durability</gray>",
+      "<gray>while mining.</gray>"
     ]
   }
 }
-
-
 ```

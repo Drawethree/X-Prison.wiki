@@ -1,4 +1,4 @@
-```yaml
+```json
 {
   "class": "dev.drawethree.xprison.enchants.model.CommandRewardEnchantBase",
   "id": 999,
@@ -11,6 +11,12 @@
   "initialCost": 1000,
   "pickaxeLevelRequired": 1,
   "currency": "GEMS",
+  "prestige": {
+    "enabled": false,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "1000",
+    "multiplierPerPrestige": 0.1
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 34,

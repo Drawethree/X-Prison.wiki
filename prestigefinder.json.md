@@ -3,31 +3,36 @@
   "class": "dev.drawethree.xprison.enchants.model.impl.PrestigeFinderEnchant",
   "id": 16,
   "rawName": "prestigefinder",
-  "name": "&aPrestige Finder",
+  "name": "<green>Prestige Finder</green>",
   "enabled": true,
   "amountToGive": "level",
-  "increaseCostBy": 100,
-  "maxLevel": 250,
-  "chance": 0.1,
-  "initialCost": 500,
-  "pickaxeLevelRequired": 10,
+  "increaseCostBy": "baseCost * pow(1.05, level)",
+  "maxLevel": 1000,
+  "chance": 0.0000001,
+  "initialCost": 250,
+  "pickaxeLevelRequired": 1,
   "currency": "GEMS",
   "command": "prestigeadmin add %player% %amount%",
+  "prestige": {
+    "enabled": true,
+    "maxPrestige": 5,
+    "requiredActivationsFormula": "200 * pow(10, prestige)",
+    "multiplierPerPrestige": 0.2
+  },
   "refund": {
     "enabled": true,
     "guiSlot": 23,
     "percentage": 35.0
   },
   "gui": {
-    "name": "&aPrestige Finder",
+    "name": "<green>Prestige Finder</green>",
     "material": "ENDER_EYE",
     "customModelData": 0,
     "slot": 23,
     "description": [
-      "&7Increases your chance to discover",
-      "&7prestige levels while mining."
+      "<gray>Increases your chance to discover</gray>",
+      "<gray>prestige levels while mining.</gray>"
     ]
   }
 }
-
 ```
