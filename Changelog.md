@@ -4,6 +4,9 @@
 
 ## 2026.2.2.2-BETA
 
+### Bug Fixes
+- **Disabling a module mid-game no longer loses player data** — When a module (Auto-Miner, Blocks, Currencies) was disabled at runtime via `/xp modules`, there was a narrow window where a player who disconnected at that exact moment could have their data dropped. All modules now flush online player data to the database before removing themselves from the save system.
+
 ### Improvements
 - **Player data loads before you can interact** — Player data (rank, prestige, rebirth, currency, blocks, multipliers, auto-miner time) is now loaded during the login phase, before you can move or interact with anything. Previously there was a short window where commands or block-breaking could run before your data was ready. This is now fully eliminated.
 - **Periodic auto-save interval is now configurable** — The `player-data-save-interval` option in `config.yml` controls how often (in minutes) all online player data is saved to the database. Defaults to 5 minutes. Set it to `0` to disable the periodic save entirely if you prefer to rely only on disconnect saves.
