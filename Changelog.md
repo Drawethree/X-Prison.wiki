@@ -4,6 +4,9 @@
 
 ## 2026.2.2.3-BETA
 
+### Improvements
+- **Reduced server load during block breaking** — Enchant processing on each block break now performs significantly less work. Previously, each triggered enchant created its own item wrapper and sent a separate inventory update packet to the client. Now a single wrapper is created for the entire block break, all enchant activations are accumulated into it, and the item is written back to the player exactly once. On an active mine with many players, this reduces item tag reads/writes and client packets by a factor of N+1 (where N is the number of enchants triggered per break).
+
 ### Bug Fixes
 - **Disabling a module mid-game no longer loses player data** — When a module (Auto-Miner, Blocks, Currencies) was disabled at runtime via `/xp modules`, there was a narrow window where a player who disconnected at that exact moment could have their data dropped. All modules now flush online player data to the database before removing themselves from the save system.
 
