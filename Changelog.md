@@ -5,6 +5,10 @@
 ## 2026.2.2.2-BETA
 
 ### Improvements
+- **Player data loads before you can interact** — Player data (rank, prestige, rebirth, currency, blocks, multipliers, auto-miner time) is now loaded during the login phase, before you can move or interact with anything. Previously there was a short window where commands or block-breaking could run before your data was ready. This is now fully eliminated.
+- **Periodic auto-save interval is now configurable** — The `player-data-save-interval` option in `config.yml` controls how often (in minutes) all online player data is saved to the database. Defaults to 5 minutes. Set it to `0` to disable the periodic save entirely if you prefer to rely only on disconnect saves.
+- **Safe disconnect during loading** — If a player's connection drops while their data is being loaded from the database, the system now detects this and skips the save step to avoid overwriting good data with empty defaults.
+- **Centralized lifecycle management** — Player data load/save for all 7 data-holding modules is now coordinated in one place instead of each module having its own independent join/quit handling.
 - **Addon system overhaul** — The addon API has been redesigned to be more reliable and easier to use for addon developers.
   - Addons now receive a context object in `onEnable` giving them direct access to the full X-Prison API, a dedicated data folder for their own config files, a prefixed logger, and a helper to register Bukkit event listeners — no more reaching into static singletons.
   - Added a new `X-Prison-Min-Version` manifest attribute that addons can declare to specify the minimum X-Prison version they require. A warning is printed at startup if the requirement is not met.
