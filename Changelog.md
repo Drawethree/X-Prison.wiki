@@ -15,6 +15,15 @@
 - **`/prestigeadmin add/remove` no longer causes an error for players who just joined** — Fixed a server error that could occur when using these commands on a player whose data hadn't fully loaded yet.
 - **`/prestigeadmin add` reward commands now run for the correct prestige tiers** — Fixed a bug where adding multiple prestiges at once would give reward commands for the wrong tiers, causing some rewards to be skipped.
 
+### Improvements
+- **Addon system overhaul** — The addon API has been redesigned to be more reliable and easier to use for addon developers.
+  - Addons now receive a context object in `onEnable` giving them direct access to the full X-Prison API, a dedicated data folder for their own config files, a prefixed logger, and a helper to register Bukkit event listeners — no more reaching into static singletons.
+  - Added a new `X-Prison-Min-Version` manifest attribute that addons can declare to specify the minimum X-Prison version they require. A warning is printed at startup if the requirement is not met.
+  - Fixed a resource leak where the addon JAR file handle and class loader were not released on server shutdown, which could prevent the JAR from being replaced while the server was running.
+  - Fixed an issue where a failed addon startup would still mark the addon as enabled.
+  - Fixed addon manager cleanup on shutdown not fully clearing internal state.
+  - Fixed the addon manager GUI showing the addon's internal Java class name instead of its display name.
+
 ### New Features
 - **Expanded permissions** — 12 new permission nodes are now available across multiple modules, giving server admins fine-grained control over which players and groups can access specific features.
   - `xprison.enchants.admin` — required to use `/createpickaxe` and `/givefirstjoinpickaxe`. Previously these commands required full server operator status, which made them impossible to grant via LuckPerms. Operators still have access.
