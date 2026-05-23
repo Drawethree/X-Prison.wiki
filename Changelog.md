@@ -2,7 +2,7 @@
 
 ---
 
-## 2026.2.2.2-BETA
+## 2026.2.2.3-BETA
 
 ### Bug Fixes
 - **Disabling a module mid-game no longer loses player data** — When a module (Auto-Miner, Blocks, Currencies) was disabled at runtime via `/xp modules`, there was a narrow window where a player who disconnected at that exact moment could have their data dropped. All modules now flush online player data to the database before removing themselves from the save system.
@@ -12,6 +12,12 @@
 - **Periodic auto-save interval is now configurable** — The `player-data-save-interval` option in `config.yml` controls how often (in minutes) all online player data is saved to the database. Defaults to 5 minutes. Set it to `0` to disable the periodic save entirely if you prefer to rely only on disconnect saves.
 - **Safe disconnect during loading** — If a player's connection drops while their data is being loaded from the database, the system now detects this and skips the save step to avoid overwriting good data with empty defaults.
 - **Centralized lifecycle management** — Player data load/save for all 7 data-holding modules is now coordinated in one place instead of each module having its own independent join/quit handling.
+
+---
+
+## 2026.2.2.2-BETA
+
+### Improvements
 - **Addon system overhaul** — The addon API has been redesigned to be more reliable and easier to use for addon developers.
   - Addons now receive a context object in `onEnable` giving them direct access to the full X-Prison API, a dedicated data folder for their own config files, a prefixed logger, and a helper to register Bukkit event listeners — no more reaching into static singletons.
   - Added a new `X-Prison-Min-Version` manifest attribute that addons can declare to specify the minimum X-Prison version they require. A warning is printed at startup if the requirement is not met.
