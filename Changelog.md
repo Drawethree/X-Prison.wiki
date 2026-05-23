@@ -4,6 +4,17 @@
 
 ## 2026.2.2.1-BETA
 
+### Bug Fixes
+- **Module enable/disable state now persists correctly** — Disabling a module in the admin GUI (`/xp modules`) now saves properly. Previously, disabled modules could re-enable themselves after a server restart, and manual changes made to `config.yml` while the server was running could be lost on shutdown.
+- **Prestige progress no longer resets after prestiging** — Fixed a bug where a player's prestige or rank could silently reset shortly after prestiging, especially on busy servers with many players joining at the same time.
+- **`/prestige` congratulations message no longer shown when prestige fails** — In rare cases the "Congratulations, you prestiged!" message was displayed even though the prestige was not actually granted due to a payment error. The message now only appears when the prestige is successfully applied.
+- **`/maxprestige` now always resets rank correctly** — Fixed an issue where `/maxprestige` could complete without properly resetting the player's rank.
+- **`/prestigeadmin` commands now show help on bad usage** — Previously, running `/prestigeadmin` with the wrong number of arguments produced no output. The help menu is now shown whenever the command is used incorrectly.
+- **`/prestigeadmin add` no longer does nothing at max prestige** — When the target player is already at max prestige, the admin now receives a clear message explaining this instead of the command silently doing nothing.
+- **`/prestigeadmin set/add/remove` changes now save immediately** — Admin prestige changes are now saved to the database right away. Previously they could be lost if the server stopped unexpectedly before the next auto-save.
+- **`/prestigeadmin add/remove` no longer causes an error for players who just joined** — Fixed a server error that could occur when using these commands on a player whose data hadn't fully loaded yet.
+- **`/prestigeadmin add` reward commands now run for the correct prestige tiers** — Fixed a bug where adding multiple prestiges at once would give reward commands for the wrong tiers, causing some rewards to be skipped.
+
 ### New Features
 - **Expanded permissions** — 12 new permission nodes are now available across multiple modules, giving server admins fine-grained control over which players and groups can access specific features.
   - `xprison.enchants.admin` — required to use `/createpickaxe` and `/givefirstjoinpickaxe`. Previously these commands required full server operator status, which made them impossible to grant via LuckPerms. Operators still have access.
