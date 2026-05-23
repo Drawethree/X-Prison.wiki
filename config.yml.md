@@ -61,4 +61,9 @@ main-command-aliases:
   - prison
 # Plugin prefix, usable via PAPI %xprison_prefix%, can be used across all messages
 prefix: "<dark_gray>[</dark_gray><gradient:#f7b733:#fc4a1a><bold>X-PRISON</bold></gradient><dark_gray>]</dark_gray> <gray>»</gray> "
+# How often (in minutes) all online player data is saved to the database as a safety checkpoint.
+# Set to 0 to disable the periodic save entirely.
+player-data-save-interval: 5
+# Set to true once initial setup has been completed via /xprison setup
+setup-completed: false
 ```

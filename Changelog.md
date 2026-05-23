@@ -2,6 +2,15 @@
 
 ---
 
+## 2026.2.2.4-BETA (unreleased)
+
+### New Features
+- **In-game Setup Wizard** — New admins can now run `/xprison setup` to open a guided setup GUI instead of editing YAML files by hand. The wizard covers database type selection (H2 / SQLite / MySQL), MySQL credential editing via chat input, and module enable/disable (which opens the existing Module Manager). Clicking **Finish** marks setup as complete and sends a post-setup checklist in chat with the next commands to run for each enabled module.
+- **First-run hint** — When setup has not yet been completed, any player with `xprison.admin` permission is reminded on join to run `/xprison setup`.
+- **`/xprison health-check`** — Quick diagnostic command (aliases: `healthcheck`, `diagnostics`) that prints a colour-coded status report: database connectivity, supported pickaxe configuration, whether default MySQL credentials are still set, setup wizard completion, and module state consistency. Works from console too.
+
+---
+
 ## 2026.2.2.3-BETA
 
 ### Improvements

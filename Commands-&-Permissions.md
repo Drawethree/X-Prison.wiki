@@ -10,6 +10,8 @@
 |---------|-----------|-------------|
 | `/xprison reload [module\|all]` | `xprison.admin` | Reload the plugin or a specific module |
 | `/xprison help` | `xprison.admin` | Open the admin help GUI |
+| `/xprison setup` | `xprison.admin` | Open the in-game setup wizard (database, modules) |
+| `/xprison health-check` | `xprison.admin` | Print a colour-coded config health report. Aliases: `healthcheck`, `diagnostics` |
 
 The main command also accepts `/prison` by default. Aliases are configurable via `main-command-aliases` in `config.yml`.
 

@@ -24,10 +24,14 @@ You also need a **Vault economy provider** (e.g. EssentialsX, CMI) for money-bas
 1. Download the latest `X-Prison-*.jar` from your purchase platform.
 2. Place the jar in your server's `/plugins` folder alongside `helper.jar`, `WorldEdit.jar`, `WorldGuard.jar`, and `Vault.jar`.
 3. Restart your server (do not use `/reload`).
-4. Open `/plugins/X-Prison/config.yml` and choose your database:
-   - `H2` — local file-based database, works out of the box. Recommended for smaller servers.
-   - `MySQL` — set your host, port, database name, username, and password in the `mysql:` section.
-5. Restart the server again after configuring the database.
+4. Log in as an operator — you will see a prompt to run `/xprison setup`.
+5. Run `/xprison setup` to open the **in-game setup wizard**. It guides you through:
+   - Choosing a database type (H2, SQLite, or MySQL) and entering credentials
+   - Enabling or disabling modules
+6. Click **Finish** in the wizard. A checklist of next steps will appear in chat.
+7. Restart the server after changing the database type so the new connection is picked up.
+
+> **Tip:** You can run `/xprison health-check` at any time to get a quick status report — database connection, pickaxe config, module states, and more.
 
 ---
 
