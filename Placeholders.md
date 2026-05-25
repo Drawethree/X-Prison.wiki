@@ -34,6 +34,10 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | `%xprison_blocks_1%` | `1000000` | Total blocks mined, raw number |
 | `%xprison_blocks_2%` | `1,000,000` | Total blocks mined, comma-formatted |
 | `%xprison_blocks_3%` | `1.0M` | Total blocks mined, abbreviated |
+| `%xprison_blocks_weekly%` | `500,000` | Blocks mined this week, comma-formatted (same as `blocks_weekly_2`) |
+| `%xprison_blocks_weekly_1%` | `500000` | Blocks mined this week, raw number |
+| `%xprison_blocks_weekly_2%` | `500,000` | Blocks mined this week, comma-formatted |
+| `%xprison_blocks_weekly_3%` | `500.0k` | Blocks mined this week, abbreviated |
 
 ---
 
@@ -42,6 +46,7 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | Placeholder | Description |
 |-------------|-------------|
 | `%xprison_rank%` | Player's current rank prefix |
+| `%xprison_rank_id%` | Player's current rank as a number |
 | `%xprison_next_rank%` | Player's next rank |
 | `%xprison_rankup_progress%` | Progress toward next rank or prestige as a percentage |
 | `%xprison_rankup_progress_bar%` | Visual progress bar toward next rank or prestige |
@@ -57,6 +62,8 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 |-------------|-------------|
 | `%xprison_prestige%` | Player's current prestige prefix |
 | `%xprison_prestige_id%` | Player's prestige level as a number |
+| `%xprison_prestige_progress%` | Progress toward the next prestige as a percentage (e.g. `42%`) |
+| `%xprison_prestige_progress_bar%` | Visual progress bar toward the next prestige |
 
 ---
 
@@ -65,6 +72,7 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | Placeholder | Description |
 |-------------|-------------|
 | `%xprison_rebirth%` | Player's current rebirth prefix |
+| `%xprison_rebirth_id%` | Player's current rebirth as a number (`0` if none) |
 
 ---
 
@@ -72,8 +80,9 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%xprison_multiplier_player_[currency]%` | Player's active personal multiplier for a currency |
-| `%xprison_multiplier_global_[currency]%` | Active global multiplier for a currency |
+| `%xprison_multiplier_player_[currency]%` | Combined personal + rank multiplier for a currency |
+| `%xprison_multiplier_global_[currency]%` | Active global multiplier for a currency (`0.0` if inactive) |
+| `%xprison_multiplier_total_[currency]%` | Final combined multiplier (global × player × rank) |
 
 ---
 
