@@ -7,6 +7,8 @@
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
 * [Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+### Modules
+* [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers)
 ### Default Configs
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
 * [_autominer.yml_](https://github.com/Drawethree/X-Prison/wiki/autominer.yml)

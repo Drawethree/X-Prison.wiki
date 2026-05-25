@@ -31,6 +31,9 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [Refund Policy](https://github.com/Drawethree/X-Prison/blob/main/refund-policy.pdf)
 * [Terms of Service](https://github.com/Drawethree/X-Prison/blob/main/terms-of-service.pdf)
 
+### Modules
+* [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers)
+
 ### Default Files
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
 * [_autominer.yml_](https://github.com/Drawethree/X-Prison/wiki/autominer.yml)
