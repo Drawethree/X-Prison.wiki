@@ -41,9 +41,16 @@ messages:
   enchant_passive: '<white>Passive'
   enchant_max_enchants: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have maximum amount of enchants applied!'
   world_disabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You can''t use pickaxe in this world!</red>'
+  enchant_prestige_not_max: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>You must <yellow>max out</yellow> this enchant before prestiging!'
+  enchant_prestige_max_prestige: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>This enchant has already reached its <yellow>maximum prestige!</yellow>'
+  enchant_prestige_not_enough: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>You need <yellow>%required%</yellow> activations but only have <yellow>%current%</yellow>!'
+  enchant_prestiged: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>%enchant% <yellow>prestiged to <gold>Level %prestige%</gold>!</yellow> Multiplier: <green>+%multiplier%%</green>'
+  enchants_admin_no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
+  no_permission_enchantmenu: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the enchant menu!'
+  no_permission_disenchant: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the disenchant menu!'
 # Maximum number of enchants on a pickaxe, -1 = UNLIMITED
 max-enchants: -1
-# Should we keep UPC Enchanted pickaxes in players inventory when they die?
+# Should we keep Enchanted pickaxes in players inventory when they die?
 keep-pickaxes-on-death: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false
@@ -63,20 +70,29 @@ enchant_menu:
       - '<italic:false><yellow>Description</yellow>'
       - '<italic:false><gray>%description%</gray>'
       - ' '
-      - '<italic:false><yellow>Information</yellow>'
+      - '<italic:false><yellow>✦ Information</yellow>'
       - ' <italic:false><yellow>▎</yellow> <white>Level: </white><yellow>%current_level%</yellow> <white>/</white> <yellow>%max_level%</yellow>'
       - ' <italic:false><yellow>▎</yellow> <white>Base Activation Chance: </white><yellow>%base_chance%</yellow>'
       - ' <italic:false><yellow>▎</yellow> <white>Your Activation Chance: </white><yellow>%chance%</yellow>'
       - ' <italic:false><yellow>▎</yellow> <white>Next Activation Chance: </white><yellow>%next_chance%</yellow>'
       - ''
-      - '<italic:false><yellow>Upgrades</yellow>'
+      - '<italic:false><yellow>✦ Upgrades</yellow>'
       - ' <italic:false><yellow>▎</yellow> <white>Price: </white><yellow>%cost%</yellow> <white>%currency%</white>'
       - ' <italic:false><yellow>▎</yellow> <white>Press </white><yellow><bold>Q</bold></yellow> <white>to purchase as many levels of this</white>'
       - ' <italic:false><yellow>▎</yellow> <white>enchantment as you can afford.</white>'
       - ''
+      - '%prestige_info%'
+      - ''
       - '<italic:false><gray>Unlocks at Pickaxe Level </gray><white><italic>%pickaxe_level%</italic></white>'
       - ''
       - '<italic:false><gray><italic>Click to upgrade</italic></gray>'
+  prestige_info_lore:
+    - '<italic:false><yellow>✦ Prestige</yellow>'
+    - ' <italic:false><yellow>▎</yellow> <white>Level: </white><yellow>%prestige% / %prestige_max%</yellow>'
+    - ' <italic:false><yellow>▎</yellow> <white>Progress: </white><yellow>%prestige_progress% / %prestige_required%</yellow>'
+    - ' <italic:false><yellow>▎</yellow> <white>Bonus: </white><yellow>+%prestige_multiplier%%</yellow>'
+  prestige_ready_lore:
+    - ' <italic:false><green>✔ Shift+Left Click to Prestige!</green>'
   currency-enchants-items:
     tokens:
       enabled: true
@@ -212,6 +228,8 @@ Pickaxe:
   # ROMAN = All levels as roman numbers
   # FIXED = First 10 levels as roman,
   level-format: NUMBER
+  # Number of blocks the lore will be updated
+  lore-update-interval: 5
   lore:
     - ''
     - '<italic:false><gradient:#FFD700:#FFA500><bold>❖ </bold></gradient><gradient:#FFEEAD:#FFB347><bold>PICKAXE STATS</bold></gradient><gradient:#FFD700:#FFA500><bold> ❖</bold></gradient>'

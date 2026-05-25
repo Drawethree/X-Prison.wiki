@@ -11,7 +11,7 @@ messages:
   no-permission: '<yellow><bold>SKINS <dark_gray>» <red>You don''t have permission to activate this skin!'
   no-pickaxe: '<yellow><bold>SKINS <dark_gray>» <red>You must be holding a pickaxe.'
   skin-activated: '<yellow><bold>SKINS <dark_gray>» <gray>You have activated skin <#ffdd00>%skin%!</#ffdd00>'
-
+  skin-reset: '<yellow><bold>SKINS <dark_gray>» <gray>You have reset your skin!'
 
 # Sound effects used by the plugin for user feedback.
 # These sounds are triggered by specific actions or responses.
@@ -77,5 +77,16 @@ skins-gui:
         - '<gray>that last the entire season'
         - ' '
         - '<gray>Check them out <light_purple><bold>below'
+    reset-skin-item:
+      slot: 31
+      name: '<red><bold>Reset Skin'
+      material: BARRIER
+      custom_model_data: 0
+      lore:
+        - ' '
+        - '<gray>Remove your active pickaxe skin'
+        - '<gray>and return to the plain pickaxe look.'
+        - ' '
+        - '<red>Click to reset'
 
 ```

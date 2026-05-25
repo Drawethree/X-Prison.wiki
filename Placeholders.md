@@ -30,9 +30,9 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 
 | Placeholder | Example Output | Description |
 |-------------|---------------|-------------|
-| `%xprison_blocks%` | `1000000` | Total blocks mined (raw number) |
-| `%xprison_blocks_1%` | `1000000` | Total blocks mined (raw, same as above) |
-| `%xprison_blocks_2%` | `1,000,000` | Total blocks mined with comma formatting |
+| `%xprison_blocks%` | `1,000,000` | Total blocks mined, comma-formatted (same as `blocks_2`) |
+| `%xprison_blocks_1%` | `1000000` | Total blocks mined, raw number |
+| `%xprison_blocks_2%` | `1,000,000` | Total blocks mined, comma-formatted |
 | `%xprison_blocks_3%` | `1.0M` | Total blocks mined, abbreviated |
 
 ---
@@ -47,6 +47,7 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | `%xprison_rankup_progress_bar%` | Visual progress bar toward next rank or prestige |
 | `%xprison_next_rank_cost%` | Cost of the next rank (or next prestige if max rank), formatted (e.g. `1,000.00`) |
 | `%xprison_next_rank_cost_formatted%` | Cost of the next rank, abbreviated (e.g. `1.0k`) |
+| `%xprison_next_rank_cost_raw%` | Cost of the next rank, raw unformatted number |
 
 ---
 
@@ -80,6 +81,7 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 
 | Placeholder | Description |
 |-------------|-------------|
+| `%xprison_pickaxe_level%` | Current pickaxe level (numeric) of the held pickaxe |
 | `%xprison_pickaxe_progress%` | Progress bar for the pickaxe level of the currently held pickaxe |
 
 ---

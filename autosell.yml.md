@@ -8,6 +8,7 @@ messages:
   no_permission_autosell_toggle: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to toggle autosell feature!'
   no_permission_sell: '&e&l(!) &cYou do not have permission to sell in this region!
     (%perm%)'
+  no_permission_sellall: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SELLALL</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use /sellall!'
 # Should be autosell enabled automatically on player join?
 enable-autosell-automatically: true
 

@@ -95,7 +95,7 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [_custom-currency-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-currency-enchant.json)
 
 ### Support
-* [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions)
+* [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions---Troubleshooting)
 ### For Developers
 * [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API)
 

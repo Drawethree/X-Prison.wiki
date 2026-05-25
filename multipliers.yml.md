@@ -159,8 +159,9 @@ If a layer is inactive (expired or not set), it contributes **1.0** — it is sk
 Access multipliers via `XPrisonMultipliersAPI`:
 
 ```java
-XPrisonMultipliersAPI multipliersApi = XPrison.getInstance().getAPI().getMultipliersApi();
-XPrisonCurrency tokens = XPrison.getInstance().getAPI().getCurrencyApi().getCurrency("tokens");
+XPrisonAPI api = XPrisonAPI.getInstance();
+XPrisonMultipliersAPI multipliersApi = api.getMultipliersApi();
+XPrisonCurrency tokens = api.getCurrencyApi().getCurrency("tokens");
 
 // Read current state
 Multiplier global = multipliersApi.getGlobalMultiplier(tokens);

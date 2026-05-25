@@ -69,7 +69,7 @@
 ### Addons
 * [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)
 ### Support
-* [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions)
+* [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions---Troubleshooting)
 ### For Developers
 * [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API)
 ### Others
