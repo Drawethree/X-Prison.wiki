@@ -53,13 +53,14 @@ XPrisonAPI api = XPrison.getInstance().getAPI();
 
 Each module exposes its own sub-API through the main API instance. For example:
 ```java
-api.getEnchantsAPI()     // Enchant system
-api.getRanksAPI()        // Ranks
-api.getPrestigesAPI()    // Prestiges
-api.getRebirthsAPI()     // Rebirths
-api.getBlocksAPI()       // Block tracking
-api.getCurrenciesAPI()   // Currency balances
-api.getGangsAPI()        // Gangs
+api.getEnchantsAPI()      // Enchant system
+api.getRanksAPI()         // Ranks
+api.getPrestigesAPI()     // Prestiges
+api.getRebirthsAPI()      // Rebirths
+api.getBlocksAPI()        // Block tracking
+api.getCurrencyApi()      // Currency balances
+api.getGangsAPI()         // Gangs
+api.getMultipliersApi()   // Global, player, and rank multipliers
 ```
 
 ---
