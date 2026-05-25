@@ -2,12 +2,20 @@
 
 ---
 
-## 2026.2.2.4-BETA (unreleased)
+## 2026.2.2.4-BETA (2026-05-25)
 
 ### New Features
-- **In-game Setup Wizard** — New admins can now run `/xprison setup` to open a guided setup GUI instead of editing YAML files by hand. The wizard covers database type selection (H2 / SQLite / MySQL), MySQL credential editing via chat input, and module enable/disable (which opens the existing Module Manager). Clicking **Finish** marks setup as complete and sends a post-setup checklist in chat with the next commands to run for each enabled module.
+- **In-game Setup Wizard** — New admins can now run `/xprison setup` to open a guided setup GUI instead of editing YAML files by hand. The wizard covers database type selection (H2 / SQLite / MySQL), MySQL credential editing via sign prompts, and module enable/disable (which opens the existing Module Manager). Clicking **Finish** marks setup as complete and sends a post-setup checklist in chat with the next commands to run for each enabled module.
 - **First-run hint** — When setup has not yet been completed, any player with `xprison.admin` permission is reminded on join to run `/xprison setup`.
 - **`/xprison health-check`** — Quick diagnostic command (aliases: `healthcheck`, `diagnostics`) that prints a colour-coded status report: database connectivity, supported pickaxe configuration, whether default MySQL credentials are still set, setup wizard completion, and module state consistency. Works from console too.
+- **`/xprison dashboard`** (alias: `dash`) — Shows the Dashboard addon URL in chat as a clickable link. URL is auto-detected from the running addon; shows an error if no Dashboard addon is installed.
+
+### Bug Fixes
+- **Offline player currency reads** — Currency balances for offline players now show their actual stored value instead of always returning 0. The lookup falls back to a direct database query when the player is not in the in-memory cache.
+- **Offline player currency writes** — Setting, adding, or removing currency for an offline player now persists to the database immediately via an upsert query. Previously the change was lost when the player logged in and their data was reloaded from the unmodified DB.
+- **`removeBalance` for offline players** — Previously returned `false` and did nothing for players not in the in-memory cache. Now reads the current DB balance, clamps the deduction to prevent going negative, and writes the result back.
+- **Multiplier "add" action** — Now correctly extends an existing multiplier's value and duration instead of discarding the request when the multiplier was already active. Also fixed expired-multiplier handling — duration now extends from the current moment.
+- **`getRankMultiplier` returning wrong type** — Fixed internal call that was returning a player multiplier instead of a rank multiplier.
 
 ---
 

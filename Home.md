@@ -4,7 +4,7 @@
 
 X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/Folia servers. It includes a complete pickaxe progression system with 20+ enchantments, a prestige system for enchants, ranks, prestiges, rebirths, gangs, mines, multipliers, auto-sell, and much more — all configurable through YAML and JSON files without touching any code.
 
-> **What's New** — [2026.2.2.0-BETA: Enchant Prestige System, config auto-update, new Addon API events](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New** — [2026.2.2.4-BETA: Setup Wizard, health-check, offline currency fixes, Dashboard Addon 1.1.4](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 

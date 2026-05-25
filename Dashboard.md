@@ -182,6 +182,21 @@ Manage your X-Prison currencies live without editing `currencies.yml`:
 
 ---
 
+### Block Rewards
+
+Configure block-milestone rewards without editing `block-rewards.yml` by hand:
+
+- All configured milestones listed in ascending order by block count
+- Each row shows the block threshold, the MiniMessage-formatted chat message, and the number of commands attached
+- **Edit** any milestone inline: update the message and manage the commands list (add or remove individual commands); click **Save** to persist
+- **Delete** any milestone with a single click
+- **Add Reward** form at the bottom of the table creates a new milestone with a block count, a message, and optional commands
+- Changes are written to `block-rewards.yml` on disk and the in-memory reward map is reloaded instantly — no server restart required
+
+> This page is hidden (and the sidebar link is greyed out with a "Module Disabled" badge) when the Blocks module is turned off.
+
+---
+
 ### Settings
 
 Edit the most important `config.yml` options live without opening files or restarting the server. Changes are saved to disk and reloaded immediately.
@@ -236,13 +251,16 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Economy | Multipliers | View and set global multipliers |
 | Economy | Sell prices | View and edit global / region sell prices |
 | Economy | Currencies | View, create, edit, and delete currencies |
+| Economy | Block Rewards (view) | View block milestone rewards |
+| Economy | Block Rewards (manage) | Create, edit, and delete block milestone rewards |
 | Server Config | Settings | Edit `config.yml` values |
 | Server Config | Modules | Toggle module enabled state |
 | Server Config | Addons | Toggle, upload, and load addons |
-| Admin Tools | Danger Zone | Broadcast, season reset, audit log |
+| Admin Tools | Danger Zone | Broadcast and season reset |
+| Admin Tools | Audit Log | View the full dashboard action log |
 | Admin Tools | Give Bomb | Give explosion bombs to players |
 
-> DEMO accounts always have read access to Players, Mines, Leaderboards, and Gangs regardless of which permissions are configured (permissions are irrelevant for DEMO — the role itself is always read-only).
+> DEMO accounts always have read access to Players, Mines, Leaderboards, Gangs, and Block Rewards regardless of which permissions are configured (permissions are irrelevant for DEMO — the role itself is always read-only).
 
 **Managing accounts**
 - Only ADMIN accounts can open the Staff Manager page.
@@ -299,9 +317,15 @@ Type `SEASON RESET` exactly in the confirmation field to unlock the button. Prog
 
 > ⚠ Season reset is **permanent and irreversible**. Take a database backup before proceeding.
 
-**Audit Log**
+---
 
-A timestamped log of every action performed through the dashboard — who changed what, and when. Displays the most recent 100 entries.
+### Audit Log
+
+A full-page, timestamped record of every action performed through the dashboard — who changed what, and when.
+
+- Accessible from the sidebar above Danger Zone
+- Full-height scrollable list — all recorded entries, no row cap
+- Each entry shows the timestamp, username, action category, and a description of the change
 
 ---
 
