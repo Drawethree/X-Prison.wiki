@@ -210,6 +210,49 @@ Edit the most important `config.yml` options live without opening files or resta
 
 ---
 
+### Staff Manager *(Admin only)*
+
+Create and manage additional dashboard accounts without sharing your superuser credentials.
+
+**Account roles**
+
+| Role | Access level |
+|---|---|
+| **ADMIN** | Full access to everything. The superuser account bootstrapped from `config.yml` always has this role. |
+| **STAFF** | Access to the sections you explicitly grant via granular permission checkboxes. |
+| **DEMO** | Read-only. All write operations are blocked at the API level. Intended for showing the dashboard to potential customers without any risk of accidental changes. A visible amber banner is displayed in the sidebar for demo sessions. |
+
+**STAFF permissions**
+
+| Category | Permission | What it grants |
+|---|---|---|
+| Players | View players | Search players, open Player Detail, view history/multipliers |
+| Players | Manage players | Set rank / prestige / rebirth, adjust currency, kick, message |
+| Mines | View mines | List mines and their current state |
+| Mines | Manage mines | Reset mines, edit palette / effects / reset type |
+| Leaderboards | View leaderboards | Read leaderboard tables |
+| Gangs | View gangs | List gangs and their members |
+| Gangs | Manage gangs | Disband gangs |
+| Economy | Multipliers | View and set global multipliers |
+| Economy | Sell prices | View and edit global / region sell prices |
+| Economy | Currencies | View, create, edit, and delete currencies |
+| Server Config | Settings | Edit `config.yml` values |
+| Server Config | Modules | Toggle module enabled state |
+| Server Config | Addons | Toggle, upload, and load addons |
+| Admin Tools | Danger Zone | Broadcast, season reset, audit log |
+| Admin Tools | Give Bomb | Give explosion bombs to players |
+
+> DEMO accounts always have read access to Players, Mines, Leaderboards, and Gangs regardless of which permissions are configured (permissions are irrelevant for DEMO — the role itself is always read-only).
+
+**Managing accounts**
+- Only ADMIN accounts can open the Staff Manager page.
+- You cannot edit or delete your own account from this page.
+- ADMIN accounts are never shown in the staff list (you cannot accidentally delete the superuser).
+- Role changes take effect immediately on the next API request — the affected user does not need to log out and back in.
+- Passwords are bcrypt-hashed; on edit, leave the password field blank to keep the existing password unchanged.
+
+---
+
 ### Modules
 
 Toggle any of X-Prison's 16+ modules on or off without editing `config.yml`. The change is saved to disk immediately.
@@ -266,9 +309,21 @@ A timestamped log of every action performed through the dashboard — who change
 
 - The dashboard uses **JWT** (JSON Web Token) authentication. Tokens expire after the number of hours set in `jwt.expiry-hours` (default 24).
 - All API routes require a valid token. The login page is the only public endpoint.
-- Passwords are stored as **bcrypt hashes** — the plain-text password in `config.yml` is only read once on first start.
-- For production use, set `cors.allowed-origins` to your panel's domain to prevent cross-origin requests from other sites.
+- Passwords are stored as **bcrypt hashes** (cost 12) — the plain-text password in `config.yml` is only read once on first start to create the initial hash.
 - The JWT secret is auto-generated on first start and written to `config.yml`. Keep it private — anyone who knows the secret can forge tokens.
+- For production use, set `cors.allowed-origins` to your panel's domain to prevent cross-origin requests from other sites.
+
+**Accounts and roles**
+
+The superuser bootstrapped from `config.yml` always has the **ADMIN** role. Additional accounts can be created from the [Staff Manager](#staff-manager-admin-only) page:
+
+- **ADMIN** — unrestricted access. Only the superuser has this role; it cannot be assigned through the UI.
+- **STAFF** — access limited to the permissions explicitly granted by an admin.
+- **DEMO** — read-only. All write operations are rejected by the API regardless of the page being viewed. Use this role to give potential customers a live preview of the dashboard.
+
+**Brute-force protection**
+
+The login endpoint applies per-IP rate limiting: 5 failed attempts within 60 seconds triggers a temporary lockout. Subsequent attempts return HTTP 429 with a `Retry-After` header.
 
 ---
 
@@ -307,8 +362,11 @@ The dashboard maintains a live connection to the server using **Server-Sent Even
 **Can I access the dashboard from outside my server machine?**
 Yes. Open the configured port on your firewall/hosting panel and navigate to `http://<public-ip>:<port>`. For production use, consider placing it behind a reverse proxy (nginx, Caddy) with HTTPS.
 
-**Can I add multiple admin accounts?**
-Currently only the single superuser account configured in `config.yml` is supported. Additional account management is planned for a future release.
+**Can I add multiple dashboard accounts?**
+Yes. Open the **Staff Manager** page (visible to admin accounts only) and create as many STAFF or DEMO accounts as you need. Each STAFF account gets its own set of granular permissions. DEMO accounts are always read-only and are useful for showing the dashboard to potential customers or investors.
+
+**How do I give a staff member access only to Players and Mines?**
+Create a STAFF account and tick only `PLAYERS_VIEW`, `PLAYERS_MANAGE`, `MINES_VIEW`, and `MINES_MANAGE`. They will see a 403 Forbidden response for any section not covered by their permissions.
 
 **Does this work with ItemsAdder?**
 Yes. When ItemsAdder is installed and enabled, its custom block IDs (in `namespace:id` format) automatically appear in the Mine Palette and Sell Prices block pickers.
