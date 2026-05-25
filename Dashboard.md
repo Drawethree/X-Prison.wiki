@@ -36,6 +36,10 @@ The addon generates its own config file at `plugins/X-Prison/addons/Dashboard/co
 ```yaml
 port: 8085
 
+# Optional: override the public-facing hostname/IP used in the /xprison dashboard link.
+# Leave blank to fall back to the server's detected IP.
+host: ""
+
 # Superuser account created on first start.
 # The plain-text password is hashed with bcrypt and the hash is stored in the addon database.
 superuser:
@@ -51,149 +55,327 @@ cors:
   # Restrict to your panel domain in production.
   # Use "*" only in development or behind an authenticated proxy.
   allowed-origins: "*"
+
+demo:
+  # Enable a one-click read-only login for potential customers.
+  enabled: true
+  username: demo
+  password: demo
 ```
 
 | Option | Default | Description |
 |---|---|---|
 | `port` | `8085` | TCP port the HTTP server binds to |
-| `superuser.username` | `admin` | Login username |
-| `superuser.password` | `changeme` | Login password (stored as bcrypt hash after first start) |
+| `host` | _(auto)_ | Override the public hostname/IP shown in `/xprison dashboard`. Defaults to the server's detected IP |
+| `superuser.username` | `admin` | Superuser login username |
+| `superuser.password` | `changeme` | Superuser login password (stored as bcrypt hash after first start) |
 | `jwt.secret` | _(auto)_ | Leave blank — a random secret is generated on first start |
 | `jwt.expiry-hours` | `24` | How long a login session remains valid |
 | `cors.allowed-origins` | `*` | Restrict CORS to a specific domain in production |
+| `demo.enabled` | `true` | Show the "Try Demo" button on the login screen |
+| `demo.username` | `demo` | Username of the auto-created demo account |
+| `demo.password` | `demo` | Password of the demo account (stored as bcrypt hash) |
 
-> **Changing the password:** Edit `superuser.password` in `config.yml`, delete the addon's SQLite database file (`Dashboard.db` in the same folder), then restart the server. The new password will be hashed and stored.
+> **Changing the superuser password:** Edit `superuser.password` in `config.yml`, delete the addon's SQLite database file (`Dashboard.db` in the same folder), then restart the server. The new password will be hashed and stored on startup.
 
 ---
 
 ## Pages
 
+The sidebar shows only the pages the logged-in account has permission to access. Pages whose X-Prison module is disabled display a "Module Disabled" label in the nav and a contextual notice inside the view.
+
+---
+
 ### Dashboard (Home)
 
 The landing page shows a live overview of your server:
 
+**Stat cards (top row)**
 - **Online Players** — current count vs. max capacity
-- **TPS** — colour-coded green (≥18), yellow (≥15), red (<15)
-- **RAM** — used / max MB with a progress bar
-- **Mine Count** and **Active Multipliers** count
-- **Active Multipliers list** — currency, multiplier value, and expiry time
-- **Online Players list** — Minecraft head avatars, player names (click to open the player detail page), rank and prestige prefixes, live green pulse indicator
-- Player list auto-refreshes every 30 seconds and updates instantly on join/quit events via SSE
+- **Mine Count** — total configured mines
+- **Active Multipliers** — count of currencies with an active global multiplier
+- **TPS** — colour-coded: green (≥ 18), yellow (≥ 15), red (< 15); includes RAM bar (green < 65 %, yellow 65–85 %, red > 85 %)
+
+**Active Multipliers list**
+- Currency display name with prefix/suffix chips
+- Multiplier value (×X.XX)
+- Expiry timestamp (or "Permanent" if no duration was set)
+
+**Online Players list**
+- Player Minecraft head avatar (from minotar.net)
+- Player name — click to open the Player Detail page
+- Rank and prestige prefix labels
+- Live green-pulse online indicator
+- Shows up to 20 players; auto-refreshes every 30 seconds and updates instantly on join/quit via SSE
+
+**Server Info**
+- Server name and version string
 
 ---
 
 ### Players
 
-Search and browse all players who have ever joined your server:
+Search and browse all players who have ever joined the server.
 
-- Paginated search by player name
-- Click any result to open the **Player Detail** page
+**Player table columns**
+| Column | Visibility | Description |
+|---|---|---|
+| Player | Always | Avatar + name |
+| Status | Hidden on mobile | Online/Offline badge; if online and mining, shows current mine name |
+| Rank | Hidden < md | Rank ID |
+| Prestige | Hidden < lg | Prestige ID |
+| Rebirth | Hidden < lg | Rebirth ID |
+| Last Seen | Hidden < sm | Date and time of last login |
+| View | Always | Link to Player Detail page |
 
-**Player Detail** — full per-player management in four tabs:
+- Search by player name (debounced 300 ms)
+- Pagination: 20 players per page
+- Online/offline status updates in real time via SSE (player join/quit events)
 
-| Tab | What you can do |
+---
+
+### Player Detail
+
+Full per-player management page, reached by clicking any player in the Players list or any player name across the dashboard.
+
+**Header**
+- Player avatar, name, and UUID
+- Online / Offline status badge
+- **Message** button (online players only) — opens a modal to send a coloured `[Admin] <message>` directly to the player in-game; supports Minecraft colour codes (`&0`–`&f`, `&k`–`&r`) with a live preview; max 500 characters
+- **Kick** button (online players only) — opens a modal with a reason input (default: "Kicked by admin")
+
+**Tab 1: Progression**
+| Field | Notes |
 |---|---|
-| **Overview** | View and set rank, prestige, and rebirth; kick the player; send an in-game private message |
-| **Currencies** | View all balances with prefix/suffix labels; set, add, or subtract any amount |
-| **Multipliers** | View active personal multipliers per currency; set a new multiplier with duration; reset |
-| **History** | Paginated log of all changes made to this player through the dashboard |
+| Rank | Current rank ID and display prefix; **Edit** button (online only) to set a new rank by numeric ID |
+| Prestige | Current prestige ID and display prefix; **Edit** button (online only) |
+| Rebirth | Current rebirth ID and display prefix; **Edit** button (online only) |
+| Gang | Gang name (clickable) and gang value, if the player is in a gang |
 
-> Changes to offline players are supported — ranks, prestiges, rebirths, and currency balances are written directly to the database.
+> Rank, prestige, and rebirth edits require the player to be online. Use the Ranks / Prestiges / Rebirth admin commands for offline writes.
+
+**Tab 2: Currencies**
+- One row per configured currency showing display name, prefix/suffix labels, and current formatted balance
+- **Edit** button per currency — opens a modal with Set / Add / Remove options and an amount input
+- Currency edits work for both online and offline players
+
+**Tab 3: Multipliers** *(online players only)*
+- Grid of cards, one per configured currency
+- Each card shows: current multiplier value (×X.XX), Active/Inactive badge, expiry time
+- Expand a card to set a new personal multiplier: value, duration, and unit (MINUTES / HOURS / DAYS); or reset it
+- A separate "Rank Multiplier" row shows the multiplier applied by the player's rank permission node
+- Tab is hidden and shows a notice if the player is offline
+
+**Tab 4: History**
+- Paginated log of all changes made to this player through the dashboard
+- Filter by module (all, ranks, prestiges, rebirths, currencies, …)
+- Works for offline players
 
 ---
 
 ### Mines
 
-Manage every mine from a collapsible card list:
+*(Requires the `mines` module to be enabled)*
 
-- **Header row** — mine name, fill-% progress bar, current/total block count, player count, resetting/idle badge, one-click **Reset** button
-- **Block Palette** — editable table with Minecraft block icons (fetched from Minecraft Wiki), percentage input per block, live stacked colour bar chart, total % indicator (green = 100 %, yellow = under, red = over), **Save Palette** button
-  - Supports ItemsAdder custom block IDs (e.g. `mynamespace:myblock`) if ItemsAdder is installed
-- **Mine Effects** — add/remove potion effects with level; choose from all vanilla effect types; **Save Effects** button
-- **Reset Type** — toggle between `INSTANT` and `GRADUAL`; applied immediately on click
-- Mine data refreshes in real time when a reset completes (via SSE)
+Expandable card list — one card per configured mine.
 
----
+**Card header (always visible)**
+- Mine name
+- Fill-% progress bar with numeric label
+- Current / total block count (hidden < md)
+- Player count (hidden < lg)
+- Resetting / Idle status badge
+- **Reset** button (requires `MINES_RESET` permission)
+- Expand chevron (requires `MINES_MANAGE` permission)
 
-### Leaderboards
+**Expanded card — Block Palette** *(requires `MINES_MANAGE`)*
+- Stacked colour bar chart showing current block distribution
+- Editable table: block icon (fetched from Minecraft assets CDN), material name input (e.g. `DIAMOND_ORE` or `namespace:id` for ItemsAdder), percentage input (0–100, step 0.1), delete row button
+- **Add block** button
+- Total % indicator: green when exactly 100 %, yellow when under, red when over
+- **Save Palette** button — validates total then applies the new palette live
 
-Top-10 leaderboard tables for:
+**Expanded card — Mine Effects** *(requires `MINES_MANAGE`)*
+- Add / remove potion effects applied to players inside the mine
+- Supported effects: SPEED, HASTE, SLOWNESS, MINING_FATIGUE, STRENGTH, JUMP_BOOST, NAUSEA, REGENERATION, RESISTANCE, FIRE_RESISTANCE, WATER_BREATHING, INVISIBILITY, BLINDNESS, NIGHT_VISION, HUNGER, WEAKNESS, ABSORPTION, SATURATION, GLOWING, LEVITATION, LUCK, BAD_LUCK
+- Per-effect: effect type dropdown, amplifier level (1–10)
+- **Save Effects** button
 
-- **Rank** — highest rank reached
-- **Prestige** — highest prestige reached
-- **Rebirth** — highest rebirth reached
-- **Per-currency** — one tab per configured currency (shown with display name, prefix, and suffix)
+**Expanded card — Reset Type** *(requires `MINES_MANAGE`)*
+- Toggle between `INSTANT` and `GRADUAL` — takes effect immediately on click
 
-Each entry shows the player's Minecraft head, name, and value.
-
----
-
-### Gangs
-
-Browse all gangs on the server:
-
-- Searchable gang list: name, member count, level, total blocks mined
-- Expand any gang to view the full member roster and member ranks
-- **Disband** a gang with a confirmation step
-
----
-
-### Global Multipliers
-
-Set server-wide event multipliers for each configured currency:
-
-- One card per currency — shows display name with prefix/suffix chips
-- Displays the current multiplier value and time remaining, or "No active multiplier"
-- Set a new multiplier: value, duration, and time unit (Minutes / Hours / Days)
-- Reset a multiplier to inactive at any time
-
----
-
-### Give Bomb
-
-Give explosion bombs to online players:
-
-- Type-ahead player selector (online players only)
-- Select bomb type from your configured bombs list
-- Set quantity
-- One-click give with success/error toast notification
-
----
-
-### Sell Prices
-
-Manage AutoSell block sell prices without editing YAML:
-
-- **Global prices** — default prices that apply server-wide; add, edit, or delete any block → price mapping
-- **Per-region prices** — collapsible sections per WorldGuard region; same add/edit/delete inline editing
-- Both tables use the **block picker** combobox with Minecraft item icons to help select block IDs accurately
-- ItemsAdder custom block IDs are included in the picker if ItemsAdder is installed
-
----
-
-### Currencies
-
-Manage your X-Prison currencies live without editing `currencies.yml`:
-
-- View all currencies: internal name, display name, prefix, suffix, and a formatted amount preview (e.g. `$1,234.56`)
-- **Create** a new currency via a modal form
-- **Edit** an existing currency's display name, prefix, suffix, and format pattern
-- **Delete** a currency with confirmation
+Mine data refreshes in real time when a reset completes via SSE.
 
 ---
 
 ### Block Rewards
 
-Configure block-milestone rewards without editing `block-rewards.yml` by hand:
+*(Requires the `blocks` module to be enabled)*
 
-- All configured milestones listed in ascending order by block count
-- Each row shows the block threshold, the MiniMessage-formatted chat message, and the number of commands attached
-- **Edit** any milestone inline: update the message and manage the commands list (add or remove individual commands); click **Save** to persist
-- **Delete** any milestone with a single click
-- **Add Reward** form at the bottom of the table creates a new milestone with a block count, a message, and optional commands
-- Changes are written to `block-rewards.yml` on disk and the in-memory reward map is reloaded instantly — no server restart required
+Configure block-milestone rewards without editing `block-rewards.yml` by hand.
 
-> This page is hidden (and the sidebar link is greyed out with a "Module Disabled" badge) when the Blocks module is turned off.
+**Rewards table**
+- All configured milestones sorted in ascending order by block threshold
+- Columns: Blocks Required, Message (MiniMessage format), Command count badge, Edit / Delete buttons
+- **Edit** (inline expansion): message input (MiniMessage), per-command text inputs with add / remove rows; **Save** / **Cancel** buttons. Block count is read-only in edit mode
+- **Delete**: removes the milestone immediately — no confirmation step
+
+**Add Reward form** (bottom of the table)
+- Blocks Required input
+- Message input (MiniMessage)
+- Commands input (add rows as needed)
+- **Add Reward** button
+
+Changes are written to `block-rewards.yml` on disk and the in-memory reward map is reloaded instantly — no server restart required.
+
+---
+
+### Leaderboards
+
+Top-N leaderboard tables for all progression types and currencies.
+
+**Tab bar**
+- **Rank** — highest rank reached
+- **Prestige** — highest prestige reached
+- **Rebirth** — highest rebirth reached
+- One tab per configured currency (labelled with display name, prefix, and suffix)
+
+**Controls**
+- **Show N entries** dropdown: 10, 25, 50, 100
+- Last-updated counter (live seconds ticker)
+- Manual **Refresh** button
+
+**Table**
+- Position: #1 gold, #2 silver, #3 bronze, remaining grey
+- Player Minecraft head avatar and name (clickable link to Player Detail)
+- Value: rank/prestige/rebirth ID, or formatted currency balance
+
+Auto-refreshes every 60 seconds.
+
+---
+
+### Gangs
+
+*(Requires the `gangs` module to be enabled)*
+
+**Gang table**
+- Columns: Position, Gang Name (with icon), Owner (hidden < sm), Member Count (hidden < sm), Gang Value, Details button
+- Search by gang name (debounced 300 ms)
+- Pagination: 20 per page
+
+**Gang Detail drawer** (slide-out from the right)
+- Gang name header
+- Owner name
+- Formatted gang value
+- Member list: online-status indicator, player avatar, name (link to Player Detail), rank prefix, owner badge
+- Pending invites section (shown when invites are present)
+- **Disband Gang** section — requires typing the gang name to confirm; action is audit-logged
+
+---
+
+### Global Multipliers
+
+*(Requires the `multipliers` module to be enabled)*
+
+Set server-wide earn multipliers per currency.
+
+**Cards grid** — one card per configured currency
+- Currency display name with prefix/suffix chips
+- Current multiplier value (×X.XX)
+- Active / Inactive badge
+- End time (if not permanent)
+- **Edit** toggle to expand the management form
+
+**Edit mode (expanded card)**
+- Action: **Set** / **Add** / **Reset** buttons
+- Multiplier value input (for Set / Add)
+- Duration input + unit selector — MINUTES / HOURS / DAYS (for Set / Add)
+  - **Set**: replaces any existing multiplier
+  - **Add**: extends an existing active multiplier's value and duration instead of discarding it
+  - **Reset**: clears the multiplier immediately
+- **Apply** button
+
+---
+
+### Give Bomb
+
+*(Requires the `bombs` module to be enabled)*
+
+Give explosion bombs directly to online players.
+
+**Give form**
+- Player search (online players only, debounced 300 ms)
+- Bomb type dropdown — populated from configured bomb types
+- Amount input (1–64)
+- **Give Bomb** button (disabled until all fields are filled)
+
+**Available Bomb Types list**
+- Bomb name and blast radius for each configured type
+
+Action is audit-logged.
+
+---
+
+### Sell Prices
+
+*(Requires the `autosell` module to be enabled)*
+
+Manage auto-sell block prices without editing `autosell.yml`.
+
+**Global tab**
+- Table: block icon, block ID (monospace), price, Edit / Delete actions
+- Inline price editing
+- Add new entry at the bottom of the table
+- "No global sell prices configured" empty state
+
+**Regions tab**
+- Collapsible accordion sections per WorldGuard region — shows region ID, world, and required-permission badge
+- Each region has the same table and add-row controls as the global tab
+
+Both tabs include a **block picker** combobox with Minecraft item icons to select block IDs accurately. If ItemsAdder is installed, custom block IDs (`namespace:id`) are included in the picker.
+
+---
+
+### Currencies
+
+*(Requires the `currencies` module to be enabled)*
+
+Manage X-Prison currencies live without editing `currencies.yml`.
+
+**Currencies table columns**
+| Column | Description |
+|---|---|
+| Name | Internal name (monospace); shows `[External]` badge if backed by a third-party currency handler |
+| Display Name | Formatted display name |
+| Prefix / Suffix | Colour chips |
+| Starting Amount | Balance new players start with |
+| Max Amount | Balance cap (or unlimited) |
+| Physical Item | Checkmark icon if a withdraw item is configured |
+| Edit / Delete | Disabled for external-handler currencies |
+
+**Edit row** (inline accordion expansion)
+- Display Name, Format Pattern (e.g. `#,##0.##`), Prefix, Suffix
+- Starting Amount, Max Amount
+- **Short format** toggle (abbreviates large numbers: 1M, 1B, …)
+- **Trim trailing zeros** toggle
+- **Has Physical Item** toggle — when enabled, reveals:
+  - Material input (e.g. `PAPER`)
+  - Custom Model Data (integer)
+  - Item Name input (supports `%amount%` placeholder)
+  - Lore textarea
+- **Save** / **Cancel** buttons
+
+**Create Currency modal**
+- Internal name (forced to lowercase alphanumeric + underscore)
+- All the same fields as the edit form
+- **Create** button
+
+**Delete confirmation modal**
+- Displays the currency name
+- Warning: "Currency balances in the database are not removed"
+- Requires typing the currency name to unlock the **Delete** button
+
+Changes are applied live (in-memory registry updated immediately) and persisted to `currencies.yml`.
 
 ---
 
@@ -202,17 +384,15 @@ Configure block-milestone rewards without editing `block-rewards.yml` by hand:
 Edit the most important `config.yml` options live without opening files or restarting the server. Changes are saved to disk and reloaded immediately.
 
 **General**
-
 | Setting | Description |
 |---|---|
 | Debug Mode | Toggle verbose console logging |
 | Enable Metrics (bStats) | Toggle anonymous usage statistics |
 | Use MiniMessage | Toggle MiniMessage tag parsing across all plugin texts |
-| Plugin Prefix | The `[X-PRISON]` prefix string (MiniMessage format, also available as `%xprison_prefix%` in PAPI) |
-| Player Data Save Interval | How often (minutes) all online player data is saved as a safety checkpoint; set to `0` to disable |
+| Plugin Prefix | The `[X-PRISON]` prefix string (MiniMessage format; also available as `%xprison_prefix%` via PlaceholderAPI) |
+| Player Data Save Interval | How often (minutes) all online player data is auto-saved as a safety checkpoint; set to `0` to disable |
 
 **Item Migrator**
-
 | Setting | Description |
 |---|---|
 | Enabled | Toggle automatic migration of legacy pickaxe items |
@@ -221,119 +401,158 @@ Edit the most important `config.yml` options live without opening files or resta
 
 **Supported Pickaxes** — the list of material names (e.g. `DIAMOND_PICKAXE`) that X-Prison enchants can be applied to. Add or remove entries with the dynamic list editor.
 
-**Main Command Aliases** — additional aliases for the `/xprison` command (e.g. `prison`, `xp`). Requires a server restart to take effect.
+**Main Command Aliases** — additional aliases for the `/xprison` command (e.g. `prison`, `xp`). Takes effect after a server restart.
+
+---
+
+### Modules
+
+Toggle any of X-Prison's 16+ modules on or off without editing `config.yml`. Changes are saved to disk immediately.
+
+> Disabling a module prevents it from processing events and commands. The module is fully unloaded on the next server restart.
+
+**Module descriptions**
+
+| Config key | Description |
+|---|---|
+| `currencies` | Manage token, gem, and custom currency economies |
+| `blocks` | Track total blocks mined per player |
+| `ranks` | Rank-up progression using in-game currency |
+| `prestiges` | Prestige system — reset ranks for a title and reward |
+| `rebirths` | Rebirth system — reset prestiges for a title and reward |
+| `multipliers` | Global and per-player currency earn multipliers |
+| `enchants` | Custom pickaxe enchantments (Fortune, Explosive, etc.) |
+| `autosell` | Automatically sell mined blocks for currency |
+| `autominer` | Let offline players continue mining automatically |
+| `pickaxe_levels` | Pickaxe XP and level-up progression system |
+| `pickaxe_skins` | Cosmetic pickaxe skins and particle effects |
+| `gangs` | Player gang system with leaderboard and value tracking |
+| `mines` | Mine creation, block palettes, and scheduled resets |
+| `bombs` | Give TNT bombs that clear large mine areas |
+| `history` | Log of admin and player progression actions |
+| `mining_stats` | Per-player mining statistics and leaderboards |
+
+---
+
+### Addons
+
+Manage X-Prison addons at runtime.
+
+- View all loaded addons: name, version, author, description, minimum X-Prison version, and enabled state
+- **Enable / Disable** any addon with a single click
+  - The Dashboard addon itself cannot be disabled from this page (button is locked with a tooltip)
+- **Upload** a new addon JAR (`.jar` files only, max 50 MB)
+- **Load Now** button appears after a successful upload — loads the JAR at runtime without a server restart (experimental)
 
 ---
 
 ### Staff Manager *(Admin only)*
 
-Create and manage additional dashboard accounts without sharing your superuser credentials.
+Create and manage additional dashboard accounts without sharing your superuser credentials. Only ADMIN accounts can open this page.
 
 **Account roles**
 
 | Role | Access level |
 |---|---|
-| **ADMIN** | Full access to everything. The superuser account bootstrapped from `config.yml` always has this role. |
+| **ADMIN** | Full access to everything. The superuser account bootstrapped from `config.yml` always has this role and cannot be edited through the UI. |
 | **STAFF** | Access to the sections you explicitly grant via granular permission checkboxes. |
-| **DEMO** | Read-only. All write operations are blocked at the API level. Intended for showing the dashboard to potential customers without any risk of accidental changes. A visible amber banner is displayed in the sidebar for demo sessions. |
+| **DEMO** | Read-only. All write operations are blocked at the API level regardless of the page. A visible amber "Demo mode" banner is shown in the sidebar. Intended for showing the dashboard to potential customers without any risk of accidental changes. |
 
 **STAFF permissions**
 
 | Category | Permission | What it grants |
 |---|---|---|
-| Players | View players | Search players, open Player Detail, view history/multipliers |
-| Players | Manage players | Set rank / prestige / rebirth, adjust currency, kick, message |
+| Players | View players | Search players, open Player Detail, view history |
+| Players | Manage players | Set rank / prestige / rebirth, adjust currency, kick, message, view/set multipliers |
 | Mines | View mines | List mines and their current state |
-| Mines | Manage mines | Reset mines, edit palette / effects / reset type |
+| Mines | Reset mines | One-click mine reset |
+| Mines | Manage mines | Edit block palette, effects, and reset type |
 | Leaderboards | View leaderboards | Read leaderboard tables |
-| Gangs | View gangs | List gangs and their members |
+| Gangs | View gangs | List gangs and view member rosters |
 | Gangs | Manage gangs | Disband gangs |
 | Economy | Multipliers | View and set global multipliers |
 | Economy | Sell prices | View and edit global / region sell prices |
 | Economy | Currencies | View, create, edit, and delete currencies |
 | Economy | Block Rewards (view) | View block milestone rewards |
 | Economy | Block Rewards (manage) | Create, edit, and delete block milestone rewards |
-| Server Config | Settings | Edit `config.yml` values |
-| Server Config | Modules | Toggle module enabled state |
-| Server Config | Addons | Toggle, upload, and load addons |
-| Admin Tools | Danger Zone | Broadcast and season reset |
+| Server Config | Settings | View and edit `config.yml` values |
+| Server Config | Modules | View and toggle module enabled state |
+| Server Config | Addons | View, toggle, upload, and load addons |
 | Admin Tools | Audit Log | View the full dashboard action log |
-| Admin Tools | Give Bomb | Give explosion bombs to players |
+| Admin Tools | Danger Zone | Send broadcasts and run season reset |
+| Admin Tools | Give Bomb | Give explosion bombs to online players |
 
-> DEMO accounts always have read access to Players, Mines, Leaderboards, Gangs, and Block Rewards regardless of which permissions are configured (permissions are irrelevant for DEMO — the role itself is always read-only).
+> DEMO accounts always have read access to Players, Mines, Leaderboards, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, and Give Bomb regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
 
 **Managing accounts**
-- Only ADMIN accounts can open the Staff Manager page.
 - You cannot edit or delete your own account from this page.
-- ADMIN accounts are never shown in the staff list (you cannot accidentally delete the superuser).
-- Role changes take effect immediately on the next API request — the affected user does not need to log out and back in.
-- Passwords are bcrypt-hashed; on edit, leave the password field blank to keep the existing password unchanged.
-
----
-
-### Modules
-
-Toggle any of X-Prison's 16+ modules on or off without editing `config.yml`. The change is saved to disk immediately.
-
-> Disabling a module does not unload it until the next server restart; it prevents the module from processing events and commands.
-
----
-
-### Addons
-
-Manage X-Prison addons at runtime:
-
-- View all loaded addons: name, version, author, description, and enabled state
-- Toggle any addon on or off
-- **Upload** a new addon JAR (file upload)
-- **Load** an uploaded JAR at runtime — no server restart needed
-
----
-
-### Danger Zone
-
-Advanced server management actions that cannot be undone.
-
-**Broadcast**
-
-Send a message to all online players. Supports legacy Minecraft `&` colour codes with a live colour preview as you type.
-
-**Season Reset**
-
-Wipe selected player data in bulk. Select which operations to perform:
-
-| Operation | What it wipes |
-|---|---|
-| Ranks | Resets all players to rank A |
-| Prestiges | Resets all players to prestige 0 |
-| Rebirths | Resets all players to rebirth 0 |
-| Blocks | Resets all block counts to 0 |
-| Weekly Blocks | Resets the weekly leaderboard |
-| Currencies | Resets all currency balances to 0 |
-| Auto-Miner | Resets all auto-miner time to 0 |
-| Player Multipliers | Clears all personal multipliers |
-
-Type `SEASON RESET` exactly in the confirmation field to unlock the button. Progress is tracked live with a step counter and progress bar via SSE.
-
-> ⚠ Season reset is **permanent and irreversible**. Take a database backup before proceeding.
+- ADMIN accounts are never shown in the staff list (you cannot accidentally delete the superuser through the UI).
+- Role and permission changes take effect immediately on the next API request — the affected user does not need to log out and back in.
+- Passwords are bcrypt-hashed (cost 12). On edit, leave the password field blank to keep the existing password unchanged.
 
 ---
 
 ### Audit Log
 
-A full-page, timestamped record of every action performed through the dashboard — who changed what, and when.
+A full-page, timestamped record of every action performed through the dashboard — who changed what, and when. Accessible from the sidebar above Danger Zone.
 
-- Accessible from the sidebar above Danger Zone
-- Full-height scrollable list — all recorded entries, no row cap
-- Each entry shows the timestamp, username, action category, and a description of the change
+**Filters**
+- Text search (searches username, action type, and detail text)
+- Category filter: All, Auth, Players, Economy, Gangs, Server Config, Admin, Staff
+- Limit: 100, 250, 500, or 1000 entries
+- Manual Refresh button
+
+**Logged action categories**
+
+| Category | Actions |
+|---|---|
+| Auth | Login, login failure, demo login |
+| Players | Set rank, set prestige, set rebirth, set currency, kick, message player |
+| Economy | Set/reset global multiplier, set player multiplier, add/remove global sell price, add/remove region sell price, create/update/delete currency, set/delete block reward |
+| Gangs | Disband gang |
+| Server Config | Update settings, toggle module, toggle addon, upload addon, load addon at runtime |
+| Admin | Broadcast, season reset, give bomb |
+| Staff | Create/update/delete staff account |
+
+Each entry shows: timestamp (MM-DD HH:MM:SS), username, colour-coded action badge, and a details string describing exactly what changed.
+
+---
+
+### Danger Zone
+
+Advanced server management actions.
+
+**Broadcast** *(requires `BROADCAST` permission)*
+- Message textarea (max 500 characters with live counter)
+- Live Minecraft colour-code preview (`&0`–`&f`, `&k`–`&r`)
+- **Send to all players** button — delivers the message to every online player; action is audit-logged
+
+**Season Reset** *(requires `SEASON_RESET` permission)*
+
+Wipe selected player data in bulk. Each operation can be individually toggled:
+
+| Operation | What it wipes | On by default |
+|---|---|---|
+| Reset Ranks | Resets all players to rank A | Yes |
+| Reset Prestiges | Resets all players to prestige 0 | Yes |
+| Reset Rebirths | Resets all players to rebirth 0 | Yes |
+| Reset Blocks | Resets all block counts to 0 | Yes |
+| Reset Weekly Blocks | Resets the weekly leaderboard | Yes |
+| Reset Currencies | Resets all currency balances to 0 | Yes |
+| Reset Auto-Miner Time | Resets all auto-miner time to 0 | Yes |
+| Reset Player Multipliers | Clears all personal multipliers | No |
+
+Type `SEASON RESET` exactly in the confirmation field to unlock the button. A live progress bar and step counter update via SSE as the reset runs. Any errors are shown in a red list; a success message is shown when the reset completes without errors.
+
+> ⚠ Season reset is **permanent and irreversible**. Take a full database backup before proceeding.
 
 ---
 
 ## Authentication & Security
 
 - The dashboard uses **JWT** (JSON Web Token) authentication. Tokens expire after the number of hours set in `jwt.expiry-hours` (default 24).
-- All API routes require a valid token. The login page is the only public endpoint.
-- Passwords are stored as **bcrypt hashes** (cost 12) — the plain-text password in `config.yml` is only read once on first start to create the initial hash.
+- All API routes require a valid token. The login page and the demo-availability check are the only public endpoints.
+- Passwords are stored as **bcrypt hashes** (cost 12). The plain-text password in `config.yml` is only read once on first start to create the initial hash.
 - The JWT secret is auto-generated on first start and written to `config.yml`. Keep it private — anyone who knows the secret can forge tokens.
 - For production use, set `cors.allowed-origins` to your panel's domain to prevent cross-origin requests from other sites.
 
@@ -343,7 +562,11 @@ The superuser bootstrapped from `config.yml` always has the **ADMIN** role. Addi
 
 - **ADMIN** — unrestricted access. Only the superuser has this role; it cannot be assigned through the UI.
 - **STAFF** — access limited to the permissions explicitly granted by an admin.
-- **DEMO** — read-only. All write operations are rejected by the API regardless of the page being viewed. Use this role to give potential customers a live preview of the dashboard.
+- **DEMO** — read-only. All write operations are rejected at the API layer (HTTP 403) regardless of which page is open. Use this role to give potential customers a live preview of the dashboard.
+
+**Demo Login**
+
+When `demo.enabled: true` is set in `config.yml`, a **Try Demo** button appears on the login screen — no credentials required. Clicking it logs in as the demo account with read-only access. A "No login required · Read-only access" subtitle is shown under the button. Any write action from a demo session shows a toast: "You are in demo mode — data cannot be modified."
 
 **Brute-force protection**
 
@@ -353,21 +576,22 @@ The login endpoint applies per-IP rate limiting: 5 failed attempts within 60 sec
 
 ## Real-Time Events (SSE)
 
-The dashboard maintains a live connection to the server using **Server-Sent Events**. The following events trigger automatic UI updates without a manual page refresh:
+The dashboard maintains a persistent connection to the server using **Server-Sent Events** (`/api/events/stream`). The following events trigger automatic UI updates without a manual page refresh:
 
 | Event | Pages updated |
 |---|---|
-| Player join / quit | Dashboard (online player list) |
-| Mine reset | Mines page |
-| Season reset progress | Danger Zone (progress bar) |
+| Player join | Dashboard (online player list + count), Players list (status badge) |
+| Player quit | Dashboard (online player list + count), Players list (status badge) |
+| Mine reset | Mines page (card refreshes automatically) |
+| Season reset progress | Danger Zone (progress bar and step counter) |
 
 ---
 
 ## Troubleshooting
 
 **"Connection refused" when opening the panel URL**
-- Confirm the server is running and the addon loaded without errors (`/xprison addons` or check the console).
-- Check that the configured port is not blocked by your firewall or hosting provider.
+- Confirm the server is running and the addon loaded without errors (check console or run `/xprison addons`).
+- Verify the configured port is not blocked by your firewall or hosting provider.
 
 **"401 Unauthorized" after logging in**
 - Your session token has expired. Refresh the page to be redirected to the login screen.
@@ -379,24 +603,33 @@ The dashboard maintains a live connection to the server using **Server-Sent Even
 **Palette save fails with "Total percentage exceeds 100%"**
 - The sum of all block percentages in the palette editor is over 100. Adjust the values until the total indicator turns green.
 
+**Block icon shows a grey cube**
+- The block material name is not a standard vanilla block (or a recognised custom block). Check the material name spelling. The icon is loaded from the Minecraft assets CDN; custom blocks (ItemsAdder) will always show the fallback cube.
+
+**A module link is greyed out with "Module Disabled"**
+- The corresponding X-Prison module is turned off. Go to the **Modules** page and enable it, then restart the server if required.
+
 ---
 
 ## Frequently Asked Questions
 
 **Can I access the dashboard from outside my server machine?**
-Yes. Open the configured port on your firewall/hosting panel and navigate to `http://<public-ip>:<port>`. For production use, consider placing it behind a reverse proxy (nginx, Caddy) with HTTPS.
+Yes. Open the configured port on your firewall / hosting panel and navigate to `http://<public-ip>:<port>`. For production use, consider placing it behind a reverse proxy (nginx, Caddy) with HTTPS.
 
 **Can I add multiple dashboard accounts?**
-Yes. Open the **Staff Manager** page (visible to admin accounts only) and create as many STAFF or DEMO accounts as you need. Each STAFF account gets its own set of granular permissions. DEMO accounts are always read-only and are useful for showing the dashboard to potential customers or investors.
+Yes. Open the **Staff Manager** page (visible to admin accounts only) and create as many STAFF or DEMO accounts as you need. Each STAFF account gets its own set of granular permissions. DEMO accounts are always read-only and are useful for showing the dashboard to potential customers.
 
 **How do I give a staff member access only to Players and Mines?**
-Create a STAFF account and tick only `PLAYERS_VIEW`, `PLAYERS_MANAGE`, `MINES_VIEW`, and `MINES_MANAGE`. They will see a 403 Forbidden response for any section not covered by their permissions.
+Create a STAFF account and tick only `Players (View)`, `Players (Manage)`, `Mines (View)`, `Mines (Reset)`, and `Mines (Manage)`. They will see a 403 Forbidden response for any section not covered by their permissions.
 
 **Does this work with ItemsAdder?**
-Yes. When ItemsAdder is installed and enabled, its custom block IDs (in `namespace:id` format) automatically appear in the Mine Palette and Sell Prices block pickers.
+Yes. When ItemsAdder is installed and enabled, its custom block IDs (in `namespace:id` format) automatically appear in the Mine Palette editor and Sell Prices block picker.
 
 **Will the dashboard survive a `/xprison reload`?**
 Yes. The HTTP server is managed by the addon lifecycle, not the plugin reload cycle. A `/xprison reload` does not restart the dashboard.
 
 **Is the dashboard included in X-Prison or sold separately?**
 The Dashboard is a separate premium addon sold independently. It requires X-Prison `2026.2.2.4-BETA` or newer.
+
+**How do I show my customers the dashboard without risking data changes?**
+Set `demo.enabled: true` in the addon config (it is on by default). The login page will display a "Try Demo" button that grants instant read-only access with no credentials needed.
