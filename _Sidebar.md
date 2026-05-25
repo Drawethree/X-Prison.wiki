@@ -66,6 +66,8 @@
 * [_clusterbomb.json_](https://github.com/Drawethree/X-Prison/wiki/clusterbomb.json)
 * [_echobooster.json_](https://github.com/Drawethree/X-Prison/wiki/echobooster.json)
 * [_luckyblock.json_](https://github.com/Drawethree/X-Prison/wiki/luckyblock.json)
+### Addons
+* [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)
 ### Support
 * [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions)
 ### For Developers
