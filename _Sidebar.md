@@ -69,6 +69,9 @@
 ### Addons
 * [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)
 * [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync)
+* [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
+* [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)
+* [PlayerPoints Hook](https://github.com/Drawethree/X-Prison/wiki/PlayerPoints-Hook)
 ### Support
 * [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions---Troubleshooting)
 ### For Developers
