@@ -68,6 +68,7 @@
 * [_luckyblock.json_](https://github.com/Drawethree/X-Prison/wiki/luckyblock.json)
 ### Addons
 * [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)
+* [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync)
 ### Support
 * [FAQ](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions---Troubleshooting)
 ### For Developers
