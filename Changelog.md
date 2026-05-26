@@ -2,6 +2,41 @@
 
 ---
 
+## 2026.2.2.4 (2026-05-26)
+
+> Stable release. Identical to `2026.2.2.4-BETA` — promoted after testing.
+
+---
+
+## X-Prison Discord Sync Addon 1.0.1 (2026-05-26)
+
+### Bug Fixes
+- **Leaderboards not posting** — Fixed a compile error that prevented the leaderboard scheduler from ever starting.
+
+### Changes
+- **Removed bomb-explode Discord embed** — The bomb explode notification has been removed.
+
+### New Features
+- **Live chat sync (MC ↔ Discord)** — Minecraft chat is now mirrored to a Discord channel and vice versa. Enable via `chat-sync` in the addon config.
+
+---
+
+## X-Prison Discord Sync Addon 1.0.0 (2026-05-26)
+
+> Initial release. Distributed as `X-Prison-Discord-1.0.0.jar`, placed in `plugins/X-Prison/addons/`.  
+> See the [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync) wiki page for full setup instructions.
+
+### Features
+- Real-time Discord notifications via webhooks (rank-ups, prestiges, rebirths, gang events, mine resets, multipliers, and more)
+- Scheduled leaderboard posts (hourly / daily / weekly)
+- Account linking (Minecraft ↔ Discord) with `/discord link`
+- Discord slash commands: `/prison player`, `/prison top`, `/prison mine`, `/prison gang`, `/prison server`, `/link`
+- Role sync — milestone Discord roles granted automatically on rank/prestige/rebirth
+- Bot presence with live player count
+- Hot-reload via `/xpdiscord reload`
+
+---
+
 ## 2026.2.2.4-BETA (2026-05-25)
 
 ### New Features
