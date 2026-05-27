@@ -51,6 +51,15 @@
 
 ---
 
+## 2026.2.2.5 (2026-05-28)
+
+### Improvements
+
+- **Accurate server-platform detection** — The plugin now correctly identifies the running server software (Folia, Paper, Spigot, or Bukkit) at startup and logs the result. The previous detection relied on a Paper class (`com.destroystokyo.paper.Title`) that was removed in Paper 1.19+, meaning MiniMessage was silently disabled on all modern Paper servers. This is now fixed.
+- **MiniMessage and Adventure are only initialised on Paper/Folia** — On Spigot or plain Bukkit the Adventure platform is never started. The `use-minimessage: true` config option has no effect on non-Paper servers; it is now enforced automatically.
+
+---
+
 ## 2026.2.2.4 (2026-05-26)
 
 > Stable release. Identical to `2026.2.2.4-BETA` — promoted after testing.

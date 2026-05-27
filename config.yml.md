@@ -4,6 +4,7 @@ debug-mode: false
 # Should plugin log all SQL queries?
 debug-sql-queries: false
 # Should plugin use mini message for all messages/texts/prefixes ?
+# Only takes effect on Paper or Folia. On Spigot/Bukkit this setting is ignored and legacy & color codes are used instead.
 use-minimessage: true
 # Should plugin send your server data to bStats ? (https://bstats.org/)
 enable-metrics: false
