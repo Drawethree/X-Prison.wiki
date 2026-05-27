@@ -2,6 +2,55 @@
 
 ---
 
+## X-Prison Dashboard Addon — Phase 9 (2026-05-27)
+
+### New Features
+
+**Block Rewards page** (`/block-rewards`)
+- Configure block-milestone rewards from the browser without editing `block-rewards.yml` by hand
+- View all milestones sorted by block threshold; each row shows the message and command count
+- Inline editing: expand any row to edit the MiniMessage message and add/remove commands; Save applies instantly
+- Delete any milestone with the ✕ button — takes effect immediately
+- Add Reward form at the bottom creates a new entry with a block count, message, and optional commands
+- Changes are written to disk and the in-memory reward map reloads instantly — no server restart required
+- Respects `BLOCK_REWARDS_VIEW` / `BLOCK_REWARDS_MANAGE` permission levels; sidebar shows "Module Disabled" when the Blocks module is off
+
+---
+
+## X-Prison Dashboard Addon — Phase 8 (2026-05-27)
+
+### New Features
+
+**Responsive design** — All pages now work on mobile and tablet
+- Sidebar becomes a slide-out drawer on screens narrower than 1024 px — tap ☰ to open, tap the overlay or navigate to close
+- Desktop layout (≥1024 px) is unchanged — sidebar is always visible and static
+- A minimal top bar (logo + current page name) is shown on mobile
+
+**Audit Log** (`/audit-log`) — Dedicated page
+- Audit log is now a full-page view reachable directly from the sidebar
+- Full-height scrollable log — no row cap; uses the available viewport height
+- Danger Zone now focuses solely on Broadcast and Season Reset
+
+**Palette → Region Sell Prices auto-sync** — Mines
+- Saving a mine palette now automatically adds any new block types to that mine's WorldGuard sell region at a default price of 1.0, so they appear in Sell Prices without manual entry
+
+### Bug Fixes
+
+**HASTE mine effect now saves correctly**
+- Bukkit 1.21.x changed `PotionEffectType.getByName()` to return `null` for effects like HASTE; a `Registry.EFFECT` fallback lookup was added so all standard effect names work regardless of server version
+- Effect names are now returned in uppercase (`HASTE`, not `haste`) to match what the editor expects
+
+**Last Seen dates are now accurate** — Players page
+- The startup player-index backfill previously stamped all players with the same timestamp; it now uses each player's real last-login time from `OfflinePlayer.getLastPlayed()`
+- Players who have never logged in since server tracking began fall back to the current time
+
+**Last Seen shows date and time** — Players page
+- The column now displays full date + time so players who logged in on the same calendar day can be distinguished
+
+**X-Prison logo set as browser favicon**
+
+---
+
 ## 2026.2.2.4 (2026-05-26)
 
 > Stable release. Identical to `2026.2.2.4-BETA` — promoted after testing.
