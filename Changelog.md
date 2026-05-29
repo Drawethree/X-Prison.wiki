@@ -2,6 +2,29 @@
 
 ---
 
+## 2026.2.2.6 (2026-05-29)
+
+### New Features
+
+- **Rank-up title & sound** — Players now see a customisable title on screen and hear a sound effect when they rank up. Configure both under the new `rankup-title` and `rankup-sound` sections in `ranks.yml`.
+- **Prestige title & sound** — Same feature for the prestige system, configured in `prestiges.yml` under `prestige-title` and `prestige-sound`.
+- **Rebirth title & sound** — Same feature for the rebirth system, configured in `rebirths.yml` under `rebirth-title` and `rebirth-sound`.
+  - All title strings support `&` colour codes and MiniMessage tags.
+  - Configurable timing: `fade-in`, `stay`, and `fade-out` (in seconds) per title.
+  - Sound name must be a valid Bukkit Sound enum value (e.g. `UI_TOAST_CHALLENGE_COMPLETE`).
+  - Placeholders — ranks: `%rank%`, `%old_rank%`; prestiges: `%prestige%`, `%old_prestige%`; rebirths: `%rebirth%`, `%rebirth_prefix%`.
+  - Set `enabled: false` to disable titles or sounds independently without removing the config block.
+
+### Improvements
+
+- **Config auto-migration** — When a plugin update adds new config keys, they are automatically appended to your existing config files on the next server start or `/xprison reload`. Your existing values and comments are never modified; only the missing sections are added at the end of the file.
+
+### Bug Fixes
+
+- **Titles now display correctly on Paper** — The title-sending code previously used an Adventure API bridge that silently no-oped on modern Paper servers. Titles now send via Paper's native Adventure implementation, ensuring they always appear on screen.
+
+---
+
 ## X-Prison Dashboard Addon — Phase 9 (2026-05-27)
 
 ### New Features
