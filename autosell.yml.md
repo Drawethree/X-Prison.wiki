@@ -20,13 +20,17 @@ auto-smelt:
     #IRON_ORE: IRON_INGOT
 
 # Notification when player has full inventory
-# If 'title' is set, it will send title to players, otherwise it will display chat message.
 inventory_full_notification:
   # Should players be notified if they have full inventory?
   enabled: true
   title:
-    - '<yellow><bold>Inventory full!</bold></yellow>'
-    - '<white>Type /sellall to sell your inventory</white>'
+    # Set enabled: false to fall back to the chat message below instead
+    enabled: true
+    text: '&e&lInventory Full!'
+    subtitle: '&7Type /sellall to sell your inventory'
+    fade-in: 1
+    stay: 3
+    fade-out: 1
   chat: '<red><bold>(!)</bold> <yellow>Your inventory is full! Type /sellall to sell your inventory'
 # Global Sell prices defined here
 global-sell-prices:

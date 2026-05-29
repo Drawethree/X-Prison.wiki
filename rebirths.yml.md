@@ -14,6 +14,20 @@ messages:
   requirement-currency: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <red>You need <white>%amount% %currency%</white> to rebirth.</red>"
   invalid-rebirth: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <red>Invalid rebirth ID.</red>"
   no-rebirth: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <gray>You have not yet reborn.</gray>"
+# Title shown to player on rebirth. Supports MiniMessage. Placeholders: %rebirth% (new rebirth ID), %rebirth_prefix% (new rebirth prefix)
+rebirth-title:
+  enabled: true
+  title: '&c&lREBIRTH'
+  subtitle: '&aYou are now &eRebirth %rebirth%'
+  fade-in: 1
+  stay: 3
+  fade-out: 1
+# Sound played to player on rebirth. sound must be a valid Bukkit Sound enum name.
+rebirth-sound:
+  enabled: true
+  sound: UI_TOAST_CHALLENGE_COMPLETE
+  volume: 1.0
+  pitch: 1.0
 rebirths:
   '0': # Default Rebirth
     prefix: <gradient:#FFFF00:#FFD700:#FFA500><bold>R0</bold></gradient>

@@ -23,6 +23,20 @@ currency: "money"
 auto-prestige: false
 #Interval in seconds to check for possible prestige
 auto-prestige-interval: 2
+# Title shown to player on prestige. Supports MiniMessage. Placeholders: %prestige% (new prestige prefix), %old_prestige% (old prestige prefix)
+prestige-title:
+  enabled: true
+  title: '&6&lPRESTIGE'
+  subtitle: '&aYou reached &e%prestige%'
+  fade-in: 1
+  stay: 3
+  fade-out: 1
+# Sound played to player on prestige. sound must be a valid Bukkit Sound enum name.
+prestige-sound:
+  enabled: true
+  sound: UI_TOAST_CHALLENGE_COMPLETE
+  volume: 1.0
+  pitch: 1.0
 prestige-top-format:
   - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
   - '<yellow><bold>PRESTIGE TOP'

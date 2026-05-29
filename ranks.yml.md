@@ -15,6 +15,20 @@ currency: "money"
 auto-rank-up: false
 #Interval in seconds to check for possible auto rank up
 auto-rank-up-interval: 2
+# Title shown to player on rank-up. Supports MiniMessage. Placeholders: %rank% (new rank prefix), %old_rank% (old rank prefix)
+rankup-title:
+  enabled: true
+  title: '&5&lRANKUP'
+  subtitle: '&aYou reached &e%rank%'
+  fade-in: 1
+  stay: 3
+  fade-out: 1
+# Sound played to player on rank-up. sound must be a valid Bukkit Sound enum name.
+rankup-sound:
+  enabled: true
+  sound: UI_TOAST_CHALLENGE_COMPLETE
+  volume: 1.0
+  pitch: 1.0
 # Ranks settings
 Ranks:
   '1':
