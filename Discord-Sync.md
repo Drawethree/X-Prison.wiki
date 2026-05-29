@@ -4,11 +4,33 @@ The Discord Sync addon is an optional premium add-on for X-Prison that connects 
 
 ---
 
+## Table of Contents
+
+1. [Requirements](#requirements)
+2. [Installation](#installation)
+3. [Creating a Discord Bot](#creating-a-discord-bot)
+4. [Configuration](#configuration)
+5. [Event Notifications](#event-notifications)
+6. [Embed Customization](#embed-customization)
+7. [Chat Sync](#chat-sync)
+8. [Bot Presence](#bot-presence)
+9. [Account Linking](#account-linking)
+10. [Role Sync](#role-sync)
+11. [Discord Slash Commands](#discord-slash-commands)
+12. [Leaderboard Scheduler](#leaderboard-scheduler)
+13. [Admin Commands](#admin-commands)
+14. [Delivery Queue](#delivery-queue)
+15. [Messages](#messages)
+16. [Debug Mode](#debug-mode)
+17. [Troubleshooting](#troubleshooting)
+
+---
+
 ## Requirements
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.2.4-BETA` or newer |
+| **X-Prison** | `2026.2.2.4` or newer |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest |
 | **Discord Bot Application** | A bot token from the [Discord Developer Portal](https://discord.com/developers/applications) |
@@ -22,7 +44,7 @@ The Discord Sync addon is an optional premium add-on for X-Prison that connects 
 2. Place the JAR inside `plugins/X-Prison/addons/`.
 3. Restart the server (do not use `/reload`).
 4. The addon starts in **setup mode** and prints a step-by-step guide to console — no crash, no bot connection yet. Follow the guide, then continue below.
-5. Edit `plugins/X-Prison/addons/discord/config.yml` (see [Configuration](#configuration) below).
+5. Edit `plugins/X-Prison/addons/X-Prison-Discord/discord-config.yml` (see [Configuration](#configuration) below).
 6. Run `/xpdiscord reload` — the bot connects and all features become active.
 
 > The `/xpdiscord` admin command is always available even in setup mode, so you can reload without restarting.
@@ -47,7 +69,7 @@ When a new addon version adds config options, they are **automatically merged** 
 
 ## Configuration
 
-The addon generates its config at `plugins/X-Prison/addons/discord/config.yml`. New keys added in updates are merged in automatically — you only need to set values for options you want to customise.
+The addon generates its config at `plugins/X-Prison/addons/X-Prison-Discord/discord-config.yml`. New keys added in updates are merged in automatically — you only need to set values for options you want to customise.
 
 ```yaml
 # Enable verbose debug logging — set to true only when troubleshooting
@@ -62,6 +84,7 @@ webhooks:
   gangs: "REPLACE_ME"
   mines: "REPLACE_ME"
   multipliers: "REPLACE_ME"
+  connections: "REPLACE_ME"
 
 leaderboard-channel-id: "REPLACE_ME"
 
@@ -111,6 +134,14 @@ events:
   multiplier-received:
     enabled: true
     webhook: multipliers
+
+  player-join:
+    enabled: true
+    webhook: connections
+
+  player-leave:
+    enabled: true
+    webhook: connections
 
 chat-sync:
   enabled: false
@@ -191,6 +222,14 @@ presence:
 
 In Discord: go to any text channel → **Edit Channel → Integrations → Webhooks → New Webhook**. Copy the URL and paste it as the value for the relevant key under `webhooks:`.
 
+| Webhook key | Used for |
+|---|---|
+| `progression` | Rank-up, prestige, rebirth, pickaxe level-up |
+| `gangs` | Gang create, disband, join, leave |
+| `mines` | Mine reset |
+| `multipliers` | Multiplier received, bomb explode |
+| `connections` | Player join, player leave |
+
 ---
 
 ## Event Notifications
@@ -208,13 +247,15 @@ Each event posts a customizable embed to its configured webhook channel.
 | `gang-join` | Disabled | A player joins a gang |
 | `gang-leave` | Disabled | A player leaves a gang |
 | `mine-reset` | Disabled | A mine resets (high-frequency — disabled by default) |
-| `multiplier-received` | Enabled | A global multiplier is activated |
+| `multiplier-received` | Enabled | A player receives a multiplier bomb |
+| `player-join` | Enabled | A player joins the server |
+| `player-leave` | Enabled | A player leaves the server |
 
 ---
 
 ## Embed Customization
 
-Each event type has its own YAML template file in `plugins/X-Prison/addons/discord/embeds/`. Files are extracted from the JAR on first run and can be edited freely. Run `/xpdiscord reload` to apply changes without restarting.
+Each event type has its own YAML template file in `plugins/X-Prison/addons/X-Prison-Discord/embeds/`. Files are extracted from the JAR on first run and can be edited freely. Run `/xpdiscord reload` to apply changes without restarting.
 
 ### Template format
 
@@ -222,7 +263,7 @@ Each event type has its own YAML template file in `plugins/X-Prison/addons/disco
 color: "#FFD700"
 title: "⬆️ Rank Up!"
 description: "**{player}** ranked up to **{new_rank}**!"
-thumbnail: true          # show the player's Minecraft head (from Crafatar)
+thumbnail: true          # show the player's Minecraft head
 footer: "X-Prison"
 show-timestamp: true
 fields:
@@ -244,6 +285,25 @@ fields:
 | `show-timestamp` | `true` = include the current time in the embed |
 | `fields` | List of embed fields — each has `name`, `value`, and `inline` |
 
+### Default embed appearances
+
+| Template file | Color | Default title |
+|---|---|---|
+| `rank-up.yml` | `#FFD700` (gold) | ⬆️ Rank Up! |
+| `prestige.yml` | `#9C27B0` (purple) | ⭐ Prestige! |
+| `rebirth.yml` | `#F44336` (red) | 🔥 Rebirth! |
+| `pickaxe-level-up.yml` | `#607D8B` (blue-grey) | ⛏️ Pickaxe Level Up! |
+| `gang-create.yml` | `#4CAF50` (green) | ⚔️ New Gang Created! |
+| `gang-disband.yml` | `#F44336` (red) | 💀 Gang Disbanded! |
+| `gang-join.yml` | `#8BC34A` (light green) | 🤝 Player Joined Gang! |
+| `gang-leave.yml` | `#FF9800` (orange) | 👋 Player Left Gang! |
+| `mine-reset.yml` | `#795548` (brown) | 🪨 Mine Reset! |
+| `multiplier-received.yml` | `#2196F3` (blue) | ✨ Multiplier Received! |
+| `bomb-explode.yml` | `#FF5722` (deep orange) | 💣 Bomb Exploded! |
+| `player-join.yml` | `#43B581` (green) | ✅ Player Joined |
+| `player-leave.yml` | `#F04747` (red) | ❌ Player Left |
+| `leaderboard.yml` | `#FFD700` (gold) | 🏆 {category} Leaderboard |
+
 ### Built-in placeholders
 
 All `{placeholder}` tokens are replaced when the embed is built. Rank and prestige prefixes are automatically stripped of Minecraft color codes.
@@ -252,7 +312,6 @@ All `{placeholder}` tokens are replaced when the embed is built. Rank and presti
 |---|---|
 | `{player}`, `{player_uuid}` | All events with a player |
 | `{old_rank}`, `{new_rank}`, `{rank_id}` | `rank-up` |
-| `{balance}`, `{currency_name}` | `rank-up` |
 | `{old_prestige}`, `{new_prestige}`, `{prestige_id}` | `prestige` |
 | `{old_rebirth}`, `{new_rebirth}`, `{rebirth_id}` | `rebirth` |
 | `{old_level}`, `{new_level}` | `pickaxe-level-up` |
@@ -261,6 +320,7 @@ All `{placeholder}` tokens are replaced when the embed is built. Rank and presti
 | `{reason}` | `gang-leave` (`KICKED` / `VOLUNTARY` / `DISBANDED`) |
 | `{mine_name}`, `{total_blocks}`, `{player_count}` | `mine-reset` |
 | `{multiplier}`, `{duration}`, `{currency_name}` | `multiplier-received` |
+| `{bomb_name}`, `{blocks_affected}` | `bomb-explode` |
 
 ### PlaceholderAPI in embed templates
 
@@ -338,7 +398,7 @@ Players can link their Minecraft account to their Discord account. Once linked, 
 2. A 6-digit code is shown in chat with its expiry time (default 5 minutes)
 3. **In Discord**: player runs `/link <code>` in any channel
 4. The bot replies privately confirming the link; in-game the player sees a success message
-5. The link is stored permanently in `plugins/X-Prison/addons/discord/links.db`
+5. The link is stored permanently in an SQLite database in the addon's data folder
 
 ### In-game commands
 
@@ -347,6 +407,7 @@ Players can link their Minecraft account to their Discord account. Once linked, 
 | `/discord link` | Generate a link code |
 | `/discord unlink` | Remove your linked account |
 | `/discord status` | Show your current link status |
+| `/discord help` | Show usage instructions |
 
 ---
 
@@ -385,8 +446,8 @@ Guild-scoped slash commands are registered on bot startup (no propagation delay)
 
 | Command | Description |
 |---|---|
-| `/link <code>` | Confirm account linking (ephemeral reply) |
-| `/prison player <name>` | Show a player's rank, prestige, rebirth |
+| `/link <code>` | Confirm account linking (ephemeral reply — only you see it) |
+| `/prison player <name>` | Show a player's rank, prestige, and rebirth with their Minecraft head |
 | `/prison top <category>` | Top-10 leaderboard for `rank`, `prestige`, `rebirth`, or `gang` |
 | `/prison mine <name>` | Mine fill percentage and block counts |
 | `/prison gang <name>` | Gang owner, value, and member count |
@@ -402,7 +463,7 @@ Automatically posts leaderboard embeds to the configured channel on a recurring 
 - **`HOURLY`** — every hour
 - **`WEEKLY`** — once per week at `leaderboards.post-time`
 
-One embed is posted per board with a 1.5-second gap to stay under Discord's rate limits. Trigger a manual post at any time with `/xpdiscord leaderboard`.
+One embed is posted per board with a gap between posts to stay under Discord's rate limits. Trigger a manual post at any time with `/xpdiscord leaderboard`.
 
 The startup log shows the next scheduled post time:
 ```
@@ -417,8 +478,8 @@ All admin commands require the `xprison.admin` permission.
 
 | Command | Description |
 |---|---|
-| `/xpdiscord reload` | Reload `config.yml`, `messages.yml`, and all embed templates — no bot restart |
-| `/xpdiscord status` | Show bot connection state, queue depth, and linked account count |
+| `/xpdiscord reload` | Reload `discord-config.yml`, `messages.yml`, and all embed templates — no bot restart |
+| `/xpdiscord status` | Show bot connection state, webhook queue depth, and linked account count |
 | `/xpdiscord leaderboard` | Post all leaderboard embeds immediately |
 | `/xpdiscord link <player> <discord-id>` | Force-link a player to a Discord account (bypasses the code flow) |
 | `/xpdiscord unlink <player>` | Remove a player's linked Discord account |
@@ -433,13 +494,35 @@ All webhook sends go through an internal queue (capacity: 500) on a single backg
 
 ## Messages
 
-Player-facing messages (responses to `/discord` commands) are fully customisable in `plugins/X-Prison/addons/discord/messages.yml`. Run `/xpdiscord reload` after editing.
+Player-facing messages (responses to `/discord` commands) are fully customisable in `plugins/X-Prison/addons/X-Prison-Discord/messages.yml`. Run `/xpdiscord reload` after editing. Supports legacy `&` color codes.
+
+```yaml
+prefix: "&8[&bDiscord&8]&r "
+
+link:
+  not-linked: "Run &b/discord link &7to connect your Discord account."
+  already-linked: "Already linked to &b{discord_name}&e."
+  code-generated: "Go to Discord and run &b/link {code}&a. &7(Expires in {expiry})"
+  confirmed: "Linked to &b{discord_name}&a!"
+  not-found: "&cInvalid code. Run /discord link in-game first."
+  expired: "&cCode expired. Run /discord link again."
+
+unlink:
+  success: "&aDiscord account unlinked."
+  not-linked: "&cYou have no linked Discord account."
+
+status:
+  linked: "Linked to &b{discord_name} &asince &7{date}&a."
+  not-linked: "Not linked. Run &b/discord link &7to connect."
+
+disabled: "&cDiscord sync is currently disabled."
+```
 
 ---
 
 ## Debug Mode
 
-Set `debug: true` in `config.yml` and run `/xpdiscord reload` to enable verbose logging. No restart needed — the flag is read live.
+Set `debug: true` in `discord-config.yml` and run `/xpdiscord reload` to enable verbose logging. No restart needed — the flag is read live.
 
 Debug output includes:
 - Each webhook delivery attempt, retry, and success
@@ -476,7 +559,7 @@ Debug output includes:
 - Verify `chat-sync.enabled: true` and `chat-sync.channel-id` is set.
 - If Discord messages are not appearing in-game, check that **Message Content Intent** is enabled in the Developer Portal.
 - If MC messages are not appearing in Discord, confirm the bot has **Send Messages** permission in the chat-sync channel.
-- Check that the `chat-sync.channel-id` is the channel ID, not the channel name.
+- Check that `chat-sync.channel-id` is the channel ID, not the channel name.
 
 **Slash commands not showing in Discord**
 - Commands are guild-scoped and appear within seconds of the bot connecting. If they're missing, verify `bot.guild-id` is correct.
@@ -496,4 +579,4 @@ Debug output includes:
 - Reload refreshes config and embed templates only — it does not retry the JDA login. If the bot failed to connect on startup, fix the cause (token, intents) and restart the server.
 
 **Getting more detail on any issue**
-- Set `debug: true` in `config.yml` and run `/xpdiscord reload`. Debug output logs every decision the addon makes, which usually pinpoints the problem quickly. Remember to set it back to `false` afterwards.
+- Set `debug: true` in `discord-config.yml` and run `/xpdiscord reload`. Debug output logs every decision the addon makes, which usually pinpoints the problem quickly. Remember to set it back to `false` afterwards.
