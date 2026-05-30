@@ -2,7 +2,7 @@
 
 ---
 
-## Unreleased
+## 2026.2.2.7 (2026-05-30)
 
 ### New Features
 
