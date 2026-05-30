@@ -2,6 +2,15 @@
 
 ---
 
+## Unreleased
+
+### New Features
+
+- **Addon load priority** — Addon JARs can now declare `X-Prison-Priority` (integer, default `50`) in their manifest; lower values load first. This lets server owners and addon developers control which addons initialise first without relying on filesystem ordering.
+- **Addon dependencies** — Addon JARs can now declare `X-Prison-Depends` (comma-separated list of addon names) in their manifest. X-Prison guarantees that all declared dependencies are loaded before the addon and will skip any addon whose dependencies are unavailable or form a circular chain, printing a clear console warning in both cases.
+
+---
+
 ## 2026.2.2.6 (2026-05-29)
 
 ### New Features
@@ -22,6 +31,15 @@
 ### Bug Fixes
 
 - **Titles now display correctly on Paper** — The title-sending code previously used an Adventure API bridge that silently no-oped on modern Paper servers. Titles now send via Paper's native Adventure implementation, ensuring they always appear on screen.
+
+---
+
+## 2026.2.2.5 (2026-05-28)
+
+### Improvements
+
+- **Accurate server-platform detection** — The plugin now correctly identifies the running server software (Folia, Paper, Spigot, or Bukkit) at startup and logs the result. The previous detection relied on a Paper class (`com.destroystokyo.paper.Title`) that was removed in Paper 1.19+, meaning MiniMessage was silently disabled on all modern Paper servers. This is now fixed.
+- **MiniMessage and Adventure are only initialised on Paper/Folia** — On Spigot or plain Bukkit the Adventure platform is never started. The `use-minimessage: true` config option has no effect on non-Paper servers (as documented); it is now enforced automatically without requiring any manual change.
 
 ---
 

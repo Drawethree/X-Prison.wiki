@@ -100,7 +100,20 @@ X-Prison-Addon-Description: Does something useful
 X-Prison-Addon-Version: 1.0.0
 X-Prison-Addon-Author: YourName
 X-Prison-Min-Version: 2026.2.2.4-BETA
+X-Prison-Priority: 50
+X-Prison-Depends: OtherAddon, AnotherAddon
 ```
+
+| Attribute | Required | Description |
+|-----------|----------|-------------|
+| `X-Prison-Addon-Class` | Yes | Fully-qualified class name implementing `XPrisonAddon` |
+| `X-Prison-Addon-Name` | No | Display name shown in the addon manager GUI and logs |
+| `X-Prison-Addon-Version` | No | Version string |
+| `X-Prison-Addon-Author` | No | Author name |
+| `X-Prison-Addon-Description` | No | Short description |
+| `X-Prison-Min-Version` | No | Minimum X-Prison version (e.g. `2026.2.0`). A warning is printed if the running version is older. |
+| `X-Prison-Priority` | No | Integer load-order priority. **Lower values load first.** Default: `50`. |
+| `X-Prison-Depends` | No | Comma-separated list of addon names that must be loaded before this one. The addon is skipped if any dependency is missing. |
 
 Implement `XPrisonAddon`:
 
@@ -134,7 +147,31 @@ public class MyAddon implements XPrisonAddon {
 
 > **Tip:** Use `context.getDataFolder()` for your own config files. Do not read or write to X-Prison's own data folder.
 
-`X-Prison-Min-Version` is optional. If declared, a warning is printed at startup if the running X-Prison version is older than the declared minimum.
+---
+
+## Addon Load Order
+
+X-Prison resolves load order across all addon JARs before instantiating any of them. The rules, in priority order:
+
+1. **Dependencies first** — if your manifest declares `X-Prison-Depends: CoreAddon`, `CoreAddon` is always loaded before your addon, regardless of priority numbers.
+2. **Lower priority number loads first** — among addons with no dependency relationship, the one with the smaller `X-Prison-Priority` value loads first. Default is `50`.
+3. **Alphabetical tiebreak** — addons sharing the same priority and no dependency relationship are loaded alphabetically by name for determinism.
+
+**Skipped addons** — an addon is skipped (with a console warning) if:
+- A declared dependency is not present in the addons folder.
+- A dependency was itself skipped (cascade).
+- The addon is part of a circular dependency chain (A depends on B, B depends on A).
+
+**Unload order** is the exact reverse of load order — dependents are always shut down before the addons they rely on.
+
+Example manifest for an addon that must load after a hypothetical `CoreAddon` foundation:
+```
+X-Prison-Addon-Class: com.example.MyFeatureAddon
+X-Prison-Addon-Name: MyFeatureAddon
+X-Prison-Addon-Version: 1.0.0
+X-Prison-Depends: CoreAddon
+X-Prison-Priority: 60
+```
 
 ---
 
