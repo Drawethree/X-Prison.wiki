@@ -2,12 +2,29 @@
 
 ---
 
-## 2026.2.2.7 (2026-05-30)
+## Unreleased
 
 ### New Features
 
 - **Addon load priority** — Addon JARs can now declare `X-Prison-Priority` (integer, default `50`) in their manifest; lower values load first. This lets server owners and addon developers control which addons initialise first without relying on filesystem ordering.
 - **Addon dependencies** — Addon JARs can now declare `X-Prison-Depends` (comma-separated list of addon names) in their manifest. X-Prison guarantees that all declared dependencies are loaded before the addon and will skip any addon whose dependencies are unavailable or form a circular chain, printing a clear console warning in both cases.
+
+### Bug Fixes
+
+- **Player history timestamps now show the correct time** — history entries previously always displayed `00:00:00` because the `created_at` database column was read as a date-only value; it is now read as a full datetime preserving hours, minutes, and seconds.
+- **Global multipliers for external currencies survive server restarts** — previously the multiplier module loaded global multipliers before addons had a chance to register their currencies, so those rows were silently discarded; the module now restores any saved multiplier automatically when each external currency is registered.
+
+---
+
+## X-Prison Dashboard Addon — Bug Fixes (2026-05-30)
+
+### Bug Fixes
+
+- **Currency ADD now works for external currencies** — currency operations are now dispatched to the Bukkit main thread, so third-party currency handlers (Vault-backed, etc.) run in the correct context.
+- **Rank / prestige / rebirth can now be edited for offline players** — the Edit buttons on the Progression tab were previously hidden when a player was offline. All three edits now work regardless of online status; the backend has always supported offline writes.
+- **Rank / prestige / rebirth edit shows a dropdown** — clicking Edit now opens a dropdown pre-populated with all configured ranks, prestiges, or rebirths (showing ID and display prefix) and pre-selected to the player's current value. No more guessing numeric IDs. Falls back to a number field when unlimited prestiges are enabled.
+- **Dashboard home refreshes every 3 seconds** — TPS, RAM, online player count, and active multipliers now auto-refresh every 3 seconds instead of every 30.
+- **Player history timestamps now show the correct time** — history entries displayed `00:00:00` for the time component; this is now fixed (same root cause as the core plugin fix above).
 
 ---
 
@@ -89,15 +106,6 @@
 - The column now displays full date + time so players who logged in on the same calendar day can be distinguished
 
 **X-Prison logo set as browser favicon**
-
----
-
-## 2026.2.2.5 (2026-05-28)
-
-### Improvements
-
-- **Accurate server-platform detection** — The plugin now correctly identifies the running server software (Folia, Paper, Spigot, or Bukkit) at startup and logs the result. The previous detection relied on a Paper class (`com.destroystokyo.paper.Title`) that was removed in Paper 1.19+, meaning MiniMessage was silently disabled on all modern Paper servers. This is now fixed.
-- **MiniMessage and Adventure are only initialised on Paper/Folia** — On Spigot or plain Bukkit the Adventure platform is never started. The `use-minimessage: true` config option has no effect on non-Paper servers; it is now enforced automatically.
 
 ---
 

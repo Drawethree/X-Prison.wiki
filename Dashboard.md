@@ -8,7 +8,7 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.2.4-BETA` or newer |
+| **X-Prison** | `2026.2.2.7` or newer |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest |
 
@@ -106,7 +106,7 @@ The landing page shows a live overview of your server:
 - Player name — click to open the Player Detail page
 - Rank and prestige prefix labels
 - Live green-pulse online indicator
-- Shows up to 20 players; auto-refreshes every 30 seconds and updates instantly on join/quit via SSE
+- Shows up to 20 players; auto-refreshes every 3 seconds and updates instantly on join/quit via SSE
 
 **Server Info**
 - Server name and version string
@@ -147,12 +147,12 @@ Full per-player management page, reached by clicking any player in the Players l
 **Tab 1: Progression**
 | Field | Notes |
 |---|---|
-| Rank | Current rank ID and display prefix; **Edit** button (online only) to set a new rank by numeric ID |
-| Prestige | Current prestige ID and display prefix; **Edit** button (online only) |
-| Rebirth | Current rebirth ID and display prefix; **Edit** button (online only) |
+| Rank | Current rank ID and display prefix; **Edit** button to set a new rank |
+| Prestige | Current prestige ID and display prefix; **Edit** button |
+| Rebirth | Current rebirth ID and display prefix; **Edit** button |
 | Gang | Gang name (clickable) and gang value, if the player is in a gang |
 
-> Rank, prestige, and rebirth edits require the player to be online. Use the Ranks / Prestiges / Rebirth admin commands for offline writes.
+Clicking **Edit** opens a modal with a dropdown of all configured ranks / prestiges / rebirths showing each ID and its display prefix — no need to look up numeric IDs. Selecting an option and saving applies the change immediately for both online and offline players. If unlimited prestiges are enabled, a free-text number field is shown instead of a dropdown.
 
 **Tab 2: Currencies**
 - One row per configured currency showing display name, prefix/suffix labels, and current formatted balance
