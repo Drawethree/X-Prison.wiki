@@ -6,6 +6,15 @@
 
 ---
 
+## 2026.2.2.10 (2026-06-01)
+
+### Bug Fixes
+
+- **Rank multipliers now work with external currencies** — rank multipliers defined in `multipliers.yml` for currencies registered by addons were silently skipped at startup because the addon hadn't registered its currency yet when the multipliers module loaded. The plugin now re-evaluates rank multiplier config entries for any currency registered after startup and immediately refreshes rank multipliers for all online players.
+- **`/xprison health-check` no longer freezes the server** — the database connectivity check was running on the main server thread, causing a full server hang when the HikariCP connection pool was exhausted or the database was slow to respond. The entire health-check now runs asynchronously; a brief "Running health check…" message appears immediately and the results follow once the check completes.
+
+---
+
 ## 2026.2.2.9 (2026-05-31)
 
 ### Removed
