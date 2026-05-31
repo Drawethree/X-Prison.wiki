@@ -6,6 +6,14 @@
 
 ---
 
+## 2026.2.2.9 (2026-05-31)
+
+### Removed
+
+- **Item Migrator removed** — the legacy item migration tool (used to upgrade pickaxes from Ultra Prison to X-Prison) has been removed. All servers running X-Prison natively have long since completed migration; the tool is no longer needed and has been dropped to reduce plugin overhead.
+
+---
+
 ## 2026.2.2.8 (2026-05-31)
 
 ### New Features
