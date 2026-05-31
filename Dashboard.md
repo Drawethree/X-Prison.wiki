@@ -392,13 +392,6 @@ Edit the most important `config.yml` options live without opening files or resta
 | Plugin Prefix | The `[X-PRISON]` prefix string (MiniMessage format; also available as `%xprison_prefix%` via PlaceholderAPI) |
 | Player Data Save Interval | How often (minutes) all online player data is auto-saved as a safety checkpoint; set to `0` to disable |
 
-**Item Migrator**
-| Setting | Description |
-|---|---|
-| Enabled | Toggle automatic migration of legacy pickaxe items |
-| Run on Player Join | Migrate items when a player logs in |
-| Run on Inventory Open | Migrate items when a player opens their inventory |
-
 **Supported Pickaxes** — the list of material names (e.g. `DIAMOND_PICKAXE`) that X-Prison enchants can be applied to. Add or remove entries with the dynamic list editor.
 
 **Main Command Aliases** — additional aliases for the `/xprison` command (e.g. `prison`, `xp`). Takes effect after a server restart.
