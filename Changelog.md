@@ -16,6 +16,25 @@
 
 ---
 
+## X-Prison Coinflip Addon 1.0.0
+
+> New separate paid addon — distributed as `X-Prison-Coinflip-1.0.0.jar`, placed in `plugins/X-Prison/addons/`.
+
+### Features
+
+- **Public coinflip lobby** — Players post open wager challenges that any other player can accept. The entire flow is GUI-driven with no command arguments needed.
+- **Any currency** — Works with every currency registered in X-Prison. Restrict which currencies are allowed with the `allowed-currencies` config option.
+- **Preset + custom amounts** — The Create Challenge GUI shows configurable preset amount buttons. A "Custom Amount" button lets players type any valid wager in chat.
+- **Crash-safe escrow** — The wager is written to the database before it is deducted from the player's balance. On the next startup after any crash, all unresolved challenges are detected and refunded automatically. On a clean shutdown, all pending challenges are refunded synchronously before the server stops.
+- **House cut** — Optionally take a configurable percentage of the pot (`house-cut` in config). The cut is burned from the economy (not redistributed).
+- **Challenge expiry** — Challenges that nobody accepts expire after a configurable timeout and the wager is refunded.
+- **Win/loss history** — Every completed flip is recorded in the database. Players can view their own stats with `/coinflip stats` and check the leaderboard with `/coinflip top [currency]`.
+- **Fully configurable** — All GUI titles, item names, lore, materials, slot positions, sounds, wager limits, and allowed currencies are configurable in `coinflip.yml`.
+- **Fully translatable** — All player-facing messages are in `coinflip-messages.yml`. Both `&` colour codes and MiniMessage are supported.
+- **Developer API events** — Fires `CoinflipCreateEvent`, `CoinflipAcceptEvent` (both cancellable), `CoinflipResolveEvent`, `CoinflipExpireEvent`, and `CoinflipCancelEvent` so other plugins can hook into the coinflip lifecycle.
+
+---
+
 ## X-Prison Dashboard Addon — Bug Fixes (2026-05-30)
 
 ### Bug Fixes
