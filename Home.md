@@ -32,7 +32,23 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [Terms of Service](https://github.com/Drawethree/X-Prison/blob/main/terms-of-service.pdf)
 
 ### Modules
+* [Currencies](https://github.com/Drawethree/X-Prison/wiki/Currencies)
+* [Ranks](https://github.com/Drawethree/X-Prison/wiki/Ranks)
+* [Prestiges](https://github.com/Drawethree/X-Prison/wiki/Prestiges)
+* [Rebirths](https://github.com/Drawethree/X-Prison/wiki/Rebirths)
+* [Mines](https://github.com/Drawethree/X-Prison/wiki/Mines)
+* [AutoSell](https://github.com/Drawethree/X-Prison/wiki/AutoSell)
+* [AutoMiner](https://github.com/Drawethree/X-Prison/wiki/AutoMiner)
+* [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants)
+* [Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels)
+* [Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins)
+* [Gangs](https://github.com/Drawethree/X-Prison/wiki/Gangs)
 * [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers)
+* [Blocks](https://github.com/Drawethree/X-Prison/wiki/Blocks)
+* [Bombs](https://github.com/Drawethree/X-Prison/wiki/Bombs)
+* [History](https://github.com/Drawethree/X-Prison/wiki/History)
+* [Mining Stats](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats)
+* [Nicknames](https://github.com/Drawethree/X-Prison/wiki/Nicknames)
 
 ### Default Files
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
