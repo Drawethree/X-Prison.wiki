@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+---
+
+## 2026.2.2.8 (2026-05-31)
+
 ### New Features
 
 - **Addon load priority** — Addon JARs can now declare `X-Prison-Priority` (integer, default `50`) in their manifest; lower values load first. This lets server owners and addon developers control which addons initialise first without relying on filesystem ordering.
