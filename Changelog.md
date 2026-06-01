@@ -24,6 +24,28 @@
 
 ---
 
+## X-Prison Discord Sync Addon 1.1.0 (2026-06-01)
+
+### New Features
+
+- **Configurable in-game command names and aliases** — The player command (`/discord`) and admin command (`/xpdiscord`) names and their aliases are now fully configurable under `commands.player-command`, `commands.admin-command`, `commands.player-command-aliases`, and `commands.admin-command-aliases` in `config.yml`. Changes take effect after a server restart.
+- **`/prison` slash command permission control** — Set `commands.required-role-id` to restrict `/prison` Discord slash commands to members with a specific role. Leave empty to allow everyone (default). A configurable per-user cooldown (`commands.cooldown-seconds`, default: 5 s) prevents command spam.
+- **Account link brute-force protection** — `/link` attempts are now rate-limited per Discord user. The default limit is 5 attempts per hour, configurable via `account-linking.max-attempts-per-hour`. Set to `0` to disable.
+- **Chat sync role guard** — Set `chat-sync.required-role-id` to restrict which Discord members have their messages relayed to Minecraft. Leave empty to allow everyone (default).
+- **All player messages configurable** — Every message the addon sends to players — including `/discord` command responses, error messages, and all admin command output — is now stored in `messages.yml` and customisable without code changes. Reload with `/xpdiscord reload`.
+
+### Bug Fixes
+
+- **Duplicate link code** — Two players generating link codes simultaneously could theoretically receive the same 6-digit code, silently overwriting the other's pending link. Fixed using an atomic `putIfAbsent` retry loop.
+- **Player avatar in `/prison player`** — The player head thumbnail was pointing to `crafatar.com` (shut down). Now correctly uses `mc-heads.net`.
+- **Link code visible in debug logs** — The 6-digit link code was included in debug-mode log output, creating a minor information leak. The code is no longer logged.
+
+### Improvements
+
+- **Proper Bukkit command registration** — The `/discord` player command was previously implemented as a `PlayerCommandPreprocessEvent` listener, which bypassed Bukkit's command system entirely (no tab completion, no appearance in `/help`, potential conflicts with other plugins). It is now registered as a proper Bukkit command.
+
+---
+
 ## 2026.2.2.9 (2026-05-31)
 
 ### Removed

@@ -79,6 +79,18 @@ bot:
   token: "REPLACE_ME"
   guild-id: "REPLACE_ME"
 
+commands:
+  # In-game player command name (e.g. /discord link). Changes require a server restart.
+  player-command: "discord"
+  player-command-aliases: []
+  # In-game admin command name (e.g. /xpdiscord reload). Changes require a server restart.
+  admin-command: "xpdiscord"
+  admin-command-aliases: []
+  # Discord role ID required to use /prison slash commands. Leave empty to allow everyone.
+  required-role-id: ""
+  # Per-user cooldown in seconds between /prison command uses. Set to 0 to disable.
+  cooldown-seconds: 5
+
 webhooks:
   progression: "REPLACE_ME"
   gangs: "REPLACE_ME"
@@ -146,6 +158,8 @@ events:
 chat-sync:
   enabled: false
   channel-id: "REPLACE_ME"
+  # Discord role ID required to have messages relayed to Minecraft. Leave empty to allow everyone.
+  required-role-id: ""
   # Placeholders: {player}, {message}. Supports PlaceholderAPI if installed.
   mc-to-discord-format: "[{player}] {message}"
   # MiniMessage format. Placeholders: {username}, {message}.
@@ -167,6 +181,8 @@ leaderboards:
 account-linking:
   enabled: true
   code-expiry-seconds: 300
+  # Max /link attempts per Discord user per hour. Set to 0 to disable.
+  max-attempts-per-hour: 5
 
 role-sync:
   enabled: false
@@ -195,6 +211,12 @@ presence:
 | `debug` | Set `true` to enable verbose debug output. Use only when troubleshooting — output is very noisy |
 | `bot.token` | Your Discord bot token from the Developer Portal |
 | `bot.guild-id` | The numeric ID of your Discord server |
+| `commands.player-command` | In-game command name for the player linking command (default: `discord`). Restart required to take effect |
+| `commands.player-command-aliases` | Additional aliases for the player command (e.g. `[disc, dc]`) |
+| `commands.admin-command` | In-game admin command name (default: `xpdiscord`). Restart required to take effect |
+| `commands.admin-command-aliases` | Additional aliases for the admin command |
+| `commands.required-role-id` | Discord role ID required to use `/prison` slash commands. Leave empty (`""`) to allow all members |
+| `commands.cooldown-seconds` | Seconds between `/prison` uses per Discord user. `0` disables the cooldown |
 | `webhooks.*` | Webhook URLs created in Discord channel settings. Each key is a name referenced by events |
 | `leaderboard-channel-id` | Numeric channel ID where leaderboard embeds are posted |
 | `primary-currency` | Internal currency name used for the balance field in rank-up embeds |
@@ -204,6 +226,7 @@ presence:
 | `events.<key>.dm-linked-player` | DM the player on Discord if their account is linked (progression events only) |
 | `chat-sync.enabled` | Enable bidirectional chat sync between Minecraft and a Discord channel |
 | `chat-sync.channel-id` | Numeric ID of the Discord channel used for chat sync |
+| `chat-sync.required-role-id` | Discord role ID required to relay messages to Minecraft. Leave empty to allow everyone |
 | `chat-sync.mc-to-discord-format` | Format for messages sent from Minecraft to Discord |
 | `chat-sync.discord-to-mc-format` | MiniMessage format for messages sent from Discord to Minecraft |
 | `leaderboards.schedule` | `HOURLY`, `DAILY`, or `WEEKLY` |
@@ -212,6 +235,7 @@ presence:
 | `leaderboards.boards` | Which leaderboards to post: `RANK`, `PRESTIGE`, `REBIRTH`, `GANGS` |
 | `leaderboards.currencies` | Internal currency names to include as leaderboard boards |
 | `account-linking.code-expiry-seconds` | How long a pending link code stays valid |
+| `account-linking.max-attempts-per-hour` | Max `/link` attempts per Discord user per hour. `0` disables rate limiting |
 | `role-sync.rank-roles` | Map of rank ID → Discord role ID. Assigned when a player reaches that rank |
 | `role-sync.prestige-roles` | Map of prestige ID → Discord role ID |
 | `role-sync.rebirth-roles` | Map of rebirth ID → Discord role ID |
@@ -366,6 +390,15 @@ discord-to-mc-format: "<aqua>[Discord]</aqua> <white>{username}</white><gray>: {
 
 User-supplied content is automatically sanitized — Discord users cannot inject MiniMessage tags into in-game chat.
 
+### Restricting who can relay messages
+
+Set `chat-sync.required-role-id` to a Discord role ID to allow only members with that role to have their messages relayed to Minecraft. Leave it empty (`""`) to allow everyone. This is useful if you want to restrict in-game chat bridging to trusted members (e.g. verified players or subscribers).
+
+```yaml
+chat-sync:
+  required-role-id: "123456789012345678"
+```
+
 ---
 
 ## Bot Presence
@@ -402,12 +435,18 @@ Players can link their Minecraft account to their Discord account. Once linked, 
 
 ### In-game commands
 
+The default command name is `/discord`. You can change it (and add aliases) via `commands.player-command` and `commands.player-command-aliases` in `config.yml` — a server restart is required.
+
 | Command | Description |
 |---|---|
 | `/discord link` | Generate a link code |
 | `/discord unlink` | Remove your linked account |
 | `/discord status` | Show your current link status |
 | `/discord help` | Show usage instructions |
+
+### Brute-force protection
+
+By default, each Discord user is limited to **5 `/link` attempts per hour**. After that limit is reached, they receive an error until the one-hour window resets. Configure or disable this via `account-linking.max-attempts-per-hour` (`0` = unlimited).
 
 ---
 
@@ -453,6 +492,16 @@ Guild-scoped slash commands are registered on bot startup (no propagation delay)
 | `/prison gang <name>` | Gang owner, value, and member count |
 | `/prison server` | Online count, TPS, and mine count |
 
+### Access control
+
+By default all `/prison` commands are available to every member of the server. To restrict them to a specific role, set `commands.required-role-id` to that role's ID. Users without the role receive an ephemeral error.
+
+```yaml
+commands:
+  required-role-id: "123456789012345678"   # leave empty to allow everyone
+  cooldown-seconds: 5                       # per-user cooldown; 0 = disabled
+```
+
 ---
 
 ## Leaderboard Scheduler
@@ -474,7 +523,7 @@ The startup log shows the next scheduled post time:
 
 ## Admin Commands
 
-All admin commands require the `xprison.admin` permission.
+All admin commands require the `xprison.admin` permission. The default command name is `/xpdiscord`. You can change it (and add aliases) via `commands.admin-command` and `commands.admin-command-aliases` in `config.yml` — a server restart is required.
 
 | Command | Description |
 |---|---|
@@ -494,26 +543,24 @@ All webhook sends go through an internal queue (capacity: 500) on a single backg
 
 ## Messages
 
-Player-facing messages (responses to `/discord` commands) are fully customisable in `plugins/X-Prison/addons/X-Prison-Discord/messages.yml`. Run `/xpdiscord reload` after editing. Supports legacy `&` color codes.
+Every message the addon sends to players — including `/discord` command responses, error messages, and all admin command output — is fully customisable in `plugins/X-Prison/addons/X-Prison-Discord/messages.yml`. Run `/xpdiscord reload` after editing; no server restart needed.
+
+The file supports `&` colour codes (legacy format) throughout. The `{command}` placeholder in help and status messages is automatically replaced with the configured command name.
 
 ```yaml
 prefix: "&8[&bDiscord&8]&r "
 
 link:
-  not-linked: "Run &b/discord link &7to connect your Discord account."
-  already-linked: "Already linked to &b{discord_name}&e."
-  code-generated: "Go to Discord and run &b/link {code}&a. &7(Expires in {expiry})"
-  confirmed: "Linked to &b{discord_name}&a!"
-  not-found: "&cInvalid code. Run /discord link in-game first."
-  expired: "&cCode expired. Run /discord link again."
+  already-linked: "&eAlready linked to &b{discord_name}&e."
+  code-generated: "&aGo to Discord and run &b/link {code}&a. &7(Expires in {expiry})"
 
 unlink:
   success: "&aDiscord account unlinked."
   not-linked: "&cYou have no linked Discord account."
 
 status:
-  linked: "Linked to &b{discord_name} &asince &7{date}&a."
-  not-linked: "Not linked. Run &b/discord link &7to connect."
+  linked: "&aLinked to &b{discord_name} &asince &7{date}&a."
+  not-linked: "&7Not linked. Run &b/{command} link &7to connect."
 
 disabled: "&cDiscord sync is currently disabled."
 ```

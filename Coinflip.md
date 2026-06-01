@@ -1,23 +1,6 @@
 # Coinflip Addon
 
-The Coinflip addon is an optional premium add-on for X-Prison that gives players an open wager lobby where they can post coinflip challenges for any registered currency, challenge specific players directly, and view their full win/loss history — all through a GUI with no command arguments required.
-
----
-
-## Table of Contents
-
-1. [Requirements](#requirements)
-2. [Installation](#installation)
-3. [Configuration](#configuration)
-4. [Commands & Permissions](#commands--permissions)
-5. [GUI Walkthrough](#gui-walkthrough)
-6. [Direct Challenges](#direct-challenges)
-7. [House Cut](#house-cut)
-8. [Challenge Expiry & Crash Recovery](#challenge-expiry--crash-recovery)
-9. [Statistics & Leaderboard](#statistics--leaderboard)
-10. [Developer API Events](#developer-api-events)
-11. [Messages](#messages)
-12. [Troubleshooting](#troubleshooting)
+The Coinflip addon is an optional premium add-on for X-Prison that lets players wager any registered currency in a public coinflip lobby. Challenges are open — any player can post a wager and any other player can accept it. The entire flow is GUI-driven with no command arguments required for normal gameplay.
 
 ---
 
@@ -36,22 +19,46 @@ The Coinflip addon is an optional premium add-on for X-Prison that gives players
 1. Download `X-Prison-Coinflip-*.jar` from your purchase platform.
 2. Place the JAR inside `plugins/X-Prison/addons/`.
 3. Restart the server (do not use `/reload`).
-4. The addon generates its config at `plugins/X-Prison/addons/X-Prison-Coinflip/coinflip.yml` and its messages at `coinflip-messages.yml`.
-5. Edit the config as needed and run `/coinflip reload` to apply changes without restarting.
+4. Default config files are created at `plugins/X-Prison/addons/Coinflip/`.
+5. Edit `coinflip.yml` and `coinflip-messages.yml` as needed.
+6. Run `/coinflip reload` to apply changes without restarting.
+
+---
+
+## How It Works
+
+1. **Post a challenge** — Player runs `/coinflip`, clicks **Create Challenge**, picks a currency and wager amount, and confirms. Their wager is immediately escrowed and the challenge appears in the lobby for everyone to see.
+2. **Join a challenge** — Any other player opens `/coinflip`, clicks an open challenge, and clicks **Accept**. Both wagers are locked in and the coin is flipped instantly.
+3. **Result** — The winner receives the full pot minus the house cut (if configured). A result screen is shown to both players.
+
+Challenges that nobody accepts expire after a configurable timeout and the original wager is refunded automatically.
+
+### Crash safety
+
+Challenge data is written to the database **before** the wager is deducted. If the server crashes while a challenge is open, the wager is automatically refunded to the challenger on the next startup — no money is ever lost.
+
+---
+
+## Commands & Permissions
+
+| Command | Permission | Default | Description |
+|---|---|---|---|
+| `/coinflip` | `xprison.coinflip.use` | All players | Open the coinflip lobby |
+| `/coinflip help` | `xprison.coinflip.use` | All players | Show command help |
+| `/coinflip stats [player]` | `xprison.coinflip.use` | All players | View coinflip statistics |
+| `/coinflip top [currency]` | `xprison.coinflip.use` | All players | Top players by net profit |
+| `/coinflip reload` | `xprison.coinflip.admin` | Operators | Reload config and messages |
+
+**Aliases:** `/cf`
 
 ---
 
 ## Configuration
 
-The addon generates its config at `plugins/X-Prison/addons/X-Prison-Coinflip/coinflip.yml`. New keys added in updates are merged in automatically — your own values are never overwritten.
+The main config is at `plugins/X-Prison/addons/Coinflip/coinflip.yml`.
 
 ```yaml
 enabled: true
-
-command:
-  name: coinflip
-  aliases:
-    - cf
 
 # House cut applied to the pot (0.0 = no cut, 0.05 = 5%)
 house-cut: 0.0
@@ -80,346 +87,122 @@ preset-amounts:
 sounds:
   challenge-created: ENTITY_ARROW_HIT_PLAYER
   challenge-accepted: ENTITY_PLAYER_LEVELUP
-  win: ENTITY_VILLAGER_YES
+  win: UI_TOAST_CHALLENGE_COMPLETE
   lose: ENTITY_VILLAGER_NO
   flip-tick: BLOCK_NOTE_BLOCK_PLING
-
-gui:
-  lobby:
-    title: "&6&lCoinflip &8- &7Open Challenges"
-    rows: 6
-    challenge-item:
-      material: PLAYER_HEAD
-      name: "&e%player%'s Challenge"
-      lore:
-        - "&7Currency: &e%currency%"
-        - "&7Wager:    &e%amount%"
-        - ""
-        - "&aClick to join!"
-      custom-model-data: 0
-    direct-challenge-item:
-      material: PLAYER_HEAD
-      name: "&d%player%'s Challenge &8(Direct)"
-      lore:
-        - "&7Currency: &e%currency%"
-        - "&7Wager:    &e%amount%"
-        - ""
-        - "&dThis challenge is for you only!"
-        - "&aClick to accept!"
-      custom-model-data: 0
-    create-item:
-      material: LIME_CONCRETE
-      name: "&a&lCreate Challenge"
-      lore:
-        - "&7Post a new public coinflip challenge"
-        - "&7or use &e/coinflip challenge <player>"
-        - "&7to challenge someone directly."
-      slot: 49
-      custom-model-data: 0
-    own-challenge-item:
-      material: ORANGE_CONCRETE
-      name: "&6Your Active Challenge"
-      lore:
-        - "&7Currency: &e%currency%"
-        - "&7Wager:    &e%amount%"
-        - ""
-        - "&cRight-click to cancel"
-      slot: 48
-      custom-model-data: 0
-    filler:
-      material: GRAY_STAINED_GLASS_PANE
-      name: " "
-    prev-page-slot: 45
-    next-page-slot: 53
-
-  configure:
-    title: "&6&lCoinflip &8- &7Create Challenge"
-    rows: 5
-    currency-row-start: 9
-    amount-row-start: 27
-    confirm-slot: 44
-    cancel-slot: 36
-    custom-amount-slot: 35
-    filler:
-      material: GRAY_STAINED_GLASS_PANE
-      name: " "
-    confirm-item:
-      material: LIME_CONCRETE
-      name: "&a&lPost Challenge"
-      lore:
-        - "&7Currency: &e%currency%"
-        - "&7Wager:    &e%amount%"
-        - ""
-        - "&aClick to post!"
-      custom-model-data: 0
-    cancel-item:
-      material: RED_CONCRETE
-      name: "&c&lCancel"
-      lore: []
-      custom-model-data: 0
-    custom-amount-item:
-      material: OAK_SIGN
-      name: "&e&lCustom Amount..."
-      lore:
-        - "&7Click to type a custom amount in chat"
-      custom-model-data: 0
-
-  confirm-join:
-    title: "&6&lCoinflip &8- &7Join Challenge"
-    rows: 3
-    accept-item:
-      material: LIME_CONCRETE
-      name: "&a&lAccept &8- &7Match Wager"
-      lore:
-        - "&7Wager: &e%amount% %currency%"
-        - ""
-        - "&aClick to flip the coin!"
-      custom-model-data: 0
-    back-item:
-      material: ARROW
-      name: "&7&lBack"
-      lore: []
-      custom-model-data: 0
-
-  result:
-    title: "&6&lCoinflip &8- &7Result"
-    rows: 3
-    animation-ticks: 70
-    auto-close-ticks: 100
-    winner-item:
-      material: PLAYER_HEAD
-      name: "&6&l%player% WINS!"
-      lore:
-        - "&7Currency: &e%currency%"
-        - "&aPot:  +%pot%"
-        - "&7Cut:   %tax%%"
-      custom-model-data: 0
-    close-item:
-      material: BARRIER
-      name: "&cClose"
-      lore: []
-      custom-model-data: 0
 ```
 
 ### Key options
 
-| Option | Default | Description |
+| Option | Description |
+|---|---|
+| `enabled` | Master switch. Set to `false` to disable all coinflip functionality |
+| `house-cut` | Fraction of the pot kept as a house fee (`0.0`–`1.0`). `0.05` = 5%. The cut is burned from the economy |
+| `challenge-expiry-seconds` | How long a posted challenge stays open before auto-expiring and refunding the challenger |
+| `min-wager` / `max-wager` | Minimum and maximum wager any player can post |
+| `allowed-currencies` | List of internal currency names allowed for coinflip, or `["all"]` for no restriction |
+| `preset-amounts` | List of preset buttons shown in the "Create Challenge" GUI. Players can also type a custom amount |
+| `sounds.*` | Bukkit Sound enum names played at each moment in the flip. Leave blank to disable a sound |
+
+### GUI configuration
+
+All GUI titles, item names, lore, materials, and slot positions are configurable under the `gui:` block in `coinflip.yml`. The four GUIs are:
+
+| GUI | YAML key | Purpose |
 |---|---|---|
-| `enabled` | `true` | Master switch — set `false` to disable the addon without uninstalling it |
-| `house-cut` | `0.0` | Fraction of the pot taken as a server fee. `0.05` = 5 %. Burned from the economy (not redistributed) |
-| `challenge-expiry-seconds` | `60` | How long a posted challenge stays open before being auto-cancelled and the wager refunded |
-| `min-wager` / `max-wager` | `100` / `1 000 000 000` | Wager amount bounds. Players cannot post or accept challenges outside this range |
-| `allowed-currencies` | `["all"]` | List of internal currency names to allow. Use `["all"]` to allow every registered currency |
-| `preset-amounts` | six values | Buttons shown in the Create Challenge GUI. Can be any number of entries |
-| `sounds.*` | various | Bukkit Sound enum names. Set a value to `""` or `BLOCK_AIR` to silence that event |
-| `gui.result.animation-ticks` | `70` | Duration of the coin-flip animation in ticks (20 ticks = 1 second) |
-| `gui.result.auto-close-ticks` | `100` | Ticks after the animation before the result GUI closes automatically |
-
----
-
-## Commands & Permissions
-
-The main command is `/coinflip` (alias: `/cf`).
-
-| Command | Permission | Description |
-|---|---|---|
-| `/coinflip` | `xprison.coinflip.use` | Open the coinflip lobby |
-| `/coinflip challenge <player>` | `xprison.coinflip.use` | Challenge a specific player directly |
-| `/coinflip stats [player]` | `xprison.coinflip.use` | View coinflip stats for yourself or another player |
-| `/coinflip top [currency]` | `xprison.coinflip.use` | View the top 10 players by net profit |
-| `/coinflip help` | `xprison.coinflip.use` | Show command help |
-| `/coinflip reload` | `xprison.coinflip.admin` | Reload config and messages |
-
-Both permissions default to **op**. Grant `xprison.coinflip.use` to let regular players use the feature.
-
----
-
-## GUI Walkthrough
-
-### 1 — Lobby
-
-Opened with `/coinflip`. Shows all active public challenges as paginated player-head items. If you have been sent a direct challenge it appears highlighted in a different colour and is only visible to you.
-
-- **Create Challenge** (bottom-center) — opens the Configure GUI
-- **Your Active Challenge** (bottom-left, when you have one) — left-click to view, right-click to cancel and get your wager refunded
-- Arrow items at the bottom-left / bottom-right corners page through challenges
-
-### 2 — Configure
-
-Opened from the lobby Create button or from `/coinflip challenge <player>`.
-
-- **Row 2** — click a currency icon to select which currency to wager
-- **Row 4** — click a preset amount or the **Custom Amount** button to type an amount in chat
-- **Post Challenge** (bottom-right) — deducts the wager from your balance and posts the challenge to the lobby
-- **Cancel** (bottom-left) — closes without posting; no currency is taken
-
-### 3 — Confirm Join
-
-Opened by clicking any challenge in the lobby. Shows the challenger's player head, their wager amount, and the currency.
-
-- **Accept** — matches the wager (deducted immediately) and resolves the flip
-- **Back** — returns to the lobby without spending anything
-
-### 4 — Result
-
-Shown to both participants after a flip is resolved.
-
-- An animated coin (alternating player heads) spins in the center slot while the border flashes
-- After the animation, the winner's head is revealed and the border turns green (if you won) or red (if you lost)
-- The item lore shows the full pot, the house cut percentage, and the amount burned
-- The GUI closes automatically after `auto-close-ticks` ticks, or immediately when clicking the **Close** barrier item
-
----
-
-## Direct Challenges
-
-Run `/coinflip challenge <player>` (or open the Configure GUI while the target is already known) to challenge a specific online player.
-
-- The target receives a chat notification and a clickable `/coinflip` link
-- In the lobby the challenge is shown in a distinct colour and is **only visible to the target player**
-- No one else can accept or see a direct challenge
-- The challenger can still cancel by right-clicking the orange **Your Active Challenge** button in the lobby
-- Direct challenges expire on the same timer as public ones
-
----
-
-## House Cut
-
-Set `house-cut` to a decimal fraction (e.g. `0.05` for 5 %). When a flip resolves:
-
-1. The pot is calculated as `wager × 2`
-2. `pot × house-cut` is calculated as the cut and **burned** (removed from the economy — not added to any account)
-3. The winner receives `pot - cut`
-
-A house cut of `0.0` (the default) means the full pot goes to the winner.
-
----
-
-## Challenge Expiry & Crash Recovery
-
-**Expiry** — every challenge is scheduled to expire after `challenge-expiry-seconds`. If no one accepts it in time, the wager is refunded to the challenger and the challenge is removed from the lobby.
-
-**Crash recovery** — wagers are written to the database *before* they are deducted from the player's balance. On the next server start after a crash:
-
-- Challenges that expired during downtime are detected and the wager is automatically refunded
-- Challenges still within their expiry window are re-registered and continue counting down from when the server restarted
-- The startup log reports how many challenges were recovered and how many were refunded:
-  ```
-  [Coinflip] Restored 3 challenge(s) from last session.
-  [Coinflip] Refunded 1 challenge(s) that expired during downtime.
-  ```
-
-On a **clean shutdown**, all pending challenges are refunded before the server stops.
-
----
-
-## Statistics & Leaderboard
-
-### `/coinflip stats [player]`
-
-Displays wins, losses, and net profit per currency. If `[player]` is omitted, shows your own stats.
-
-```
-[Coinflip] Coinflip Stats - Steve
-  tokens:
-    Wins:   42
-    Losses: 38
-    Net (tokens): 1250000
-```
-
-Net profit is calculated as the sum of `(pot × (1 - house_cut) - wager)` for each win and `(-wager)` for each loss.
-
-### `/coinflip top [currency]`
-
-Shows the top 10 players by net profit for the specified currency. If `[currency]` is omitted, it defaults to the first available currency.
-
----
-
-## Developer API Events
-
-The addon fires the following Bukkit events. All events are on the main thread. Cancellable events stop the action when `setCancelled(true)` is called.
-
-| Event | Cancellable | Fired when |
-|---|---|---|
-| `CoinflipCreateEvent` | Yes | A player posts a new challenge (public or direct). Cancelling prevents the challenge from being created and refunds the wager. |
-| `CoinflipAcceptEvent` | Yes | A player attempts to accept a challenge. Cancelling prevents the flip from happening and refunds the accepter's wager. |
-| `CoinflipResolveEvent` | No | A flip has been resolved and a winner determined. Contains both players, the winner UUID, the pot, and the house cut. |
-| `CoinflipCancelEvent` | No | A challenge is cancelled by the challenger. Contains the refunded wager amount. |
-| `CoinflipExpireEvent` | No | A challenge expires without being accepted. Contains the refunded wager amount. |
+| Lobby | `gui.lobby` | Shows all open challenges and a Create button |
+| Configure | `gui.configure` | Choose currency, wager amount, and confirm |
+| Confirm Join | `gui.confirm-join` | Review the challenge and accept or go back |
+| Result | `gui.result` | Post-flip animation and outcome screen |
 
 ---
 
 ## Messages
 
-All player-facing messages are in `plugins/X-Prison/addons/X-Prison-Coinflip/coinflip-messages.yml`. Run `/coinflip reload` after editing. Supports legacy `&` colour codes.
+All player-facing text is in `plugins/X-Prison/addons/Coinflip/coinflip-messages.yml`. Run `/coinflip reload` after editing. Both `&` colour codes and MiniMessage tags are supported.
 
 ```yaml
-prefix: "&8[&6Coinflip&8] &r"
-
 messages:
-  no_permission:                  "&cYou don't have permission."
-  module_disabled:                "&cCoinflip is currently disabled."
-  players_only:                   "&cThis command can only be used by players."
-
-  already_have_challenge:         "&cYou already have an active challenge. Cancel it first."
-  challenge_not_found:            "&cThat challenge no longer exists."
-  self_join:                      "&cYou cannot join your own challenge."
-  challenge_self:                 "&cYou cannot challenge yourself."
-  challenge_target_only:          "&cThis challenge is for &e%player% &conly."
-  not_enough_funds:               "&cYou don't have enough &e%currency%&c. Required: &e%amount%&c."
-  below_min_wager:                "&cMinimum wager is &e%min%&c."
-  above_max_wager:                "&cMaximum wager is &e%max%&c."
-  currency_not_allowed:           "&cThat currency is not allowed for coinflip."
-
-  challenge_created:              "&aYour coinflip challenge has been posted! Wager: &e%amount% %currency%&a."
-  direct_challenge_created:       "&aChallenge sent to &e%player%&a! Wager: &e%amount% %currency%&a."
-  direct_challenge_received:      "&6%player% &echallenges you to a coinflip! Wager: &a%amount% %currency%&e. Open &a/coinflip &eto accept."
-  challenge_cancelled:            "&aCoinflip challenge cancelled. &e%amount% %currency% &arefunded."
-  challenge_expired:              "&cYour coinflip challenge expired. &e%amount% %currency% &crefunded."
-
-  won:                            "&6&lYOU WON! &aYou won &e%pot% %currency% &afrom &e%opponent%&a!"
-  lost:                           "&c&lYOU LOST! &cYou lost &e%wager% %currency% &cto &e%opponent%&c."
-  tax_info:                       "&7(House cut: &e%tax%%&7 — &e%cut_amount% %currency%&7 burned)"
-
-  custom_amount_prompt:           "&eType a wager amount in chat, or type &ccancel &eto abort:"
-  custom_amount_invalid:          "&cInvalid amount. Enter a positive number."
-  custom_amount_cancelled:        "&eCoinflip amount entry cancelled."
-
-  stats_header:                   "&6&lCoinflip Stats &8- &e%player%"
-  stats_wins:                     "&7Wins:   &a%wins%"
-  stats_losses:                   "&7Losses: &c%losses%"
-  stats_net:                      "&7Net (%currency%): &e%net%"
-
-  top_header:                     "&6&lCoinflip Top &8(&e%currency%&8)"
-  top_entry:                      "&8%rank%. &e%player%: &a%net%"
-  top_no_data:                    "&7No data yet for this currency."
-
-  reload_complete:                "&aCoinflip reloaded."
+  no_permission:            "&cYou don't have permission."
+  module_disabled:          "&cCoinflip is currently disabled."
+  already_have_challenge:   "&cYou already have an active challenge. Cancel it first."
+  challenge_not_found:      "&cThat challenge no longer exists."
+  self_join:                "&cYou cannot join your own challenge."
+  not_enough_funds:         "&cYou don't have enough &e%currency%&c. Required: &e%amount%&c."
+  below_min_wager:          "&cMinimum wager is &e%min%&c."
+  above_max_wager:          "&cMaximum wager is &e%max%&c."
+  currency_not_allowed:     "&cThat currency is not allowed for coinflip."
+  challenge_created:        "&aYour coinflip challenge has been posted! Wager: &e%amount% %currency%&a."
+  challenge_cancelled:      "&aCoinflip challenge cancelled. &e%amount% %currency% &arefunded."
+  challenge_expired:        "&cYour coinflip challenge expired. &e%amount% %currency% &crefunded."
+  won:                      "&6&lYOU WON! &aYou won &e%pot% %currency% &afrom &e%opponent%&a!"
+  lost:                     "&c&lYOU LOST! &cYou lost &e%wager% %currency% &cto &e%opponent%&c."
+  tax_info:                 "&7(House cut: &e%tax%%&7 — &e%cut_amount% %currency%&7 burned)"
+  custom_amount_prompt:     "&eType a wager amount or &ccancel &eto abort:"
+  # ... (see full file for all keys)
 ```
+
+---
+
+## Statistics
+
+Each completed coinflip is recorded in the database. Players can view their own stats or look up another player:
+
+```
+/coinflip stats           — your own stats
+/coinflip stats Steve     — Steve's stats
+```
+
+**Output includes:** total wins, total losses, and net profit per currency (only currencies with activity are shown).
+
+### Leaderboard
+
+```
+/coinflip top             — top 10 by net profit (first registered currency)
+/coinflip top tokens      — top 10 by net profit for the "tokens" currency
+```
+
+---
+
+## Custom Events (for Developers)
+
+The Coinflip addon exposes Bukkit events in the package `dev.drawethree.xprison.coinflip.api.event`. Other plugins can listen to these to integrate with the coinflip system:
+
+| Event | Cancellable | When fired |
+|---|---|---|
+| `CoinflipCreateEvent` | ✅ Yes | Before a challenge is posted and the wager is escrowed. Cancel to block the challenge |
+| `CoinflipAcceptEvent` | ✅ Yes | Before the accepter's wager is escrowed. Cancel to reject the acceptance |
+| `CoinflipResolveEvent` | ❌ No | After the coin is flipped and the winner is paid |
+| `CoinflipExpireEvent` | ❌ No | When a challenge expires (timeout or challenger disconnects) |
+| `CoinflipCancelEvent` | ❌ No | When the challenger manually cancels their challenge |
+
+All events extend `CoinflipEvent`, which exposes `getChallenge()` returning the `CoinflipChallenge` model (challenger UUID, currency, wager, state).
+
+`CoinflipResolveEvent` additionally exposes `getWinner()`, `getLoser()`, `getPot()`, and `getHouseCutAmount()`.
+
+To depend on the Coinflip addon in your own plugin, add the JAR as a `provided` dependency in your build — the classes are available at runtime through X-Prison's classloader.
 
 ---
 
 ## Troubleshooting
 
-**"Coinflip is currently disabled" on every command**
-- Check `enabled: true` is set in `coinflip.yml`.
-- Check the server console for errors during addon startup — a missing Currency module or database connection failure will disable the addon.
+**Challenge won't post / "database error" in console**
+- Check your database configuration in X-Prison's `config.yml`. The coinflip tables are created in the same database X-Prison uses.
+- Restart the server if the error persists after fixing the database config.
 
-**Players can't find the command**
-- Confirm `xprison.coinflip.use` has been granted to the relevant group.
-- If you changed the command name or alias in config, run `/coinflip reload` and then restart the server (command registration is done at startup).
+**Wager not refunded after server restart**
+- This should happen automatically. Check the server startup log for `[Coinflip] Recovered N pending challenge(s) — funds refunded.`
+- If it does not appear, check for errors earlier in the log during addon enable.
 
-**Challenge disappears before it can be accepted**
-- Increase `challenge-expiry-seconds` in the config. The default is 60 seconds.
+**Currency not appearing in the Create Challenge GUI**
+- Verify the currency is registered in `currencies.yml` and `enabled: true`.
+- If you're using `allowed-currencies`, make sure the currency's internal name (lowercase) is in the list, or set it to `["all"]`.
 
-**House cut not applying**
-- `house-cut` must be a decimal fraction, not a percentage. Use `0.05` for 5 %, not `5`.
+**Players can post wagers above the server's max balance**
+- Set `max-wager` in `coinflip.yml` to match your economy's practical ceiling.
 
-**Wagers lost after a crash / unexpected shutdown**
-- Wagers are written to the database before they are deducted. Run the server normally and the startup recovery logic will automatically refund any challenges that expired during downtime.
+**Custom amount input not working**
+- The player must have chat access. If a chat-management plugin is cancelling all chat events at a high priority, the custom amount prompt will not receive the player's response.
 
-**Stats showing 0 for a player who has flipped**
-- Statistics are read from the history table. If the player's flips happened before the addon was first installed (no history rows), stats will show 0. This corrects itself as new flips are recorded.
-
-**"Unknown currency" error**
-- Make sure `allowed-currencies` contains the exact internal currency name as defined in `currencies.yml` (case-sensitive). Use `["all"]` to allow every registered currency without listing them manually.
+**`/coinflip reload` doesn't take effect for active challenges**
+- Reload only updates config values and messages. Challenges already in progress use the settings they were created with and are not affected by a reload.
