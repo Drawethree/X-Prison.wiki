@@ -6,6 +6,15 @@
 
 ---
 
+## 2026.2.2.11 (2026-06-01)
+
+### Bug Fixes
+
+- **`XPrisonPrestigesAPI#getPrestigeById` now returns the correct cost in unlimited prestige mode** — the cost was incorrectly calculated as `id × increaseCostBy`, completely ignoring the configured base cost and the compound formula used everywhere else. For example, with a base cost of 1,000,000 and a 1.5× multiplier, prestige 5 returned `7.5` instead of `5,062,500`. It now uses the same compound formula (`baseCost × increaseCostBy^(id-1)`) as the rest of the prestige system.
+- **Config reload no longer writes duplicate section headers** — when a YAML config file contained an empty section (e.g. `block-rewards: {}`), reloading the plugin would append a second `block-rewards:` block directly below it, producing a file with duplicate keys. Any section that already exists in the player's config (even if empty) is now merged in-memory only; the file is only appended to for completely new top-level sections that are absent entirely.
+
+---
+
 ## 2026.2.2.10 (2026-06-01)
 
 ### Bug Fixes
