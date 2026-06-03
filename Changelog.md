@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Improvements
+
+- **Tab completion for all `/mines` subcommands** — Mine names are now suggested when typing commands like `/mines reset`, `/mines panel`, `/mines tp`, `/mines rename`, `/mines delete`, `/mines redefine`, `/mines addblock`, `/mines settp`, and `/mines save`. `/mines reset` also suggests `all` as an option.
+- **Tab completion for `/setrank`** — Suggests online player names for the first argument and rank IDs for the second.
+- **Tab completion for `/prestigeadmin`** — Suggests `set`, `add`, and `remove` for the first argument and online player names for the second.
+
 ---
 
 ## 2026.2.2.11 (2026-06-01)
