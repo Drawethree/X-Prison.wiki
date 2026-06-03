@@ -12,6 +12,21 @@
 
 ---
 
+## X-Prison Discord Sync Addon 1.2.0 (2026-06-03)
+
+### New Features
+
+- **Persistent leaderboard messages** — The leaderboard scheduler now edits its existing Discord message in-place instead of posting a new one on each run. Keeps the leaderboard channel to a single live-updating embed per board. Message IDs are persisted to `leaderboard-message-ids.yml` across restarts; if a message is deleted in Discord the scheduler automatically posts a fresh one. Controlled by `leaderboards.persistent-messages` (default: `true`).
+- **Server health monitor** — New `server-health` config section. When enabled, the addon periodically samples server TPS and JVM heap usage and sends a webhook embed to a configured admin channel when thresholds are breached. Each alert type has an independent cooldown to prevent spam. Supported alerts: low TPS (`server-health.tps-alert.threshold`, default: 17.0) and high memory (`server-health.memory-alert.threshold-percent`, default: 85%).
+- **Configurable "Linked" Discord role** — Set `role-sync.linked-role-id` to automatically grant a role to every player who links their Minecraft account. The role is granted on both `/link` and admin force-link. It is removed on unlink when `remove-on-unlink` is enabled.
+- **Role cleanup on unlink** — New `role-sync.remove-on-unlink` option (default: `false`). When `true`, all configured milestone roles (rank, prestige, rebirth) and the linked role are removed when a player unlinks via `/discord unlink` or `/xpdiscord unlink`.
+
+### Improvements
+
+- **Admin force-link now triggers role sync** — `/xpdiscord link <player> <discord-id>` now calls the full role catch-up sync (granting all already-earned milestone roles and the linked role), matching the behaviour of the player-initiated `/link` flow.
+
+---
+
 ## 2026.2.2.11 (2026-06-01)
 
 ### Bug Fixes

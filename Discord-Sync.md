@@ -18,11 +18,12 @@ The Discord Sync addon is an optional premium add-on for X-Prison that connects 
 10. [Role Sync](#role-sync)
 11. [Discord Slash Commands](#discord-slash-commands)
 12. [Leaderboard Scheduler](#leaderboard-scheduler)
-13. [Admin Commands](#admin-commands)
-14. [Delivery Queue](#delivery-queue)
-15. [Messages](#messages)
-16. [Debug Mode](#debug-mode)
-17. [Troubleshooting](#troubleshooting)
+13. [Server Health Monitor](#server-health-monitor)
+14. [Admin Commands](#admin-commands)
+15. [Delivery Queue](#delivery-queue)
+16. [Messages](#messages)
+17. [Debug Mode](#debug-mode)
+18. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -177,6 +178,8 @@ leaderboards:
     - GANGS
   currencies:
     - tokens
+  # When true, the scheduler edits the existing leaderboard message instead of posting a new one.
+  persistent-messages: true
 
 account-linking:
   enabled: true
@@ -194,6 +197,10 @@ role-sync:
     5: "ROLE_ID_HERE"
   rebirth-roles:
     1: "ROLE_ID_HERE"
+  # Role granted to all players who link their account. Removed on unlink if remove-on-unlink is true.
+  linked-role-id: ""
+  # Remove all milestone roles and linked-role when a player unlinks.
+  remove-on-unlink: false
 
 presence:
   enabled: true
@@ -202,6 +209,21 @@ presence:
   activity-type: WATCHING
   # Placeholders: {online}, {max}. Supports server-level PlaceholderAPI if installed.
   text: "{online} players online"
+
+server-health:
+  enabled: false
+  # Webhook URL for TPS/memory alerts (create a dedicated admin-only channel webhook).
+  webhook: "REPLACE_ME"
+  # How often (seconds) to sample TPS and memory. Minimum: 10.
+  check-interval-seconds: 30
+  tps-alert:
+    enabled: true
+    threshold: 17.0       # alert when 1-minute TPS drops below this
+    cooldown-seconds: 300 # minimum seconds between repeated alerts
+  memory-alert:
+    enabled: true
+    threshold-percent: 85 # alert when JVM heap usage exceeds this %
+    cooldown-seconds: 300
 ```
 
 ### Key options
@@ -234,13 +256,23 @@ presence:
 | `leaderboards.top` | How many entries per leaderboard |
 | `leaderboards.boards` | Which leaderboards to post: `RANK`, `PRESTIGE`, `REBIRTH`, `GANGS` |
 | `leaderboards.currencies` | Internal currency names to include as leaderboard boards |
+| `leaderboards.persistent-messages` | `true` = edit existing leaderboard messages in-place instead of re-posting. Message IDs are stored in `leaderboard-message-ids.yml` |
 | `account-linking.code-expiry-seconds` | How long a pending link code stays valid |
 | `account-linking.max-attempts-per-hour` | Max `/link` attempts per Discord user per hour. `0` disables rate limiting |
 | `role-sync.rank-roles` | Map of rank ID → Discord role ID. Assigned when a player reaches that rank |
 | `role-sync.prestige-roles` | Map of prestige ID → Discord role ID |
 | `role-sync.rebirth-roles` | Map of rebirth ID → Discord role ID |
+| `role-sync.linked-role-id` | Discord role ID granted to any player who links their account. Removed on unlink when `remove-on-unlink` is `true`. Leave empty to disable |
+| `role-sync.remove-on-unlink` | `true` = strip all milestone roles and the linked role when a player unlinks |
 | `presence.activity-type` | Bot status type: `PLAYING`, `WATCHING`, `LISTENING`, or `COMPETING` |
 | `presence.text` | Bot status text. Built-in placeholders: `{online}`, `{max}` |
+| `server-health.enabled` | Enable the server health monitor |
+| `server-health.webhook` | Webhook URL to receive TPS/memory alert embeds |
+| `server-health.check-interval-seconds` | How often (seconds) to sample TPS and memory (minimum: 10) |
+| `server-health.tps-alert.threshold` | Fire an alert when the 1-minute TPS average drops below this value |
+| `server-health.tps-alert.cooldown-seconds` | Minimum seconds between repeated TPS alerts |
+| `server-health.memory-alert.threshold-percent` | Fire an alert when JVM heap usage exceeds this percentage of max heap |
+| `server-health.memory-alert.cooldown-seconds` | Minimum seconds between repeated memory alerts |
 
 ### Creating webhooks
 
@@ -456,7 +488,7 @@ Automatically assigns Discord roles when players reach rank, prestige, or rebirt
 
 **Milestone model:** roles are only ever added, never removed. A player at rank 20 keeps both the rank-10 and rank-20 roles.
 
-**Catch-up sync:** when a player links their account for the first time, all milestone roles they have already earned are granted immediately.
+**Catch-up sync:** when a player links their account for the first time, all milestone roles they have already earned are granted immediately — including the linked role.
 
 ### Setup
 
@@ -473,9 +505,23 @@ role-sync:
     1: "345678901234567890"
   rebirth-roles:
     1: "456789012345678901"
+  # Optional: role granted to everyone who links their account
+  linked-role-id: "567890123456789012"
+  # Optional: strip all roles when a player unlinks
+  remove-on-unlink: false
 ```
 
 3. The bot must have the **Manage Roles** permission, and the bot's own role must be positioned above any roles it assigns in the server's role list.
+
+### Linked role
+
+Set `role-sync.linked-role-id` to automatically grant a "Verified" or "Linked" role to every player who connects their Minecraft account. This is useful as a gate for member-only Discord channels. The role is also assigned on admin force-link.
+
+If `remove-on-unlink: true`, the linked role is removed along with all earned milestone roles when a player runs `/discord unlink` or an admin runs `/xpdiscord unlink`.
+
+### Role cleanup on unlink
+
+By default, roles are never removed (`remove-on-unlink: false`). Set it to `true` to strip all configured milestone roles (rank, prestige, rebirth) and the linked role when a player unlinks. This prevents departed players from retaining roles indefinitely.
 
 ---
 
@@ -518,6 +564,53 @@ The startup log shows the next scheduled post time:
 ```
 [Discord] Leaderboard scheduler started — next post in 3h 42m (scheduled time: 18:00).
 ```
+
+### Persistent messages
+
+With `leaderboards.persistent-messages: true` (the default), the scheduler **edits** the existing Discord message each time instead of sending a new one. This keeps the leaderboard channel clean — a single pinned message per board that updates in place rather than filling up with duplicates.
+
+Discord message IDs are saved to `leaderboard-message-ids.yml` in the addon's data folder so they survive server restarts. If a saved message is deleted in Discord, the scheduler automatically sends a new one and saves the new ID.
+
+---
+
+## Server Health Monitor
+
+Monitors server TPS and JVM memory usage and fires a webhook embed when configurable thresholds are breached. Useful for ops teams who want an automatic Discord ping before lag becomes player-visible.
+
+### Setup
+
+1. Create a webhook in a private admin-only Discord channel (or use an existing one).
+2. Paste the URL under `server-health.webhook`.
+3. Set `server-health.enabled: true`.
+4. Run `/xpdiscord reload`.
+
+```yaml
+server-health:
+  enabled: true
+  webhook: "https://discord.com/api/webhooks/..."
+  check-interval-seconds: 30
+  tps-alert:
+    enabled: true
+    threshold: 17.0       # alert when 1-min TPS drops below this
+    cooldown-seconds: 300
+  memory-alert:
+    enabled: true
+    threshold-percent: 85
+    cooldown-seconds: 300
+```
+
+### Alerts
+
+| Alert | Condition | Embed color |
+|---|---|---|
+| **Low TPS** | 1-minute TPS average drops below `tps-alert.threshold` | 🔴 Red-orange (`#FF5722`) |
+| **High Memory** | JVM heap usage exceeds `memory-alert.threshold-percent`% of max heap | 🟠 Orange (`#FF9800`) |
+
+Each alert includes the current value, the configured threshold, and a timestamp.
+
+### Cooldowns
+
+To avoid flooding the channel, each alert type has its own cooldown (`cooldown-seconds`). After an alert fires, no further alerts of the same type are sent until the cooldown expires — even if the condition persists. Set to `0` to disable cooldowns.
 
 ---
 
@@ -624,6 +717,15 @@ Debug output includes:
 
 **`/xpdiscord reload` reloads config but bot stays offline**
 - Reload refreshes config and embed templates only — it does not retry the JDA login. If the bot failed to connect on startup, fix the cause (token, intents) and restart the server.
+
+**Health monitor alerts not appearing**
+- Verify `server-health.enabled: true` and that `server-health.webhook` is set to a valid webhook URL (not `REPLACE_ME`).
+- The console will print a warning on startup if health monitoring is enabled but the webhook URL is missing.
+- If TPS or memory are well within thresholds, no alerts fire — use a very high TPS threshold (e.g. `20.0`) temporarily to confirm the pipeline is working.
+- If an alert fired recently, the cooldown may be suppressing further alerts — check `cooldown-seconds`.
+
+**Leaderboard channel filling up with duplicates after upgrade**
+- Set `leaderboards.persistent-messages: true` (the default). The scheduler will edit its last message from then on. You can manually delete old messages in Discord before enabling persistent mode to keep the channel tidy.
 
 **Getting more detail on any issue**
 - Set `debug: true` in `discord-config.yml` and run `/xpdiscord reload`. Debug output logs every decision the addon makes, which usually pinpoints the problem quickly. Remember to set it back to `false` afterwards.
