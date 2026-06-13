@@ -10,6 +10,14 @@
 - **Tab completion for `/setrank`** — Suggests online player names for the first argument and rank IDs for the second.
 - **Tab completion for `/prestigeadmin`** — Suggests `set`, `add`, and `remove` for the first argument and online player names for the second.
 
+### Developer API
+
+- **Non-blocking leaderboard & lookup reads** — Async variants were added for the heavier database reads so addons can fetch them without freezing the server: top-by-rank/prestige/rebirth/gang-value, offline rank/prestige/rebirth lookups, currency balance & balance leaderboard, and player history now have `…Async` methods that return a future.
+- **Clearer currency results** — New `tryAddBalance` / `tryRemoveBalance` / `tryTransferBalance` methods report exactly what happened (success, insufficient funds, unknown currency, invalid amount, or cancelled) instead of just true/false, plus an `addBalanceBulk` helper for paying many players at once.
+- **Leaderboard pagination** — Every "top players" lookup now accepts an optional offset so addons can page through results, matching what the balance leaderboard already offered.
+- **More control over mines, multipliers, skins & pickaxes** — Addons can now rename a mine and change its timed-reset interval, read the time left on a global or personal multiplier, set a pickaxe's enchant activation count, and conveniently fetch a player's active pickaxe skin.
+- **New events to hook into** — Added events for setting a player's balance, changing a pickaxe skin, renaming a mine, and entering/leaving an AutoMiner region (the balance, skin, and mine events can be cancelled).
+
 ---
 
 ## X-Prison Discord Sync Addon 1.2.0 (2026-06-03)
