@@ -6,6 +6,7 @@
 
 ### Improvements
 
+- **Vault Economy Hook is now configurable** — The Vault Economy Hook addon now ships with a `config.yml` where you choose which X-Prison currency name Vault registers as (`currency-name`). Leave it as `vault` to add Vault as a separate currency (default), or set it to `money` (or `tokens`/`gems`) to have Vault transparently back that built-in currency — every config that already uses that name then runs on Vault with **no edits required**. Optional `display-name`/`prefix`/`suffix` overrides let you customise how the currency is shown. A console warning is printed when Vault replaces a built-in currency.
 - **Tab completion for all `/mines` subcommands** — Mine names are now suggested when typing commands like `/mines reset`, `/mines panel`, `/mines tp`, `/mines rename`, `/mines delete`, `/mines redefine`, `/mines addblock`, `/mines settp`, and `/mines save`. `/mines reset` also suggests `all` as an option.
 - **Tab completion for `/setrank`** — Suggests online player names for the first argument and rank IDs for the second.
 - **Tab completion for `/prestigeadmin`** — Suggests `set`, `add`, and `remove` for the first argument and online player names for the second.
