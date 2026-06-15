@@ -134,8 +134,14 @@ Leave either message empty in `autominer.yml` to disable it.
 | Placeholder | Returns |
 |-------------|---------|
 | `%xprison_autominer_time%` | Time remaining, human-readable (e.g. `1h 23m 45s`) |
+| `%xprison_autominer_tier%` | Current tier number (e.g. `3`) |
+| `%xprison_autominer_tier_name%` | Current tier display name (coloured, e.g. `Tier III`) |
+| `%xprison_autominer_blocks_mined%` | Lifetime blocks mined, comma-separated (e.g. `1,250,000`) |
+| `%xprison_autominer_blocks_mined_formatted%` | Lifetime blocks mined, abbreviated (e.g. `1.25M`) |
+| `%xprison_autominer_money_earned%` | Lifetime money earned, comma-separated (e.g. `4,250,000`) |
+| `%xprison_autominer_money_earned_formatted%` | Lifetime money earned, abbreviated (e.g. `4.25M`) |
 
-> Tier and lifetime stats are shown in the GUI but are not currently exposed as PlaceholderAPI placeholders.
+> All placeholders are available through both PlaceholderAPI and MVdWPlaceholderAPI.
 
 ---
 

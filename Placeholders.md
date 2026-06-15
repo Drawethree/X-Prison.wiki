@@ -100,6 +100,12 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | Placeholder | Description |
 |-------------|-------------|
 | `%xprison_autominer_time%` | Remaining auto-miner time for the player |
+| `%xprison_autominer_tier%` | Current AutoMiner tier number |
+| `%xprison_autominer_tier_name%` | Current AutoMiner tier display name (coloured) |
+| `%xprison_autominer_blocks_mined%` | Lifetime blocks mined by the AutoMiner (comma-separated) |
+| `%xprison_autominer_blocks_mined_formatted%` | Lifetime blocks mined, abbreviated (e.g. `1.25M`) |
+| `%xprison_autominer_money_earned%` | Lifetime money earned by the AutoMiner (comma-separated) |
+| `%xprison_autominer_money_earned_formatted%` | Lifetime money earned, abbreviated (e.g. `4.25M`) |
 
 ---
 
