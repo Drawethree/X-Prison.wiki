@@ -31,6 +31,10 @@ Added PlaceholderAPI & MVdW placeholders for Auto Miner progression — use them
 
 - Added `getTier`, `setTier`, `getBlocksMined`, `getMoneyEarned` and `getEstimatedIncomePerCycle` to the AutoMiner API, plus a new cancellable `PlayerAutoMinerTierUpgradeEvent`.
 
+### Bug Fixes
+
+- **Leaderboards now update offline players after a season reset** — when you reset all player data (Season Reset), external leaderboard plugins such as ajLeaderboards kept showing the old stats for players who weren't online, while online players reset correctly. This happened because X-Prison's placeholders returned no value when asked about an offline player, so the leaderboard plugin held on to its last-known number. X-Prison now answers placeholder requests for offline players directly from the database, so leaderboards refresh to the correct (reset) values for everyone. Affected placeholders include blocks & weekly blocks, currency balances, rank, prestige, rebirth, Auto Miner tier/stats and gang info.
+
 ---
 
 ## 2026.2.2.13 (2026-06-14)
