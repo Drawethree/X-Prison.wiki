@@ -2,6 +2,37 @@
 
 ---
 
+## 2026.2.3.0 (2026-06-16)
+
+### Auto Miner — Major Revamp ⛏️
+
+The Auto Miner has been completely overhauled from a simple "run these commands" timer into a real progression feature:
+
+- **Simulated real mining** — Instead of handing out fixed command rewards, the Auto Miner now actually "mines" blocks from a configurable block pool and sells them through your real economy: **AutoSell prices, pickaxe enchants, rank/global/personal multipliers all apply**, exactly as if the player were mining by hand. The better the pickaxe and the richer the region's blocks, the more they earn while AFK.
+- **Upgrade tiers** — Players now upgrade their Auto Miner through configurable tiers (more blocks per cycle, higher reward multiplier, faster cycles). Define as many tiers as you like in `autominer.yml`, each with its own cost and currency.
+- **New `/autominer` GUI** — Opens a clean hub showing time left, current tier, estimated income per cycle, lifetime stats (blocks mined & money earned) and a one-click upgrade button.
+- **Fully configurable GUI** — Every item in the `/autominer` menu (status, statistics, upgrade, max-tier and close buttons, plus the background filler) can have its material, slot, display name and lore customised from the `gui:` section of `autominer.yml`. Lore lines support placeholders (`%time_left%`, `%tier%`, `%income_per_cycle%`, `%upgrade_cost%`, etc.) so you can freely reorder, reword, remove or translate any line. The status and upgrade icons can optionally follow the player's tier icon automatically.
+- **Lifetime statistics** — The Auto Miner now tracks how many blocks it has mined and how much it has earned for each player, persisted across restarts.
+- **Per-region block pools** — Each Auto Miner region defines a weighted list of blocks it mines (e.g. mostly stone with a chance of diamonds), set directly in `autominer.yml`.
+- **New admin commands** — `/aam settier <player> <tier>` and `/aam resetstats <player>`, alongside the existing time give/remove.
+- **Pickaxes still level up** while AFK mining, just like before.
+- **Backwards compatible** — Old configs keep working: regions without a block pool still run their legacy command rewards, and a default tier is used if none are defined. Existing player data is migrated automatically (new tier/stats columns are added to the database on startup).
+
+### New Placeholders
+
+Added PlaceholderAPI & MVdW placeholders for Auto Miner progression — use them in scoreboards, holograms and menus:
+
+- `%xprison_autominer_tier%` — current tier number
+- `%xprison_autominer_tier_name%` — current tier display name (coloured)
+- `%xprison_autominer_blocks_mined%` (and `%xprison_autominer_blocks_mined_formatted%`) — lifetime blocks mined by the Auto Miner
+- `%xprison_autominer_money_earned%` (and `%xprison_autominer_money_earned_formatted%`) — lifetime money earned by the Auto Miner
+
+### Developer API
+
+- Added `getTier`, `setTier`, `getBlocksMined`, `getMoneyEarned` and `getEstimatedIncomePerCycle` to the AutoMiner API, plus a new cancellable `PlayerAutoMinerTierUpgradeEvent`.
+
+---
+
 ## 2026.2.2.13 (2026-06-14)
 
 ### Improvements
