@@ -166,7 +166,13 @@ Clicking **Edit** opens a modal with a dropdown of all configured ranks / presti
 - A separate "Rank Multiplier" row shows the multiplier applied by the player's rank permission node
 - Tab is hidden and shows a notice if the player is offline
 
-**Tab 4: History**
+**Tab 4: Auto Miner**
+- Shows the player's remaining Auto Miner time, current tier, and lifetime stats (blocks mined & money earned); estimated income per cycle is shown while the player is online
+- **Manage** controls: add/set Auto Miner time (seconds / minutes / hours / days), set the tier, and reset lifetime stats
+- Works for both online and offline players; every change is audit-logged
+- Requires the `AUTOMINER_MANAGE` permission to edit
+
+**Tab 5: History**
 - Paginated log of all changes made to this player through the dashboard
 - Filter by module (all, ranks, prestiges, rebirths, currencies, …)
 - Works for offline players
@@ -251,6 +257,24 @@ Top-N leaderboard tables for all progression types and currencies.
 - Value: rank/prestige/rebirth ID, or formatted currency balance
 
 Auto-refreshes every 60 seconds.
+
+---
+
+### Auto Miner
+
+*(Requires the `autominer` module to be enabled)*
+
+A read-only overview of your Auto Miner configuration. Editing regions and tiers is done in `autominer.yml`; per-player Auto Miner data is managed on the **Player Detail → Auto Miner** tab.
+
+**Upgrade Tiers**
+- A card per configured tier showing its icon and display name, blocks per cycle, reward multiplier, cycle speed, and the upgrade cost / currency (the first tier is marked as the starting tier)
+
+**Regions**
+- A card per Auto Miner region showing its world and the weighted block pool it mines
+- A stacked composition bar plus a per-block list with each block's icon, name, and percentage of the pool
+- Regions with no block pool (legacy command rewards) are marked with a "Legacy commands" badge
+
+Requires the `AUTOMINER_VIEW` permission.
 
 ---
 
@@ -461,6 +485,8 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Mines | Reset mines | One-click mine reset |
 | Mines | Manage mines | Edit block palette, effects, and reset type |
 | Leaderboards | View leaderboards | Read leaderboard tables |
+| Auto Miner | View Auto Miner | View the Auto Miner page (regions & tiers) and a player's Auto Miner data |
+| Auto Miner | Manage Auto Miner | Set a player's Auto Miner time & tier, and reset their lifetime stats |
 | Gangs | View gangs | List gangs and view member rosters |
 | Gangs | Manage gangs | Disband gangs |
 | Economy | Multipliers | View and set global multipliers |
@@ -475,7 +501,7 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Admin Tools | Danger Zone | Send broadcasts and run season reset |
 | Admin Tools | Give Bomb | Give explosion bombs to online players |
 
-> DEMO accounts always have read access to Players, Mines, Leaderboards, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, and Give Bomb regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
+> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, and Give Bomb regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
 
 **Managing accounts**
 - You cannot edit or delete your own account from this page.

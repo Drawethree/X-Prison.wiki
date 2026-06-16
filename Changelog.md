@@ -30,10 +30,23 @@ Added PlaceholderAPI & MVdW placeholders for Auto Miner progression — use them
 ### Developer API
 
 - Added `getTier`, `setTier`, `getBlocksMined`, `getMoneyEarned` and `getEstimatedIncomePerCycle` to the AutoMiner API, plus a new cancellable `PlayerAutoMinerTierUpgradeEvent`.
+- Added offline/UUID-based AutoMiner API methods so addons can read and edit any player's Auto Miner without them being online: `getAutoMinerTimeOffline`, `getTierOffline`, `getBlocksMinedOffline`, `getMoneyEarnedOffline`, `setAutoMinerTimeOffline`, `addAutoMinerTimeOffline`, `setTierOffline` and `resetStatsOffline`.
+- Exposed the AutoMiner tier ladder (`getTiers()`) and each region's weighted block pool (`AutoMinerRegion#getBlockPoolWeights()`) and name (`AutoMinerRegion#getRegionName()`) through the API. (These power the new Auto Miner page in the Web Dashboard addon.)
 
 ### Bug Fixes
 
 - **Leaderboards now update offline players after a season reset** — when you reset all player data (Season Reset), external leaderboard plugins such as ajLeaderboards kept showing the old stats for players who weren't online, while online players reset correctly. This happened because X-Prison's placeholders returned no value when asked about an offline player, so the leaderboard plugin held on to its last-known number. X-Prison now answers placeholder requests for offline players directly from the database, so leaderboards refresh to the correct (reset) values for everyone. Affected placeholders include blocks & weekly blocks, currency balances, rank, prestige, rebirth, Auto Miner tier/stats and gang info.
+
+---
+
+## X-Prison Dashboard Addon 1.0.4 (2026-06-16)
+
+### New Features
+
+- **Auto Miner page** (`/autominer`) — a new sidebar page showing your Auto Miner configuration at a glance: the full upgrade **tier ladder** (icon, blocks per cycle, reward multiplier, cycle speed, upgrade cost) and a card per **region** with its world and a visual breakdown of its weighted block pool. Shows "Module Disabled" in the nav when the Auto Miner module is off.
+- **Auto Miner tab on the Player detail page** — view a player's time left, current tier and lifetime stats (blocks mined & money earned), and manage them: add/set time, set tier, and reset lifetime stats. Works for **offline** players too, and every change is audit-logged.
+- **Players list** now has an Auto Miner column (time + tier) at wider screen sizes.
+- **Two new staff permissions** — `AUTOMINER_VIEW` and `AUTOMINER_MANAGE` — selectable in the Staff manager.
 
 ---
 
