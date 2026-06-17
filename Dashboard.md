@@ -80,6 +80,33 @@ demo:
 
 ---
 
+## Interface & Navigation
+
+The dashboard uses a clean, dark-first "control panel" layout, with a light mode also available (toggle in the top bar — your choice is remembered between sessions).
+
+**Sidebar** — grouped into labelled sections for quick scanning:
+
+| Group | Pages |
+|---|---|
+| Overview | Dashboard |
+| Players | Players, Leaderboards, Gangs |
+| Economy | Currencies, Global Multipliers, Sell Prices, Block Rewards |
+| Gameplay | Mines, Auto Miner, Pickaxe Creator, Give Bomb |
+| Server | Settings, Modules, Addons, Staff Manager |
+| Danger | Audit Log, Danger Zone |
+
+Only the pages your account has permission to see are shown, and empty groups are hidden automatically. A page whose X-Prison module is disabled appears with a lock icon and a "Module disabled" tooltip.
+
+**Top bar** — a slim bar across the top of every page holds:
+- The **theme toggle** (dark / light)
+- A **user menu** (your account name) with **Change Credentials** and **Logout**
+
+On mobile and tablet the sidebar collapses into a slide-out drawer opened from the hamburger icon in the top bar.
+
+**Accessibility** — dialogs, menus, tabs, and toggles are fully keyboard-navigable with screen-reader labels, and the dashboard automatically minimises animations when your operating system's "reduce motion" setting is enabled.
+
+---
+
 ## Pages
 
 The sidebar shows only the pages the logged-in account has permission to access. Pages whose X-Prison module is disabled display a "Module Disabled" label in the nav and a contextual notice inside the view.

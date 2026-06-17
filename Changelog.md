@@ -2,6 +2,17 @@
 
 ---
 
+## X-Prison Dashboard Addon 1.1.0 (2026-06-17)
+
+### Redesign — Full UI/UX Overhaul
+
+- **New design system across all pages** — the dashboard has been rebuilt for a cleaner, modern, dark-first "control panel" look (bundled Inter font, refined cards and depth, tuned spacing). No feature, permission, or data behaviour changed.
+- **Grouped sidebar navigation** — the nav is now organised into Overview, Players, Economy, Gameplay, Server, and Danger sections; disabled modules show a lock icon + tooltip, and empty groups are hidden based on permissions.
+- **New top bar** — the dark / light theme toggle and a user menu (account name, Change Credentials, Logout) now live in a persistent top bar instead of the sidebar footer.
+- **Accessibility & polish** — keyboard navigation, focus trapping, and screen-reader labels on all dialogs/menus/tabs/toggles; automatic "reduce motion" support; an animated live online-players list; and skeleton loading states throughout.
+
+---
+
 ## 2026.2.3.0 (2026-06-16)
 
 ### Auto Miner — Major Revamp ⛏️
