@@ -2,6 +2,36 @@
 
 ---
 
+## 2026.2.3.2 (2026-06-18)
+
+### Quality of Life — Satisfying Feedback 🔊✨
+
+Mining and commands now *feel* responsive, with no extra setup required:
+
+- **Live earnings action bar** — while AutoSell is on, players now see their earnings tick up on the action bar as they mine (e.g. `+ $1,250 Money`), instead of mining in silence. Earnings are batched and shown about once per second so chat and the action bar are never spammed. Fully configurable in `autosell.yml` under `earnings-actionbar` (toggle, message format with `%price%` / `%currency%`, and flush rate) — and the amount uses your real currency formatting.
+- **Sound feedback on actions** — success and error sounds now play across the plugin wherever it makes sense: rankup/prestige/rebirth failures, enchant buying & refunding, prestiging an enchant, currency pay/withdraw/redeem, gang create/join/leave/invite/kick, AutoMiner tier upgrades, multipliers, AutoSell, and admin commands like `/sellall`, bomb giving, mine resets and `/xprison reload`. Players instantly *hear* whether an action worked or failed.
+- **Configurable & optional** — all feedback sounds are controlled from a new `feedback` section in `config.yml` (`command-sounds: true/false`, plus customizable `success` / `error` / `info` sounds). Set `command-sounds: false` to silence them entirely; everything respects your existing MiniMessage and PlaceholderAPI setup.
+
+### AutoSell Fixes 🛠️
+
+- **Region prices now fall back to global** — if a player mines inside a configured sell-region that doesn't list a particular block, that block is now sold at your **global** sell price instead of being left in the inventory. Previously a globally-priced block would not sell while standing in a sell-region that omitted it.
+- **`/sellall` with nothing to sell now tells you** — instead of silently doing nothing, it sends a clear message (new `sell_all_nothing` message in `autosell.yml`).
+- **Clearer diagnostics** — with `debug-mode: true`, AutoSell now logs the resolved sell price for each mined block (and flags blocks that aren't priced and will go to the inventory), and warns loudly if the configured `currency` in `autosell.yml` doesn't match a loaded currency.
+
+---
+
+## 2026.2.3.1 (2026-06-17)
+
+### Auto Miner — Web Dashboard Editing ⛏️🖥️
+
+The Auto Miner can now be configured live from the Web Dashboard, with no more hand-editing `autominer.yml` and running `/reload`:
+
+- **Edit upgrade tiers** — create, edit and delete Auto Miner tiers (display name, icon, blocks per cycle, reward multiplier, cycle speed, upgrade cost and currency) straight from the dashboard. Changes are saved to `autominer.yml` and applied live.
+- **Edit region block pools** — adjust the weighted blocks each Auto Miner region mines (add, change weights, or remove blocks). The region restarts automatically so the new pool takes effect immediately.
+- **Edit settings** — change the fallback earning currency and the legacy-commands toggle from the dashboard.
+
+---
+
 ## X-Prison Dashboard Addon 1.1.0 (2026-06-17)
 
 ### Redesign — Full UI/UX Overhaul

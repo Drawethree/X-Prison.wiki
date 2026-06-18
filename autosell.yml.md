@@ -3,6 +3,7 @@ messages:
   autosell_enable: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <gray>You''ve <yellow><bold>ENABLED</bold> <gray>Autosell.'
   autosell_disable: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <gray>You''ve <red><bold>DISABLED</bold> <gray>Autosell.'
   sell_all_complete: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SELLALL</bold></gradient> <dark_gray>»</dark_gray> <gray>You''ve sold your inventory for <yellow>%price%'
+  sell_all_nothing: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SELLALL</bold></gradient> <dark_gray>»</dark_gray> <red>You have nothing to sell!'
   not_in_region: '&e&l(!) &cYou must be in region to use /sellall'
   invalid_region: '&e&l(!) &cYou have specified invalid region.'
   no_permission_autosell_toggle: '<gradient:#FFFF00:#FFD700:#FFA500><bold>AUTOSELL</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to toggle autosell feature!'
@@ -32,6 +33,14 @@ inventory_full_notification:
     stay: 3
     fade-out: 1
   chat: '<red><bold>(!)</bold> <yellow>Your inventory is full! Type /sellall to sell your inventory'
+# Live action bar showing earnings while auto-selling / using /sellall.
+# Earnings are batched and shown once every flush-ticks to avoid spam while mining.
+earnings-actionbar:
+  enabled: true
+  # %price% = formatted earned amount, %currency% = currency display name
+  format: '<green>+ %price% %currency%'
+  # How often (in server ticks, 20 = 1s) accumulated earnings are flushed to the action bar
+  flush-ticks: 15
 # Global Sell prices defined here
 global-sell-prices:
   STONE: 50.0
@@ -40,7 +49,4 @@ global-sell-prices:
 per-region-sell-prices: {}
 # Currency this module works with (eg. Money, Tokens, Gems)
 currency: "money"
-
-
-
 ```

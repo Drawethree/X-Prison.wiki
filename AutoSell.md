@@ -10,8 +10,10 @@ The AutoSell module automatically sells mined blocks from a player's inventory a
 |---------|---------|
 | Storage | Config (no DB) |
 | Auto-enable on join | Configurable (default: true) |
-| Currency | Configurable per-region or global fallback |
+| Currency | Any registered currency (`money`, `tokens`, `gems`, …) |
+| Per-region prices | Optional WorldGuard-region overrides, with fallback to global prices |
 | Auto-smelt | Optional (e.g. convert raw ore → ingot before pricing) |
+| Earnings action bar | Live "+ amount" feedback while mining/selling |
 | Full-inventory alert | Title + chat notification when inventory is full |
 
 ---
@@ -35,24 +37,88 @@ The AutoSell module automatically sells mined blocks from a player's inventory a
 
 ---
 
-## Configuration Tips
+## Setting up sell prices (step by step)
 
-**Sell prices** — defined under `sell-prices` in `autosell.yml`. Each entry maps a block material to a price:
+This is the part people most often get wrong, so follow it carefully. All sell prices live in **`autosell.yml`**.
+
+### 1. Global sell prices
+
+Global prices apply everywhere (any world, any region) unless a per-region price overrides them. They go under the **`global-sell-prices`** key:
 
 ```yaml
-sell-prices:
+global-sell-prices:
   STONE: 50.0
   COAL_ORE: 100.0
   IRON_ORE: 250.0
+  DIAMOND_ORE: 1000.0
 ```
 
-**Per-region prices** — you can override global prices for specific WorldGuard regions under `region-sell-prices`. Useful for mines of different tiers charging different rates.
+**Format rules (read these — they prevent 90% of "prices don't work" reports):**
 
-**Auto-smelt** — when enabled, raw ore materials are converted to their smelted equivalent before the price lookup. Useful when you want to price smelted ingots instead of raw ores.
+- ✅ The key is **`global-sell-prices`** — *not* `sell-prices`, `sellprices`, or `prices`.
+- ✅ Block names must be the **exact uppercase Bukkit material name** (e.g. `DIAMOND_ORE`, `EMERALD_ORE`, `NETHER_GOLD_ORE`). A full list of valid names is the [Bukkit Material enum](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- ⚠️ **Variants are different blocks.** `STONE` ≠ `COBBLESTONE`, and `DIAMOND_ORE` ≠ `DEEPSLATE_DIAMOND_ORE`. If you mine deepslate ores, add the `DEEPSLATE_*` entries too.
+- ✅ Prices are **plain numbers** — `1000.0`, not `1,000`, `$1000`, or `1k`. No commas, no symbols, no quotes.
+- ✅ Indentation is **2 spaces** under the key (YAML uses spaces, never tabs).
+- ✅ A price of `0` (or a missing block) means **that block is not sold** — it goes into the player's inventory instead. This is intentional, so unsellable blocks are simply left out.
+- 💡 **ItemsAdder blocks** use their `namespace:id` as the key, e.g. `myitems:ruby_ore: 5000.0`.
 
-**Currency** — set `currency` to the internal name of any registered currency (`money`, `tokens`, `gems`, or a custom one).
+### 2. Currency
 
-**Auto-enable on join** — when `enable-autosell-on-join: true`, players always start with auto-sell active whenever they connect.
+Set which currency the proceeds are paid in:
+
+```yaml
+currency: "money"
+```
+
+The value must match the **internal name** of a registered currency (`money`, `tokens`, `gems`, or a custom one from `currencies.yml`). If it doesn't match any currency, nothing will sell and a warning is logged to console.
+
+### 3. (Optional) Per-region prices
+
+To charge different rates inside specific WorldGuard regions (e.g. a higher-tier mine), add them under **`per-region-sell-prices`**, keyed by the WorldGuard region name:
+
+```yaml
+per-region-sell-prices:
+  mine_a:
+    world: world
+    permission: ""          # leave empty for no permission requirement
+    items:
+      STONE: 75.0
+      COAL_ORE: 150.0
+```
+
+- ✅ The key is **`per-region-sell-prices`** — *not* `region-sell-prices`.
+- ✅ The block list goes under **`items`** — *not* `prices`.
+- ✅ `mine_a` must be the exact **WorldGuard region id** (lowercase), and `world` must be the world that region is in.
+- 💡 **Fallback to global:** if a player is inside a configured sell-region but the block isn't listed in that region's `items`, it now falls back to your **`global-sell-prices`** automatically. So you only need to list the blocks whose price differs from global.
+- Leave it as `per-region-sell-prices: {}` if you only want global prices.
+
+> You can also manage prices in-game with `/sellprice` instead of editing YAML by hand.
+
+---
+
+## Why aren't my blocks selling? (troubleshooting)
+
+If mined blocks land in the inventory instead of being sold, check these in order:
+
+1. **Is the player using a supported pickaxe?** AutoSell only triggers for pickaxes listed under `supported-pickaxes` in `config.yml` (default: `DIAMOND_PICKAXE`). Mining with any other tool skips AutoSell entirely.
+2. **Is `/autosell` enabled** for that player (and do they have `xprison.autosell.toggle`)?
+3. **Does the block have a price?** Check the exact material name in `global-sell-prices` (remember `DEEPSLATE_*` variants).
+4. **Is the `currency` name valid?** A typo here stops all selling.
+5. **Auto-smelt:** if `auto-smelt.enabled: true`, you must price the **smelted result** (e.g. price `IRON_INGOT`, not `IRON_ORE`).
+6. **Still stuck?** Set `debug-mode: true` in `config.yml` and mine one block — the console logs the resolved sell price for that block and flags it if it's not priced.
+
+---
+
+## Other settings
+
+**Auto-smelt** — when `auto-smelt.enabled: true`, raw materials are converted to their smelted equivalent (per the `auto-smelt.map`) **before** the price lookup. Price the smelted output in `global-sell-prices`.
+
+**Auto-enable on join** — when `enable-autosell-automatically: true`, players start with auto-sell active whenever they connect (requires the toggle permission).
+
+**Earnings action bar** — while AutoSell is on, players see their earnings on the action bar (e.g. `+ $1,250 Money`), batched roughly once per second so chat/the action bar are never spammed. Configure under `earnings-actionbar` (`enabled`, `format` with `%price%` / `%currency%`, and `flush-ticks`).
+
+**Feedback sounds** — success/error sounds (e.g. on `/sellall`) are controlled globally in `config.yml` under the `feedback` section; set `feedback.command-sounds: false` to disable them.
 
 ---
 
