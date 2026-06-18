@@ -116,7 +116,7 @@ If mined blocks land in the inventory instead of being sold, check these in orde
 
 **Auto-enable on join** — when `enable-autosell-automatically: true`, players start with auto-sell active whenever they connect (requires the toggle permission).
 
-**Earnings action bar** — while AutoSell is on, players see their earnings on the action bar (e.g. `+ $1,250 Money`), batched roughly once per second so chat/the action bar are never spammed. Configure under `earnings-actionbar` (`enabled`, `format` with `%price%` / `%currency%`, and `flush-ticks`).
+**Earnings action bar** — while AutoSell is on, players see a **running session total** of their earnings on the action bar (e.g. `+ $1,250 Money`) that keeps climbing as they mine, refreshed about once per second. When a player stops mining for `reset-after-seconds` (default 3s), the session resets back to 0 so the next mining run starts fresh. Configure under `earnings-actionbar` (`enabled`, `format` with `%price%` / `%currency%`, `flush-ticks`, `reset-after-seconds`).
 
 **Feedback sounds** — success/error sounds (e.g. on `/sellall`) are controlled globally in `config.yml` under the `feedback` section; set `feedback.command-sounds: false` to disable them.
 

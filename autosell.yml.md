@@ -37,10 +37,13 @@ inventory_full_notification:
 # Earnings are batched and shown once every flush-ticks to avoid spam while mining.
 earnings-actionbar:
   enabled: true
-  # %price% = formatted earned amount, %currency% = currency display name
+  # %price% = total earned this mining session, %currency% = currency display name
   format: '<green>+ %price% %currency%'
-  # How often (in server ticks, 20 = 1s) accumulated earnings are flushed to the action bar
+  # How often (in server ticks, 20 = 1s) the action bar is refreshed
   flush-ticks: 15
+  # The action bar shows a running total for the current mining "session". When the player
+  # stops mining for this many seconds, the session resets back to 0.
+  reset-after-seconds: 3
 # Global Sell prices defined here
 global-sell-prices:
   STONE: 50.0
