@@ -6,6 +6,17 @@ debug-sql-queries: false
 # Should plugin use mini message for all messages/texts/prefixes ?
 # Only takes effect on Paper or Folia. On Spigot/Bukkit this setting is ignored and legacy & color codes are used instead.
 use-minimessage: true
+# Player feedback sounds played on command outcomes (rankup, prestige, purchases,
+# admin actions, errors, etc.). Set command-sounds to false to disable all of them.
+feedback:
+  command-sounds: true
+  sounds:
+    # Played on successful actions (rankup, prestige, purchase, admin success, ...)
+    success: ENTITY_PLAYER_LEVELUP
+    # Played on failures (not enough currency, invalid input, no permission, ...)
+    error: BLOCK_NOTE_BLOCK_BASS
+    # Played on neutral/informational actions (toggles, listings, ...)
+    info: BLOCK_NOTE_BLOCK_PLING
 # Should plugin send your server data to bStats ? (https://bstats.org/)
 enable-metrics: false
 # Database type (H2, SQLite, MySQL)

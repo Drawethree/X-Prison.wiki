@@ -91,7 +91,14 @@ Apply temporary currency multipliers at the player or server level:
 
 ## Auto-Sell System
 
-Automatically sells mined blocks as players mine, depositing money directly into their balance. Per-region sell prices are supported via WorldGuard regions — players standing in a mine region use that mine's prices, otherwise global prices apply. Can be toggled per player.
+Automatically sells mined blocks as players mine, depositing money directly into their balance. Per-region sell prices are supported via WorldGuard regions — players standing in a mine region use that mine's prices, and any block the region doesn't price falls back to the global price. Can be toggled per player, with `/sellall` to sell everything on demand.
+
+- **Live earnings action bar** — while auto-sell is on, players see a running session total of what they've earned climb on their action bar; it resets once they stop mining for a few seconds (configurable). Works on both Spigot and Paper.
+- Full step-by-step pricing setup (and a "why isn't it selling?" checklist) is on the [AutoSell](https://github.com/Drawethree/X-Prison/wiki/AutoSell) page.
+
+## Player Feedback Sounds
+
+X-Prison plays success/error/neutral sounds on command outcomes across every module (rankups, prestiges, purchases, gang actions, admin commands, and more) so players instantly *hear* whether an action worked. All sounds are configurable — or fully disabled — via the `feedback` section of `config.yml`.
 
 ---
 
