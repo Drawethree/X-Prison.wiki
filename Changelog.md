@@ -18,6 +18,28 @@ Mining and commands now *feel* responsive, with no extra setup required:
 - **`/sellall` with nothing to sell now tells you** — instead of silently doing nothing, it sends a clear message (new `sell_all_nothing` message in `autosell.yml`).
 - **Clearer diagnostics** — with `debug-mode: true`, AutoSell now logs the resolved sell price for each mined block (and flags blocks that aren't priced and will go to the inventory), and warns loudly if the configured `currency` in `autosell.yml` doesn't match a loaded currency.
 
+### Cleaner Startup Logs 🧹
+
+- **A polished startup banner** — a sleek new X-Prison logo in your brand colours, followed by a tidy summary block (version, platform, database, modules enabled, addons, startup time) so you can see the important details at a glance.
+- **No more console spam** — the dozens of per-item "Loaded X" lines on boot (every sell price, smelt mapping, enchant file, mine, pickaxe, and each module) are gone from the default output, replaced by concise per-section counts. All the detail is still one toggle away: set `debug-mode: true` to bring back the full per-item logging for troubleshooting.
+
+### Cleaner Reload Logs 🔄
+
+- **Tidy `/xprison reload` output** — reloading no longer floods the console with two lines per module. Instead you get a single clean summary block (e.g. `15/15 modules reloaded` and how long it took). The per-module detail is still available with `debug-mode: true`, matching the startup logs.
+- **One broken config no longer breaks the whole reload** — each module now reloads in isolation, so if a single module has a bad config it's reported by name (with the error sent to console) while every other module still reloads successfully. The in-game message tells you exactly which module failed instead of silently stopping.
+- **Cleaner error reporting everywhere** — internal errors (database, config, addon and GUI issues) are now logged through X-Prison's own `[X-Prison]` logger with proper colour and prefixes, instead of being dumped as raw, unattributed stack traces. Easier to spot and trace problems in your console and log files.
+
+### Misconfiguration No Longer Breaks Startup 🛡️
+
+- **A typo can't take the whole plugin down anymore** — previously a single bad value (for example an invalid name in `supported-pickaxes`) could throw during startup and stop X-Prison from enabling at all. Bad/unsupported entries are now skipped with a clear warning naming exactly what was ignored, and the server boots normally.
+- **One broken module is skipped, the rest still load** — if a module fails to start because of a misconfiguration, it's now disabled and listed in a prominent "Skipped" line in the startup summary, while every other module enables as usual. You get a working server plus an obvious pointer to what needs fixing, instead of a half-started plugin.
+- **Optional integrations fail soft** — if a non-essential startup step (placeholders, nicknames, addons, metrics) hits a problem, it's logged as a warning and X-Prison keeps booting without it, rather than aborting. Genuinely critical failures (like the database being unreachable) still disable the plugin cleanly with one clear error message.
+
+### Blocks Fixes 🧱
+
+- **Custom Lucky Blocks no longer vanish on restart** — adding extra Lucky Blocks to `blocks.yml` (beyond the default `SPONGE`) while the server was running would get wiped on the next restart, leaving only `SPONGE`. The shutdown routine was rewriting the whole file from a stale startup copy; it now re-reads your latest `blocks.yml` first, so your added Lucky Blocks are kept.
+- **Friendlier handling of bad Lucky Block names** — a mistyped or unsupported block name in the `lucky-blocks` list (e.g. `DIAMONDBLOCK` instead of `DIAMOND_BLOCK`) used to break loading of *all* Lucky Blocks. Now just the invalid entry is skipped with a clear console warning, and the rest keep working.
+
 ---
 
 ## 2026.2.3.1 (2026-06-17)
@@ -29,6 +51,7 @@ The Auto Miner can now be configured live from the Web Dashboard, with no more h
 - **Edit upgrade tiers** — create, edit and delete Auto Miner tiers (display name, icon, blocks per cycle, reward multiplier, cycle speed, upgrade cost and currency) straight from the dashboard. Changes are saved to `autominer.yml` and applied live.
 - **Edit region block pools** — adjust the weighted blocks each Auto Miner region mines (add, change weights, or remove blocks). The region restarts automatically so the new pool takes effect immediately.
 - **Edit settings** — change the fallback earning currency and the legacy-commands toggle from the dashboard.
+- **Addon/API:** new object-oriented methods on `XPrisonAutoMinerAPI` (`createTier` / `saveTier` / `removeTier`, `saveRegion`, `getSettings` / `saveSettings`) plus editable `AutoMinerTier`, `AutoMinerRegion` and a new `AutoMinerSettings` model. All additive and backward compatible.
 
 ---
 

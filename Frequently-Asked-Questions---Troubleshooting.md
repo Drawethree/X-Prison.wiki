@@ -38,6 +38,24 @@ Verify that your database credentials in `config.yml` are correct and that the M
 
 ---
 
+**Q: A module shows as "Skipped" in the startup summary, or didn't load.**
+
+As of **2026.2.3.2**, a misconfigured module no longer takes the whole plugin down — it is disabled and listed on a `Skipped` line in the startup banner, while every other module loads normally. Scroll up in the console: X-Prison logs a clear `[X-Prison]` error naming the module and what went wrong. Fix that module's config, then restart (or `/xprison reload <module>`).
+
+---
+
+**Q: I made a typo in a config value — will it crash my server?**
+
+No. X-Prison now parses config values leniently: an invalid or unsupported value (for example a bad entry in `supported-pickaxes`) is skipped with a warning naming exactly what was ignored, and the server keeps booting. Only genuinely critical failures (such as the database being unreachable) disable the plugin, and they do so cleanly with one clear error message rather than a half-started state.
+
+---
+
+**Q: The `/xprison reload` console output looks different now.**
+
+`/xprison reload` prints a single concise summary (e.g. `15/15 modules reloaded` and how long it took) instead of many per-module lines. Each module reloads in isolation, so if one has a bad config it's reported by name while the rest still reload. Set `debug-mode: true` in `config.yml` to bring back the full per-module detail.
+
+---
+
 ## Enchants & Mining
 
 **Q: Blocks are not breaking when I mine with a pickaxe that has AoE enchants (Explosive, Nuke, Layer).**
@@ -63,6 +81,20 @@ Set `keep-pickaxes-on-death: true` in `enchants.yml`. This is enabled by default
 **Q: The enchant prestige progress always shows 0 activations.**
 
 This was a bug fixed in **2026.2.2.0-BETA**. Update to the latest version.
+
+---
+
+## Blocks & Lucky Blocks
+
+**Q: My custom Lucky Blocks disappear after a restart — only `SPONGE` is left.**
+
+This was a bug fixed in **2026.2.3.2**. Editing `blocks.yml` while the server was running could get overwritten on shutdown by a stale copy. Update to the latest version; after that, Lucky Blocks you add are kept across restarts. Lucky Blocks live in the `lucky-blocks` section of `blocks.yml` (not `block-rewards.yml`).
+
+---
+
+**Q: One of my Lucky Blocks isn't working.**
+
+Use the exact **Bukkit material name** (e.g. `DIAMOND_BLOCK`, not `DIAMONDBLOCK`). An invalid or version-unsupported name is now skipped with a clear console warning and no longer breaks your other Lucky Blocks — check the console for the warning naming the bad entry. See the [Blocks](https://github.com/Drawethree/X-Prison/wiki/Blocks) page for the config format.
 
 ---
 

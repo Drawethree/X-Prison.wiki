@@ -11,7 +11,7 @@ The Blocks module tracks how many blocks every player has mined over their lifet
 | Storage | Database |
 | Leaderboard | Top 10 players by blocks mined |
 | Milestones | Configurable reward thresholds |
-| Lucky blocks | Configurable chance on specific blocks |
+| Lucky blocks | Reward commands fired when a specific block type is mined |
 
 ---
 
@@ -21,7 +21,19 @@ The Blocks module tracks how many blocks every player has mined over their lifet
 Define block-count thresholds in `block-rewards.yml`. When a player crosses a threshold a list of commands is executed (e.g. `give tokens`, broadcast, etc.).
 
 ### Lucky Blocks
-Certain blocks can be marked as "lucky." When a player mines one there is a configurable chance that extra reward commands fire. Set lucky blocks under the `lucky-blocks` section in `block-rewards.yml`.
+Mark specific block types as "lucky" in the `lucky-blocks` section of `blocks.yml`. Whenever a player mines a block of that type, the listed console commands run, with `%player%` replaced by their name. Make a block feel "lucky" by including it only rarely in your mine's block composition.
+
+```yaml
+lucky-blocks:
+  SPONGE:
+    - tokens give %player% 1000
+  DIAMOND_BLOCK:
+    - tokens give %player% 5000
+    - broadcast %player% hit a diamond lucky block!
+```
+
+- Use the **Bukkit material name** (e.g. `DIAMOND_BLOCK`, not `DIAMONDBLOCK`). An invalid or unsupported name is skipped with a clear console warning and does **not** stop your other lucky blocks from working.
+- You can safely add or edit lucky blocks while the server is running — your changes are kept across restarts. Run `/xprison reload blocks` or restart the server to apply them.
 
 ### Top Blocks
 Players can view the global top-10 mining leaderboard. The list resets on a weekly schedule if `weekly-reset` is enabled.
