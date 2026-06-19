@@ -11,7 +11,7 @@ color-codes-in-gang-name: true
 gang-chat-priority: LOW
 # Can players in the same gang hit each other ?
 gang-friendly-fire: false
-# PAPI/MVdW Placeholders replacements
+# PAPI Placeholders replacements
 placeholders:
   gang-without: '<red>No'
   gang-in-gang: '<yellow>%gang%'

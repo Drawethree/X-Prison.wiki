@@ -2,6 +2,14 @@
 
 ---
 
+## 2026.2.3.3 (2026-06-19)
+
+### Integrations 🔌
+
+- **MVdW Placeholders support removed** — `MVdWPlaceholderAPI` is no longer required or used by X-Prison. Every X-Prison placeholder remains fully available through **PlaceholderAPI**, the recommended and actively-maintained option, so most servers are unaffected. If you were using MVdWPlaceholderAPI specifically, install PlaceholderAPI and use the same `%xprison_...%` placeholders.
+
+---
+
 ## 2026.2.3.2 (2026-06-18)
 
 ### Quality of Life — Satisfying Feedback 🔊✨
