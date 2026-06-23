@@ -99,7 +99,7 @@ Only the pages your account has permission to see are shown, and empty groups ar
 
 **Top bar** — a slim bar across the top of every page holds:
 - The **theme toggle** (dark / light)
-- A **user menu** (your account name) with **Change Credentials** and **Logout**
+- A **user menu** (your account name) with **Change Credentials**, **Security** (two-factor authentication — hidden for demo accounts), and **Logout**
 
 On mobile and tablet the sidebar collapses into a slide-out drawer opened from the hamburger icon in the top bar.
 
@@ -552,7 +552,7 @@ A full-page, timestamped record of every action performed through the dashboard 
 
 | Category | Actions |
 |---|---|
-| Auth | Login, login failure, demo login |
+| Auth | Login (incl. 2FA logins and 2FA failures), login failure, demo login, enable / disable 2FA, regenerate recovery codes |
 | Players | Set rank, set prestige, set rebirth, set currency, kick, message player |
 | Economy | Set/reset global multiplier, set player multiplier, add/remove global sell price, add/remove region sell price, create/update/delete currency, set/delete block reward |
 | Gangs | Disband gang |
@@ -561,6 +561,35 @@ A full-page, timestamped record of every action performed through the dashboard 
 | Staff | Create/update/delete staff account |
 
 Each entry shows: timestamp (MM-DD HH:MM:SS), username, colour-coded action badge, and a details string describing exactly what changed.
+
+---
+
+### Security (Two-Factor Authentication)
+
+A per-account security page for managing **two-factor authentication (2FA)**. It is opened from the **user menu** in the top bar (your account name → **Security**), not from the sidebar. Every account except DEMO accounts can manage its own 2FA here — each user enrols their own device; there is no server-wide toggle.
+
+2FA uses **time-based one-time passwords (TOTP)** and works with any standard authenticator app — Google Authenticator, Authy, 1Password, Microsoft Authenticator, etc. No SMS, email, or external service is involved.
+
+**Status card**
+- Shows whether 2FA is currently **Enabled** or **Disabled** for your account
+- When enabled, shows how many single-use **recovery codes** remain
+
+**Enabling 2FA**
+1. Click **Enable Two-Factor Authentication** and confirm your account password.
+2. A setup wizard shows a **QR code** (and a manual Base32 key for apps that can't scan). Scan it with your authenticator app.
+3. Enter the current **6-digit code** from the app to verify and activate 2FA.
+4. A set of **10 recovery codes** is shown **once** — copy or download them and store them somewhere safe. They are not shown again.
+
+**While enabled**
+- **Regenerate recovery codes** — confirm your password to generate a fresh set of 10 codes. The previous codes immediately stop working.
+- **Disable 2FA** — confirm your password to turn 2FA off. This also clears all remaining recovery codes.
+
+**Recovery codes**
+- 10 single-use codes are generated when you enable 2FA (and whenever you regenerate them).
+- Each code works exactly once, as a substitute for the 6-digit app code at login — use them if you lose access to your authenticator device.
+- Codes are stored only as bcrypt hashes; the plain-text codes cannot be recovered after the one-time display, so keep your copy.
+
+> Enabling, disabling, and regenerating recovery codes are all audit-logged (`2FA_ENABLE`, `2FA_DISABLE`, `2FA_RECOVERY_REGEN`).
 
 ---
 
@@ -614,9 +643,20 @@ The superuser bootstrapped from `config.yml` always has the **ADMIN** role. Addi
 
 When `demo.enabled: true` is set in `config.yml`, a **Try Demo** button appears on the login screen — no credentials required. Clicking it logs in as the demo account with read-only access. A "No login required · Read-only access" subtitle is shown under the button. Any write action from a demo session shows a toast: "You are in demo mode — data cannot be modified."
 
+**Two-Factor Authentication (2FA)**
+
+Any non-demo account can protect its login with a **time-based one-time password (TOTP)**, managed from the **Security** page (top-bar user menu). 2FA is opt-in per account — each user enrols their own authenticator device.
+
+- 2FA is a self-contained TOTP implementation (RFC 6238): 30-second step, 6 digits, HMAC-SHA1, compatible with Google Authenticator, Authy, 1Password, Microsoft Authenticator, etc. No external service, SMS, or email is used.
+- **Login flow with 2FA:** after a correct username and password, the server returns a short-lived pre-authentication challenge instead of a session. The user enters the current 6-digit code (or a recovery code) to complete the login and receive their JWT session.
+- Codes are accepted within a ±1 time-step window to tolerate minor clock skew, and verified in constant time.
+- **Recovery codes:** 10 single-use codes are issued at enrolment as a backup for a lost authenticator. Each can be used once in place of the app code at login. They are stored only as bcrypt hashes and shown in plain text just once.
+- The TOTP secret is generated server-side and only ever leaves the server as the initial QR / setup key.
+
 **Brute-force protection**
 
-The login endpoint applies per-IP rate limiting: 5 failed attempts within 60 seconds triggers a temporary lockout. Subsequent attempts return HTTP 429 with a `Retry-After` header.
+- **Login:** per-IP rate limiting on the password step — 5 failed attempts within 60 seconds triggers a temporary lockout. Subsequent attempts return HTTP 429 with a `Retry-After` header.
+- **2FA step:** the verification step is throttled per account — 5 failed codes within 5 minutes blocks further attempts (HTTP 429) so the pre-auth window can't be used to brute-force a 6-digit code or a recovery code.
 
 ---
 
@@ -679,3 +719,9 @@ The Dashboard is a separate premium addon sold independently. It requires X-Pris
 
 **How do I show my customers the dashboard without risking data changes?**
 Set `demo.enabled: true` in the addon config (it is on by default). The login page will display a "Try Demo" button that grants instant read-only access with no credentials needed.
+
+**How do I enable two-factor authentication?**
+Open the **user menu** in the top bar (your account name) → **Security**, then click **Enable Two-Factor Authentication**. Confirm your password, scan the QR code with an authenticator app (Google Authenticator, Authy, 1Password, …), and enter the 6-digit code to activate it. Be sure to save the 10 recovery codes shown afterwards — they are displayed only once. 2FA is available to every account except DEMO accounts, and each user enrols their own device.
+
+**I lost my authenticator device — how do I sign in?**
+Use one of the **recovery codes** you saved when enabling 2FA: enter it instead of the 6-digit code at the 2FA prompt. Each recovery code works only once. After signing in, go to **Security** to disable 2FA or re-enrol a new device (and regenerate a fresh set of recovery codes). If you have also lost your recovery codes and are locked out, an admin can clear the account's 2FA by resetting the addon database as described under [Configuration](#configuration).
