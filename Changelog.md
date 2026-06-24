@@ -16,6 +16,12 @@ We chased down the lag spikes some servers saw during mine resets and when the *
 
 - **No more "Saved/Loaded currencies/multipliers of player X to DB" spam.** These per-player database messages printed constantly even with debug mode off. They're now **debug-only** — enable `debug-mode: true` in `config.yml` if you want to see them. The once-per-shutdown "Saved all … to DB" summaries still show normally.
 
+### Mine Holograms Fixed 🪧
+
+- **Mine holograms now survive restarts.** The floating mine holograms (timer countdown, blocks left, blocks mined) used to **freeze after every server restart** — the timer would stop counting down. Mine holograms now run on **[DecentHolograms](https://www.spigotmc.org/resources/96927/)** instead of the old built-in system, so they're rebuilt cleanly on every start and keep updating reliably.
+- **Action required:** install the free **DecentHolograms** plugin to use mine holograms. It's an optional (soft) dependency — if it isn't installed, X-Prison still runs perfectly, mine holograms just won't show (you'll see one reminder in the console).
+- **Your existing holograms are migrated automatically** — their positions are read from your mine files and recreated in DecentHolograms on first start; no need to recreate them. *(One-time note: any leftover floating text from the old system can be cleared with a vanilla `/kill` on stray armor stands near old hologram spots.)*
+
 ---
 
 ## 2026.2.3.3 (2026-06-19)

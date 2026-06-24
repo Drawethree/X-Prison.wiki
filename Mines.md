@@ -73,7 +73,7 @@ Replace `<name>` with the internal mine name (case-sensitive).
 
 **Reset triggers** — you can use a timed interval (e.g. every 15 minutes), a percentage threshold (e.g. reset when 20% of blocks remain), or both at once.
 
-**Holograms** — requires a compatible hologram plugin. Enable `hologram-type` in the mine panel and position the hologram above the mine.
+**Holograms** — mine holograms (timer countdown, blocks left, blocks mined) are powered by the free **[DecentHolograms](https://www.spigotmc.org/resources/96927/)** plugin. Install it, then create/position holograms from the mine panel. DecentHolograms is an optional (soft) dependency: if it isn't installed X-Prison runs normally, the holograms simply won't be displayed. Holograms are rebuilt automatically on every restart, so the timer countdown keeps updating reliably.
 
 **WorldGuard flags** — on creation, the plugin sets `block-break: ALLOW` and `upc-enchants: ALLOW` inside the region so enchant mechanics work correctly.
 
