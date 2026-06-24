@@ -2,6 +2,22 @@
 
 ---
 
+## 2026.2.3.4 (2026-06-24)
+
+### Performance — Smoother TPS ⚡
+
+We chased down the lag spikes some servers saw during mine resets and when the **Nuke** enchant fires, and quieted some noisy logs.
+
+- **Mines no longer all reset at the same time.** Previously, after a restart every mine's timer was set in the same instant, so they'd all reset together and stack up a single big TPS hit (and stay synced afterwards). Mine reset timers are now **evenly staggered** across one reset interval, ordered by mine name — with N mines they're spaced `reset-time ÷ N` apart (e.g. 26 mines on a 10‑minute timer reset ~23 seconds apart, from 10:00 to ~19:36 after startup). No mine resets sooner than its configured `reset-time` — they're just spread out evenly instead of bunched together. The stagger persists on every cycle, and no config changes are needed.
+- **Faster Instant mine resets.** The Instant reset path stopped doing redundant per-block work — it no longer performs a Java reflection lookup or an "is ItemsAdder installed?" check for *every single block* in the mine. Both are now resolved once per reset. Big mines on Instant reset rebuild with a noticeably smaller TPS dip; behavior (the whole mine appearing at once) is unchanged. *(Tip: very large mines can be set to `reset-type: Gradual` to spread the rebuild over multiple ticks.)*
+- **Lighter Nuke enchant.** Nuke was setting every affected block to air **twice** (once in the enchant, once in the mine handler) and triggering physics/light updates on each — across a whole mine that's a lot of wasted main-thread work. It now clears each block **once, without physics updates**, and looks up the AutoSell handler a single time instead of per block. Rewards, AutoSell, drops and mine block-counts all behave exactly as before. *(For the single biggest Nuke TPS win on servers that don't need other plugins to see each broken block, set `"useEvents": false` in `nuke.json`.)*
+
+### Quieter Console 🔇
+
+- **No more "Saved/Loaded currencies/multipliers of player X to DB" spam.** These per-player database messages printed constantly even with debug mode off. They're now **debug-only** — enable `debug-mode: true` in `config.yml` if you want to see them. The once-per-shutdown "Saved all … to DB" summaries still show normally.
+
+---
+
 ## 2026.2.3.3 (2026-06-19)
 
 ### Integrations 🔌
