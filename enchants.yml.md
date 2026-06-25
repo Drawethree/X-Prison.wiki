@@ -48,10 +48,39 @@ messages:
   enchants_admin_no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
   no_permission_enchantmenu: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the enchant menu!'
   no_permission_disenchant: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the disenchant menu!'
+  cannot_pickup_not_owner: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <white>This pickaxe is soulbound to <yellow>%owner%</yellow>.'
+  cannot_use_not_owner: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <white>You can''t use a pickaxe soulbound to <yellow>%owner%</yellow>.'
+  cannot_drop_pickaxe: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You can''t drop your pickaxe.'
+  cannot_store_pickaxe: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You can''t store your pickaxe in containers.'
+  pickaxe_returned: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <white>Your soulbound pickaxe was returned to you.'
+  unsoulbind_success: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <white>Cleared the owner of that pickaxe.'
+  unsoulbind_no_pickaxe: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <red>Hold a supported pickaxe to unsoulbind it.'
+  no_permission_unsoulbind: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
 # Maximum number of enchants on a pickaxe, -1 = UNLIMITED
 max-enchants: -1
 # Should we keep Enchanted pickaxes in players inventory when they die?
 keep-pickaxes-on-death: true
+# Pickaxe Soulbinding - bind a pickaxe to its owner so it can't be stolen or lost.
+# Add a line such as '<gray>Soulbound to: <yellow>%Owner%' to 'Pickaxe.lore' to display the owner.
+soulbinding:
+  # Master switch for the soulbinding feature.
+  enabled: true
+  # Automatically bind a pickaxe to the first player who holds/picks it up.
+  bind-on-first-hold: true
+  # Stop other players from picking a soulbound pickaxe off the ground.
+  block-pickup-by-others: true
+  # Stop other players from mining / using a soulbound pickaxe.
+  block-use-by-others: true
+  # Return a lost/dropped soulbound pickaxe to its owner instead of letting it be taken or despawn.
+  auto-return-to-owner: true
+# Inventory protection for enchanted pickaxes.
+inventory-protection:
+  # Prevent players from dropping their enchanted pickaxe.
+  prevent-dropping: true
+  # Prevent storing enchanted pickaxes in chests, shulkers, ender chests, hoppers, item frames, etc.
+  block-storing-in-containers: true
+  # Prevent enchanted pickaxes from despawning while on the ground (Paper/Folia only).
+  prevent-ground-despawn: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false
 # Action to open Enchanting menu while holding pickaxe. For multiple, separate them with ',' (LEFT_CLICK_BLOCK,RIGHT_CLICK_BLOCK,LEFT_CLICK_AIR,RIGHT_CLICK_AIR,PHYSICAL)
@@ -234,6 +263,7 @@ Pickaxe:
     - ''
     - '<italic:false><gradient:#FFD700:#FFA500><bold>❖ </bold></gradient><gradient:#FFEEAD:#FFB347><bold>PICKAXE STATS</bold></gradient><gradient:#FFD700:#FFA500><bold> ❖</bold></gradient>'
     - '<italic:false><white><bold>┃ </bold><yellow>Owner: <white>%player_name%</white>'
+    - '<italic:false><white><bold>┃ </bold><yellow>Soulbound to: <white>%Owner%</white>'
     - '<italic:false><white><bold>┃ </bold><yellow>Level: <white>%PickaxeLevel%</white> <gray>[<white>%PickaxeProgress%</white><gray>]</gray>'
     - '<italic:false><white><bold>┃ </bold><yellow>Exp: <white>%Blocks%</white> <gray>/ <white>%Blocks_Required%</white>'
     - ''

@@ -75,6 +75,7 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 | `/disenchant` | `/dismenu`, `/de` | `xprison.disenchant` | Open the disenchant/refund GUI |
 | `/createpickaxe [type]` | `/cpickaxe` | `xprison.enchants.admin` | Create a pickaxe with custom enchants |
 | `/givefirstjoinpickaxe [player]` | — | `xprison.enchants.admin` | Give the configured starter pickaxe |
+| `/unsoulbind` | `/clearsoulbind` | `xprison.unsoulbind` | Clear the soulbound owner of your held pickaxe so it can be re-bound or traded |
 | `/value` | — | `xprison.value` | Show the value of your held pickaxe |
 
 The enchant menu can also be opened by right-clicking with your pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`). Right-click also respects the `xprison.enchantmenu` permission.
@@ -242,6 +243,8 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 | `xprison.multiplier.<rank>` | — | Passive rank-based earnings multiplier |
 | `xprison.value.cooldown.bypass` | `false` | Bypass the `/value` command cooldown |
 | `xprison.enchants.bypass.worlds` | `false` | Use enchants in worlds listed under `disabled-worlds` |
+| `xprison.unsoulbind` | `false` | Use `/unsoulbind` (`/clearsoulbind`) to clear a pickaxe's soulbound owner |
+| `xprison.soulbind.bypass` | `false` | Bypass all soulbinding & pickaxe inventory-protection restrictions (staff) |
 
 ### Enchant Use Permissions (Optional)
 | Permission | Description |

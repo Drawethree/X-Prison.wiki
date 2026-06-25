@@ -2,6 +2,32 @@
 
 ---
 
+## 2026.2.4.0 (2026-06-25)
+
+### Pickaxe Soulbinding 🔒
+
+Pickaxes can now be **soulbound to their owner** so they can't be stolen, lost, or accidentally given away. This is a brand-new system and it's **on by default** — tune or disable it under the new `soulbinding:` section of `enchants.yml`.
+
+- **Auto-binds on first hold.** The first player to hold or pick up a pickaxe becomes its owner. The owner's name shows right on the pickaxe lore (new `Soulbound to:` line).
+- **Others can't use it.** If someone else gets hold of a soulbound pickaxe, they can't mine with it or open its enchant menu — they just get a "soulbound to X" message.
+- **Others can't pick it up.** Soulbound pickaxes on the ground can't be grabbed by other players, and with **auto-return** enabled they're sent straight back to their owner (instantly if online, or on their next login if offline).
+- **`/unsoulbind`** (alias `/clearsoulbind`) — staff/players with `xprison.unsoulbind` can clear a pickaxe's owner while holding it, so it can be re-bound or traded.
+- **Bypass permission** `xprison.soulbind.bypass` lets staff ignore every soulbind & inventory restriction.
+- Each behavior is independently toggleable: `enabled`, `bind-on-first-hold`, `block-pickup-by-others`, `block-use-by-others`, `auto-return-to-owner`.
+
+### Inventory Protection 🛡️
+
+New safeguards (under `inventory-protection:` in `enchants.yml`) stop valuable enchanted pickaxes from being lost by accident:
+
+- **No accidental drops** — dropping an enchanted/soulbound pickaxe is blocked.
+- **Can't be stashed away** — storing a pickaxe in chests, ender chests, shulkers, hoppers, or item frames is blocked (covers shift-click, drag, and number-key swaps).
+- **Won't despawn on the ground** — on Paper, a dropped enchanted pickaxe stays put instead of vanishing after a couple of minutes.
+- **Kept on death** — enchanted pickaxes are taken out of death drops and handed back on respawn.
+
+All protections respect the `xprison.soulbind.bypass` permission, and each can be turned off independently (`prevent-dropping`, `block-storing-in-containers`, `prevent-ground-despawn`).
+
+---
+
 ## 2026.2.3.4 (2026-06-24)
 
 ### Performance — Smoother TPS ⚡
