@@ -1,4 +1,4 @@
-```yaml
+﻿```yaml
 messages:
   no_permission: '<gradient:#FFD700:#FFAA00><bold>(!)</bold></gradient> <white>You do not have a permission to do that!'
   prestige_up: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>Congratulations, you prestiged up to <white>%Prestige%'
@@ -77,4 +77,106 @@ Prestige:
       #- pmine forceexpand %player%
       #- pmine forceupgrade %player% A
 
+# ---------------------------------------------------------------------------
+# Prestiges GUI (opened with /prestiges). Fully configurable.
+# In manual mode the prestiges listed under "Prestige:" are shown paginated,
+# using the state templates under gui.prestige (owned/current/next/locked).
+# In unlimited mode (unlimited_prestiges.enabled: true) a status view is shown
+# instead, using the items under gui.unlimited.
+# Item placeholders: %id%, %prefix% / %prestige%, %cost%, %currency%
+# Progress item placeholders: %progress%, %bar%
+# ---------------------------------------------------------------------------
+gui:
+  title: '<gradient:#2ecc71:#27ae60><bold>PRESTIGES</bold></gradient>'
+  rows: 6
+  filler: BLACK_STAINED_GLASS_PANE
+  # Slots for the paginated list (manual mode).
+  prestige-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  prestige:
+    owned:
+      material: LIME_STAINED_GLASS_PANE
+      name: '%prefix% <dark_gray>(<green>Reached</green>)'
+      lore:
+        - '<gray>Prestige <white>#%id%'
+        - '<green>✔ Already prestiged.'
+    current:
+      material: NETHER_STAR
+      glow: true
+      name: '%prefix% <dark_gray>(<yellow>Current</yellow>)'
+      lore:
+        - '<gray>Prestige <white>#%id%'
+        - '<yellow>➤ Your current prestige.'
+    next:
+      material: EMERALD
+      name: '%prefix% <dark_gray>(<green>Next</green>)'
+      lore:
+        - '<gray>Prestige <white>#%id%'
+        - '<gray>Cost: <gold>%cost% <gray>%currency%'
+        - ' '
+        - '<yellow>Click to prestige!'
+    locked:
+      material: RED_STAINED_GLASS_PANE
+      name: '%prefix% <dark_gray>(<red>Locked</red>)'
+      lore:
+        - '<gray>Prestige <white>#%id%'
+        - '<gray>Cost: <gold>%cost% <gray>%currency%'
+        - '<red>🔒 Prestige to unlock.'
+  # Status view used when unlimited_prestiges is enabled.
+  unlimited:
+    current:
+      slot: 11
+      material: NETHER_STAR
+      glow: true
+      name: '<yellow><bold>Current Prestige'
+      lore:
+        - '<gray>You are <white>%prefix%'
+        - '<gray>Prestige level: <white>%id%'
+    next:
+      slot: 13
+      material: EMERALD
+      name: '<green><bold>Next Prestige'
+      lore:
+        - '<gray>Next: <white>%prefix%'
+        - '<gray>Cost: <gold>%cost% <gray>%currency%'
+        - ' '
+        - '<yellow>Click to prestige!'
+    max:
+      slot: 13
+      material: BARRIER
+      name: '<red><bold>Max Prestige'
+      lore:
+        - '<gray>You have reached the highest prestige!'
+    progress:
+      slot: 15
+      bar-length: 20
+      bar-delimiter: '|'
+      material: EXPERIENCE_BOTTLE
+      name: '<aqua><bold>Progress'
+      lore:
+        - '<gray>Progress to next prestige:'
+        - '%bar%'
+        - '<white>%progress%%'
+  items:
+    info:
+      slot: 4
+      material: BOOK
+      name: '<green><bold>Prestiges'
+      lore:
+        - '<gray>Prestige to reset your rank and'
+        - '<gray>unlock permanent rewards.'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '<red><bold>Close'
+      lore: []
+    prev-page:
+      slot: 48
+      material: ARROW
+      name: '<yellow>« Previous Page'
+      lore: []
+    next-page:
+      slot: 50
+      material: ARROW
+      name: '<yellow>Next Page »'
+      lore: []
 ```

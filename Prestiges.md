@@ -22,12 +22,19 @@ The Prestiges module adds a second progression layer on top of ranks. When a pla
 ```
 /prestige                           Prestige (costs currency, resets rank)
 /maxprestige                        Prestige to highest affordable level
+/prestiges                          Open the Prestiges menu (browse & prestige)
 /prestigetop                        View the prestige leaderboard
 /setprestige <player> <prestige_id> Admin: set a player's prestige level
 /resetprestige <player>             Admin: reset a player's prestige to 0
 ```
 
-**Aliases:** `/maxprestige` → `/maxp`, `/mp`
+**Aliases:** `/maxprestige` → `/maxp`, `/mp`; `/prestiges` → `/prestigemenu`, `/prestigegui`
+
+---
+
+## Prestiges Menu
+
+`/prestiges` opens a fully configurable menu. In manual mode it shows a paginated list of every prestige (unlocked / current / next / locked); in unlimited-prestige mode it switches to a compact status view with the current prestige, next prestige and a live progress bar. Clicking the next prestige prestiges the player. Configure it under the `gui:` section of [`prestiges.yml`](https://github.com/Drawethree/X-Prison/wiki/prestiges.yml).
 
 ---
 

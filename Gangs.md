@@ -42,6 +42,19 @@ All gang commands are under `/gang`:
 /gang help                              Show the help menu
 ```
 
+Running `/gang` with no arguments opens the **gang panel** GUI.
+
+---
+
+## Gang Menus
+
+All gang GUIs are **fully configurable** under the `gui:` section of [`gangs.yml`](https://github.com/Drawethree/X-Prison/wiki/gangs.yml):
+
+- **Panel** (`gui.panel`) — the main `/gang` panel and its buttons (info, rename, members, invites, disband). Buttons still only appear when the player has the relevant permission.
+- **Manage Members** (`gui.members`) — title, filler, member slots and the head item layout/lore. Right-click a head to kick.
+- **Pending Invites** (`gui.invites`) — title, filler, invite slots and the head item layout/lore. Right-click a head to cancel.
+- **Disband confirmation** (`gui.disband`) — title, info item, and the YES/NO item materials, names and slot lists (shared by the player and admin disband screens).
+
 ---
 
 ## Permissions

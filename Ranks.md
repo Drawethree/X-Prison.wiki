@@ -21,10 +21,17 @@ The Ranks module provides classic prison rank progression. Players spend currenc
 ```
 /rankup                         Rank up to the next rank
 /maxrankup                      Rank up to the highest rank you can afford
+/ranks                          Open the Ranks menu (browse all ranks & rank up)
 /setrank <player> <rank_id>     Admin: set a player's rank
 ```
 
-**Aliases:** `/maxrankup` → `/mru`
+**Aliases:** `/maxrankup` → `/mru`, `/ranks` → `/ranksmenu`, `/rankgui`
+
+---
+
+## Ranks Menu
+
+`/ranks` opens a paginated, fully configurable menu listing every rank. Each rank is shown as **unlocked**, **current**, **next**, or **locked** with its cost, and clicking the next rank ranks the player up. Customise the title, size, slots, materials, names and lore under the `gui:` section of [`ranks.yml`](https://github.com/Drawethree/X-Prison/wiki/ranks.yml).
 
 ---
 

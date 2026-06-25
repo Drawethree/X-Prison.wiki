@@ -1,4 +1,4 @@
-```yaml
+﻿```yaml
 messages:
   no-permission: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command.</red>"
   player-only: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <red>Only players can use this command.</red>"
@@ -41,11 +41,11 @@ rebirths:
       - type: currency
         enabled: false
         currency: money
-        value: 10000000 #Required amount of money currency
+        value: 10000000.0 #Required amount of money currency
       - type: currency
         enabled: false
         currency: tokens
-        value: 10000000 #Required amount of tokens currency
+        value: 10000000.0 #Required amount of tokens currency
     rewards:
       commands:
         - lp user %player% permission set xprison.rebirth0 true #Commands to be executed when player rebirths
@@ -69,4 +69,86 @@ rebirths:
     #rewards:
       #commands:
         #- lp user %player% permission set xprison.rebirth1 true
+
+# ---------------------------------------------------------------------------
+# Rebirths GUI (opened with /rebirths). Fully configurable.
+# Each rebirth is drawn using one of the four state templates under gui.rebirth
+# (owned/current/next/locked). The next/locked templates may include a
+# '%requirements%' lore line which expands into one line per enabled
+# requirement, coloured met/unmet.
+# Item placeholders: %id%, %prefix% / %rebirth%
+# ---------------------------------------------------------------------------
+gui:
+  title: '<gradient:#FFD700:#FFA500><bold>REBIRTHS</bold></gradient>'
+  rows: 6
+  filler: BLACK_STAINED_GLASS_PANE
+  rebirth-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  # Wrappers applied to each requirement line in the %requirements% expansion.
+  requirement-met: '<green>✔ <gray>%requirement%'
+  requirement-unmet: '<red>✖ <gray>%requirement%'
+  # How each requirement type is described. %value% is the rank/prestige prefix
+  # or required amount; %currency% is the currency name (currency type only).
+  requirement-format:
+    rank: 'Rank %value%'
+    prestige: 'Prestige %value%'
+    currency: '%value% %currency%'
+  rebirth:
+    owned:
+      material: LIME_STAINED_GLASS_PANE
+      name: '%prefix% <dark_gray>(<green>Reached</green>)'
+      lore:
+        - '<gray>Rebirth <white>#%id%'
+        - '<green>✔ Already reborn.'
+    current:
+      material: NETHER_STAR
+      glow: true
+      name: '%prefix% <dark_gray>(<yellow>Current</yellow>)'
+      lore:
+        - '<gray>Rebirth <white>#%id%'
+        - '<yellow>➤ Your current rebirth.'
+    next:
+      material: BEACON
+      name: '%prefix% <dark_gray>(<gold>Next</gold>)'
+      lore:
+        - '<gray>Rebirth <white>#%id%'
+        - ' '
+        - '<gray>Requirements:'
+        - '%requirements%'
+        - ' '
+        - '<yellow>Click to rebirth!'
+    locked:
+      material: RED_STAINED_GLASS_PANE
+      name: '%prefix% <dark_gray>(<red>Locked</red>)'
+      lore:
+        - '<gray>Rebirth <white>#%id%'
+        - ' '
+        - '<gray>Requirements:'
+        - '%requirements%'
+        - '<red>🔒 Rebirth to unlock.'
+  items:
+    info:
+      slot: 4
+      material: BOOK
+      name: '<gold><bold>Rebirths'
+      lore:
+        - '<gray>Rebirth resets your rank and prestige'
+        - '<gray>in exchange for permanent rewards.'
+        - ' '
+        - '<gray>Use <yellow>/rebirth <gray>or click the'
+        - '<gray>next rebirth below.'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '<red><bold>Close'
+      lore: []
+    prev-page:
+      slot: 48
+      material: ARROW
+      name: '<yellow>« Previous Page'
+      lore: []
+    next-page:
+      slot: 50
+      material: ARROW
+      name: '<yellow>Next Page »'
+      lore: []
 ```

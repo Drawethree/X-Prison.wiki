@@ -20,9 +20,18 @@ Rebirths are a third progression layer beyond ranks and prestiges. A player who 
 ```
 /rebirth                            Attempt a rebirth
 /rebirth info                       View your current rebirth status and requirements
+/rebirths                           Open the Rebirths menu (browse & rebirth)
 /rebirth set <player> <rebirth_id>  Admin: set a player's rebirth level
 /rebirth reset <player>             Admin: reset a player to rebirth 0
 ```
+
+**Aliases:** `/rebirths` → `/rebirthmenu`, `/rebirthgui`
+
+---
+
+## Rebirths Menu
+
+`/rebirths` opens a paginated, fully configurable menu listing every rebirth tier. Each tier's requirements are listed and ticked **green when met / red when not**, and eligible players can rebirth with a click. Customise it under the `gui:` section of [`rebirths.yml`](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml).
 
 ---
 

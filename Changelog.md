@@ -4,6 +4,25 @@
 
 ## 2026.2.4.0 (2026-06-25)
 
+### New Ranks, Prestiges & Rebirths Menus 🪜
+
+Three brand-new interactive menus let players browse and advance their progression without memorising commands:
+
+- **`/ranks`** — a paginated list of every rank, clearly marked as **unlocked ✔**, **current ➤**, **next**, or **locked 🔒**, with the cost shown. Click the next rank to rank up right from the menu.
+- **`/prestiges`** — the same browsable list for prestiges. In *unlimited prestige* mode it automatically switches to a clean status view (current prestige, next prestige, and a live progress bar).
+- **`/rebirths`** — lists every rebirth with its requirements ticked off **green when met / red when not**, and lets eligible players rebirth with a click.
+- Every part of these menus — title, size, slots, materials, names and lore — is **fully configurable** in the new `gui:` section of `ranks.yml`, `prestiges.yml` and `rebirths.yml`.
+
+### Customizable Gangs Menus 🏰
+
+The whole Gangs interface is now **configurable** instead of hard-coded. Under the new `gui:` section of `gangs.yml` you can restyle:
+
+- The main **`/gang` panel** and each of its buttons (info, rename, members, invites, disband).
+- The **Manage Members** and **Pending Invites** lists (titles, slots, head layout and lore).
+- The **disband confirmation** screen (title, and the YES/NO item materials, names and slots).
+
+All existing behaviour (permissions, kicking, cancelling invites, renaming) is unchanged — only the look is now in your hands.
+
 ### Pickaxe Soulbinding 🔒
 
 Pickaxes can now be **soulbound to their owner** so they can't be stolen, lost, or accidentally given away. This is a brand-new system and it's **on by default** — tune or disable it under the new `soulbinding:` section of `enchants.yml`.
