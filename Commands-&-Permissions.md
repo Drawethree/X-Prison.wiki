@@ -39,6 +39,7 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 |---------|-----------|-------------|
 | `/rankup` | — | Purchase the next rank |
 | `/maxrankup` | `xprison.ranks.maxrankup` | Purchase the highest rank you can afford |
+| `/ranks` | — | Open the Ranks menu (browse all ranks & rank up). Aliases: `/ranksmenu`, `/rankgui` |
 | `/setrank <player> <rank_id>` | `xprison.ranks.admin` | Force-set a player's rank |
 
 ---
@@ -49,6 +50,7 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 |---------|-----------|-------------|
 | `/prestige` | — | Purchase the next prestige tier |
 | `/maxprestige` | `xprison.prestiges.maxprestige` | Purchase the highest prestige you can afford |
+| `/prestiges` | — | Open the Prestiges menu (browse prestiges, or a status view in unlimited mode). Aliases: `/prestigemenu`, `/prestigegui` |
 | `/prestigetop` | — | View the prestige leaderboard |
 | `/prestigeadmin add <player> <amount>` | `xprison.prestiges.admin` | Add prestige levels to a player |
 | `/prestigeadmin set <player> <amount>` | `xprison.prestiges.admin` | Set a player's prestige level |
@@ -62,6 +64,7 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 |---------|-----------|-------------|
 | `/rebirth` | — | Execute a rebirth (if requirements are met) |
 | `/rebirth info` | — | Show your current rebirth level |
+| `/rebirths` | — | Open the Rebirths menu (browse all rebirths with requirements & rebirth). Aliases: `/rebirthmenu`, `/rebirthgui` |
 | `/rebirth set <player> <level>` | `xprison.rebirth.command.set` or `xprison.rebirth.admin` | Set a player's rebirth level |
 | `/rebirth reset <player>` | `xprison.rebirth.command.reset` or `xprison.rebirth.admin` | Reset a player's rebirth to 0 |
 
