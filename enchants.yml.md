@@ -1,3 +1,5 @@
+> **💡 ItemsAdder items:** Every menu `material:` field (enchant menu icons, currency-enchant items, and the help / skins / disenchant / empty-slot decorations) accepts an ItemsAdder custom item by its `namespace:id` — e.g. `material: "mypack:ruby_gem"`. If ItemsAdder isn't installed or the id is unknown, the icon falls back to a plain item and logs a warning. Vanilla material names keep working unchanged.
+
 ```yaml
 messages:
   pickaxe_level_required: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>Your pickaxe must be <yellow>Level %pickaxe_level%</yellow> to buy this enchantment!'

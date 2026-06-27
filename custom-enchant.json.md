@@ -1,3 +1,5 @@
+> **💡 ItemsAdder icon:** The `gui.material` field accepts an ItemsAdder custom item by its `namespace:id` — e.g. `"material": "mypack:ruby_gem"` — instead of a vanilla material name. If ItemsAdder isn't installed or the id is unknown, the icon falls back to the item's `BARRIER` default and logs a warning.
+
 ```json
 {
   "class": "dev.drawethree.xprison.enchants.model.CommandRewardEnchantBase",

@@ -2,6 +2,20 @@
 
 ---
 
+## 2026.2.5.0 (2026-06-27)
+
+### Full ItemsAdder Support in Menus 🎨
+
+X-Prison already let you use **ItemsAdder custom blocks** in mines and auto-sell — now you can use **ItemsAdder custom items** as menu icons across the whole plugin too. Anywhere a menu icon, filler, or button has a `material:` option, point it at an ItemsAdder item using its `namespace:id` (the same style you already use for custom blocks), e.g. `material: "mypack:ruby_gem"`.
+
+This works in the **Ranks, Prestiges, Rebirths** menus, the full **Gangs** interface, the **AutoMiner** menu, the **Enchant / Disenchant** menus (per-enchant icons, currency items, help/skins/empty-slot decorations), and the **Pickaxe Skins** menu.
+
+- If ItemsAdder isn't installed, or an id is mistyped, the icon safely falls back to a plain item with a clear console warning instead of breaking the menu.
+- Vanilla material names keep working exactly as before — **no config changes are required**.
+- Functional/equippable items (the physical currency item, bombs, and the first-join pickaxe) intentionally stay vanilla materials to keep gameplay logic reliable.
+
+---
+
 ## 2026.2.4.0 (2026-06-25)
 
 ### New Ranks, Prestiges & Rebirths Menus 🪜
@@ -66,7 +80,6 @@ We chased down the lag spikes some servers saw during mine resets and when the *
 - **Mine holograms now survive restarts.** The floating mine holograms (timer countdown, blocks left, blocks mined) used to **freeze after every server restart** — the timer would stop counting down. Mine holograms now run on **[DecentHolograms](https://www.spigotmc.org/resources/96927/)** instead of the old built-in system, so they're rebuilt cleanly on every start and keep updating reliably.
 - **Action required:** install the free **DecentHolograms** plugin to use mine holograms. It's an optional (soft) dependency — if it isn't installed, X-Prison still runs perfectly, mine holograms just won't show (you'll see one reminder in the console).
 - **Your existing holograms are migrated automatically** — their positions are read from your mine files and recreated in DecentHolograms on first start; no need to recreate them. *(One-time note: any leftover floating text from the old system can be cleared with a vanilla `/kill` on stray armor stands near old hologram spots.)*
-
 ---
 
 ## 2026.2.3.3 (2026-06-19)

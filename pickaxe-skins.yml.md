@@ -1,3 +1,5 @@
+> **💡 ItemsAdder items:** The menu `filler` and the `info-item` / `reset-skin-item` `material:` fields accept an ItemsAdder custom item by its `namespace:id` — e.g. `material: "mypack:ruby_gem"`. If ItemsAdder isn't installed or the id is unknown, the icon falls back to a plain item and logs a warning. Vanilla material names keep working unchanged. *(The skin applied to the pickaxe itself still uses the pickaxe's own material.)*
+
 ```yaml
 # Aliases for the main command of the plugin.
 # Players can use any of these to open the skins GUI or use other skin features.

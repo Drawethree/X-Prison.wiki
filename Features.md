@@ -156,7 +156,7 @@ An in-game GUI showing a player's progression history: ranks, prestiges, rebirth
 |--------|---------|
 | **PlaceholderAPI** | Expose all plugin data to scoreboards, chat, etc. |
 | **LuckPerms** | Rank permissions and multiplier permission nodes |
-| **ItemsAdder** | Custom item support for pickaxe skins |
+| **ItemsAdder** | Custom blocks in mines & auto-sell, and custom items as menu icons across every module (Ranks, Prestiges, Rebirths, Gangs, AutoMiner, Enchants, Pickaxe Skins) |
 | **UltraBackpacks** | Replaces the built-in auto-sell system when present |
 
 ---
