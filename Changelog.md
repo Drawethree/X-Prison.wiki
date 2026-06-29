@@ -2,7 +2,7 @@
 
 ---
 
-## Unreleased — Engagement Update 🎯
+## 2026.2.6.0 — Engagement Update 🎯
 
 Three brand-new, fully-configurable modules that give your players a reason to log in every day, goals to chase every session, and a season to climb every month. Each can be toggled on/off in `config.yml` and works on both Casual and OP setups. See the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) pages.
 
