@@ -2,6 +2,31 @@
 
 ---
 
+## Unreleased — Engagement Update 🎯
+
+Three brand-new, fully-configurable modules that give your players a reason to log in every day, goals to chase every session, and a season to climb every month. Each can be toggled on/off in `config.yml` and works on both Casual and OP setups. See the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) pages.
+
+### 🗓️ Daily Rewards (`/daily`)
+- Claim one reward per day from a configurable, **unlimited** reward cycle.
+- **Login streaks** that grow each consecutive day and reset if you miss one, plus **milestone bonuses** at any streak values you choose.
+- Players are prompted on join when a reward is waiting. Configurable timezone & reset hour, MiniMessage styled, with a calendar GUI.
+
+### 📜 Quests / Missions (`/quests`)
+- **Daily, weekly and permanent** quests across 9 objective types (mine blocks, earn currency, rank up, prestige, rebirth, trigger enchants, use bombs, join a gang, auto-mine).
+- Each player gets a randomized, weighted selection that **rotates automatically**. Live progress bars, claimable rewards, and `/quests reroll`.
+- Define **unlimited** quests entirely from `quests.yml`.
+
+### 🏆 Battle Pass (`/battlepass`, `/bp`)
+- A **seasonal** track with **Free and Premium** tiers. Earn XP and climb **unlimited** tiers; premium is unlocked by permission or your store.
+- XP flows in from **quests, daily rewards, prestige and rebirth**. Start a fresh season any time with `/bp newseason <id>`.
+- Every tier, reward and the XP curve is configurable in `battlepass.yml`.
+
+### 🔌 Developer API & Placeholders
+- New public APIs: `getBattlePassApi()`, `getQuestsApi()`, `getDailyRewardsApi()`, each with their own events.
+- New PlaceholderAPI placeholders for all three modules (see the [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders) page).
+
+---
+
 ## 2026.2.5.0 (2026-06-27)
 
 ### Full ItemsAdder Support in Menus 🎨

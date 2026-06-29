@@ -207,6 +207,34 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 
 ---
 
+## Battle Pass
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/battlepass` | — | Open the Battle Pass menu. Aliases: `/bp`, `/pass` |
+| `/bp addxp <player> <amount>` | `xprison.battlepass.admin` | Give Battle Pass XP to a player |
+| `/bp setpremium <player> <true\|false>` | `xprison.battlepass.admin` | Grant or revoke premium for a player |
+| `/bp newseason <id>` | `xprison.battlepass.admin` | Start a fresh season (archives current progress) |
+
+---
+
+## Quests
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/quests` | — | Open the quests menu. Alias: `/missions` |
+| `/quests reroll` | `xprison.quests.reroll` | Reroll your daily quests |
+
+---
+
+## Daily Rewards
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/daily` | — | Open the daily rewards menu. Aliases: `/dailyreward`, `/dailyrewards` |
+
+---
+
 ## Permissions Reference
 
 ### Administration
@@ -225,6 +253,7 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 | `xprison.multipliers.admin` | Set global and player multipliers |
 | `xprison.autosell.admin` | Manage sell prices and regions |
 | `xprison.bombs.admin` | Give bombs to players |
+| `xprison.battlepass.admin` | Manage Battle Pass XP, premium and seasons |
 
 ### Player Features
 | Permission | Default | Description |
@@ -239,6 +268,8 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 | `xprison.gangs.chat` | `true` | Toggle and use gang chat (`/gang chat`) |
 | `xprison.autosell.toggle` | — | Allow toggling auto-sell on/off |
 | `xprison.gangs.create` | — | Allow creating a gang |
+| `xprison.battlepass.premium` | — | Treats the player as Battle Pass premium (configurable key) |
+| `xprison.quests.reroll` | — | Allow rerolling daily quests (`/quests reroll`) |
 | `xprison.ranks.maxrankup` | — | Allow `/maxrankup` |
 | `xprison.prestiges.maxprestige` | — | Allow `/maxprestige` |
 | `xprison.mines.tp.<name>` | — | Teleport to a specific mine |

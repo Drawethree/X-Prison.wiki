@@ -4,7 +4,7 @@
 
 X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/Folia servers. It includes a complete pickaxe progression system with 20+ enchantments, a prestige system for enchants, ranks, prestiges, rebirths, gangs, mines, multipliers, auto-sell, and much more — all configurable through YAML and JSON files without touching any code.
 
-> **What's New** — [Discord Sync Addon 1.0.0: webhook notifications, leaderboards, account linking, slash commands](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New** — Engagement Update: [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) & [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) — daily logins, rotating quests and a seasonal pass. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 
@@ -49,6 +49,9 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [History](https://github.com/Drawethree/X-Prison/wiki/History)
 * [Mining Stats](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats)
 * [Nicknames](https://github.com/Drawethree/X-Prison/wiki/Nicknames)
+* [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass)
+* [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests)
+* [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards)
 
 ### Default Files
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
@@ -66,6 +69,9 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [_mines.yml_](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
 * [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
+* [_battlepass.yml_](https://github.com/Drawethree/X-Prison/wiki/battlepass.yml)
+* [_quests.yml_](https://github.com/Drawethree/X-Prison/wiki/quests.yml)
+* [_dailyrewards.yml_](https://github.com/Drawethree/X-Prison/wiki/dailyrewards.yml)
 
 ### Default Enchant Configs
 

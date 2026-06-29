@@ -130,3 +130,37 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | `%xprison_mine_[mine_name]_blocks_left%` | `4820` | Blocks remaining in the mine |
 | `%xprison_mine_[mine_name]_blocks_left_percentage%` | `48.2` | Percentage of blocks remaining (no `%` sign) |
 | `%xprison_mine_[mine_name]_reset_time%` | `1h 30m 50s` | Formatted time until next mine reset |
+
+---
+
+## Battle Pass
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_battlepass_tier%` | Player's current tier |
+| `%xprison_battlepass_max_tier%` | Highest tier in the current season |
+| `%xprison_battlepass_xp%` | Player's total season XP (comma-formatted) |
+| `%xprison_battlepass_xp_next%` | XP remaining until the next tier |
+| `%xprison_battlepass_premium%` | `Yes` if the player has premium, `No` otherwise |
+| `%xprison_battlepass_season%` | Current season display name |
+
+---
+
+## Quests
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_quests_active%` | Number of quests currently active for the player |
+| `%xprison_quests_completed%` | Number of active quests the player has completed |
+| `%xprison_quests_unclaimed%` | Number of completed quests not yet claimed |
+
+---
+
+## Daily Rewards
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_dailyrewards_streak%` | Player's current daily streak |
+| `%xprison_dailyrewards_longest_streak%` | Player's longest-ever streak |
+| `%xprison_dailyrewards_total%` | Total daily rewards claimed |
+| `%xprison_dailyrewards_can_claim%` | `Yes` if a reward is available today, `No` otherwise |

@@ -66,6 +66,26 @@ api.getAutoSellApi()      // Auto-sell prices and regions
 api.getMinesApi()         // Mine management
 api.getBombsApi()         // Bomb items
 api.getAutoMinerApi()     // Auto-miner time
+api.getBattlePassApi()    // Battle Pass tiers, XP and premium
+api.getQuestsApi()        // Quests progress and rerolls
+api.getDailyRewardsApi()  // Daily login streaks and claims
+```
+
+**Battle Pass / Quests / Daily Rewards** each expose read and write access plus their own Bukkit events (e.g. `BattlePassXpGainEvent`, `BattlePassTierUpEvent`, `QuestCompleteEvent`, `QuestClaimEvent`, `PlayerDailyRewardClaimEvent`):
+
+```java
+// Battle Pass
+api.getBattlePassApi().addXp(uuid, 500, XpSource.OTHER);
+int tier = api.getBattlePassApi().getTier(uuid);
+boolean premium = api.getBattlePassApi().isPremium(uuid);
+
+// Quests
+List<ActiveQuest> daily = api.getQuestsApi().getActiveQuests(uuid, QuestCategory.DAILY);
+api.getQuestsApi().addProgress(uuid, "daily_mine_blocks", 100);
+
+// Daily Rewards
+int streak = api.getDailyRewardsApi().getStreak(uuid);
+boolean claimed = api.getDailyRewardsApi().claim(uuid);
 ```
 
 **Dashboard integration** (requires Dashboard addon):
