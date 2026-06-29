@@ -63,6 +63,24 @@ Each tier has configurable cost requirements (supports large numbers and decimal
 
 ---
 
+## Engagement & Retention
+
+A connected loop of three modules designed to keep players logging in and grinding day after day. Each is independently toggleable, fully config-driven, and every reward is an unlimited "reward bundle" (any commands, messages, and a sound). Daily Rewards and Quests both feed Battle Pass XP, and the Battle Pass season reset ties the whole loop together.
+
+### Battle Pass
+
+A seasonal progression track with **Free** and **Premium** reward tracks across **unlimited tiers** (`/battlepass`, `/bp`). Players earn Battle Pass XP from quests, daily rewards, prestiges, and rebirths to climb tiers and claim rewards from a paginated menu. The XP curve is generated automatically (`base + (tier − 1) × increment`, with optional per-tier overrides), premium is unlocked by permission or `/bp setpremium` (easy to sell on your store without pay-to-win), and `/bp newseason <id>` starts a fresh season while archiving old progress. Configured in `battlepass.yml`. See the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass) page.
+
+### Quests
+
+Turns ordinary gameplay into rewarded goals with **daily**, **weekly**, and always-on **permanent** quests (`/quests`, `/missions`). Define **unlimited** quests across 9 objective types (mine blocks, earn currency, rank up, prestige, rebirth, trigger enchant, use bomb, join gang, automine), each with an optional currency/enchant filter, configurable target, Battle Pass XP, and reward bundle. Daily/weekly quests are weighted random per player and rotate on a configurable timezone & reset schedule; players can reroll dailies with `/quests reroll`. Progress is tracked automatically off the existing event bus — no extra setup. Configured in `quests.yml`. See the [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) page.
+
+### Daily Rewards
+
+A streak-based login reward system (`/daily`). Players claim one reward per day from an **unlimited** configurable cycle; consecutive claims build a streak that advances through the cycle and unlocks **milestone bonuses** at any streak values you choose, while missing a day resets the streak. The day boundary uses a configurable timezone & reset hour, claims grant Battle Pass XP, and players are prompted on join when a reward is ready. Configured in `dailyrewards.yml`. See the [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) page.
+
+---
+
 ## Currency System
 
 Create any number of custom currencies (tokens, gems, crystals, etc.). Each currency gets its own:
@@ -150,6 +168,12 @@ An in-game GUI showing a player's progression history: ranks, prestiges, rebirth
 
 ---
 
+## Nicknames
+
+A lightweight persistence layer that stores a display nickname for each player, used by other modules and addons (such as the [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)) to show a human-readable name instead of a raw UUID. It has no player-facing commands of its own — nicknames are set and read through the API.
+
+---
+
 ## Soft Integrations
 
 | Plugin | Purpose |
@@ -194,4 +218,7 @@ modules:
   bombs: true
   history: true
   mining_stats: true
+  battlepass: true
+  quests: true
+  dailyrewards: true
 ```
