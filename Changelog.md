@@ -25,6 +25,11 @@ Three brand-new, fully-configurable modules that give your players a reason to l
 - New public APIs: `getBattlePassApi()`, `getQuestsApi()`, `getDailyRewardsApi()`, each with their own events.
 - New PlaceholderAPI placeholders for all three modules (see the [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders) page).
 
+### ✨ Polished menus & ready-made setups
+- All four engagement menus — **Battle Pass, Quests, Daily Rewards and Auto Miner** — now have a neater, framed look: themed borders, section labels (e.g. a clear **FREE** / **PREMIUM** split on the Battle Pass) and dividers. This is driven by a new optional `decorations:` block in each menu's `gui:` config, so you can add your own borders, labels and accent panes to any of these menus.
+- Both ready-to-run setups (**Casual Prison** and **OP Prison**) now ship complete, economy-tuned configs for Battle Pass, Quests and Daily Rewards out of the box — a 15-tier season for Casual, a 30-tier season for OP, full daily/weekly/permanent quest pools, and 7-day reward cycles with streak milestones.
+- The Auto Miner menu text is now fully MiniMessage-styled to match the rest of the plugin.
+
 ---
 
 ## 2026.2.5.0 (2026-06-27)

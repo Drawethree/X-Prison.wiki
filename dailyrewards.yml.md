@@ -160,6 +160,21 @@ gui:
   rows: 5
   filler: "BLACK_STAINED_GLASS_PANE"
   cycle-slots: [10, 11, 12, 13, 14, 15, 16]
+  # Optional cosmetic frame. Each entry is a normal item (material/name/lore/glow)
+  # at a single 'slot' or a list of 'slots'.
+  decorations:
+    top:
+      material: GREEN_STAINED_GLASS_PANE
+      name: " "
+      slots: [0, 1, 2, 3, 5, 6, 7, 8]
+    sides:
+      material: LIME_STAINED_GLASS_PANE
+      name: " "
+      slots: [9, 17, 18, 26, 27, 35]
+    bottom:
+      material: GREEN_STAINED_GLASS_PANE
+      name: " "
+      slots: [36, 37, 38, 39, 41, 42, 43, 44]
   status:
     claimed: "<green><bold>✔ Claimed</bold>"
     claimable: "<yellow><bold>➜ Click to claim!</bold>"
@@ -190,5 +205,4 @@ gui:
       slot: 40
       material: BARRIER
       name: "<red>Close"
-
 ```

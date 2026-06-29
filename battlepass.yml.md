@@ -345,6 +345,38 @@ gui:
   # parallel slots below it. Both lists must be the same length; tiers paginate.
   free-slots: [10, 11, 12, 13, 14, 15, 16]
   premium-slots: [28, 29, 30, 31, 32, 33, 34]
+  # Optional, purely cosmetic items: a frame, the track labels and a divider.
+  # Each entry is a normal item (material/name/lore/glow) placed at a single 'slot'
+  # or a list of 'slots'. Drawn under the tier items, so they never block clicks.
+  decorations:
+    top:
+      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      name: " "
+      slots: [0, 1, 2, 3, 5, 6, 7, 8]
+    free-label:
+      material: LIME_STAINED_GLASS_PANE
+      name: "<green><bold>FREE TRACK"
+      slot: 9
+    free-end:
+      material: GREEN_STAINED_GLASS_PANE
+      name: " "
+      slot: 17
+    divider:
+      material: BLUE_STAINED_GLASS_PANE
+      name: " "
+      slots: [18, 19, 20, 21, 22, 23, 24, 25, 26]
+    premium-label:
+      material: MAGENTA_STAINED_GLASS_PANE
+      name: "<light_purple><bold>PREMIUM TRACK"
+      slot: 27
+    premium-end:
+      material: PURPLE_STAINED_GLASS_PANE
+      name: " "
+      slot: 35
+    bottom:
+      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      name: " "
+      slots: [45, 46, 47, 51, 52, 53]
   # Replaces %status% in each tier's display lore based on its state.
   status:
     claimed: "<green><bold>✔ Claimed</bold>"
@@ -373,5 +405,4 @@ gui:
       slot: 50
       material: ARROW
       name: "<yellow>Next Page"
-
 ```

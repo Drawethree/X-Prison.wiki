@@ -31,6 +31,13 @@ settings:
 #  the lore (e.g. %time_left%) are replaced at runtime - you may
 #  reorder, remove or duplicate any line.
 #
+#  Custom model data:
+#   Every item supports an optional 'custom_model_data: <number>'
+#   field. It sets the item's CustomModelData so a resource pack can
+#   give it a custom texture/model. Leave it 0 (or remove the line)
+#   for no custom model. For items using 'use-tier-icon', the model
+#   data is still applied on top of the tier icon material.
+#
 #  Available placeholders:
 #   status item  : %time_left% %tier% %blocks_per_cycle%
 #                  %reward_multiplier% %reward_period% %in_region%
@@ -41,7 +48,7 @@ settings:
 #                  %upgrade_cost% %upgrade_currency%
 # ------------------------------------------------------------
 gui:
-  title: '&8&lAuto Miner'
+  title: '<dark_gray><bold>Auto Miner'
   lines: 3
   # Auto-refresh the GUI while it is open so live values (time left, income,
   # lifetime stats) update on their own. The refresh interval follows the
@@ -50,8 +57,23 @@ gui:
   # Material used to fill empty slots. Set to AIR to disable.
   filler: GRAY_STAINED_GLASS_PANE
   # Strings substituted for the %in_region% placeholder.
-  in-region-yes: '&aYes'
-  in-region-no: '&cNo'
+  in-region-yes: '<green>Yes'
+  in-region-no: '<red>No'
+  # Optional cosmetic frame. Each entry is a normal item (material/name/lore/glow)
+  # at a single 'slot' or a list of 'slots'.
+  decorations:
+    top:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: '<gold><bold>Auto Miner'
+      slots: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    sides:
+      material: YELLOW_STAINED_GLASS_PANE
+      name: ' '
+      slots: [9, 17]
+    bottom:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: ' '
+      slots: [18, 19, 20, 21, 23, 24, 25, 26]
   items:
     # Shows the player's current Auto Miner status.
     # use-tier-icon: true makes the icon follow the player's tier
@@ -60,57 +82,69 @@ gui:
       slot: 11
       use-tier-icon: true
       material: IRON_PICKAXE
-      name: '&6&lAuto Miner'
+      # Resource-pack CustomModelData for this item (0 = none).
+      # Applied even when use-tier-icon swaps in the tier icon.
+      custom_model_data: 0
+      name: '<gold><bold>Auto Miner'
       lore:
-        - '&7Your current Auto Miner status.'
+        - '<gray>Your current Auto Miner status.'
         - ' '
-        - '&fTime left: &e%time_left%'
-        - '&fTier: &e%tier%'
-        - '&fBlocks / cycle: &e%blocks_per_cycle%'
-        - '&fReward multiplier: &ex%reward_multiplier%'
-        - '&fCycle speed: &eevery %reward_period%s'
+        - '<white>Time left: <yellow>%time_left%'
+        - '<white>Tier: <yellow>%tier%'
+        - '<white>Blocks / cycle: <yellow>%blocks_per_cycle%'
+        - '<white>Reward multiplier: <yellow>x%reward_multiplier%'
+        - '<white>Cycle speed: <yellow>every %reward_period%s'
         - ' '
-        - '&fIn mining region: %in_region%'
-        - '&fEst. income / cycle: &a%income_per_cycle%'
+        - '<white>In mining region: %in_region%'
+        - '<white>Est. income / cycle: <green>%income_per_cycle%'
     # Lifetime statistics.
     stats:
       slot: 13
       material: BOOK
-      name: '&e&lStatistics'
+      # Resource-pack CustomModelData for this item (0 = none).
+      custom_model_data: 0
+      name: '<yellow><bold>Statistics'
       lore:
-        - '&7Your lifetime Auto Miner stats.'
+        - '<gray>Your lifetime Auto Miner stats.'
         - ' '
-        - '&fBlocks mined: &e%blocks_mined%'
-        - '&fMoney earned: &a%money_earned%'
+        - '<white>Blocks mined: <yellow>%blocks_mined%'
+        - '<white>Money earned: <green>%money_earned%'
     # Upgrade button (shown while a higher tier is available).
     # use-tier-icon: true makes the icon follow the NEXT tier.
     upgrade:
       slot: 15
       use-tier-icon: false
       material: EMERALD
-      name: '&a&lUpgrade Auto Miner'
+      # Resource-pack CustomModelData for this item (0 = none).
+      # Applied even when use-tier-icon swaps in the next-tier icon.
+      custom_model_data: 0
+      name: '<green><bold>Upgrade Auto Miner'
       lore:
-        - '&7Upgrade to the next tier:'
+        - '<gray>Upgrade to the next tier:'
         - ' '
-        - '&fNext tier: %next_tier%'
-        - '&fBlocks / cycle: &e%next_blocks_per_cycle%'
-        - '&fReward multiplier: &ex%next_reward_multiplier%'
-        - '&fCycle speed: &eevery %next_reward_period%s'
+        - '<white>Next tier: %next_tier%'
+        - '<white>Blocks / cycle: <yellow>%next_blocks_per_cycle%'
+        - '<white>Reward multiplier: <yellow>x%next_reward_multiplier%'
+        - '<white>Cycle speed: <yellow>every %next_reward_period%s'
         - ' '
-        - '&fCost: &a%upgrade_cost% &7%upgrade_currency%'
+        - '<white>Cost: <green>%upgrade_cost% <gray>%upgrade_currency%'
         - ' '
-        - '&eClick to upgrade!'
+        - '<yellow>Click to upgrade!'
     # Shown in the upgrade slot when the player is at the max tier.
     max-tier:
       material: BARRIER
-      name: '&c&lMax Tier Reached'
+      # Resource-pack CustomModelData for this item (0 = none).
+      custom_model_data: 0
+      name: '<red><bold>Max Tier Reached'
       lore:
-        - '&7Your Auto Miner is fully upgraded!'
+        - '<gray>Your Auto Miner is fully upgraded!'
     # Close button.
     close:
       slot: 22
       material: BARRIER
-      name: '&c&lClose'
+      # Resource-pack CustomModelData for this item (0 = none).
+      custom_model_data: 0
+      name: '<red><bold>Close'
       lore: []
 
 # ------------------------------------------------------------

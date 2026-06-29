@@ -277,6 +277,29 @@ gui:
   rows: 6
   filler: "BLACK_STAINED_GLASS_PANE"
   quest-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  # Optional cosmetic frame around the quest area. Each entry is a normal item
+  # (material/name/lore/glow) at a single 'slot' or a list of 'slots'.
+  decorations:
+    title:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: "<gradient:#f7971e:#ffd200><bold>YOUR QUESTS"
+      slot: 4
+    top:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: " "
+      slots: [0, 1, 2, 3, 5, 6, 7, 8]
+    sides:
+      material: YELLOW_STAINED_GLASS_PANE
+      name: " "
+      slots: [9, 17, 18, 26, 27, 35]
+    row:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: " "
+      slots: [36, 37, 38, 39, 40, 41, 42, 43, 44]
+    bottom:
+      material: YELLOW_STAINED_GLASS_PANE
+      name: " "
+      slots: [45, 46, 47, 51, 52, 53]
   status:
     in-progress: "<gray>In progress..."
     completed: "<yellow><bold>➜ Click to claim!</bold>"
@@ -298,5 +321,4 @@ gui:
       slot: 50
       material: ARROW
       name: "<yellow>Next Page"
-
 ```
