@@ -2,6 +2,16 @@
 
 ---
 
+## 2026.2.6.1 — Engagement Polish ✨
+
+On-screen feedback and config fixes for the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) modules.
+
+- **On-screen titles & sounds for big moments** — Battle Pass tier-ups, quest completions/claims, and daily-reward claims & streak milestones now pop a configurable title and play a sound, so wins *feel* like wins. Everything lives under a new `effects:` section in each module's config, with each title and sound individually toggleable (`enabled: true/false`) and fully MiniMessage styled. On by default; quest 25/50/75% milestone effects are off by default to avoid noise.
+- **Config auto-update fixed** — Battle Pass, Quests and Daily Rewards configs now correctly receive new settings on update, just like every other module (previously some new keys could be missed).
+- Cleaner server console and tidier internals across all three modules.
+
+---
+
 ## 2026.2.6.0 — Engagement Update 🎯
 
 Three brand-new, fully-configurable modules that give your players a reason to log in every day, goals to chase every session, and a season to climb every month. Each can be toggled on/off in `config.yml` and works on both Casual and OP setups. See the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) pages.
