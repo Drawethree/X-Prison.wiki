@@ -30,6 +30,22 @@ rotation:
   weekly-reset-day: MONDAY
   weekly-reset-hour: 0
 
+# Grant a quest's reward automatically the moment it is completed (no manual GUI claim).
+auto-claim: false
+
+# Progress feedback: an actionbar shown at 25/50/75% and on completion.
+notifications:
+  actionbar: true
+
+# Optionally make /quests reroll cost currency and sit behind a cooldown.
+reroll:
+  enabled: false
+  cost-currency: gems
+  cost: 50
+  cooldown-seconds: 3600
+  # Allow rerolling weekly quests too: /quests reroll weekly
+  allow-weekly: false
+
 messages:
   prefix: "<gradient:#f7971e:#ffd200><bold>QUESTS</bold> <dark_gray>»</dark_gray></gradient> "
   quest-completed: "<green>You completed the quest <yellow>%quest%<green>! Claim it in <yellow>/quests<green>."
@@ -38,6 +54,8 @@ messages:
   reward-already-claimed: "<red>You have already claimed that quest's reward."
   rerolled: "<green>Your <yellow>%category%<green> quests have been rerolled."
   no-permission: "<red>You do not have permission to do that."
+  reroll-cost-fail: "<red>You need <white>%cost% %currency%<red> to reroll your quests."
+  reroll-cooldown: "<red>You can reroll again in <white>%time%<red>."
 
 # ----------------------------------------------------------------------------
 #  Quest pool
@@ -271,12 +289,124 @@ quests:
       messages:
         - "<green>+ 50 Gems"
       sound: UI_TOAST_CHALLENGE_COMPLETE
+  # ---- New objective types ----
+  # SELL_BLOCKS counts items sold (auto-sell + /sellall). MINE_SPECIFIC needs a 'filter'
+  # naming the block material. PLAYTIME counts minutes played. REACH_BALANCE tracks the
+  # highest balance reached for the filtered currency.
+  daily_sell_blocks:
+    type: SELL_BLOCKS
+    category: DAILY
+    display-name: "Market Trader"
+    target: 5000
+    weight: 8
+    pass-xp: 150
+    display:
+      material: GOLD_INGOT
+      name: "<yellow>Market Trader"
+      lore:
+        - "<gray>Sell <white>%target% <gray>items."
+        - ""
+        - "<gray>Progress: <white>%progress%<gray>/<white>%target% <gray>(<white>%percent%<gray>)"
+        - "%bar%"
+        - ""
+        - "%status%"
+    rewards:
+      commands:
+        - "money give %player% 50000"
+      messages:
+        - "<green>+ $50,000"
+  daily_mine_emerald:
+    type: MINE_SPECIFIC
+    category: DAILY
+    display-name: "Emerald Hunter"
+    target: 250
+    weight: 6
+    filter: "EMERALD_ORE"
+    pass-xp: 150
+    display:
+      material: EMERALD_ORE
+      name: "<yellow>Emerald Hunter"
+      lore:
+        - "<gray>Mine <white>%target% <gray>Emerald Ore."
+        - ""
+        - "<gray>Progress: <white>%progress%<gray>/<white>%target% <gray>(<white>%percent%<gray>)"
+        - "%bar%"
+        - ""
+        - "%status%"
+    rewards:
+      commands:
+        - "tokens give %player% 500"
+      messages:
+        - "<aqua>+ 500 Tokens"
+  permanent_playtime:
+    type: PLAYTIME
+    category: PERMANENT
+    display-name: "Dedicated Miner"
+    target: 120
+    weight: 1
+    pass-xp: 300
+    display:
+      material: CLOCK
+      name: "<aqua>Dedicated Miner"
+      lore:
+        - "<gray>Play for <white>%target% <gray>minutes."
+        - ""
+        - "<gray>Progress: <white>%progress%<gray>/<white>%target% <gray>(<white>%percent%<gray>)"
+        - "%bar%"
+        - ""
+        - "%status%"
+    rewards:
+      commands:
+        - "money give %player% 250000"
+      messages:
+        - "<green>+ $250,000"
+  permanent_reach_balance:
+    type: REACH_BALANCE
+    category: PERMANENT
+    display-name: "First Million"
+    target: 1000000
+    weight: 1
+    filter: "money"
+    pass-xp: 300
+    display:
+      material: DIAMOND
+      name: "<aqua>First Million"
+      lore:
+        - "<gray>Reach a balance of <white>%target% <gray>Money."
+        - ""
+        - "<gray>Progress: <white>%progress%<gray>/<white>%target% <gray>(<white>%percent%<gray>)"
+        - "%bar%"
+        - ""
+        - "%status%"
+    rewards:
+      commands:
+        - "gems give %player% 25"
+      messages:
+        - "<green>+ 25 Gems"
 
 gui:
   title: "<dark_gray>Your Quests"
   rows: 6
   filler: "BLACK_STAINED_GLASS_PANE"
   quest-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  # Category filter tabs. Click a tab to show only that category (All shows everything).
+  tabs:
+    all:
+      slot: 0
+      material: BOOK
+      name: "<yellow><bold>All Quests"
+    daily:
+      slot: 1
+      material: CLOCK
+      name: "<yellow><bold>Daily"
+    weekly:
+      slot: 2
+      material: PAPER
+      name: "<gold><bold>Weekly"
+    permanent:
+      slot: 3
+      material: NETHER_STAR
+      name: "<aqua><bold>Permanent"
   # Optional cosmetic frame around the quest area. Each entry is a normal item
   # (material/name/lore/glow) at a single 'slot' or a list of 'slots'.
   decorations:

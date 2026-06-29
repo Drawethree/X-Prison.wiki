@@ -6,6 +6,13 @@
 
 Three brand-new, fully-configurable modules that give your players a reason to log in every day, goals to chase every session, and a season to climb every month. Each can be toggled on/off in `config.yml` and works on both Casual and OP setups. See the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) pages.
 
+### ⚔️ Quests & Battle Pass extensions
+- **Mine-to-earn Battle Pass XP** — players gain Battle Pass XP directly from mining, with a configurable rate and an optional daily cap (`xp-sources.mining` in `battlepass.yml`).
+- **Battle Pass XP Boosters** — run timed XP events or sell personal boosts with `/bp booster global|give|clear`. Global and personal multipliers stack (up to a configurable cap) and show in the Battle Pass menu and via placeholders.
+- **More quest types** — quests can now track **selling items, play time, reaching a balance, and mining a specific block** (`SELL_BLOCKS`, `PLAYTIME`, `REACH_BALANCE`, `MINE_SPECIFIC`), on top of the existing nine.
+- **Quest quality-of-life** — optional **auto-claim** on completion, **category tabs** (Daily / Weekly / Permanent) in the menu, **progress action-bar** updates at 25/50/75%, and reset-countdown placeholders.
+- **Reroll economy** — `/quests reroll` can cost a currency and sit behind a cooldown, with optional weekly rerolls (`reroll` in `quests.yml`).
+
 ### 🗓️ Daily Rewards (`/daily`)
 - Claim one reward per day from a configurable, **unlimited** reward cycle.
 - **Login streaks** that grow each consecutive day and reset if you miss one, plus **milestone bonuses** at any streak values you choose.

@@ -40,6 +40,19 @@ premium:
 xp-sources:
   prestige: 500
   rebirth: 2500
+  # Earn Battle Pass XP from mining. Awards 'xp' for every 'blocks-per-xp' blocks mined.
+  mining:
+    enabled: false
+    blocks-per-xp: 100
+    xp: 5
+    # Maximum mining XP a player may earn per day (0 = unlimited).
+    daily-cap: 0
+
+# Timed XP boosters, applied on top of all XP a player earns. The effective multiplier is
+# the global booster times the player's personal booster, capped at max-multiplier. Manage
+# with /bp booster global|give|clear. Boosters are in-memory and reset on restart.
+boosters:
+  max-multiplier: 5.0
 
 messages:
   prefix: "<gradient:#00c6ff:#0072ff><bold>BATTLEPASS</bold> <dark_gray>»</dark_gray></gradient> "
@@ -49,6 +62,9 @@ messages:
   reward-locked: "<red>You have not reached Tier %tier% yet."
   premium-required: "<red>That reward is on the <light_purple>Premium <red>track. Unlock the premium pass to claim it."
   no-season: "<red>There is no active Battle Pass season right now."
+  # %multiplier% and %time% for global; %player% also available for 'given'.
+  booster-set: "<white>A <yellow>%multiplier% <white>Battle Pass XP booster is now active for <yellow>%time%<white>!"
+  booster-given: "<white>You received a <yellow>%multiplier% <white>Battle Pass XP booster for <yellow>%time%<white>!"
 
 # ----------------------------------------------------------------------------
 #  Tiers
@@ -392,6 +408,7 @@ gui:
       - "<gray>Total XP: <yellow>%xp%"
       - "<gray>XP to next tier: <yellow>%xp_next%"
       - "<gray>Premium: <yellow>%premium%"
+      - "<gray>XP Booster: <yellow>%booster%"
   items:
     close:
       slot: 49
