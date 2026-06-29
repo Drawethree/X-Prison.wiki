@@ -58,6 +58,50 @@ messages:
   reroll-cooldown: "<red>You can reroll again in <white>%time%<red>."
 
 # ----------------------------------------------------------------------------
+#  On-screen titles & sounds for key moments. Each block has an optional 'title'
+#  (enabled/title/subtitle plus fade-in/stay/fade-out in seconds) and a 'sound'
+#  (enabled/sound/volume/pitch). Titles use MiniMessage; sounds are Bukkit/XSound
+#  names. Set either 'enabled: false' to silence just that part.
+# ----------------------------------------------------------------------------
+effects:
+  # Played the moment a quest is completed. Placeholder: %quest%.
+  quest-complete:
+    title:
+      enabled: true
+      title: "<gradient:#f7971e:#ffd200><bold>QUEST COMPLETE</bold></gradient>"
+      subtitle: "<white>%quest% <gray>- claim it in <yellow>/quests"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 1.0
+      pitch: 1.0
+  # Played when a quest reward is claimed. Placeholder: %quest%.
+  claim:
+    sound:
+      enabled: true
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 1.0
+      pitch: 1.0
+  # Played at each 25/50/75% milestone. Off by default to avoid noise; a sound is
+  # usually plenty here. Placeholder: %quest%.
+  milestone:
+    title:
+      enabled: false
+      title: ""
+      subtitle: ""
+      fade-in: 1
+      stay: 2
+      fade-out: 1
+    sound:
+      enabled: false
+      sound: BLOCK_NOTE_BLOCK_PLING
+      volume: 0.5
+      pitch: 1.5
+
+# ----------------------------------------------------------------------------
 #  Quest pool
 #  display name/lore placeholders: %name%, %category%, %progress%, %target%,
 #  %percent%, %bar%, %status% (see gui.status / gui.progress-bar).

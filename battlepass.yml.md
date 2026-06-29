@@ -67,6 +67,35 @@ messages:
   booster-given: "<white>You received a <yellow>%multiplier% <white>Battle Pass XP booster for <yellow>%time%<white>!"
 
 # ----------------------------------------------------------------------------
+#  On-screen titles & sounds for key moments. Each block has an optional 'title'
+#  (enabled/title/subtitle plus fade-in/stay/fade-out in seconds) and a 'sound'
+#  (enabled/sound/volume/pitch). Titles use MiniMessage; sounds are Bukkit/XSound
+#  names. Set either 'enabled: false' to silence just that part.
+# ----------------------------------------------------------------------------
+effects:
+  # Played when a player advances to a new tier. Placeholders: %tier%, %season%.
+  tier-up:
+    title:
+      enabled: true
+      title: "<gradient:#00c6ff:#0072ff><bold>TIER %tier%</bold></gradient>"
+      subtitle: "<white>Open <yellow>/bp <white>to claim your rewards"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: UI_TOAST_CHALLENGE_COMPLETE
+      volume: 1.0
+      pitch: 1.0
+  # Played when a tier reward is successfully claimed. Placeholder: %tier%.
+  claim:
+    sound:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 1.0
+      pitch: 1.0
+
+# ----------------------------------------------------------------------------
 #  Tiers
 #  Each tier may define a 'free' and/or 'premium' track. A track has a 'display'
 #  item (shown in the GUI) and a 'rewards' bundle (commands/messages/sound run on

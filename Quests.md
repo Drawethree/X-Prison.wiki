@@ -119,6 +119,40 @@ Every reward is a **reward bundle** — an unlimited list of `commands` (with `%
 
 ---
 
+## Titles & Sounds
+
+Completing, claiming and hitting milestones fire configurable on-screen **titles** and **sounds**, set under `effects:` in `quests.yml`. Each block has an optional `title` (`enabled`, `title`, `subtitle`, `fade-in`/`stay`/`fade-out` in seconds) and an optional `sound` (`enabled`, `sound`, `volume`, `pitch`). The 25/50/75% `milestone` effects are **off by default** to avoid spam.
+
+| Event | Title | Sound | Default | Placeholders |
+|-------|-------|-------|---------|--------------|
+| `quest-complete` | ✔ | ✔ | on | `%quest%` |
+| `claim` | – | ✔ | on | `%quest%` |
+| `milestone` | ✔ | ✔ | off | `%quest%` |
+
+```yaml
+effects:
+  quest-complete:
+    title:
+      enabled: true
+      title: "<gradient:#f7971e:#ffd200><bold>QUEST COMPLETE</bold></gradient>"
+      subtitle: "<white>%quest% <gray>- claim it in <yellow>/quests"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+  claim:
+    sound: { enabled: true, sound: ENTITY_EXPERIENCE_ORB_PICKUP }
+  milestone:
+    title: { enabled: false }
+    sound: { enabled: false, sound: BLOCK_NOTE_BLOCK_PLING, volume: 0.5, pitch: 1.5 }
+```
+
+Sound names are standard Bukkit/[XSound](https://github.com/CryptoMorin/XSeries/wiki/XSound) names.
+
+---
+
 ## Permissions
 
 | Permission | Description |

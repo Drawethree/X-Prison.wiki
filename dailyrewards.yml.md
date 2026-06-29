@@ -24,6 +24,43 @@ messages:
   claim-available: "<green>Your daily reward is ready! Claim it with <yellow>/daily<green>."
 
 # ----------------------------------------------------------------------------
+#  On-screen titles & sounds for key moments. Each block has an optional 'title'
+#  (enabled/title/subtitle plus fade-in/stay/fade-out in seconds) and a 'sound'
+#  (enabled/sound/volume/pitch). Titles use MiniMessage; sounds are Bukkit/XSound
+#  names. Set either 'enabled: false' to silence just that part.
+#  Placeholders for both blocks: %streak%, %total%.
+# ----------------------------------------------------------------------------
+effects:
+  # Played on a normal daily claim (when no streak milestone is reached).
+  claim:
+    title:
+      enabled: true
+      title: "<gradient:#11998e:#38ef7d><bold>DAILY REWARD</bold></gradient>"
+      subtitle: "<white>%streak%<gray>-day streak - keep it going!"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 1.0
+      pitch: 1.0
+  # Played instead of 'claim' when the claim lands on a streak milestone.
+  milestone:
+    title:
+      enabled: true
+      title: "<gold><bold>%streak%-DAY STREAK!</bold>"
+      subtitle: "<white>Milestone bonus unlocked!"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: UI_TOAST_CHALLENGE_COMPLETE
+      volume: 1.0
+      pitch: 1.0
+
+# ----------------------------------------------------------------------------
 #  Reward cycle
 #  The streak walks through these days in order, looping back to day 1 after the
 #  last day. Display name/lore placeholders: %day%, %status%.

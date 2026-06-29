@@ -126,6 +126,40 @@ The active season is defined under `season:` in `battlepass.yml` (`id`, `display
 
 ---
 
+## Titles & Sounds
+
+Key moments fire a configurable on-screen **title** and a **sound**, configured under `effects:` in `battlepass.yml`. Each block has an optional `title` (with `enabled`, `title`, `subtitle` and `fade-in`/`stay`/`fade-out` in seconds) and an optional `sound` (with `enabled`, `sound`, `volume`, `pitch`). Set either `enabled: false` to silence just that part — everything ships on by default.
+
+| Event | Title | Sound | Placeholders |
+|-------|-------|-------|--------------|
+| `tier-up` | ✔ | ✔ | `%tier%`, `%season%` |
+| `claim` | – | ✔ | `%tier%` |
+
+```yaml
+effects:
+  tier-up:
+    title:
+      enabled: true
+      title: "<gradient:#00c6ff:#0072ff><bold>TIER %tier%</bold></gradient>"
+      subtitle: "<white>Open <yellow>/bp <white>to claim your rewards"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: UI_TOAST_CHALLENGE_COMPLETE
+      volume: 1.0
+      pitch: 1.0
+  claim:
+    sound:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+```
+
+Sound names are standard Bukkit/[XSound](https://github.com/CryptoMorin/XSeries/wiki/XSound) names.
+
+---
+
 ## How the Engagement Loop Fits Together
 
 The Battle Pass is the seasonal meta that ties the engagement modules together: [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) and [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) both grant Battle Pass XP, so logging in and completing goals feeds tier progression, and the monthly season reset keeps players coming back.

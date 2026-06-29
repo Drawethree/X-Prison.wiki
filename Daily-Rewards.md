@@ -88,6 +88,37 @@ A **milestone** is granted *in addition* to the cycle reward when the streak rea
 
 ---
 
+## Titles & Sounds
+
+Claiming fires a configurable on-screen **title** and **sound**, set under `effects:` in `dailyrewards.yml`. A normal claim uses the `claim` block; a claim that lands on a streak milestone uses the (stronger) `milestone` block instead. Each block has an optional `title` (`enabled`, `title`, `subtitle`, `fade-in`/`stay`/`fade-out` in seconds) and an optional `sound` (`enabled`, `sound`, `volume`, `pitch`). Both ship on by default and support `%streak%` and `%total%`.
+
+```yaml
+effects:
+  claim:
+    title:
+      enabled: true
+      title: "<gradient:#11998e:#38ef7d><bold>DAILY REWARD</bold></gradient>"
+      subtitle: "<white>%streak%<gray>-day streak - keep it going!"
+      fade-in: 1
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+  milestone:
+    title:
+      enabled: true
+      title: "<gold><bold>%streak%-DAY STREAK!</bold>"
+      subtitle: "<white>Milestone bonus unlocked!"
+    sound:
+      enabled: true
+      sound: UI_TOAST_CHALLENGE_COMPLETE
+```
+
+Sound names are standard Bukkit/[XSound](https://github.com/CryptoMorin/XSeries/wiki/XSound) names.
+
+---
+
 ## Display Placeholders
 
 In a cycle day's name/lore you can use `%day%` and `%status%`. The info icon supports `%streak%`, `%longest_streak%`, `%total%` and `%can_claim%`.
