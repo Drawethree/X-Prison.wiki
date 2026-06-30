@@ -2,6 +2,23 @@
 
 ---
 
+## Unreleased — Fair Quests ⚖️
+
+Make daily/weekly quests fair across your whole rank ladder. A goal that's a grind for a fresh player and trivial for an endgame player can now scale to each player — and you can hand different ranks different quests. See the [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) page.
+
+### 🎯 Quest scaling (goals & rewards by rank)
+- **Per-player goal scaling** — give any quest a formula and its target grows with the player's progression. e.g. `target-formula: "target * (1 + 0.25 * scale)"` makes "mine 2,500 blocks" become 3,750 at rank 2 and 5,000 at rank 4. Turn it on with `scaling.enabled: true` in `quests.yml`.
+- **Pick what "scale" means** — `scaling.source` can be `RANK`, `PRESTIGE`, `REBIRTH`, or `PERMISSION` (where each rank/group carries a weight node). Default is `RANK`.
+- **Reward scaling** — quests expose a `%multiplier%` (the player's reward factor) and a scaled `%target%` to their reward commands/messages, so bigger goals can pay out bigger and the menu shows each player their real numbers.
+- **Stable for the period** — a quest's difficulty is locked in when it's assigned, so ranking up mid-day never makes your in-progress quests suddenly harder.
+
+### 🔒 Permission-gated quests
+- **Different quests for different ranks** — add `permission: "<node>"` to any quest and only players with that node will ever be assigned it. Build low-rank and high-rank quest pools that feel right for each tier.
+
+> Both features are **off by default** and fully optional — existing quest configs keep working exactly as before.
+
+---
+
 ## 2026.2.6.1 — Engagement Polish ✨
 
 On-screen feedback and config fixes for the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) modules.
