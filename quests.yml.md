@@ -46,6 +46,29 @@ reroll:
   # Allow rerolling weekly quests too: /quests reroll weekly
   allow-weekly: false
 
+# ----------------------------------------------------------------------------
+#  Quest scaling (keeps quests fair across the rank ladder)
+# ----------------------------------------------------------------------------
+#  When enabled, any quest that defines a 'scaling:' block (see the pool below)
+#  has its goal and/or reward scaled by the player's progression. The chosen
+#  'source' is plugged into your formulas as the variable 'scale'.
+#
+#  The scale value is snapshotted when the quest is assigned, so a quest stays
+#  the same difficulty for its whole day/week even if the player ranks up in
+#  the meantime. Quests without a 'scaling:' block are never scaled.
+scaling:
+  # Master switch. Off = every quest uses its plain 'target' for all players.
+  enabled: false
+  # What 'scale' means: RANK (rank ladder index), PRESTIGE, REBIRTH, or
+  # PERMISSION (the highest weight among the nodes below that the player holds).
+  source: RANK
+  # Only used when source: PERMISSION. Give each rank/group one of these nodes
+  # (e.g. via LuckPerms) and 'scale' becomes that node's weight.
+  permission-weights:
+    "xprison.quests.scale.1": 1
+    "xprison.quests.scale.2": 2
+    "xprison.quests.scale.3": 3
+
 messages:
   prefix: "<gradient:#f7971e:#ffd200><bold>QUESTS</bold> <dark_gray>»</dark_gray></gradient> "
   quest-completed: "<green>You completed the quest <yellow>%quest%<green>! Claim it in <yellow>/quests<green>."
@@ -104,7 +127,18 @@ effects:
 # ----------------------------------------------------------------------------
 #  Quest pool
 #  display name/lore placeholders: %name%, %category%, %progress%, %target%,
-#  %percent%, %bar%, %status% (see gui.status / gui.progress-bar).
+#  %percent%, %bar%, %status%, %multiplier% (see gui.status / gui.progress-bar).
+#
+#  Optional per-quest keys:
+#    permission: "<node>"     Only assign this quest to players with the node.
+#                             Use it to give different ranks different quests.
+#    scaling:                 Scale this quest per player (requires scaling.enabled
+#                             above). Variables: 'target' (the base target below)
+#                             and 'scale' (your chosen scaling.source).
+#      target-formula: "..."            -> the player's goal amount
+#      reward-multiplier-formula: "..." -> exposed to rewards as %multiplier%
+#  In rewards, %multiplier% and %target% are replaced with the player's scaled
+#  values, so reward-aware commands/messages can pay out proportionally.
 # ----------------------------------------------------------------------------
 quests:
   daily_mine_blocks:
@@ -114,6 +148,11 @@ quests:
     target: 2500
     weight: 10
     pass-xp: 150
+    # Example scaling: each rank adds 25% to the goal (and the reward multiplier).
+    # With scaling.source: RANK, a rank-0 player mines 2500; a rank-8 player 7500.
+    scaling:
+      target-formula: "target * (1 + 0.25 * scale)"
+      reward-multiplier-formula: "1 + 0.25 * scale"
     display:
       material: IRON_PICKAXE
       name: "<yellow>Daily Miner"
@@ -128,7 +167,7 @@ quests:
       commands:
         - "money give %player% 25000"
       messages:
-        - "<green>+ $25,000"
+        - "<green>+ $25,000 <gray>(goal scaled x%multiplier% for your rank)"
       sound: ENTITY_PLAYER_LEVELUP
   daily_earn_tokens:
     type: EARN_CURRENCY

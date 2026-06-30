@@ -18,6 +18,8 @@ Quests are tracked automatically by listening to what players already do across 
 | Rewards | Reward bundle (commands + messages + sound) per quest |
 | Battle Pass XP | Configurable per quest |
 | Reroll | `/quests reroll` (permission-gated) |
+| Scaling | Optional per-quest goal/reward scaling by rank, prestige, rebirth or permission |
+| Gating | Optional per-quest permission so only certain ranks receive a quest |
 
 ---
 
@@ -107,9 +109,59 @@ quests:
       messages: ["<aqua>+ 5,000 Tokens"]
 ```
 
-**Display placeholders** usable in a quest's name/lore: `%name%`, `%category%`, `%progress%`, `%target%`, `%percent%`, `%bar%` (a live progress bar) and `%status%`.
+**Display placeholders** usable in a quest's name/lore: `%name%`, `%category%`, `%progress%`, `%target%`, `%percent%`, `%bar%` (a live progress bar), `%status%` and `%multiplier%` (the player's scaling factor, see below).
 
 Every reward is a **reward bundle** — an unlimited list of `commands` (with `%player%`), messages, and an optional sound.
+
+---
+
+## Scaling & Permission Gating
+
+Two optional, independent features keep quests fair across your whole rank ladder. Both are **off by default** — existing quest configs are unaffected.
+
+### Goal & reward scaling
+
+A quest like "mine 2,500 blocks for $25,000" is a grind for a fresh player and trivial for an endgame one. Scaling lets a single quest grow with the player. Turn it on globally, then give any quest a formula:
+
+```yaml
+scaling:
+  enabled: true
+  source: RANK          # RANK | PRESTIGE | REBIRTH | PERMISSION
+  permission-weights:   # only used when source: PERMISSION
+    "xprison.quests.scale.1": 1
+    "xprison.quests.scale.2": 2
+
+quests:
+  daily_mine_blocks:
+    type: MINE_BLOCKS
+    target: 2500
+    scaling:
+      target-formula: "target * (1 + 0.25 * scale)"
+      reward-multiplier-formula: "1 + 0.25 * scale"
+    # ...rest of the quest...
+```
+
+- The chosen `source` is supplied to your formulas as the variable **`scale`** (rank index, prestige level, rebirth level, or a permission weight). The base target is available as **`target`**.
+- **`target-formula`** sets the player's goal. With the example above, "mine 2,500 blocks" becomes 3,750 at scale 2 and 5,000 at scale 4.
+- **`reward-multiplier-formula`** is exposed to the quest's reward `commands`/`messages` as the **`%multiplier%`** placeholder (and the scaled goal as **`%target%`**), so reward-aware commands and messages can pay out proportionally.
+- The scale value is **snapshotted when the quest is assigned**, so ranking up mid-day never changes an in-progress quest.
+
+Quests without a `scaling:` block are never scaled.
+
+### Permission-gated quests
+
+Add a `permission` to any quest and only players holding that node will ever be assigned it — perfect for giving different ranks different quests (and different rewards):
+
+```yaml
+quests:
+  elite_excavation:
+    type: MINE_BLOCKS
+    permission: "xprison.quests.tier.elite"
+    target: 15000
+    # ...rest of the quest...
+```
+
+Players without the node simply never roll the quest — it stays out of their pool. Grant the node to the ranks/groups you want (e.g. via LuckPerms) to control who receives it.
 
 ---
 
