@@ -185,6 +185,55 @@ enchant_menu:
       - '<italic:false><gray>to help with your progression.</gray>'
       - ' '
       - '<italic:false><white>Click to view <light_purple>Skins</light_purple></white>'
+  # Opens the "Choose Pickaxe Slot" menu (pickaxe_slot_menu below).
+  pickaxe_slot_item:
+    enabled: true
+    material: LIME_STAINED_GLASS_PANE
+    custom_model_data: 0
+    slot: 8
+    name: '<aqua><bold>PICKAXE SLOT</bold></aqua>'
+    lore:
+      - '<gray><italic>(( Choose which hotbar slot</italic></gray>'
+      - '<gray><italic>your pickaxe sits in ))</italic></gray>'
+      - ''
+      - '<italic:false><white>Click to choose</white>'
+
+# "Choose Pickaxe Slot" menu. Players pick which hotbar slot (1-9) their pickaxe stays in.
+# The choice is remembered on the pickaxe itself and it is automatically moved back into that
+# slot on join, respawn & pickup, so it never drifts around the hotbar.
+pickaxe_slot_menu:
+  title: '<gradient:#55FF55:#00AA00>Choose Pickaxe Slot</gradient>'
+  lines: 3
+  empty_slots: GRAY_STAINED_GLASS_PANE
+  # GUI positions representing hotbar slots 1..9 (order matters, exactly 9 entries).
+  hotbar_slots: [9, 10, 11, 12, 13, 14, 15, 16, 17]
+  # Non-clickable preview of the player's pickaxe.
+  pickaxe_display:
+    enabled: true
+    slot: 4
+  # Shown on the slot the pickaxe is currently in. %slot% = hotbar number (1-9).
+  selected_item:
+    material: EMERALD_BLOCK
+    custom_model_data: 0
+    name: '<green>Slot %slot% <bold>(SELECTED)</bold></green>'
+    lore:
+      - '<green><italic>(( Your pickaxe is here ))</italic></green>'
+  # Shown on every other hotbar slot. Click to move the pickaxe there. %slot% = hotbar number.
+  available_item:
+    material: LIME_STAINED_GLASS_PANE
+    custom_model_data: 0
+    name: '<green>Slot %slot%</green>'
+    lore:
+      - '<gray><italic>(( Click to move your pickaxe here ))</italic></gray>'
+  # Returns to the enchant menu.
+  back_item:
+    enabled: true
+    material: COMPASS
+    custom_model_data: 0
+    slot: 22
+    name: '<red><bold>BACK</bold></red>'
+    lore:
+      - '<gray><italic>(( Return to the enchant menu ))</italic></gray>'
 
 disenchant_menu:
   title: '<gradient:#FFD700:#FFA500>Disenchant Menu</gradient>'

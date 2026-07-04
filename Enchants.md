@@ -118,6 +118,8 @@ You can also open the enchant menu by right-clicking air or a block while holdin
 
 **Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level.
 
+**Choose pickaxe slot** — the enchant menu includes a **Pickaxe Slot** button (`enchant_menu.pickaxe_slot_item`) that opens a *Choose Pickaxe Slot* screen. Players pick which of the 9 hotbar slots their pickaxe lives in; the choice is saved on the pickaxe itself and the pickaxe is automatically moved back to that slot on join, respawn, and pickup so it never drifts around the hotbar. The whole screen — title, size, slot layout, and the selected / available / back / pickaxe-preview items — is configurable under the `pickaxe_slot_menu` section of `enchants.yml`.
+
 ---
 
 ## Related Pages
