@@ -31,16 +31,22 @@ The Battle Pass module adds a **seasonal progression track** on top of the rest 
 
 ## The Battle Pass Menu
 
-`/battlepass` opens a fully configurable, paginated menu. The **free track** renders across one row of slots and the **premium track** across a parallel row below it, so each tier shows both rewards side by side. A central info icon shows the player's tier, total XP, XP to the next tier and premium status.
+`/battlepass` opens a fully configurable, paginated menu titled **Battle Pass (Rewards)**. The **free track** renders across one row of slots and the **premium track** across a parallel row below it, so each tier shows both rewards side by side. Between them a **dynamic progress bar** fills green as the player advances and turns red at their current level. A central info icon shows the player's tier, total XP, XP to the next tier and premium status.
 
-Each tier reward shows one of four states, controlled by `gui.status` in `battlepass.yml`:
+Every tier tile shares one consistent look, driven by the `gui.tier-item` template: a `Level X (state)` name, a short status description, an **Information** line with the reward **Type** (Free/Premium), and a **Rewards** list built automatically from that tier's reward messages. (Remove the `gui.tier-item` block to fall back to each tier's own `display` name/lore.)
 
-| State | Meaning |
-|-------|---------|
-| Claimed | Already claimed |
-| Click to claim | Reached and ready — click to claim |
-| Locked | Tier not reached yet |
-| Premium required | Premium-track reward, premium not unlocked |
+Each tier reward shows one of four states, controlled by `gui.status` in `battlepass.yml` — each state has a short `label` (shown in the tile name), a `description` line, and an optional `material` (the tile icon for that state):
+
+| State | Label | Default icon | Meaning |
+|-------|-------|--------------|---------|
+| Claimed | `(Claimed)` | Minecart | Already claimed |
+| Claimable | `(Unlocked)` | Minecart with Chest | Reached and ready — click to claim |
+| Locked | `(Locked)` | Minecart with Chest | Tier not reached yet |
+| Premium locked | `(Premium)` | Minecart with Chest | Premium-track reward, premium not unlocked |
+
+**State-based icons:** by default an unclaimed reward shows a **Minecart with Chest** and a claimed reward shows an **empty Minecart**, so progress reads at a glance. Set `material:` under any `gui.status.<state>` entry to change that state's icon, or remove it to fall back to each tier's own `display.material` artwork.
+
+The progress-bar colours are configurable under `gui.progress` (`reached` / `current` / `locked`).
 
 ---
 
@@ -82,6 +88,8 @@ tiers:
         commands: ["gems give %player% 100"]
         messages: ["<green>+ 100 Gems"]
 ```
+
+> **Note:** With the default `gui.tier-item` template active, each tile's **name and lore come from that template**, so per-tier `display.name`/`display.lore` (such as the `%status%` line above) are ignored — only the tier's `material` (the tile icon) and its `rewards` matter. The **Rewards** listed in the tooltip are built automatically from each track's `messages`.
 
 Every reward is a **reward bundle** — an unlimited list of `commands` (with `%player%`), an unlimited list of `messages`, and an optional `sound`. Run any command your server has (give currency, crate keys, items, ranks, broadcasts…).
 
