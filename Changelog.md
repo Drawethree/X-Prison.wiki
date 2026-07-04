@@ -2,6 +2,18 @@
 
 ---
 
+## 2026.2.6.2 — Battle Pass "Rewards" menu glow-up 🎟️
+
+A cleaner, more informative [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass) menu (`/bp`) — with a live progress bar and reward tiles that show their claim state at a glance.
+
+- **Redesigned reward tiles** — every level shows a tidy tooltip: `Level X (Claimed / Unlocked / Locked / Premium)`, a short status description, an **Information** line with the reward **Type** (Free/Premium), and an itemised **Rewards** list built automatically from that tier's rewards. Tile name and lore now come from one shared `gui.tier-item` template, so you style every level at once (remove the block to fall back to per-tier lore).
+- **State-based tile icons** — an unclaimed reward now shows a **Minecart with Chest** and a claimed reward an **empty Minecart**, so progress reads instantly. Fully optional and per-state: set `material:` under any `gui.status.<state>` entry (`claimed`, `claimable`, `locked`, `premium-locked`) to choose the icon, or omit it to keep each tier's own artwork.
+- **Live progress bar** — a row of panes fills **green** as players advance and turns **red** at their current level (colours configurable under `gui.progress`).
+- **Refreshed title** — the menu is now titled **Battle Pass (Rewards)**.
+- Applied to the default config and both the **Casual Prison** and **OP Prison** setup bundles.
+
+---
+
 ## 2026.2.6.1 — Engagement Polish ✨
 
 On-screen feedback, config fixes, and **fairer quests across the rank ladder** for the [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests) and [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards) modules.
