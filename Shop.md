@@ -350,8 +350,8 @@ All player-facing text is in `plugins/X-Prison/addons/Shop/shop-messages.yml`. R
 prefix: '<dark_gray>[<gradient:#f7971e:#ffd200>Shop</gradient><dark_gray>] </dark_gray>'
 
 messages:
-  # %item% %amount% %price% %currency%
-  purchase-success: '<green>Purchased <white>%amount%x</white> for <gold>%price% <gray>%currency%<green>.'
+  # %item% (hover to preview the item) %amount% %price% %currency%
+  purchase-success: '<green>Purchased <white>%amount%x</white> %item% <green>for <gold>%price% <gray>%currency%<green>.'
   # %currency% %price%
   insufficient-funds: "<red>You can't afford that — you need <gold>%price% <gray>%currency%<red>."
   # %currency%
@@ -368,7 +368,7 @@ messages:
 
 | Message | When shown |
 |---|---|
-| `purchase-success` | A purchase completed |
+| `purchase-success` | A purchase completed. `%item%` renders the item's display name as a **hoverable** item — hovering it shows the item tooltip |
 | `insufficient-funds` | The player can't afford the item |
 | `invalid-currency` | The item's currency isn't registered |
 | `inventory-full` | Not enough room for the granted items (nothing is charged) |
