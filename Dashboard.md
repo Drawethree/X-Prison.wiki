@@ -8,7 +8,7 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.2.7` or newer |
+| **X-Prison** | `2026.2.2.7` or newer (`2026.2.6.0`+ for Quests / Battle Pass / Daily Rewards management) |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest |
 
@@ -92,6 +92,7 @@ The dashboard uses a clean, dark-first "control panel" layout, with a light mode
 | Players | Players, Leaderboards, Gangs |
 | Economy | Currencies, Global Multipliers, Sell Prices, Block Rewards |
 | Gameplay | Mines, Auto Miner, Pickaxe Creator, Give Bomb |
+| Engagement | Quests, Battle Pass, Daily Rewards |
 | Server | Settings, Modules, Addons, Staff Manager |
 | Danger | Audit Log, Danger Zone |
 
@@ -199,7 +200,20 @@ Clicking **Edit** opens a modal with a dropdown of all configured ranks / presti
 - Works for both online and offline players; every change is audit-logged
 - Requires the `AUTOMINER_MANAGE` permission to edit
 
-**Tab 5: History**
+**Tab 5: Quests**
+- The player's current quests with live progress and target (including the **effective scaled target**)
+- **Reroll daily** / **Reroll weekly** to hand the player a fresh rotation, and **Reset all** to wipe their quest progress & claims
+- Requires `QUESTS_MANAGE`; works for offline players
+
+**Tab 6: Battle Pass**
+- The player's current season tier and XP, with a control to set their XP (the tier is recomputed automatically)
+- Requires `BATTLEPASS_MANAGE`; works for offline players
+
+**Tab 7: Daily Rewards**
+- The player's current streak, longest streak and total claims, with controls to set or reset them
+- Requires `DAILYREWARDS_MANAGE`; works for offline players
+
+**Tab 8: History**
 - Paginated log of all changes made to this player through the dashboard
 - Filter by module (all, ranks, prestiges, rebirths, currencies, …)
 - Works for offline players
@@ -302,6 +316,24 @@ A read-only overview of your Auto Miner configuration. Editing regions and tiers
 - Regions with no block pool (legacy command rewards) are marked with a "Legacy commands" badge
 
 Requires the `AUTOMINER_VIEW` permission.
+
+---
+
+### Pickaxe Creator
+
+*(Requires the `enchants` module to be enabled)*
+
+Build a fully-enchanted X-Prison pickaxe and give it to any online player — no commands or manual `/enchant` grinding.
+
+**Configure Pickaxe**
+- Choose the target player and the base pickaxe material
+- Optional custom display name
+
+**Enchantments**
+- Every X-Prison enchantment is listed with its maximum level; set the level for each one you want applied
+- The assembled pickaxe (with all chosen enchants and levels) is handed to the player in-game
+
+Requires the `GIVE_PICKAXE` permission.
 
 ---
 
@@ -430,6 +462,50 @@ Changes are applied live (in-memory registry updated immediately) and persisted 
 
 ---
 
+### Quests
+
+*(Requires the `quests` module to be enabled)*
+
+A full visual editor for `quests.yml` — create and manage quests, their rotation, scaling and rewards without touching YAML.
+
+- **Quest list** — every configured quest with its category (Daily / Weekly / Permanent), type and target. Badges flag quests that are **scaled** (per-player target formula) or permission-**gated**.
+- **Quest editor** — create or edit a quest: type (mine blocks, sell, earn currency, playtime, reach balance, prestige, rebirth, trigger enchants, …), target, category & weight, rewards, an optional **scaling** formula, and an optional **permission** gate.
+- **Delete** quests with a confirmation step.
+- Changes are written to `quests.yml` and the module is reloaded live.
+
+Requires `QUESTS_VIEW` to open and `QUESTS_MANAGE` to edit. Per-player quest management (reroll / reset) is on **Player Detail → Quests**; a server-wide **Reset All Quests** lives in Danger Zone.
+
+---
+
+### Battle Pass
+
+*(Requires the `battlepass` module to be enabled)*
+
+Manage the Battle Pass **season, XP curve and tier rewards** — a visual editor for `battlepass.yml`.
+
+- **Season tab** — the season id/name and XP-curve settings.
+- **Tiers tab** — every tier with its Free and Premium rewards; open a tier to edit its rewards.
+- **Start a new season** — archives current progress and begins a fresh season.
+- Changes are written to `battlepass.yml` and reloaded live.
+
+Requires `BATTLEPASS_VIEW` to open and `BATTLEPASS_MANAGE` to edit (with granular `BATTLEPASS_TIER`, `BATTLEPASS_SETTINGS` and `BATTLEPASS_NEW` gating the tier, season-settings and new-season actions). Per-player XP/tier is on **Player Detail → Battle Pass**.
+
+---
+
+### Daily Rewards
+
+*(Requires the `dailyrewards` module to be enabled)*
+
+Manage the login **reward cycle and streak milestones** without editing config by hand.
+
+- **Cycle tab** — the day-by-day reward cycle; add, edit or delete each day's rewards.
+- **Milestones tab** — streak-milestone bonuses (e.g. 7 / 14 / 30-day); add, edit or delete each milestone.
+- Changes are written to disk and reloaded live.
+
+Requires `DAILYREWARDS_VIEW` to open and `DAILYREWARDS_MANAGE` to edit. Per-player streak data is on **Player Detail → Daily Rewards**.
+
+---
+
 ### Settings
 
 Edit the most important `config.yml` options live without opening files or restarting the server. Changes are saved to disk and reloaded immediately.
@@ -475,6 +551,9 @@ Toggle any of X-Prison's 16+ modules on or off without editing `config.yml`. Cha
 | `bombs` | Give TNT bombs that clear large mine areas |
 | `history` | Log of admin and player progression actions |
 | `mining_stats` | Per-player mining statistics and leaderboards |
+| `quests` | Daily / weekly / permanent quests with rewards |
+| `battlepass` | Seasonal Battle Pass with free & premium tiers |
+| `dailyrewards` | Daily login rewards with streaks & milestones |
 
 ---
 
@@ -514,6 +593,10 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Leaderboards | View leaderboards | Read leaderboard tables |
 | Auto Miner | View Auto Miner | View the Auto Miner page (regions & tiers) and a player's Auto Miner data |
 | Auto Miner | Manage Auto Miner | Set a player's Auto Miner time & tier, and reset their lifetime stats |
+| Gameplay | Give Pickaxe | Build and give custom enchanted pickaxes (Pickaxe Creator) |
+| Engagement | Quests (view / manage) | View the Quests editor; create/edit/delete quests and manage a player's quests |
+| Engagement | Battle Pass (view / manage) | View the Battle Pass editor; edit season, tiers & rewards, start a new season, set a player's XP |
+| Engagement | Daily Rewards (view / manage) | View the Daily Rewards editor; edit the cycle & milestones, and manage a player's streak |
 | Gangs | View gangs | List gangs and view member rosters |
 | Gangs | Manage gangs | Disband gangs |
 | Economy | Multipliers | View and set global multipliers |
@@ -536,6 +619,12 @@ Create and manage additional dashboard accounts without sharing your superuser c
 - Role and permission changes take effect immediately on the next API request — the affected user does not need to log out and back in.
 - Passwords are bcrypt-hashed (cost 12). On edit, leave the password field blank to keep the existing password unchanged.
 
+**Active Sessions**
+
+The Staff Manager also lists **everyone currently signed in** across all accounts. Each session can be **revoked** with one click, forcing that browser to re-authenticate — useful if a device is lost or a staff member should be signed out immediately. Admins can revoke any session; each user can revoke their own other sessions. Your own current session is labelled and cannot revoke itself. Revocations are audit-logged (`SESSION_REVOKE`, `SESSION_REVOKE_OTHERS`, `SESSION_REVOKE_ADMIN`).
+
+> Sessions became individually revocable when login tokens were made stateful. As part of that upgrade, **all staff must log in once** after updating (pre-upgrade tokens are rejected).
+
 ---
 
 ### Audit Log
@@ -552,7 +641,7 @@ A full-page, timestamped record of every action performed through the dashboard 
 
 | Category | Actions |
 |---|---|
-| Auth | Login (incl. 2FA logins and 2FA failures), login failure, demo login, enable / disable 2FA, regenerate recovery codes |
+| Auth | Login (incl. 2FA logins and 2FA failures), login failure, demo login, enable / disable 2FA, regenerate recovery codes, revoke session |
 | Players | Set rank, set prestige, set rebirth, set currency, kick, message player |
 | Economy | Set/reset global multiplier, set player multiplier, add/remove global sell price, add/remove region sell price, create/update/delete currency, set/delete block reward |
 | Gangs | Disband gang |
@@ -601,6 +690,10 @@ Advanced server management actions.
 - Message textarea (max 500 characters with live counter)
 - Live Minecraft colour-code preview (`&0`–`&f`, `&k`–`&r`)
 - **Send to all players** button — delivers the message to every online player; action is audit-logged
+
+**Reset All Quests** *(requires `QUESTS_MANAGE` permission)*
+
+Permanently wipes **every** player's quest progress and claims; online players are immediately re-assigned a fresh rotation. Guarded by a confirmation dialog. *(Only shown when the Quests module is enabled.)*
 
 **Season Reset** *(requires `SEASON_RESET` permission)*
 
