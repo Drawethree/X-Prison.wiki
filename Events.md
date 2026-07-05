@@ -4,8 +4,6 @@ The Events addon is an optional premium add-on for X-Prison that runs **server-w
 
 Events are fully config-driven: you define each one in its own file, choose what it boosts, how long it lasts, how it looks, and how it is announced. **Multiple events can run at the same time**, each with its own bossbar. Events can be started manually or automatically on a schedule.
 
-![Two events running at once](https://i.imgur.com/placeholder.png)
-
 ---
 
 ## Requirements
