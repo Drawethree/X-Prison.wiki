@@ -94,6 +94,7 @@
 * [Coinflip](https://github.com/Drawethree/X-Prison/wiki/Coinflip)
 * [Shop](https://github.com/Drawethree/X-Prison/wiki/Shop)
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
+* [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
 * [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
 * [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)
 * [PlayerPoints Hook](https://github.com/Drawethree/X-Prison/wiki/PlayerPoints-Hook)
