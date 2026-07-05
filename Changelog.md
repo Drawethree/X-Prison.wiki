@@ -2,6 +2,32 @@
 
 ---
 
+## 2026.2.6.3 — Live Mining HUD ⛏️📊
+
+A live, at-a-glance HUD for miners, plus a quality-of-life win for pickaxes.
+
+### Live Mining HUD
+
+The [Mining Stats](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats) module can now show players a **live action-bar HUD** while they mine — earning rates and stats update in real time right above the hotbar, on top of the existing once-a-minute chat recap.
+
+- **Real-time rates at a glance** — money/minute, tokens/minute, gems/minute (any currency), blocks-per-second (BPS), blocks/minute and current balances, refreshed every second while mining and fading out a few seconds after you stop.
+- **Fully configurable line** — build your own HUD in the new `mining-hud` section of `mining-stats.yml` from built-in placeholders (`%money_per_min%`, `%blocks_per_sec%`, `%balance_gems%`, …) mixed freely with **any PlaceholderAPI placeholder** (`%xprison_prestige_id%`, `%vault_eco_balance%`, …). MiniMessage / `&` colours supported.
+- **Tunable** — refresh rate, the rolling window used for the per-minute rates, the BPS window, and how long the HUD lingers after your last block are all adjustable.
+- **Built for big servers** — the HUD only does work for players who are actually mining, so it stays light no matter how many players are online, and it costs nothing extra unless you add PlaceholderAPI placeholders.
+- **The chat summary still works** — the HUD is an additional, independently toggleable display; the periodic mining chat recap is unchanged.
+- Enabled out of the box in the **Casual Prison** and **OP Prison** setup bundles (which also switch off AutoSell's own earnings action bar so the two don't overlap). Off by default for existing servers — flip `mining-hud.enabled: true` to turn it on.
+
+### Choose your pickaxe slot ⛏️
+
+Players can now pick which hotbar slot their pickaxe lives in — and it **stays there**.
+
+- **New "Pickaxe Slot" button in the enchant menu** — opens a *Choose Pickaxe Slot* screen. The slot your pickaxe is currently in is highlighted; click any other slot to instantly move your pickaxe there.
+- **It's remembered** — your choice is saved to the pickaxe itself and the pickaxe is automatically moved back into that slot when you **log in, respawn, or pick it up**, so it never drifts around your hotbar again.
+- **Fully configurable** — the new `enchant_menu.pickaxe_slot_item` button and the new `pickaxe_slot_menu` section (title, size, slot layout, and the selected / available / back / pickaxe-preview items) are all editable in `enchants.yml`. Existing servers get the new keys automatically on next start.
+- Applied to the default config and both the **Casual Prison** and **OP Prison** setup bundles.
+
+---
+
 ## 2026.2.6.2 — Battle Pass "Rewards" menu glow-up 🎟️
 
 A cleaner, more informative [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass) menu (`/bp`) — with a live progress bar and reward tiles that show their claim state at a glance.
