@@ -121,6 +121,7 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync)
 * [Coinflip](https://github.com/Drawethree/X-Prison/wiki/Coinflip)
 * [Shop](https://github.com/Drawethree/X-Prison/wiki/Shop)
+* [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
 * [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
 * [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)
 * [PlayerPoints Hook](https://github.com/Drawethree/X-Prison/wiki/PlayerPoints-Hook)
