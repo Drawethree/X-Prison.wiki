@@ -1,6 +1,6 @@
 # Mining Stats
 
-The Mining Stats module shows players a periodic summary of what they earned during their last mining session — blocks broken, currencies gained, and how many times each enchant proc'd. The summary appears automatically at a configurable interval.
+The Mining Stats module shows players what they earn while mining in two ways: a periodic **chat summary** (blocks broken, currencies gained, enchant procs) and an optional **live action-bar HUD** that shows real-time earning rates just above the hotbar.
 
 ---
 
@@ -11,7 +11,7 @@ The Mining Stats module shows players a periodic summary of what they earned dur
 | Storage | Session memory (not persisted to DB) |
 | Summary interval | Configurable (default: 60 seconds) |
 | Content | Blocks, currencies, enchant procs |
-| Display | Chat message with colour-coded sections |
+| Display | Chat summary + optional live action-bar HUD |
 
 ---
 
@@ -36,6 +36,49 @@ After the configured interval, a formatted summary is sent to the player's chat 
   • Explosive     x88
 ─────────────────────────────────
 ```
+
+---
+
+## Live Mining HUD
+
+The HUD is an optional, continuously-refreshing **action bar** (the line just above the hotbar) shown to players while they are actively mining. Where the chat summary is a once-a-minute recap, the HUD shows **live rates** that update every second and smoothly fade out a few seconds after the player stops mining.
+
+Configure it in the `mining-hud` section of `mining-stats.yml`. It is **disabled by default** for existing servers; the Casual Prison and OP Prison setup bundles ship with it enabled.
+
+**Example line:**
+```
+✦ $11.84T   $49.24T/m   ⛃21.28T/m   💠54.78B/m   20 BPS
+```
+
+### Placeholders
+
+Compose the `format` line from any mix of these built-in placeholders (resolved by X-Prison — no PlaceholderAPI required), any **PlaceholderAPI** placeholder, and MiniMessage / `&` colour codes:
+
+| Placeholder | Meaning |
+|-------------|---------|
+| `%blocks_per_sec%` | Blocks broken per second (BPS) |
+| `%blocks_per_min%` | Blocks broken per minute |
+| `%<currency>_per_min%` | Earning rate per minute for a currency, e.g. `%money_per_min%`, `%tokens_per_min%`, `%gems_per_min%` |
+| `%balance_<currency>%` | Current balance for a currency, e.g. `%balance_money%`, `%balance_tokens%`, `%balance_gems%` |
+| `%xprison_prestige_id%` | Current prestige level (number) — via **PlaceholderAPI** |
+| `%xprison_prestige%` | Current prestige prefix (as configured) — via **PlaceholderAPI** |
+| any other `%...%` | Passed through to **PlaceholderAPI**, e.g. `%vault_eco_balance%`, `%luckperms_prefix%` |
+
+Currency values already include that currency's own prefix (`$` / `⛃` / `💠`) and short format (`T`/`B`/`M`), so you don't need to add them yourself.
+
+### Settings
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `mining-hud.enabled` | `false` | Turn the HUD on/off |
+| `mining-hud.refresh-ticks` | `20` | How often the HUD redraws, in ticks (20 = 1s) |
+| `mining-hud.window-seconds` | `60` | Rolling window used for the per-minute rates |
+| `mining-hud.bps-window-seconds` | `1` | Rolling window used for the BPS figure |
+| `mining-hud.show-while-mining-seconds` | `5` | Hide the HUD this many seconds after the last block |
+| `mining-hud.parse-papi` | `true` | Resolve PlaceholderAPI placeholders in the format |
+| `mining-hud.format` | *(see config)* | The HUD line |
+
+> ⚠️ **Action-bar conflict:** AutoSell has its own earnings action bar (`earnings-actionbar` in `autosell.yml`). If you enable the mining HUD, set `earnings-actionbar.enabled: false` so the two features don't fight over the same line.
 
 ---
 
