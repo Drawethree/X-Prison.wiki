@@ -133,6 +133,7 @@ scheduler:
   interval: 3600           # seconds between automatic starts
   min-online-players: 1    # don't auto-start below this many players online
   prevent-duplicates: true # never auto-start an event that is already running
+  events-per-interval: 1   # how many distinct events to start each interval
   pool: []                 # events eligible for auto-start; empty = every enabled event
 ```
 
@@ -168,7 +169,8 @@ bossbar:
   color: YELLOW
   style: SOLID
   # Placeholders: %name%  %multiplier%  %time%
-  title: "<yellow><bold>Payday</bold> <white>(%multiplier%x Money) <gray>(%time%)"
+  # MiniMessage is supported, including <gradient:...> which renders as true RGB on the bar.
+  title: "<gradient:#f7971e:#ffd200><bold>Payday</bold></gradient> <white>(%multiplier%x Money) <gray>(%time%)"
 
 effects:
   - type: CURRENCY_MULTIPLIER
@@ -212,7 +214,7 @@ notifications:
 | `duration` | Length of the event in **seconds** |
 | `weight` | Relative pick chance in the scheduler's `ROTATION` mode (higher = more likely) |
 | `bossbar.color` / `.style` | Bossbar appearance (falls back to `bossbar-defaults`) |
-| `bossbar.title` | Bossbar title template — supports `%name%`, `%multiplier%`, `%time%` |
+| `bossbar.title` | Bossbar title template — supports `%name%`, `%multiplier%`, `%time%` and full MiniMessage, including `<gradient:...>` / hex colors which render as true RGB on the bar |
 | `effects` | List of effects the event applies while active (see below) |
 | `notifications.start` / `.end` | Title + sound + broadcast fired when the event starts/ends |
 
@@ -297,6 +299,7 @@ The scheduler can start events for you on a fixed interval. Configure it under `
 | `interval` | Seconds between automatic starts |
 | `min-online-players` | Skip auto-starting if fewer than this many players are online |
 | `prevent-duplicates` | If `true`, never auto-start an event that is already running |
+| `events-per-interval` | How many **distinct** events to start each interval (default `1`). Capped at the number of eligible events. `ROTATION` picks them weighted-random without repeats; `SEQUENTIAL` takes the next N in order |
 | `pool` | List of event ids eligible for auto-start. Empty = every enabled event. `ROTATION` uses each event's `weight` |
 
 Manual `/events start <id>` always works regardless of the scheduler.
