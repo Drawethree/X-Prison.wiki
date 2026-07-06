@@ -2,6 +2,18 @@
 
 ---
 
+## 2026.2.6.4 — Polish & Stability 🛠️
+
+A cleanup release that hardens the newer engagement modules ([Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass), [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests), [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards)) and the Live [Mining HUD](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats) for busy production servers. **No config changes and no new settings** — existing setups upgrade in place.
+
+- **Smoother on busy servers** — admin and player actions that touch the database (quest rerolls, Battle Pass season resets, and dashboard/admin edits to Quests / Battle Pass / Daily Rewards, including for offline players) now run off the main server thread, so they no longer risk a brief tick hitch on large servers.
+- **Battle Pass memory fix** — the per-player mine-to-earn XP tracker is now cleaned up when a player leaves, so it can't slowly grow on long-running servers with lots of unique miners.
+- **Sturdier Mining HUD** — a single mistyped placeholder in your `mining-hud` line can no longer blank the HUD for everyone; the bad placeholder is skipped, the rest of the HUD keeps working, and the issue is logged once.
+- **Consistent multiplier display** — quest reward multipliers now render the same everywhere (menu and reward messages).
+- **Cleaner mining stats** — the periodic mining summary no longer holds on to stale totals when the summary display is turned off.
+
+---
+
 ## 2026.2.6.3 — Live Mining HUD ⛏️📊
 
 A live, at-a-glance HUD for miners, plus a quality-of-life win for pickaxes.
