@@ -47,6 +47,8 @@ messages:
   enchant_prestige_max_prestige: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>This enchant has already reached its <yellow>maximum prestige!</yellow>'
   enchant_prestige_not_enough: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>You need <yellow>%required%</yellow> activations but only have <yellow>%current%</yellow>!'
   enchant_prestiged: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>%enchant% <yellow>prestiged to <gold>Level %prestige%</gold>!</yellow> Multiplier: <green>+%multiplier%%</green>'
+  enchant_toggled_on: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have <green><bold>ENABLED</bold></green> <reset>%enchant%</reset><white>.'
+  enchant_toggled_off: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have <red><bold>DISABLED</bold></red> <reset>%enchant%</reset><white>.'
   enchants_admin_no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
   no_permission_enchantmenu: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the enchant menu!'
   no_permission_disenchant: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the disenchant menu!'
@@ -157,14 +159,14 @@ enchant_menu:
     name: '<yellow><bold>HOW IT WORKS?</bold></yellow>'
     lore:
       - '<gray><italic>(( Here you can find how to</italic></gray>'
-      - '<gray><italic>buy enchantment levels ))</italic></gray>'
+      - '<gray><italic>upgrade your enchantments ))</italic></gray>'
       - ''
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Left-Click </yellow><dark_gray>» </dark_gray><white>Buy 1 Level</white>'
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Right-Click </yellow><dark_gray>» </dark_gray><white>Buy 10 Levels</white>'
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Middle-Click </yellow><dark_gray>» </dark_gray><white>Buy 100 Levels</white>'
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Press Q </yellow><dark_gray>» </dark_gray><white>Buy MAX you can afford</white>'
+      - '<italic:false><yellow><bold>* </bold></yellow><white>Click an enchant to open its</white>'
+      - '<italic:false>  <white>upgrade menu.</white>'
+      - '<italic:false><yellow><bold>* </bold></yellow><white>Buy <yellow>1 / 5 / 25 / 50</yellow> or <yellow>MAX</yellow> levels.</white>'
+      - '<italic:false><yellow><bold>* </bold></yellow><white>Toggle each enchant <green>ON</green><white>/<red>OFF</red> <white>for yourself.</white>'
       - ' '
-      - '<gray><italic>(( Click on the enchant to buy ))</italic></gray>'
+      - '<gray><italic>(( Click on the enchant to begin ))</italic></gray>'
   disenchant_item:
     enabled: true
     material: ANVIL
@@ -197,6 +199,144 @@ enchant_menu:
       - '<gray><italic>your pickaxe sits in ))</italic></gray>'
       - ''
       - '<italic:false><white>Click to choose</white>'
+
+# Per-enchant upgrade menu. Opened when a player clicks an enchant in the enchant_menu above.
+# Lets players buy a fixed number of levels (or MAX) and personally toggle the enchant on/off.
+# %enchant% in the title is the enchant's display name. Enchant-info placeholders
+# (%status%, %description%, %current_level%, %max_level%, %chance%, %prestige_info% ...) work in
+# enchant_display and prestige_item lore exactly like the main menu.
+enchant_upgrade_menu:
+  title: '%enchant%'
+  lines: 5
+  empty_slots: GRAY_STAINED_GLASS_PANE
+  # Non-clickable info icon. Uses the enchant's own icon and the main-menu placeholders.
+  enchant_display:
+    enabled: true
+    slot: 4
+    lore:
+      - '<italic:false><white>%status%</white>'
+      - ' '
+      - '<italic:false><yellow>Description</yellow>'
+      - '<italic:false><gray>%description%</gray>'
+      - ' '
+      - '<italic:false><yellow>✦ Information</yellow>'
+      - ' <italic:false><yellow>▎</yellow> <white>Level: </white><yellow>%current_level%</yellow> <white>/</white> <yellow>%max_level%</yellow>'
+      - ' <italic:false><yellow>▎</yellow> <white>Base Activation Chance: </white><yellow>%base_chance%</yellow>'
+      - ' <italic:false><yellow>▎</yellow> <white>Your Activation Chance: </white><yellow>%chance%</yellow>'
+      - ' <italic:false><yellow>▎</yellow> <white>Next Activation Chance: </white><yellow>%next_chance%</yellow>'
+      - ''
+      - '%prestige_info%'
+      - ''
+      - '<italic:false><gray>Unlocks at Pickaxe Level </gray><white><italic>%pickaxe_level%</italic></white>'
+  # Upgrade buttons. Each entry buys `amount` levels (an integer) or `max` (as many as you can
+  # afford). Add / remove / reorder entries freely - the key name is cosmetic; only `amount`,
+  # `slot` & `enabled` are read by the plugin. The rest is a standard config item.
+  # Placeholders: %amount% (levels this click buys), %from_level%, %to_level%, %cost%, %currency%, %max_level%.
+  upgrade_buttons:
+    one:
+      enabled: true
+      amount: 1
+      slot: 20
+      material: LIME_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<green><bold>+%amount% Level</bold></green>'
+      lore:
+        - ' <italic:false><green>▎</green> <white>Levels: </white><green>%from_level% → %to_level%</green>'
+        - ' <italic:false><green>▎</green> <white>Price: </white><green>%cost%</green> <white>%currency%</white>'
+        - ''
+        - '<italic:false><gray><italic>(( Click to purchase ))</italic></gray>'
+    five:
+      enabled: true
+      amount: 5
+      slot: 21
+      material: LIME_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<green><bold>+%amount% Levels</bold></green>'
+      lore:
+        - ' <italic:false><green>▎</green> <white>Levels: </white><green>%from_level% → %to_level%</green>'
+        - ' <italic:false><green>▎</green> <white>Price: </white><green>%cost%</green> <white>%currency%</white>'
+        - ''
+        - '<italic:false><gray><italic>(( Click to purchase ))</italic></gray>'
+    twentyfive:
+      enabled: true
+      amount: 25
+      slot: 22
+      material: LIME_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<green><bold>+%amount% Levels</bold></green>'
+      lore:
+        - ' <italic:false><green>▎</green> <white>Levels: </white><green>%from_level% → %to_level%</green>'
+        - ' <italic:false><green>▎</green> <white>Price: </white><green>%cost%</green> <white>%currency%</white>'
+        - ''
+        - '<italic:false><gray><italic>(( Click to purchase ))</italic></gray>'
+    fifty:
+      enabled: true
+      amount: 50
+      slot: 23
+      material: LIME_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<green><bold>+%amount% Levels</bold></green>'
+      lore:
+        - ' <italic:false><green>▎</green> <white>Levels: </white><green>%from_level% → %to_level%</green>'
+        - ' <italic:false><green>▎</green> <white>Price: </white><green>%cost%</green> <white>%currency%</white>'
+        - ''
+        - '<italic:false><gray><italic>(( Click to purchase ))</italic></gray>'
+    max:
+      enabled: true
+      amount: max
+      slot: 24
+      material: GREEN_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<green><bold>Upgrade MAX</bold></green>'
+      lore:
+        - ' <italic:false><green>▎</green> <white>Upgrade towards </white><green>Level %to_level%</green>'
+        - ' <italic:false><green>▎</green> <white>Buys as many levels as you can afford.</white>'
+        - ''
+        - '<italic:false><gray><italic>(( Click to purchase ))</italic></gray>'
+  # Personal on/off toggle. State is stored on the pickaxe (per-pickaxe). A disabled enchant will
+  # not trigger while mining. Two visual states below.
+  toggle_item:
+    slot: 40
+    enabled_state:
+      material: LIME_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<white>Enchant: <green><bold>ENABLED</bold></green>'
+      lore:
+        - '<gray><italic>(( Click to disable this enchant ))</italic></gray>'
+        - ''
+        - '<italic:false><gray>While disabled, this enchant will</gray>'
+        - '<italic:false><gray>not trigger while you mine.</gray>'
+    disabled_state:
+      material: RED_STAINED_GLASS_PANE
+      custom_model_data: 0
+      name: '<white>Enchant: <red><bold>DISABLED</bold></red>'
+      lore:
+        - '<gray><italic>(( Click to enable this enchant ))</italic></gray>'
+        - ''
+        - '<italic:false><gray>This enchant is currently turned off</gray>'
+        - '<italic:false><gray>and will not trigger while you mine.</gray>'
+  # Prestige button. Only shown for prestigeable enchants. Reuses the prestige placeholders.
+  prestige_item:
+    enabled: true
+    slot: 38
+    material: NETHER_STAR
+    custom_model_data: 0
+    name: '<light_purple><bold>PRESTIGE</bold></light_purple>'
+    lore:
+      - '%prestige_info%'
+      - ''
+      - '<italic:false><gray><italic>(( Click to prestige this enchant ))</italic></gray>'
+  # Returns to the enchant menu.
+  back_item:
+    enabled: true
+    slot: 42
+    material: COMPASS
+    custom_model_data: 0
+    name: '<red><bold>BACK</bold></red>'
+    lore:
+      - '<gray><italic>(( Return to the enchant menu ))</italic></gray>'
+  # Optional decorative border/filler items (see other menus). Empty by default.
+  decorations: {}
 
 # "Choose Pickaxe Slot" menu. Players pick which hotbar slot (1-9) their pickaxe stays in.
 # The choice is remembered on the pickaxe itself and it is automatically moved back into that

@@ -4,7 +4,7 @@
 
 X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/Folia servers. It includes a complete pickaxe progression system with 20+ enchantments, a prestige system for enchants, ranks, prestiges, rebirths, gangs, mines, multipliers, auto-sell, and much more — all configurable through YAML and JSON files without touching any code.
 
-> **What's New** — [Live Mining HUD](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats): a real-time action-bar showing each miner's earning rates (money/tokens/gems per minute), blocks-per-second and balances while they mine. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New** — [Enchant Upgrade Menu](https://github.com/Drawethree/X-Prison/wiki/Enchants): clicking an enchant now opens its own screen to buy **+1 / +5 / +25 / +50 / MAX** levels and to **toggle the enchant on or off** just for you. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 

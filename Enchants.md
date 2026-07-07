@@ -33,6 +33,18 @@ You can also open the enchant menu by right-clicking air or a block while holdin
 
 ---
 
+## Upgrading & the Enchant Upgrade Menu
+
+Clicking an enchant in the main enchant menu opens that enchant's own **upgrade screen** (the `enchant_upgrade_menu` section of `enchants.yml`). From there players can:
+
+- **Buy levels in bulk** — dedicated buttons for **+1, +5, +25, +50** and **MAX** (as many levels as they can afford). Each button shows the exact number of levels and the total price before purchasing.
+- **Toggle the enchant on or off, personally** — an **ENABLED / DISABLED** button lets each player switch an enchant off for themselves. A disabled enchant simply won't trigger while mining, and the choice is stored on the pickaxe (so it survives relogs and doesn't affect other players).
+- **Prestige** — for prestige-enabled enchants, the Prestige button appears here too.
+
+Everything on this screen — the title, size, info icon, each upgrade button (which you can add, remove or re-price), the toggle look, and the prestige/back buttons — is configurable. The upgrade amounts are **not hard-coded**: change the `amount` of any button (an integer, or `max`) to offer whatever tiers you like.
+
+---
+
 ## Enchant Categories
 
 ### Passive — always active
