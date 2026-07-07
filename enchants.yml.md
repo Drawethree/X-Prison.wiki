@@ -293,6 +293,18 @@ enchant_upgrade_menu:
         - ' <italic:false><green>▎</green> <white>Buys as many levels as you can afford.</white>'
         - ''
         - '<italic:false><gray><italic>(( Click to purchase ))</italic></gray>'
+  # Shown INSTEAD of the upgrade buttons once the enchant is at its max level. Set `slots` (a list)
+  # to fill the whole button row, or a single `slot`. Placeholders: %current_level%, %max_level%.
+  maxed_item:
+    enabled: true
+    slots: [20, 21, 22, 23, 24]
+    material: YELLOW_STAINED_GLASS_PANE
+    custom_model_data: 0
+    name: '<yellow><bold>Maxed!</bold></yellow>'
+    lore:
+      - ' <italic:false><yellow>▎</yellow> <white>Level: </white><yellow>%current_level% / %max_level%</yellow>'
+      - ''
+      - '<italic:false><gold><bold>ENCHANT MAXED</bold></gold>'
   # Personal on/off toggle. State is stored on the pickaxe (per-pickaxe). A disabled enchant will
   # not trigger while mining. Two visual states below.
   toggle_item:

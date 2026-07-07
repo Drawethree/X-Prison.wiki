@@ -9,6 +9,7 @@ Clicking an enchant in the pickaxe menu now opens a **dedicated upgrade screen**
 - **Per-enchant upgrade menu** — click any enchant to open its own screen showing its description, current level, activation chances and prestige progress, with clear buttons to buy **+1, +5, +25, +50 or MAX** levels. Each button shows exactly how many levels you'll get and the total price before you buy.
 - **Personal ENABLED / DISABLED toggle** — every enchant can now be switched off just for you, right from its upgrade screen. A disabled enchant simply won't trigger while you mine — great for muting an effect you don't want without refunding it. The choice is remembered on the pickaxe.
 - **Prestige in one place** — for prestige-enabled enchants, the Prestige button now lives inside the enchant's upgrade screen.
+- **Clear "maxed" state** — once an enchant is fully levelled, the upgrade buttons are replaced by a configurable **MAXED** indicator.
 - **Fully configurable** — the whole screen lives in a new `enchant_upgrade_menu` section of [`enchants.yml`](https://github.com/Drawethree/X-Prison/wiki/enchants.yml): title, size, info icon, every upgrade button (add / remove / re-price freely), the toggle look, the prestige and back buttons, and optional decorations. Existing servers get the new section automatically on next start.
 
 ---
