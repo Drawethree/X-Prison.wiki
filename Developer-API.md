@@ -413,7 +413,12 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
+| `XPrisonEnchantPreTriggerEvent` | Yes | Fired before a chance-based enchant rolls to trigger. Exposes the enchantment, `getLevel()` and `getChanceToTrigger()` (mutable) — adjust the proc chance or cancel the trigger. Also fired for reward-multiplier enchants (Token/Gem Merchant). |
+| `XPrisonEnchantTriggerEvent` | No | Fired when an enchant successfully triggers. Exposes the enchantment and `getLevel()`. |
+| `XPrisonPlayerEnchantEvent` | Yes | Fired when a player buys enchant levels. Exposes `getTokenCost()` (mutable) and `getLevel()`. Cancelling prevents the purchase. |
+| `XPrisonEnchantDisenchantEvent` | Yes | Fired when a player refunds enchant levels. Exposes the enchantment, `getCurrentLevel()`, `getLevelsRemoved()`, `isAdmin()` and `getRefundAmount()` (mutable). Cancelling prevents the disenchant. |
 | `XPrisonEnchantPrestigeEvent` | Yes | Fired when a player prestiges an enchant. Exposes `getOldPrestige()`, `getNewPrestige()` (mutable), and the enchantment. Cancelling prevents the prestige. |
+| `XPrisonEnchantRegisterEvent` / `XPrisonEnchantUnregisterEvent` | No | Fired when an enchant is registered/unregistered in the repository (e.g. by an addon). |
 
 ### Progression Events
 

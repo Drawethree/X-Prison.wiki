@@ -2,6 +2,29 @@
 
 ---
 
+## 2026.2.6.7 — Enchant Performance & API ⚡
+
+More enchant-system hardening — a lighter mining hot path, new developer events, and a consistency fix for
+reward-multiplier enchants. No config changes; existing servers upgrade in place.
+
+### Fixes
+
+- **Reward-multiplier enchants now respect the pre-trigger event.** Currency-multiplier enchants (Token/Gem
+  Merchant) now fire the same cancellable pre-trigger event as every other enchant, so booster/modifier plugins
+  and the events API can adjust or cancel their procs consistently.
+
+### Performance
+
+- **Lighter mining hot path** — removed redundant re-parsing of pickaxe data when applying enchant effects, and
+  capped the pickaxe-lore render cache so it can't grow unbounded on long-running servers.
+
+### For developers
+
+- **New `XPrisonEnchantDisenchantEvent`** (cancellable) fires when a player refunds enchant levels — veto a
+  disenchant or adjust the refund. See the [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API#enchant-events).
+
+---
+
 ## 2026.2.6.6 — Enchant Engine Cleanup ⚙️
 
 Internal hardening of the enchant system with a few owner-facing wins. Existing servers need no action — new
