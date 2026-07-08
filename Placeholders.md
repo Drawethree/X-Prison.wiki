@@ -95,6 +95,21 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 
 ---
 
+## Enchants
+
+Resolved from the pickaxe the player is currently holding. Replace `[enchant]` with an enchant's
+`rawName` (e.g. `explosive`, `fortune`, `tokenfinder`).
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_pickaxe_value%` | Total token value of the held pickaxe's enchants, comma-formatted |
+| `%xprison_enchant_level_[enchant]%` | The held pickaxe's level of that enchant (`0` if not applied) |
+| `%xprison_enchant_prestige_[enchant]%` | The enchant's prestige level on the held pickaxe |
+| `%xprison_enchant_activations_[enchant]%` | How many times that enchant has triggered on the held pickaxe |
+| `%xprison_enchant_max_[enchant]%` | The enchant's maximum level (`∞` if unlimited) |
+
+---
+
 ## Auto-Miner
 
 | Placeholder | Description |

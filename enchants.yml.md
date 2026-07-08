@@ -87,6 +87,10 @@ inventory-protection:
   prevent-ground-despawn: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false
+# Require players to hold 'xprison.enchants.use.<enchant>' for an enchant to trigger while mining.
+#  false (default): every enchant works unless that permission is explicitly set to false (negative gate).
+#  true: an enchant only works if the player explicitly has its use permission (positive grant).
+require-enchant-use-permission: false
 # Fly enchant settings.
 fly:
   # When a pickaxe is put away, the Fly enchant normally revokes flight.
@@ -105,6 +109,13 @@ enchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
+  # How many levels each click adds in the ADMIN /createpickaxe menu.
+  # Keys are click types (LEFT, RIGHT, MIDDLE, SHIFT_RIGHT); values are the number of levels to add.
+  admin-click-amounts:
+    LEFT: 1
+    RIGHT: 10
+    MIDDLE: 100
+    SHIFT_RIGHT: 100
   item:
     lore:
       - '<italic:false><white>%status%</white>'
@@ -402,6 +413,14 @@ disenchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
+  # How many levels each click refunds. Keys are click types (LEFT, RIGHT, MIDDLE, SHIFT_RIGHT, DROP);
+  # values are a number of levels or the literal "max" to refund every level at once.
+  click-amounts:
+    LEFT: 1
+    RIGHT: 10
+    MIDDLE: 100
+    SHIFT_RIGHT: 100
+    DROP: max
   item:
     lore:
       - '<italic:false><white>%status%</white>'

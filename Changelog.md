@@ -2,6 +2,38 @@
 
 ---
 
+## 2026.2.6.6 — Enchant Engine Cleanup ⚙️
+
+Internal hardening of the enchant system with a few owner-facing wins. Existing servers need no action — new
+config keys are added automatically on the next start and default to the previous behaviour.
+
+### Fixes
+
+- **Area enchants now respect other plugins' block protection.** With `useEvents` enabled, Explosive, Layer,
+  Nuke and Laser Beam now correctly skip any block whose break was cancelled by another plugin, instead of
+  breaking it anyway.
+
+### New
+
+- **Configurable click amounts.** How many levels each mouse click refunds (disenchant menu) or adds (admin
+  `/createpickaxe` menu) is now editable in [`enchants.yml`](https://github.com/Drawethree/X-Prison/wiki/enchants.yml)
+  under `disenchant_menu.click-amounts` and `enchant_menu.admin-click-amounts` — set your own numbers, or use
+  `max` to refund every level at once.
+- **New pickaxe & enchant placeholders** — `%xprison_pickaxe_value%` plus per-enchant `level`, `prestige`,
+  `activations` and `max` placeholders. See the [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders) page.
+- **More permission control.** New `xprison.enchants.toggle` and `xprison.enchants.pickaxeslot` nodes gate those
+  menu features (allowed by default — deny to hide), and a new `require-enchant-use-permission` option switches
+  per-enchant use permissions to positive-grant (an enchant only works if the player explicitly holds
+  `xprison.enchants.use.<enchant>`).
+
+### Under the hood
+
+- Rebuilt the buy / refund / prestige level-change logic on one shared code path, so effect refresh (including
+  the per-enchant on/off toggle) behaves identically everywhere.
+- Consolidated the four area-mining enchants onto a single shared base, removing a large amount of duplicated code.
+
+---
+
 ## 2026.2.6.5 — Enchant Toggle Fixes 🛠️
 
 Follow-up fixes for the new per-enchant on/off toggle.
