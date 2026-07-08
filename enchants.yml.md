@@ -87,6 +87,15 @@ inventory-protection:
   prevent-ground-despawn: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false
+# Fly enchant settings.
+fly:
+  # When a pickaxe is put away, the Fly enchant normally revokes flight.
+  # To avoid stripping flight that was granted elsewhere:
+  #  - Players in Creative/Spectator never have their flight touched.
+  #  - Players holding any permission listed below keep their flight.
+  # Example: essentials.fly, xprison.fly.keep
+  keep-permissions:
+    - xprison.fly.keep
 # Action to open Enchanting menu while holding pickaxe. For multiple, separate them with ',' (LEFT_CLICK_BLOCK,RIGHT_CLICK_BLOCK,LEFT_CLICK_AIR,RIGHT_CLICK_AIR,PHYSICAL)
 open-enchant-menu-action: "RIGHT_CLICK_AIR,RIGHT_CLICK_BLOCK"
 # Enchant Menu Settings

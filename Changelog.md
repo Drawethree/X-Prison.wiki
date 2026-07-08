@@ -2,6 +2,15 @@
 
 ---
 
+## 2026.2.6.5 — Enchant Toggle Fixes 🛠️
+
+Follow-up fixes for the new per-enchant on/off toggle.
+
+- **Disabling an enchant now removes its effect immediately.** Turning off an effect enchant such as **Speed, Haste, Night Vision, Jump Boost, Efficiency, Unbreaking or Fly** used to leave the effect stuck on the player (e.g. Speed kept its potion effect). Disabling one now correctly strips the lingering effect the moment you close the menu, and enabling it re-applies it.
+- **Fly enchant is friendlier to other flight sources.** When a pickaxe is put away, the Fly enchant no longer removes flight from players in **Creative/Spectator** mode or who hold a configured **keep-flight permission** — so it won't fight with `/fly` from other plugins. Configure the permissions under the new `fly.keep-permissions` list in [`enchants.yml`](https://github.com/Drawethree/X-Prison/wiki/enchants.yml) (default: `xprison.fly.keep`).
+
+---
+
 ## 2026.2.6.5 — Enchant Upgrade Menu ✨
 
 Clicking an enchant in the pickaxe menu now opens a **dedicated upgrade screen** for that enchant, instead of buying levels straight from the main menu.
