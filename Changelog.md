@@ -2,6 +2,30 @@
 
 ---
 
+## 2026.2.7.0 — Developer Events Expansion 🔌
+
+A big expansion of the developer API: **17 new events** across almost every module, so addons and
+integrations can react to — and in most cases veto — far more of what happens on your server. No
+config changes and no gameplay changes; existing servers upgrade in place.
+
+### For developers
+
+New events (most cancellable), grouped by module:
+
+- **Gangs** — value change, rename, invite, ownership transfer.
+- **Multipliers** — global set, global reset, personal reset.
+- **Enchants / soulbind** — pickaxe soulbind & unsoulbind.
+- **Battle Pass** — reward claim, premium change.
+- **Mines** — teleport into a mine, region redefine.
+- **Auto-Sell** — toggle.
+- **Bombs** — throw (before it arms), give.
+- **Currency** — player-to-player pay, as one cancellable transaction with a mutable amount.
+
+See the [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API#events) page for
+the full list and each event's exposed data.
+
+---
+
 ## 2026.2.6.7 — Enchant Performance & API ⚡
 
 More enchant-system hardening — a lighter mining hot path, new developer events, and a consistency fix for

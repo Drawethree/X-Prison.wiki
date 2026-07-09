@@ -419,6 +419,8 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 | `XPrisonEnchantDisenchantEvent` | Yes | Fired when a player refunds enchant levels. Exposes the enchantment, `getCurrentLevel()`, `getLevelsRemoved()`, `isAdmin()` and `getRefundAmount()` (mutable). Cancelling prevents the disenchant. |
 | `XPrisonEnchantPrestigeEvent` | Yes | Fired when a player prestiges an enchant. Exposes `getOldPrestige()`, `getNewPrestige()` (mutable), and the enchantment. Cancelling prevents the prestige. |
 | `XPrisonEnchantRegisterEvent` / `XPrisonEnchantUnregisterEvent` | No | Fired when an enchant is registered/unregistered in the repository (e.g. by an addon). |
+| `PickaxeSoulbindEvent` | Yes | Fired when a pickaxe is soulbound to a player (including automatic bind-on-first-hold). Exposes `getPlayer()` (new owner) and `getItemStack()`. Cancelling prevents the bind. |
+| `PickaxeUnsoulbindEvent` | Yes | Fired when a pickaxe's soulbind is cleared (e.g. `/unsoulbind`). Exposes `getPreviousOwner()` (nullable) and `getItemStack()`. Cancelling keeps the soulbind. |
 
 ### Progression Events
 
@@ -433,6 +435,76 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
 | `XPrisonBlockBreakEvent` | No | Fired for every block broken by an X-Prison pickaxe |
+
+### Gang Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `GangCreateEvent` | Yes | A gang is created. Exposes `getGangLeader()` and `getGang()`. |
+| `GangDisbandEvent` | Yes | A gang is disbanded. Exposes `getGang()`. |
+| `GangJoinEvent` / `GangLeaveEvent` | Yes | A player joins/leaves a gang (`GangLeaveEvent` also covers kicks via `getLeaveReason()`). |
+| `GangInviteEvent` | Yes | A player is invited to a gang. Exposes `getInviter()`, `getPlayer()` (the invited) and `getGang()`. |
+| `GangRenameEvent` | Yes | A gang is renamed. Exposes `getGang()`, `getOldName()`, `getNewName()` (mutable) and `getWhoRenamed()`. |
+| `GangValueChangeEvent` | Yes | A gang's value changes (admin modify/set/add). Exposes `getGang()`, `getOldValue()` and `getNewValue()` (mutable). |
+| `GangOwnershipTransferEvent` | Yes | Gang ownership is transferred. Exposes `getGang()`, `getOldOwner()` and `getNewOwner()`. |
+
+### Mine Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `MineCreateEvent` / `MineDeleteEvent` | Yes | A mine is created/deleted. |
+| `MineRenameEvent` | Yes | A mine is renamed. Exposes `getOldName()` / `getNewName()`. |
+| `MinePreResetEvent` / `MinePostResetEvent` | Pre only | Fired before/after a mine resets. |
+| `MineTeleportEvent` | Yes | A player is about to be teleported into a mine. Exposes `getPlayer()` and `getMine()`. |
+| `MineRedefineEvent` | Yes | A mine's region (bounds) is about to be redefined from a new selection. Exposes `getPlayer()` and `getMine()`. |
+
+### Multiplier Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `PlayerMultiplierReceiveEvent` | No | A player receives a personal multiplier. |
+| `PlayerMultiplierExpireEvent` | No | A player's multiplier expires. |
+| `PlayerMultiplierResetEvent` | Yes | A player's personal multiplier is reset. Exposes `getPlayer()`, `getCurrency()` and `getPreviousMultiplier()`. |
+| `GlobalMultiplierSetEvent` | Yes | A server-wide multiplier is set. Exposes `getCurrency()`, `getMultiplier()` (mutable), `getTimeUnit()` and `getDuration()`. |
+| `GlobalMultiplierResetEvent` | Yes | A server-wide multiplier is reset. Exposes `getCurrency()` and `getPreviousMultiplier()`. |
+
+### Auto-Sell Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `XPrisonAutoSellEvent` / `XPrisonSellAllEvent` | Yes | Items are auto-sold on mine / via `/sellall`. Exposes the mutable `itemsToSell` map and the sell region. |
+| `AutoSellToggleEvent` | Yes | A player's AutoSell preference is about to change. Exposes `getPlayer()` and `isNewState()` (`true` = enabled). |
+
+### Currency Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `PlayerCurrencyReceiveEvent` | Yes | A player receives currency. Exposes the cause and `getAmount()` (mutable). |
+| `PlayerCurrencyLoseEvent` | No | A player loses currency. Exposes the cause and `getAmount()` (mutable). |
+| `PlayerCurrencyBalanceSetEvent` | Yes | A player's balance is set. Exposes `getOldAmount()` and `getNewAmount()` (mutable). |
+| `PlayerCurrencyPayEvent` | Yes | A player pays currency to another player (single transaction). Exposes `getSender()`, `getReceiver()`, `getCurrency()` and `getAmount()` (mutable). Cancelling blocks the whole pay. |
+
+### Bomb Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `BombThrowEvent` | Yes | A player throws a bomb, before its explosion timer starts. Exposes `getPlayer()`, `getBomb()` and `getLocation()`. |
+| `BombExplodeEvent` | Yes | A bomb explodes. Listeners approve affected blocks via `addAffectedBlocks(...)`. |
+| `BombGiveEvent` | Yes | A player is given bomb item(s). Exposes `getPlayer()`, `getBomb()` and `getAmount()`. |
+
+### Battle Pass / Quests / Daily Rewards Events
+
+These modules fire their events via Bukkit's `callEvent`.
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `BattlePassXpGainEvent` | Yes | A player gains Battle Pass XP. Exposes the `XpSource` and `getAmount()` (mutable). |
+| `BattlePassTierUpEvent` | No | A player advances one or more tiers. |
+| `BattlePassRewardClaimEvent` | Yes | A player is about to claim a tier reward. Exposes `getPlayer()`, `getTier()` and `getTrack()`. |
+| `BattlePassPremiumChangeEvent` | No | A player's premium status changes. Exposes `getUuid()` and `isPremium()`. May fire off the main thread. |
+| `BattlePassSeasonResetEvent` | No | A new season starts. Exposes the old/new season ids. |
+| `QuestCompleteEvent` / `QuestClaimEvent` / `QuestAssignEvent` | No | A quest is completed / claimed / assigned. |
+| `PlayerDailyRewardClaimEvent` | No | A daily reward is claimed. Exposes `getStreak()` and `getCycleDay()`. |
 
 ---
 
