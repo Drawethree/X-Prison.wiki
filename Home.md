@@ -67,6 +67,7 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/F
 * [_pickaxe-skins.yml_](https://github.com/Drawethree/X-Prison/wiki/pickaxe-skins.yml)
 * [_gangs.yml_](https://github.com/Drawethree/X-Prison/wiki/gangs.yml)
 * [_mines.yml_](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
+* [_history.yml_](https://github.com/Drawethree/X-Prison/wiki/history.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
 * [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
 * [_battlepass.yml_](https://github.com/Drawethree/X-Prison/wiki/battlepass.yml)

@@ -28,6 +28,10 @@ mysql:
   database: dbName
   username: dbUser
   password: dbPass
+  # Connect using SSL/TLS. Leave false for a local/trusted database.
+  use-ssl: false
+  # Server timezone used by the JDBC driver. Use a valid tz id (e.g. UTC, Europe/Berlin).
+  timezone: "UTC"
 # Connection properties
 # HikariCP database connection properties, please refer to https://github.com/brettwooldridge/HikariCP#gear-configuration-knobs-baby for more information
 connection_properties:
@@ -35,9 +39,11 @@ connection_properties:
   idle_timeout: 600000
   keep_alive_time: 0
   max_life_time: 1800000
-  minimum_idle: 10
+  # Connections kept warm when idle. Note: SQLite always uses a single connection regardless of these values.
+  minimum_idle: 2
   maximum_pool_size: 10
-  leak_detection_threshold: 0
+  # Log a warning if a connection is held longer than this many ms (0 disables). Helps catch leaks.
+  leak_detection_threshold: 30000
   connection_test_query: "SELECT 1"
   character_encoding: "utf8"
 # Enabling / Disabling of specific modules

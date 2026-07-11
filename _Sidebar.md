@@ -44,6 +44,7 @@
 * [_mines.yml_](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
 * [_bombs.yml_](https://github.com/Drawethree/X-Prison/wiki/bombs.yml)
 * [_blocks.yml_](https://github.com/Drawethree/X-Prison/wiki/blocks.yml)
+* [_history.yml_](https://github.com/Drawethree/X-Prison/wiki/history.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
 * [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
 * [_battlepass.yml_](https://github.com/Drawethree/X-Prison/wiki/battlepass.yml)

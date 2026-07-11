@@ -2,6 +2,56 @@
 
 ---
 
+## 2026.2.7.1 — History Cleanup & Database Tuning 🧹
+
+The **History** module used to grow your database without limit — a record was written for every
+currency change, auto-mine tick and more, and nothing was ever removed automatically. This release
+keeps history under control and makes `/history` faster to open.
+
+### New
+
+- **New `history.yml`** — tune the module without touching code:
+  - `retention.max-age-days` (default **30**) — automatically removes history older than this. Set
+    to `0` to keep everything forever.
+  - `retention.cleanup-interval-minutes` and `retention.clean-on-startup` — control when cleanup runs.
+  - `view-limit` (default **100**) — how many recent entries `/history` loads.
+  - `log-events` — turn logging of individual event types on/off (disable the high-volume
+    `currency-receive` / `currency-lose` / `automine` if you don't need them).
+
+### Improvements
+
+- **Automatic cleanup** of old history so the database no longer grows unbounded.
+- **Database indexes** on the history table — `/history` and clearing a player's history are now
+  much faster on large tables.
+- `/history` loads only the most recent entries instead of a player's entire history at once.
+
+> Existing servers upgrade in place. With the defaults, history older than 30 days is cleaned up on
+> first startup — raise `max-age-days` (or set it to `0`) beforehand if you want to keep older records.
+
+See the [History](https://github.com/Drawethree/X-Prison/wiki/History) page for details.
+
+### Database — faster & safer
+
+A broad tune-up of how X-Prison talks to your database. No gameplay or data-format changes.
+
+- **New indexes** on the busiest tables (gang invites, currency leaderboards, history) keep menus
+  and leaderboards fast as your database grows.
+- **Batched bulk saves** — currency, multipliers and quests for all online players are now written
+  in a single batched statement per group instead of one round trip per row (much lighter on MySQL).
+- **Faster gang startup** — pending invites load in one query instead of one per gang.
+- **Cleaner shutdown** — the plugin waits for in-flight saves to finish before closing the database.
+- **Better MySQL compatibility** — new `mysql.use-ssl` / `mysql.timezone` options plus SSL/timezone/
+  public-key handling so MySQL 8 connects cleanly.
+- **Safer connection pool** — leak detection on by default (`leak_detection_threshold: 30000`),
+  fewer idle connections (`minimum_idle: 2`), and a config missing `connection_properties` can no
+  longer build a broken pool.
+- Quieter console — the periodic auto-save no longer logs every few minutes.
+
+> The new `leak_detection_threshold` / `minimum_idle` defaults apply only if you haven't customised
+> your `connection_properties`. See [config.yml](https://github.com/Drawethree/X-Prison/wiki/config.yml).
+
+---
+
 ## 2026.2.7.0 — Developer Events Expansion 🔌
 
 A big expansion of the developer API: **17 new events** across almost every module, so addons and

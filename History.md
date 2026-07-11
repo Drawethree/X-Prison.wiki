@@ -50,9 +50,46 @@ The History module keeps a persistent log of significant events for each player 
 
 ---
 
-## Configuration Tips
+## Configuration
 
-The History module has no standalone config file. Event logging is always on for all enabled modules. If you want to reduce database growth on very active servers, consider periodically pruning old history entries directly in the database (no built-in purge command exists yet).
+The History module has its own [`history.yml`](https://github.com/Drawethree/X-Prison/wiki/history.yml). It controls automatic cleanup, how much is loaded per view, and which event types are recorded.
+
+### Automatic cleanup (prevents database bloat)
+
+On busy servers the history table can grow very large. The `retention` section keeps it in check:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `retention.max-age-days` | `30` | History entries older than this are deleted automatically. Set to `0` to keep everything forever. |
+| `retention.cleanup-interval-minutes` | `60` | How often the cleanup task runs. It also runs once shortly after startup. |
+| `retention.clean-on-startup` | `true` | Run a cleanup pass against existing data on startup — trims already-bloated tables after updating. |
+
+> **Upgrading:** with the defaults, history older than 30 days is removed on first startup. If you want to keep older records, raise `max-age-days` (or set it to `0`) **before** starting the updated plugin.
+
+### View limit
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `view-limit` | `100` | How many of the most-recent entries `/history` loads. Lower values keep the menu fast on large tables. |
+
+### Per-event logging
+
+Under `log-events`, toggle each tracked event on or off. Turning the high-volume ones off
+(`currency-receive`, `currency-lose`, `automine`) dramatically reduces how fast the database grows:
+
+```yaml
+log-events:
+  currency-receive: true
+  currency-lose: true
+  rankup: true
+  prestige: true
+  gang: true
+  multiplier: true
+  automine: true
+  automine-time: true
+```
+
+Performance note: the history table is automatically indexed, so opening `/history` and clearing a player's history stay fast even on large databases.
 
 ---
 
