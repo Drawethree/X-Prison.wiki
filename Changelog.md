@@ -2,6 +2,23 @@
 
 ---
 
+## 2026.2.7.2 — Auto Rank-up & Auto Prestige to Max ⛏️
+
+Auto rank-up and auto prestige now advance players as far as they can afford in a single pass,
+instead of a single step per interval.
+
+### Improvements
+
+- **Auto rank-up** now ranks a player up to the **highest rank they can currently afford** each pass
+  (like `/rankup max`), so players no longer crawl up one rank at a time while sitting on plenty of
+  currency.
+- **Auto prestige** now takes an eligible player straight to their **highest affordable prestige**
+  each pass (like `/maxprestige`), rather than one prestige per interval.
+
+> No config changes required — existing `auto-rank-up` / `auto-prestige` settings keep working.
+
+---
+
 ## 2026.2.7.1 — History Cleanup & Database Tuning 🧹
 
 The **History** module used to grow your database without limit — a record was written for every
