@@ -62,6 +62,8 @@ The Prestiges module adds a second progression layer on top of ranks. When a pla
 
 **Unlimited prestiges** — set `unlimited-prestiges: true` to allow players to keep prestiging forever. Disable it and set `max-prestige` to cap progression.
 
+**Auto prestige** — set `auto-prestige: true` (with `auto-prestige-interval` in seconds) to prestige eligible players automatically. Each pass takes a player who is at max rank and holding enough currency straight to their **highest affordable prestige** (like `/maxprestige`), not just one prestige per interval.
+
 **Per-prestige rewards** — define `commands` under each prestige entry to run console commands when a player reaches that level (e.g. give items, broadcast messages).
 
 **Enchant prestige link** — prestige level determines how many times each pickaxe enchant can be prestiged. Configure the relationship in `enchants.yml`.

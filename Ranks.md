@@ -64,7 +64,7 @@ The Ranks module provides classic prison rank progression. Players spend currenc
 
 **Rank order** — ranks are evaluated in the order they appear in the config. Ensure costs increase monotonically so `/maxrankup` works predictably.
 
-**Auto rankup** — when `auto-rankup: true`, the plugin checks every 2 seconds whether the player can afford the next rank and rankups automatically. Disable it if you prefer a manual flow.
+**Auto rankup** — when `auto-rankup: true`, the plugin checks on the configured interval (default every 2 seconds) whether the player can afford another rank and ranks them up automatically. Each pass ranks the player up to the **highest rank they can currently afford** (like `/rankup max`), not just a single rank per interval. Disable it if you prefer a manual flow.
 
 **Title animation** — a configurable title is shown on rankup. Customise the text, fade-in, stay, and fade-out times in `ranks.yml`.
 
