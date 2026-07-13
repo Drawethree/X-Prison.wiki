@@ -33,13 +33,21 @@ Each level's `blocks-required` is the cumulative total from level 1 onward.
 
 ## Commands
 
-Pickaxe levels have no standalone player commands — progression happens automatically as the player mines. Admin adjustments are made through the API or direct database edits.
+Pickaxe levels progress automatically as the player mines — there are no player commands. Admins can set a level directly:
+
+| Command | Description |
+|---|---|
+| `/pickaxelevel set <player> <level>` | Sets the level on the player's pickaxe (alias `/pxlevel`). The pickaxe's progress is aligned to the assigned level so the level bar reads correctly. The player must be online and holding/carrying a supported pickaxe. |
 
 ---
 
 ## Permissions
 
-No special permissions required for players. Pickaxe levels progress automatically.
+No special permissions required for players — pickaxe levels progress automatically.
+
+| Permission | Description |
+|---|---|
+| `xprison.pickaxelevels.admin` | Allows use of `/pickaxelevel set`. |
 
 ---
 

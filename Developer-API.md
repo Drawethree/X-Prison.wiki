@@ -472,7 +472,7 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
-| `XPrisonAutoSellEvent` / `XPrisonSellAllEvent` | Yes | Items are auto-sold on mine / via `/sellall`. Exposes the mutable `itemsToSell` map and the sell region. |
+| `XPrisonAutoSellEvent` / `XPrisonSellAllEvent` | Yes | Items are auto-sold on mine / via `/sellall`. Exposes the mutable `itemsToSell` map and the sell region. **Since 2026.2.8.0** the map is `Map<AutoSellItemStack, BigDecimal>` (was `Double`) for exact OP-scale prices — recompile addons that listen to these events. |
 | `AutoSellToggleEvent` | Yes | A player's AutoSell preference is about to change. Exposes `getPlayer()` and `isNewState()` (`true` = enabled). |
 
 ### Currency Events

@@ -17,6 +17,25 @@ feedback:
     error: BLOCK_NOTE_BLOCK_BASS
     # Played on neutral/informational actions (toggles, listings, ...)
     info: BLOCK_NOTE_BLOCK_PLING
+# How large numbers are abbreviated in short-format displays and parsed from command input
+# (e.g. /<currency> give <player> 10Q). One suffix per 10^3 tier, smallest first.
+# Case-sensitive - note q and Q are different tiers:
+#   k = 10^3, M = 10^6, B = 10^9, T = 10^12, q = 10^15, Q = 10^18,
+#   QT = 10^21, S = 10^24, SP = 10^27, O = 10^30, N = 10^33, D = 10^36
+number-format:
+  suffixes:
+    - k
+    - M
+    - B
+    - T
+    - q
+    - Q
+    - QT
+    - S
+    - SP
+    - O
+    - N
+    - D
 # Should plugin send your server data to bStats ? (https://bstats.org/)
 enable-metrics: false
 # Database type (H2, SQLite, MySQL)
