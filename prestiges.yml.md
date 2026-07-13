@@ -180,3 +180,10 @@ gui:
       name: '<yellow>Next Page »'
       lore: []
 ```
+
+## Big numbers (OP servers)
+
+`Cost` (fixed prestiges) and `unlimited_prestiges.prestige_cost` accept exact very large values — write
+the full number for `S`-scale prestige costs. Costs are compared and deducted **exactly**, including
+the `increase_cost` compounding, which is computed at high precision (exact for any cost a player can
+reach). *(Older versions capped costs at ~9.2 quintillion.)*

@@ -152,3 +152,9 @@ gui:
       name: '<yellow>Next Page »'
       lore: []
 ```
+
+## Big numbers (OP servers)
+
+A `currency` requirement's `value` accepts exact very large amounts — write the full number (e.g.
+`value: 1000000000000000000000000` for 10²⁴) for `S`-scale rebirth gates. The amount is compared
+against the player's balance and deducted **exactly**.

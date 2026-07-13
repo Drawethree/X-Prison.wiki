@@ -26,7 +26,7 @@ currencies:
   money:
     enabled: true # If false, players won't be able to use this currency
     starting-amount: 1000000  # Initial balance for new players
-    max-amount: 1000000000000000  # Max allowed currency
+    max-amount: "1E48"  # Max allowed balance — effectively unlimited; set a plain number to cap
     display-name: "Money"  # Shown in GUI or messages
     format: "#,##0.##"  # Number formatting
     short-format: true  # Enables short formatting like 1M, 1B
@@ -42,7 +42,7 @@ currencies:
   tokens:
     enabled: true
     starting-amount: 1000000
-    max-amount: 1000000000000000
+    max-amount: "1E48"  # Effectively unlimited; set a plain number to cap
     display-name: "Tokens"
     format: "#.##"
     short-format: true
@@ -58,7 +58,7 @@ currencies:
   gems:
     enabled: true
     starting-amount: 1000000
-    max-amount: 1000000000000000
+    max-amount: "1E48"  # Effectively unlimited; set a plain number to cap
     display-name: "Gems"
     format: "#.##"
     short-format: true
@@ -100,13 +100,18 @@ player_data_save_interval: 60
 
 Currency balances are stored and calculated with **arbitrary precision**, so OP-prison economies
 stay exact at any scale — amounts in the sextillions/septillions (`S`) and beyond are counted to
-the last unit, with no silent rounding on huge balances.
+the last unit, with no silent rounding on huge balances. This applies end to end: balances, the
+`give`/`set`/`remove`/`pay` commands, rank/prestige/rebirth costs, and mining income are all exact.
 
-- **`max-amount` / `starting-amount`** accept exact very large values written in full, e.g.
-  `max-amount: 1000000000000000000000000` (10²⁴). The default `money` cap is `1000000000000000`
-  (1 quadrillion); **raise `max-amount`** for a currency to let players reach `S`-scale and above.
+- **`max-amount` / `starting-amount`** accept exact very large values written in full (e.g.
+  `1000000000000000000000000`, 10²⁴) or scientific notation (e.g. `"1E48"`). The shipped default
+  `max-amount` is now **effectively unlimited** (`1E48`), so players reach `S`-scale and beyond out
+  of the box — set a plain number to impose a cap. *Servers that updated from an older version:*
+  raise `max-amount` in your existing `currencies.yml` to lift the old 1-quadrillion cap.
 - **`short-format: true`** renders large numbers compactly: `1.5k`, `3.2M`, `7.8B`, … up to `S`
   (10²⁴) and `D` (10³⁶), then switches to scientific notation (e.g. `1.23E45`) for anything larger —
   it never errors on extreme values.
+- **Admin `give` reports the amount actually credited**, so a `max-amount` cap can't be mistaken for
+  a full give.
 - Existing balances are **migrated automatically** on first start after updating. Works on
   MySQL/MariaDB, SQLite and H2.

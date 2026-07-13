@@ -109,3 +109,7 @@ gui:
       name: '<yellow>Next Page »'
       lore: []
 ```
+
+## Big numbers (OP servers)
+
+`Cost` accepts exact very large values — write the full number (e.g. `Cost: 1000000000000000000000000` for 10²⁴) to configure `S`-scale rankups. The cost is compared against the player's balance and deducted **exactly**, so buying a rank leaves no leftover dust. *(Older versions capped `Cost` at ~9.2 quintillion.)*
