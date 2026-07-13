@@ -2,6 +2,50 @@
 
 ---
 
+## 2026.2.7.3 — Big-Number (OP-Scale) Economy 💰
+
+OP-prison economies can now **hold, earn, and spend astronomically large amounts, exactly** — end to
+end. Previously balances lost precision past ~9 quadrillion (small earnings or purchases could
+silently vanish), huge numbers could break the display, and rank/prestige costs were capped even
+lower. This release makes the whole economy exact at any scale.
+
+### Currency core
+
+- **Exact balances at any scale.** Currency is stored and calculated with arbitrary precision, so
+  amounts in the sextillions/septillions (`S` and beyond) stay exact — every unit earned or spent is
+  counted, with no silent rounding on huge balances.
+- **Money formatting never breaks on huge numbers.** The short format (`1.5k`, `3.2M`, `7.8S`, …)
+  handles any magnitude and falls back to scientific notation beyond the largest suffix instead of
+  erroring on extreme values. Negative amounts keep their sign.
+- **Commands read the full amount you type.** `/<currency> give/set/remove/pay` apply the exact number
+  entered (e.g. `1000000000000000000000000`) instead of rounding it.
+- **`/<currency> give` reports what was actually credited**, so a `max-amount` cap can't masquerade as
+  a full give.
+- **Exact balance displays** in `/<currency>` and the mining-HUD balance placeholder.
+
+### Rest of the economy
+
+- **Rank & prestige costs are no longer capped.** Costs were limited to ~9.2 quintillion — you
+  couldn't even configure an `S`-scale rankup. They now accept exact huge values, and buying a
+  rank/prestige deducts the exact cost (no leftover dust).
+- **Rebirth currency requirements** accept exact OP-scale amounts (no longer rounded down).
+- **Mining income is exact** — AutoSell and AutoMiner deposits, and the multiplier applied to every
+  mined block's payout, are calculated without precision loss.
+
+### Config
+
+- **`max-amount` / `starting-amount`** in `currencies.yml` accept exact huge values (e.g.
+  `1000000000000000000000000`) or scientific notation (`"1E48"`). The shipped default `max-amount` is
+  now **effectively unlimited**, so players reach `S` and beyond out of the box — set a plain number to
+  impose a cap.
+
+> Fully backwards compatible: existing balances **migrate automatically** on first start; all add-ons
+> keep working. Works on MySQL/MariaDB, SQLite and H2. *Servers upgrading from an older version:* raise
+> `max-amount` in your existing `currencies.yml` to lift the old 1-quadrillion cap. Enchant amounts
+> driven by config formulas remain standard-precision for now (a later update).
+
+---
+
 ## 2026.2.7.2 — Auto Rank-up & Auto Prestige to Max ⛏️
 
 Auto rank-up and auto prestige now advance players as far as they can afford in a single pass,
