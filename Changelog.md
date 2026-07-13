@@ -2,6 +2,50 @@
 
 ---
 
+## 2026.2.8.0 — OP-Scale Commands, Exact AutoSell & Quality-of-Life 🛠️
+
+A follow-up to the big-number economy that fixes the remaining spots where large numbers were still
+capped or imprecise, plus a few admin conveniences.
+
+### Currency commands
+
+- **Withdraw any amount.** `/<currency> withdraw` no longer caps at ~2.1 billion — it accepts the full
+  OP-scale range, and the physical note stores the exact amount, so a withdrawn note redeems back to
+  precisely what you put in (even in the sextillions and beyond). Older notes still redeem fine.
+- **Type suffixes anywhere.** Every currency amount command — `give`, `withdraw`, `pay`, `set`,
+  `remove` — now understands short suffixes like `10Q`, `10S`, `10QT`, and `1.5k` (as well as plain
+  numbers, commas, and scientific `1E48`). No more pasting 25-digit numbers.
+
+### AutoSell
+
+- **Exact sell payouts.** The entire sell pipeline (`/sellall`, auto-sell, sell regions) now calculates
+  with arbitrary precision, so selling huge quantities at high prices credits the exact total with no
+  rounding drift. Sell prices in `autosell.yml` can also be written with suffixes / scientific notation.
+
+### Number formatting
+
+- **Configurable suffixes.** The large-number suffixes (`k`, `M`, `B`, `T`, `q`, `Q`, `QT`, `S`, …) are
+  now defined in `config.yml` under `number-format.suffixes`, so you can rename or extend the tiers.
+  These same suffixes are what commands parse, keeping input and display in sync. Note they are
+  case-sensitive: `q` = 10¹⁵, `Q` = 10¹⁸.
+
+### Pickaxe Levels
+
+- **Set a pickaxe's level directly.** New admin command `/pickaxelevel set <player> <level>`
+  (alias `/pxlevel`, permission `xprison.pickaxelevels.admin`) sets the level on a player's pickaxe and
+  aligns its progress so the level bar reads correctly.
+
+### Prestige
+
+- **No more auto-prestige spam.** With auto-prestige enabled, the "Started /maxprestige…" message no
+  longer repeats every cycle — it now shows only when a player runs `/maxprestige` themselves.
+
+> Developer note (breaking): `XPrisonAutoSellEvent` and `XPrisonSellAllEvent` now expose
+> `Map<AutoSellItemStack, BigDecimal>` (was `Double`) for exact prices — recompile add-ons that listen
+> to these events.
+
+---
+
 ## 2026.2.7.3 — Big-Number (OP-Scale) Economy 💰
 
 OP-prison economies can now **hold, earn, and spend astronomically large amounts, exactly** — end to
