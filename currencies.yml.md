@@ -95,3 +95,18 @@ currency-admin-help-menu:
 player_data_save_interval: 60
 
 ```
+
+## Handling very large amounts (OP servers)
+
+Currency balances are stored and calculated with **arbitrary precision**, so OP-prison economies
+stay exact at any scale — amounts in the sextillions/septillions (`S`) and beyond are counted to
+the last unit, with no silent rounding on huge balances.
+
+- **`max-amount` / `starting-amount`** accept exact very large values written in full, e.g.
+  `max-amount: 1000000000000000000000000` (10²⁴). The default `money` cap is `1000000000000000`
+  (1 quadrillion); **raise `max-amount`** for a currency to let players reach `S`-scale and above.
+- **`short-format: true`** renders large numbers compactly: `1.5k`, `3.2M`, `7.8B`, … up to `S`
+  (10²⁴) and `D` (10³⁶), then switches to scientific notation (e.g. `1.23E45`) for anything larger —
+  it never errors on extreme values.
+- Existing balances are **migrated automatically** on first start after updating. Works on
+  MySQL/MariaDB, SQLite and H2.
