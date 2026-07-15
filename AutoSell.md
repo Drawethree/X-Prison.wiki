@@ -62,6 +62,7 @@ global-sell-prices:
 - ✅ Indentation is **2 spaces** under the key (YAML uses spaces, never tabs).
 - ✅ A price of `0` (or a missing block) means **that block is not sold** — it goes into the player's inventory instead. This is intentional, so unsellable blocks are simply left out.
 - 💡 **ItemsAdder blocks** use their `namespace:id` as the key, e.g. `myitems:ruby_ore: 5000.0`.
+- 💡 **Nexo blocks** use their id with a **`nexo:` prefix** as the key, e.g. `nexo:sapphire_ore: 5000.0`. (Nexo ids have no namespace, so the prefix is required to tell them apart from vanilla material names.)
 
 ### 2. Currency
 

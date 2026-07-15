@@ -2,6 +2,21 @@
 
 ---
 
+## 2026.2.8.1 — Nexo Custom-Block Support 🧱
+
+X-Prison now works with **[Nexo](https://nexomc.com)** custom items and blocks, exactly the way it
+already works with ItemsAdder.
+
+- **Use Nexo blocks anywhere you use ItemsAdder** — mine block palettes, AutoSell sell-prices and GUI
+  icons all accept Nexo blocks. Write the id with a **`nexo:` prefix**, e.g. `nexo:sapphire_ore`.
+- **Full mining integration** — breaking a Nexo block mines, sells and counts toward stats, and all
+  pickaxe enchants, pickaxe levels and mining-stats fire on it. Mines reset with the correct Nexo
+  block, and `/nexo reload` re-loads your mine + AutoSell data automatically.
+- **Optional & safe** — Nexo is a soft-dependency; servers without it are unaffected, and vanilla +
+  ItemsAdder + Nexo blocks can be mixed in the same mine.
+
+---
+
 ## 2026.2.8.0 — OP-Scale Commands, Exact AutoSell & Quality-of-Life 🛠️
 
 A follow-up to the big-number economy that fixes the remaining spots where large numbers were still
