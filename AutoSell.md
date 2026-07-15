@@ -63,6 +63,7 @@ global-sell-prices:
 - ✅ A price of `0` (or a missing block) means **that block is not sold** — it goes into the player's inventory instead. This is intentional, so unsellable blocks are simply left out.
 - 💡 **ItemsAdder blocks** use their `namespace:id` as the key, e.g. `myitems:ruby_ore: 5000.0`.
 - 💡 **Nexo blocks** use their id with a **`nexo:` prefix** as the key, e.g. `nexo:sapphire_ore: 5000.0`. (Nexo ids have no namespace, so the prefix is required to tell them apart from vanilla material names.)
+- 💡 **Oraxen blocks** use their id with an **`oraxen:` prefix** as the key, e.g. `oraxen:sapphire_ore: 5000.0`. (Like Nexo, the prefix is required because Oraxen ids have no namespace.)
 
 ### 2. Currency
 

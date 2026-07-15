@@ -2,6 +2,22 @@
 
 ---
 
+## 2026.2.8.2 — Oraxen Custom-Block Support 🧱
+
+X-Prison now works with **[Oraxen](https://oraxen.com)** custom items and blocks too — the same way it
+already works with ItemsAdder and Nexo.
+
+- **Use Oraxen blocks anywhere you use ItemsAdder/Nexo** — mine block palettes, AutoSell sell-prices
+  and GUI icons all accept Oraxen blocks. Write the id with an **`oraxen:` prefix**, e.g. `oraxen:sapphire_ore`.
+- **Full mining integration** — breaking an Oraxen block mines, sells and counts toward stats, and all
+  pickaxe enchants, pickaxe levels and mining-stats fire on it, across every Oraxen block type
+  (note-block, string-block, chorus, shaped). Mines reset with the correct Oraxen block, and
+  `/oraxen reload` re-loads your mine + AutoSell data automatically.
+- **Optional & safe** — Oraxen is a soft-dependency; servers without it are unaffected, and vanilla +
+  ItemsAdder + Nexo + Oraxen blocks can be mixed in the same mine.
+
+---
+
 ## 2026.2.8.1 — Nexo Custom-Block Support 🧱
 
 X-Prison now works with **[Nexo](https://nexomc.com)** custom items and blocks, exactly the way it
