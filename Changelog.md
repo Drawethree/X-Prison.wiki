@@ -2,6 +2,34 @@
 
 ---
 
+## 2026.2.9.0 — Pickaxe XP System ⛏️✨
+
+Pickaxe Levels has been reworked from a raw blocks-broken counter into a proper **experience
+system**. By default nothing changes — 1 broken block still equals 1 XP and every existing pickaxe
+keeps its exact level and progress — but you can now tune how pickaxes level up in ways that
+weren't possible before.
+
+- **Pickaxe XP** — pickaxes level up by gaining experience; blocks-broken remains as a pure
+  statistic (`%Blocks%` lore placeholder unchanged).
+- **Per-block XP values** — award more XP for valuable blocks via the new `exp-per-block` section.
+  Works with vanilla materials **and** custom blocks (ItemsAdder `namespace:id`, Nexo `nexo:id`,
+  Oraxen `oraxen:id`).
+- **XP source multipliers** — the new `exp-sources` section controls how fast each mining source
+  levels pickaxes (`manual`, `area-enchants`, `autominer`, `api`) — e.g. halve AFK autominer
+  progression.
+- **Formula level curves** — generate 100+ levels from a single formula
+  (`levels-formula.formula: '1000 * (level - 1)^1.5'`); explicit `levels` entries still override
+  display names / rewards for milestone levels.
+- **New placeholders** — lore: `%Exp%` / `%Exp_Required%`; PAPI: `%xprison_pickaxe_exp%`,
+  `%xprison_pickaxe_exp_required%`.
+- **Addon API** — new cancellable `PlayerPickaxeExpGainEvent`, extensible `PickaxeExpSource`
+  registry, and `getPickaxeExp` / `addPickaxeExp` / `setPickaxeExp` methods.
+- **Fully backwards compatible** — `blocks_required` configs keep working (read as XP required),
+  existing pickaxes auto-migrate on first hold (XP seeded from blocks-broken), and levels are
+  never taken away.
+
+---
+
 ## 2026.2.8.2 — Oraxen Custom-Block Support 🧱
 
 X-Prison now works with **[Oraxen](https://oraxen.com)** custom items and blocks too — the same way it

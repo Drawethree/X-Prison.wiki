@@ -1,6 +1,6 @@
 # Pickaxe Levels
 
-The Pickaxe Levels module adds an XP-based levelling system to each player's pickaxe. Levelling up renames the pickaxe, unlocks higher-tier enchants (via the `required-pickaxe-level` gate in each enchant's JSON), and executes optional reward commands.
+The Pickaxe Levels module adds an XP-based levelling system to each player's pickaxe. Pickaxes gain **experience** as they mine (by default 1 broken block = 1 XP). Levelling up renames the pickaxe, unlocks higher-tier enchants (via the `required-pickaxe-level` gate in each enchant's JSON), and executes optional reward commands.
 
 ---
 
@@ -8,26 +8,97 @@ The Pickaxe Levels module adds an XP-based levelling system to each player's pic
 
 | Feature | Details |
 |---------|---------|
-| Storage | Database |
-| XP source | Blocks mined |
+| Storage | On the pickaxe item itself (NBT) |
+| XP source | Mining — manual breaks, area enchants and AutoMiner, each with a configurable multiplier |
+| Per-block XP | Specific blocks (vanilla or custom) can grant more XP than others |
+| Level curve | Explicit per-level list, or generated from a formula |
 | Visual feedback | Vanilla XP bar shows progress toward next level |
 | Enchant gate | Enchants can require a minimum pickaxe level |
 | Reward commands | Execute commands on each level-up |
 
 ---
 
+## How XP Works
+
+Every broken block grants the pickaxe experience:
+
+1. **Base value** — 1 XP by default, or the block's value from `exp-per-block`.
+2. **Source multiplier** — the gain is scaled by the `exp-sources` multiplier for how it was mined (`manual`, `area-enchants`, `autominer`, or `api` for addon-granted XP).
+3. **Addon hook** — the final amount is fired through `PlayerPickaxeExpGainEvent`, which addons can modify or cancel.
+
+The blocks-broken counter is still tracked on the pickaxe as a pure statistic (`%Blocks%` lore placeholder), but levels are driven by XP.
+
+```yaml
+# Multiplier applied to pickaxe exp per gain source (1 block = 1 exp before multipliers)
+exp-sources:
+  manual: 1.0
+  area-enchants: 1.0
+  autominer: 0.5      # AFK automining levels pickaxes at half rate
+  api: 1.0
+# Exp awarded per broken block type. Supports vanilla materials and custom-block ids
+# (ItemsAdder 'namespace:id', Nexo 'nexo:id', Oraxen 'oraxen:id'). Unlisted blocks use 'default'.
+exp-per-block:
+  default: 1
+  ANCIENT_DEBRIS: 10
+  'nexo:mythril_ore': 25
+```
+
+> **Note:** area enchants additionally award the origin block's manual XP — this matches how the blocks-broken statistic has always counted it.
+
+---
+
 ## Level Progression
 
-Blocks required per level are configured individually in `pickaxe-levels.yml`. Example:
+XP required per level is configured individually in `pickaxe-levels.yml`. Example:
 
-| Level | Display Name | Blocks Required (total) |
-|-------|-------------|------------------------|
+| Level | Display Name | XP Required (total) |
+|-------|-------------|---------------------|
 | I | Level I Pickaxe | 0 |
 | II | Level II Pickaxe | 1,000 |
 | III | Level III Pickaxe | 5,000 |
 | … | … | … |
 
-Each level's `blocks-required` is the cumulative total from level 1 onward.
+Each level's `exp_required` is the cumulative total from level 1 onward. The legacy key `blocks_required` is still accepted and means the same thing.
+
+```yaml
+levels:
+  '1':
+    display_name: '<gray>Level I Pickaxe'
+    exp_required: 0
+  '2':
+    display_name: '<green>Level II Pickaxe'
+    exp_required: 1000
+    rewards:
+      - tokens give %player% 10000000
+```
+
+### Formula-generated level curves
+
+Instead of listing every level by hand, you can generate the whole curve from a formula (variable: `level`). Explicit entries in `levels` then act as **overrides** for specific levels — perfect for milestone rewards:
+
+```yaml
+levels-formula:
+  formula: '1000 * (level - 1)^1.5'
+  max-level: 100
+  display-name: '<gray>Level %level% Pickaxe'
+levels:
+  '50':
+    display_name: '<gold>Halfway There Pickaxe'
+    rewards:
+      - gems give %player% 1000
+```
+
+The formula must be non-decreasing; if it isn't (or fails to evaluate), the plugin logs a warning and falls back to the explicit `levels` list.
+
+---
+
+## Migration from older versions
+
+Nothing to do — the update is fully backwards compatible:
+
+- Old configs using `blocks_required` keep working unchanged.
+- Existing pickaxes are migrated automatically: the first time a pre-update pickaxe is held, its XP is seeded from its blocks-broken count. With the default 1:1 rate every player keeps exactly the same level and progress.
+- Levels are never taken away — level-ups only move upward.
 
 ---
 
@@ -37,7 +108,7 @@ Pickaxe levels progress automatically as the player mines — there are no playe
 
 | Command | Description |
 |---|---|
-| `/pickaxelevel set <player> <level>` | Sets the level on the player's pickaxe (alias `/pxlevel`). The pickaxe's progress is aligned to the assigned level so the level bar reads correctly. The player must be online and holding/carrying a supported pickaxe. |
+| `/pickaxelevel set <player> <level>` | Sets the level on the player's pickaxe (alias `/pxlevel`). The pickaxe's XP is aligned to the assigned level so the progress bar reads correctly. The player must be online and holding/carrying a supported pickaxe. |
 
 ---
 
@@ -57,29 +128,35 @@ No special permissions required for players — pickaxe levels progress automati
 |-------------|---------|
 | `%xprison_pickaxe_level%` | Current pickaxe level display name |
 | `%xprison_pickaxe_progress%` | Progress bar toward the next level |
+| `%xprison_pickaxe_exp%` | Current pickaxe XP |
+| `%xprison_pickaxe_exp_required%` | XP required for the next level (`∞` at max level) |
+
+### Pickaxe lore placeholders
+
+| Placeholder | Returns |
+|-------------|---------|
+| `%Blocks%` | Blocks broken with this pickaxe (statistic) |
+| `%Exp%` | Current pickaxe XP |
+| `%Exp_Required%` | XP threshold of the next level (`∞` at max) |
+| `%Blocks_Required%` | Legacy alias of `%Exp_Required%` |
+
+---
+
+## Developer API
+
+- `PlayerPickaxeExpGainEvent` — cancellable, fired on every XP gain; carries the player, pickaxe, `PickaxeExpSource` and a mutable amount.
+- `PickaxeExpSource` — extensible source registry (`MANUAL`, `AREA_ENCHANTS`, `AUTOMINER`, `API`; addons can register their own via `PickaxeExpSource.of("MY_SOURCE")`, with a matching `exp-sources` config key).
+- `XPrisonPickaxeLevelsAPI` — `getPickaxeExp(pickaxe)`, `addPickaxeExp(player, pickaxe, amount)` (fires the event with source `API`), `setPickaxeExp(player, pickaxe, exp)` (admin-style absolute set).
 
 ---
 
 ## Configuration Tips
 
-**Defining levels** — each entry in `pickaxe-levels.yml` needs a `display-name`, `blocks-required` threshold, and an optional `commands` list:
-
-```yaml
-levels:
-  1:
-    display-name: "<yellow>Level I Pickaxe"
-    blocks-required: 0
-    commands: []
-  2:
-    display-name: "<gold>Level II Pickaxe"
-    blocks-required: 1000
-    commands:
-      - "xprison tokens give %player% 500"
-```
-
-**XP bar** — set `show-progress-on-exp-bar: true` to use the vanilla XP bar as a visual indicator. This overrides normal XP display.
+**XP bar** — set `show-pickaxe-level-progress-on-exp-bar: true` to use the vanilla XP bar as a visual indicator. This overrides normal XP display.
 
 **Linking to enchants** — in any enchant's JSON file, set `"required-pickaxe-level": 3` to prevent players from purchasing that enchant until they reach level 3.
+
+**Tuning AFK progression** — lower `exp-sources.autominer` (e.g. `0.25`) if you don't want AFK automining to level pickaxes at full speed.
 
 ---
 
