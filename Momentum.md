@@ -36,6 +36,7 @@ Stop mining and momentum **decays**: after a grace period the player drops one t
 2. The streak unlocks **tiers** in order. The moment the streak reaches a tier's `streak-required`, the player is in that tier and receives its **multiplier** on mining income.
 3. A **bossbar** shows `➷ <Tier> <streak> streak · +<multiplier> money`. It **fills** based on how far the streak has progressed from the current tier toward the next tier's threshold. The **highest tier is always full**.
 4. The multiplier is applied **only** to mining income (selling mined blocks) for the currencies in `boosted-currencies`, and it **stacks** on top of X-Prison's normal rank/global/personal multipliers.
+5. Optionally, the same tier multiplier can boost **Pickaxe XP** from active mining (manual breaks and area enchants — never AutoMiner): set `boost-pickaxe-exp: true`. Requires X-Prison 2026.2.9.0+.
 5. If the player **stops mining** for `afk.threshold-seconds`, momentum starts to **decay** — dropping one tier every `afk.decay-interval-seconds` — until it is lost entirely.
 
 Momentum is **transient**: it lives only in memory and is wiped on server restart.
@@ -84,6 +85,11 @@ command:
 # Currencies whose MINING income is multiplied (internal names, case-insensitive).
 boosted-currencies:
   - money
+
+# Also apply the momentum multiplier to Pickaxe XP earned from active mining
+# (manual breaks and area enchants; AutoMiner XP is never boosted).
+# Requires X-Prison 2026.2.9.0 or newer.
+boost-pickaxe-exp: false
 
 streak:
   per-block: 1                # streak gained per block broken

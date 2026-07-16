@@ -37,7 +37,7 @@ Because a pet *is* its item, everything about it (rarity, level, prestige, activ
 
 1. Players obtain **Pet Eggs** (via `/petsadmin give-egg`, crates, enchant rewards, etc.). Right-clicking an egg **hatches** it — an animated menu reveals a random pet at a random (weighted) rarity, then the pet drops into the inventory. Hatching can be turned off for an instant grant.
 2. **Right-click a pet** in hand to toggle it **active**. Active pets are marked with a subtle glint and count toward the active-pet limit (`general.max-active-pets`, raised per-player with the `xprison.pets.active.<n>` permission).
-3. An active pet applies its **boost**. A currency pet multiplies that currency's **mining income**; the Pickaxe Pet grants bonus **Pickaxe XP** per block.
+3. An active pet applies its **boost**. A currency pet multiplies that currency's **mining income**; the Pickaxe Pet multiplies all **Pickaxe XP** gained from mining (manual breaks, area enchants and AutoMiner — XP granted directly by other addons is untouched). Requires X-Prison 2026.2.9.0+.
 4. Open **`/pets`** to browse every pet type and its per-rarity boost table, and to open the **Pet Upgrades** and **Pet Prestiges** pickers.
 5. **Upgrade** a pet to raise its level from the band **minimum** toward the band **maximum**, paying its `cost-currency` per level (buy one, or bulk-buy as many as you can afford). **Prestige** a maxed pet to reset its level and gain a **permanent boost multiplier** that stacks every prestige.
 
@@ -59,7 +59,7 @@ Four pets ship by default. Add, edit or remove any of them in `pets.yml`.
 | Token Pet | Mining **Tokens** income | tokens | 40 | 10 |
 | Money Pet | Mining **Money** income | money | 40 | 10 |
 | Gem Pet | Mining **Gems** income | gems | 40 | 10 |
-| Pickaxe Pet | Bonus **Pickaxe XP** per block | tokens | 100 | 15 |
+| Pickaxe Pet | All mining **Pickaxe XP** (multiplicative) | tokens | 100 | 15 |
 
 ## Rarities
 
