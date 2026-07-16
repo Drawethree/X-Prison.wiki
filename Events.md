@@ -52,6 +52,7 @@ Multiple events run independently and concurrently — each keeps its own bossba
 | `gem-rush` | 2× **gems** from mining | 20 min |
 | `enchant-frenzy` | +20% proc chance for **all enchants** | 15 min |
 | `xp-boost` | 2× **Battle Pass XP** (all sources) | 30 min |
+| `pickaxe-frenzy` | 2× **Pickaxe XP** (all sources) — needs X-Prison 2026.2.9.0+ | 30 min |
 
 All of these are just example config files — edit, delete, or add your own freely.
 
@@ -66,6 +67,7 @@ Each event has an `effects:` list. An event may combine several effects (e.g. 2�
 | `CURRENCY_MULTIPLIER` | Multiplies a currency a player receives | `currency`, `multiplier`, `apply-to-causes` |
 | `XP_MULTIPLIER` | Multiplies Battle Pass XP gains | `multiplier`, `sources` |
 | `ENCHANT_PROC_MULTIPLIER` | Multiplies enchant trigger chances | `multiplier`, `enchants` |
+| `PICKAXE_EXP_MULTIPLIER` | Multiplies Pickaxe XP gains (X-Prison 2026.2.9.0+) | `multiplier`, `sources` |
 
 See [Effect Reference](#effect-reference) below for the full option list of each.
 
@@ -272,6 +274,23 @@ Multiplies enchant trigger chances — the "Enchant Frenzy" effect.
 |---|---|
 | `multiplier` | Factor applied to each enchant's proc chance (`1.20` = +20%). The final chance is capped at 100% |
 | `enchants` | Restrict to specific enchants by raw name (e.g. `nuke`) or numeric id. Empty = **all** enchants |
+
+### `PICKAXE_EXP_MULTIPLIER`
+
+Multiplies [Pickaxe XP](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels) gains — the "Pickaxe Frenzy" effect. Requires X-Prison **2026.2.9.0+**; on older cores the effect is inactive (a notice is logged on startup).
+
+```yaml
+- type: PICKAXE_EXP_MULTIPLIER
+  multiplier: 2.0
+  sources: []                        # empty = all sources
+```
+
+| Option | Description |
+|---|---|
+| `multiplier` | The multiplier applied to pickaxe XP gained |
+| `sources` | Restrict to specific pickaxe XP sources. Empty = **all**. Built-in: `MANUAL`, `AREA_ENCHANTS`, `AUTOMINER`, `API` (addons may register their own) |
+
+> The boost applies after the core's own `exp-sources` multipliers and per-block XP values, and stacks with other addons boosting the same gain (e.g. the Pickaxe Pet or Momentum's `boost-pickaxe-exp`).
 
 ---
 
