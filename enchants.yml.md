@@ -496,7 +496,7 @@ Pickaxe:
     - '<italic:false><white><bold>┃ </bold><yellow>Owner: <white>%player_name%</white>'
     - '<italic:false><white><bold>┃ </bold><yellow>Soulbound to: <white>%Owner%</white>'
     - '<italic:false><white><bold>┃ </bold><yellow>Level: <white>%PickaxeLevel%</white> <gray>[<white>%PickaxeProgress%</white><gray>]</gray>'
-    - '<italic:false><white><bold>┃ </bold><yellow>Exp: <white>%Blocks%</white> <gray>/ <white>%Blocks_Required%</white>'
+    - '<italic:false><white><bold>┃ </bold><yellow>Exp: <white>%Exp%</white> <gray>/ <white>%Exp_Required%</white>'
     - ''
     - '<italic:false><gradient:#DA70D6:#BA55D3><bold>❖ </bold></gradient><gradient:#EE82EE:#DDA0DD><bold>TOKEN ENCHANTS</bold></gradient><gradient:#DA70D6:#BA55D3><bold> ❖</bold></gradient>'
     - '<italic:false><white><bold>┃ </bold><gold>%Enchant-1%</gold>'
