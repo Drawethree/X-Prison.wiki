@@ -19,6 +19,17 @@ quests, lucky blocks and fortune — works on virtual blocks exactly as it does 
 - **Zero behavior change when no packet-mines plugin is installed** — every new code path is gated
   behind a fast no-op, so existing servers are unaffected.
 
+### Performance
+
+- **Nuke now defaults to `removeBlocks: false`.** Clearing an entire mine every proc is inherently
+  TPS-heavy (it touches every block in the region), so by default Nuke no longer breaks the mine —
+  it simply does nothing extra beyond the block you mined, at **zero cost** (the whole-region scan
+  is skipped entirely). Set `removeBlocks: true` in `nuke.json` to restore the full instant
+  mine-clear; expect a TPS cost on large mines, and consider `useEvents: false` alongside it.
+- **Area enchants clear virtual (packet-mine) blocks in one batched call** instead of one call per
+  block, and (with packet mines) the private-mine lookup per break is now O(1) — both reduce the
+  main-thread cost of area enchants at high player counts.
+
 ---
 
 ## 2026.2.9.0 — Pickaxe XP System ⛏️✨

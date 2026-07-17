@@ -83,7 +83,7 @@ Everything on this screen — the title, size, info icon, each upgrade button (w
 | Enchant | Effect |
 |---------|--------|
 | Explosive | Breaks blocks in a radius |
-| Nuke | Large-radius explosive blast |
+| Nuke | Clears the entire mine. **Off by default (`removeBlocks: false`) for performance** — set `removeBlocks: true` in `nuke.json` to enable the full mine-clear (TPS-heavy on large mines). |
 | Layer / Jackhammer | Breaks an entire horizontal layer |
 | Laser Beam | Breaks a straight line of blocks |
 
