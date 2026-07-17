@@ -172,3 +172,68 @@ depend: [X-Prison]
 | `gui.material` | string | Bukkit material name for the GUI item |
 | `gui.slot` | int | Inventory slot in the enchant GUI |
 | `gui.description` | string[] | Lore lines (supports MiniMessage) |
+
+---
+
+## Supporting Packet-Based (Virtual) Mines
+
+Since **X-Prison 2026.3.0.0**, a mine can be **packet-based**: the ore exists only on players'
+clients and in an in-memory store, and the real block at that location is **air**. (This is what
+X-PrivateMines' *Packet Mines* mode uses — see its wiki for the concept.)
+
+Whether your enchant needs any changes depends on what it does:
+
+- **Player-only enchants work unchanged.** If your `onBlockBreak` only uses `event.getPlayer()`
+  (currency finders, boosters, salary, key/voucher givers, sounds/commands…), packet mines are
+  invisible to you — do nothing.
+- **Enchants that read or break blocks must be made virtual-aware.** If you read
+  `block.getType()`, scan neighbouring world blocks, or call `block.setType(AIR)`, then inside a
+  packet mine those blocks look like **air** — your enchant would silently do nothing (or place
+  real blocks into a packet-only region).
+
+### The virtual-blocks API
+
+X-Prison exposes `dev.drawethree.xprison.api.virtualblocks.VirtualBlockProviders`:
+
+| Call | Use |
+|------|-----|
+| `VirtualBlockProviders.hasProviderBlockAt(location)` | **Presence** — is there a virtual block here? (use this in place of `!getType().isAir()` when scanning) |
+| `VirtualBlockProviders.captureAndOpen(blocks)` | Open a try-with-resources snapshot so block **types** keep resolving after removal (for pricing / drops) |
+| `XPrisonAPI.getInstance().getBlocksApi().getMineBlockFactory().fromBlock(block)` | Resolve a block's **type** (real or virtual) |
+| `VirtualBlockProviders.breakBlocks(player, locations)` | **Remove** virtual blocks (store + client visuals) — use instead of `setType(AIR)` |
+
+### Stay compatible with older cores
+
+Guard the API behind a class-presence check so your addon still loads on X-Prison builds without
+it (the virtual logic simply becomes a no-op):
+
+```java
+final class VirtualBlocks {
+    private static final boolean AVAILABLE = detect();
+    private static boolean detect() {
+        try { Class.forName("dev.drawethree.xprison.api.virtualblocks.VirtualBlockProviders"); return true; }
+        catch (ClassNotFoundException e) { return false; }
+    }
+    static boolean hasVirtualBlock(org.bukkit.Location loc) {
+        return AVAILABLE && dev.drawethree.xprison.api.virtualblocks.VirtualBlockProviders.hasProviderBlockAt(loc);
+    }
+    static int breakBlocks(org.bukkit.entity.Player cause, java.util.Collection<org.bukkit.Location> locs) {
+        return AVAILABLE ? dev.drawethree.xprison.api.virtualblocks.VirtualBlockProviders.breakBlocks(cause, locs) : 0;
+    }
+}
+```
+
+Then, in a block-scanning enchant, accept air positions that are virtual and remove them through the
+API instead of `setType`:
+
+```java
+if (block.getType().isAir()) {
+    if (!VirtualBlocks.hasVirtualBlock(block.getLocation())) continue; // truly empty
+    virtualToBreak.add(block.getLocation()); // remove via breakBlocks() at the end
+} else {
+    block.setType(Material.AIR); // real block, as before
+}
+```
+
+X-Prison's own area enchants (Explosive, Layer, Nuke, Laser Beam) and the official addon enchants
+(Drill, ClusterBomb, LuckyBlock, Animated Enchants) follow exactly this pattern.

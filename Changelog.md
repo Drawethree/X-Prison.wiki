@@ -2,6 +2,25 @@
 
 ---
 
+## 2026.3.0.0 — Packet (Virtual) Block Support 📡
+
+X-Prison now understands **virtual, packet-based mine blocks** — blocks that exist only on players'
+clients and in an in-memory store, never in the server world. When a packet-mines plugin
+(X-PrivateMines' packet mode) is installed, the **entire mining pipeline** — autosell with visitor
+tax, pickaxe exp and block counters, all area enchants (Explosive, Layer, Nuke, Laser Beam), bombs,
+quests, lucky blocks and fortune — works on virtual blocks exactly as it does on real ones.
+
+- **Virtual-blocks API** — a new `dev.drawethree.xprison.api.virtualblocks` package lets a
+  packet-mines plugin register a provider; the core resolves and removes virtual blocks through it.
+  Addon enchant authors can support packet mines via `VirtualBlockProviders` — see
+  [Creating Custom Enchants](Creating-Custom-Enchants#supporting-packet-based-virtual-mines).
+- **`EffectiveBlocks` helper** — resolves a block's effective type (real, else virtual) and routes
+  removal to the provider, so every mining feature is virtual-aware.
+- **Zero behavior change when no packet-mines plugin is installed** — every new code path is gated
+  behind a fast no-op, so existing servers are unaffected.
+
+---
+
 ## 2026.2.9.0 — Pickaxe XP System ⛏️✨
 
 Pickaxe Levels has been reworked from a raw blocks-broken counter into a proper **experience
