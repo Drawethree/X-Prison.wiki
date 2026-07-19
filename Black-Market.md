@@ -95,6 +95,35 @@ Set `discountable: false` on an item to exclude it.
 
 ---
 
+## The default item pool
+
+The bundled pool sells **real X-Prison content**, not filler items — install it and it is ready to
+use. Each file names the module it needs at the top; if you do not run that module, delete the file
+or set `enabled: false` in it and the market simply skips it.
+
+| Item | Gives | Needs | Rarity |
+|---|---|---|---|
+| Token Cache | 250,000 tokens (bought with money) | Currency | Common |
+| Mine Bombs | 3x normal bombs | Bombs | Common |
+| Rigged Scales | 2x money multiplier, 1h | Multipliers | Common |
+| Auto Miner Cache | 2 hours of Auto Miner | Auto Miner | Common |
+| Forged Paperwork | 2,500 Battle Pass XP | Battle Pass | Uncommon |
+| Gem Pouch | 500 gems | Currency | Uncommon |
+| Skimmed Ledger | 1.5x token multiplier, 2h | Multipliers | Uncommon |
+| Mega Charge | 1x mega bomb | Bombs | Uncommon |
+| Inside Contact | 2x Battle Pass XP booster, 2h | Battle Pass | Rare |
+| Smuggled Pickaxe | A fresh starter pickaxe (3 per player, ever) | Enchants | Rare |
+| **Server Payday** | **2x money for the entire server, 30m** | Multipliers | Legendary |
+
+**Server Payday** is the flagship: one player pays, everyone benefits. It has a stock of 1, a
+lifetime cap of 2, and a weight of 2, so it should surface rarely and feel like a server event. It
+also broadcasts who funded it.
+
+Prices assume a mid-to-large economy. To rescale, multiply every `price` by the same factor rather
+than tuning items individually — the pool is balanced relative to itself.
+
+---
+
 ## Defining an item
 
 Each file in `items/` is one pool entry. The file name is the item id unless `id` is set.
