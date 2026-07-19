@@ -78,6 +78,7 @@ Everything on this screen — the title, size, info icon, each upgrade button (w
 | Key-Alls | Chance to give a key to all online players |
 | Voucher Finder | Chance to drop command vouchers |
 | Robot Finder | Chance to drop autominer time items |
+| Pet Finder | Chance to drop pet eggs (requires the Pets addon) |
 
 ### Area of Effect
 | Enchant | Effect |

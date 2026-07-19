@@ -109,6 +109,7 @@ We also offer **a lot more for prison servers** — addons, setups and premium e
 * [_keyalls.json_](https://github.com/Drawethree/X-Prison/wiki/keyalls.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
 * [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
+* [_petfinder.json_](https://github.com/Drawethree/X-Prison/wiki/petfinder.json)
 
 **Area of Effect** — break multiple blocks at once
 * [_explosive.json_](https://github.com/Drawethree/X-Prison/wiki/explosive.json)

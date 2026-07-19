@@ -73,6 +73,7 @@
 * [_keyalls.json_](https://github.com/Drawethree/X-Prison/wiki/keyalls.json)
 * [_voucherfinder.json_](https://github.com/Drawethree/X-Prison/wiki/voucherfinder.json)
 * [_robotfinder.json_](https://github.com/Drawethree/X-Prison/wiki/robotfinder.json)
+* [_petfinder.json_](https://github.com/Drawethree/X-Prison/wiki/petfinder.json)
 ### Enchant Configs — Area of Effect
 * [_explosive.json_](https://github.com/Drawethree/X-Prison/wiki/explosive.json)
 * [_nuke.json_](https://github.com/Drawethree/X-Prison/wiki/nuke.json)
