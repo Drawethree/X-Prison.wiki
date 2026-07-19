@@ -151,9 +151,14 @@ correctly in every state. The lists live under `gui.lore-blocks`:
 | `%limit-block%` | `limit` or `limit-unlimited` |
 | `%status-block%` | `status-buy`, `status-sold-out`, `status-limit-reached` or `status-no-permission` |
 
-Item placeholders usable in `display.name` / `display.lore` and in the lore blocks:
-`%price%`, `%base-price%`, `%discount%`, `%currency%`, `%balance%`, `%bulk%`, `%bulk-price%`,
-`%stock%`, `%stock-max%`, `%bought%`, `%limit%`, `%allowance%`, `%time-left%`, `%rotation%`.
+Item placeholders usable in `display.name` / `display.lore`, in the lore blocks, and on the
+confirmation menu's buttons:
+`%price%` / `%unit-price%`, `%total-price%`, `%base-price%`, `%discount%`, `%currency%`,
+`%balance%`, `%amount%`, `%bulk%`, `%bulk-price%`, `%stock%`, `%stock-max%`, `%bought%`, `%limit%`,
+`%allowance%`, `%time-left%`, `%rotation%`.
+
+`%price%` is the per-unit price; `%total-price%` accounts for the quantity being bought, which is
+what you normally want on the confirm button.
 
 Sold-out and limit-reached entries swap to the icons configured under `gui.states`, so scarcity
 stays visible instead of items vanishing from the menu.
@@ -206,8 +211,33 @@ automatically at the next natural schedule boundary.
 ## Boss bar and announcements
 
 A countdown boss bar shows time until restock (or close), and optionally counts down to the next
-opening while closed. Market open, market close and restock each have their own broadcast, title and
-sound, all individually toggleable under `announcements`.
+opening while closed.
+
+Market open, market close and restock each have their own broadcast, on-screen title and sound,
+all individually toggleable under `announcements`:
+
+```yaml
+announcements:
+  rotation:
+    enabled: true
+    broadcast: "<light_purple>The Black Market restocked."
+    title:
+      enabled: true
+      title: "<gradient:#8e2de2:#4a00e0><bold>BLACK MARKET</bold></gradient>"
+      subtitle: "<gray>Fresh stock — <white>/%command%"
+      fade-in: 1      # seconds
+      stay: 3
+      fade-out: 1
+    sound:
+      enabled: true
+      sound: BLOCK_NOTE_BLOCK_PLING
+      volume: 0.7
+      pitch: 1.4
+```
+
+In `ALWAYS_OPEN` mode the `rotation` announcement is the one that fires on each restock; in
+`SCHEDULED` mode you also get `market-open` and `market-close`. Set `enabled: false` on any block
+(or on its `title` / `sound` child) to silence just that part.
 
 ---
 
