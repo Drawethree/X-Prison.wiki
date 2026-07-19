@@ -2,6 +2,59 @@
 
 ---
 
+## 2026.3.0.1 — Area-Enchant Performance & Packet-Mine Polish ⚡
+
+The stability pass on top of 2026.3.0.0. Area enchants were the biggest remaining TPS cost on large
+mines — Nuke in particular scanned the entire region block-by-block on every proc. This release makes
+those enchants resolve whole regions in bulk, adds guardrails so a mistuned config can no longer stall
+the server, and tightens packet-mine behaviour so packet mode and normal mode behave identically.
+
+### Nuke — bulk region handling, and off by default 💣
+
+- **Nuke no longer scans the mine block-by-block.** On a packet (virtual) mine it resolves the whole
+  region from the mine's in-memory store in a single call — no per-block world lookups, no per-block
+  events. On a large mine this replaces well over a hundred thousand block lookups per proc.
+- **`removeBlocks` now means what it says, and defaults to `false`.** With `removeBlocks: false` Nuke
+  pays out on the whole region but leaves the blocks in place — a "sell the entire mine without
+  resetting it" enchant, and much cheaper on tick time. Previously turning it off made Nuke skip the
+  region entirely, so it silently did nothing.
+- **Set `removeBlocks: true` in `nuke.json`** to keep the old behaviour where Nuke also clears the
+  mine. That is the expensive mode, so it is now opt-in rather than the default.
+
+### Strict packet-mode parity 🔁
+
+- Area enchants, autosell, block counters and pickaxe exp now produce identical results whether a mine
+  is a normal world mine or a packet mine. Turning packet mode off no longer changes payouts or
+  progression.
+
+### Explosive — radius safety guard 💥
+
+- **Explosive can no longer freeze your server with a bad radius formula.** The `radius` expression
+  grows linearly with enchant level, but a sphere's block count grows *cubically* — so a formula tuned
+  for `maxLevel: 1000` becomes catastrophic if you raise `maxLevel` without retuning it. Explosive now
+  clamps the radius to a safe ceiling and logs a one-time warning telling you to fix the formula.
+- **New `maxRadius` option** in `explosive.json` (default 32, hard limit 32) — the highest radius a
+  single Explosive proc may use, regardless of what the formula returns.
+- **Faster procs** — the radius expression is compiled once at load instead of being re-parsed on every
+  activation.
+
+> **Tip:** if you run a high `maxLevel`, use a logarithmic radius curve so it stays bounded —
+> e.g. `"radius": "2 + (log10(level) * 2.5)"` reaches radius 12 at level 10000.
+
+### Mining HUD — accurate blocks-per-second 📊
+
+- **The live blocks/sec reading no longer dips toward zero every second.** It previously included the
+  second currently being filled, so the number sagged at each second boundary and under-read
+  mid-second — worst with instant-break and area enchants, where a whole tick's breaks land at once.
+  It now averages only completed seconds.
+
+### AutoSell — exact per-block pricing 💰
+
+- Block sell prices are resolved with exact decimal arithmetic internally, keeping payouts precise on
+  OP-scale economies where the numbers exceed what a floating-point value can represent.
+
+---
+
 ## 2026.3.0.0 — Packet (Virtual) Block Support 📡
 
 X-Prison now understands **virtual, packet-based mine blocks** — blocks that exist only on players'

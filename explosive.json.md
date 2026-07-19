@@ -15,6 +15,7 @@
   "explosionType": "SPHERE",
   "currencyToGive": "MONEY",
   "radius": "2 + (level * 0.008)",
+  "maxRadius": 32,
   "message": "<gradient:#FFD700:#FFEA00><bold>ENCHANT</bold></gradient> <dark_gray>» </dark_gray><gray>You got </gray><yellow><bold>%amount% %currency% </bold></yellow><gray>from </gray><red><bold>Explosive </bold></red><gray>activation.</gray>",
   "sounds": true,
   "useEvents": true,

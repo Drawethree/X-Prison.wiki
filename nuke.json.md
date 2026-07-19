@@ -10,7 +10,7 @@
   "chance": 0.0002,
   "initialCost": 2500,
   "pickaxeLevelRequired": 1,
-  "removeBlocks": true,
+  "removeBlocks": false,
   "countBlocksBroken": false,
   "useEvents": true,
   "currency": "GEMS",
