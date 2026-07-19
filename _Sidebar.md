@@ -94,6 +94,7 @@
 * [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync)
 * [Coinflip](https://github.com/Drawethree/X-Prison/wiki/Coinflip)
 * [Shop](https://github.com/Drawethree/X-Prison/wiki/Shop)
+* [Black Market](https://github.com/Drawethree/X-Prison/wiki/Black-Market)
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
 * [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
 * [Pets](https://github.com/Drawethree/X-Prison/wiki/Pets)
