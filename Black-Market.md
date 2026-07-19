@@ -111,9 +111,27 @@ or set `enabled: false` in it and the market simply skips it.
 | Gem Pouch | 500 gems | Currency | Uncommon |
 | Skimmed Ledger | 1.5x token multiplier, 2h | Multipliers | Uncommon |
 | Mega Charge | 1x mega bomb | Bombs | Uncommon |
+| Enchant Voucher | 1,000,000 tokens to spend at `/enchantmenu` (bought with gems) | Currency | Uncommon |
 | Inside Contact | 2x Battle Pass XP booster, 2h | Battle Pass | Rare |
 | Smuggled Pickaxe | A fresh starter pickaxe (3 per player, ever) | Enchants | Rare |
+| Plasma Skin | Permanent pickaxe skin unlock (1 per player, ever) | Pickaxe Skins + LuckPerms | Rare |
 | **Server Payday** | **2x money for the entire server, 30m** | Multipliers | Legendary |
+
+### Two entries need a look before you go live
+
+**Plasma Skin** — pickaxe skins are unlocked by *permission*, not by a give command, so this item
+grants the node with `lp user %player% permission set pickaxeskins.skin.plasma true`. That means:
+
+- You need LuckPerms (or edit the command for your permission plugin). If neither is present the
+  command fails silently and the player is still charged.
+- The skin id must match your `pickaxe-skins.yml`. `plasma` is the shipped default.
+- Its lifetime limit is `1` on purpose — the unlock is permanent, so nobody should buy it twice.
+
+**Enchant Voucher** — X-Prison Core has no voucher system; in this ecosystem vouchers come from a
+separate voucher plugin. So this ships as a pure-core equivalent: it pays out tokens, which *are*
+the enchanting currency, and is priced in gems — making it a premium-currency sink that converts
+into enchant power. It works with no extra plugins. If you do run a voucher plugin, swap the
+command for your own, e.g. `voucher give %player% enchant-25`.
 
 **Server Payday** is the flagship: one player pays, everyone benefits. It has a stock of 1, a
 lifetime cap of 2, and a weight of 2, so it should surface rarely and feel like a server event. It
