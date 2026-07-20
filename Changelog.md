@@ -2,6 +2,58 @@
 
 ---
 
+## 2026.3.0.3 — Exact Payouts, Add-on Enchant Fixes & Stability 💰
+
+A precision-and-stability release: every mining payout is now exact to the last unit, two add-on
+enchants that were breaking blocks for free are fixed, and a handful of rare edge cases that could
+crash or stall a busy server are closed.
+
+### Exact payouts, everywhere (OP-scale)
+
+- **Multiplier payouts are now exact.** Stacked sell / rank / global multipliers were combined with
+  floating-point math, which could leave a tiny tail on the deposit (e.g. a ×1.5 ×1.2 ×1.1 stack
+  landed on `1.9800000000000002` instead of `1.98`). They are now combined with exact decimal math,
+  so what a player earns matches the numbers exactly — at any balance size, including OP-scale.
+- **Prestige-enchant area payouts are exact too.** The per-prestige bonus on area enchants (Nuke,
+  Layer, …) is applied with exact decimal math, removing the same rounding tail.
+- **Every area/AoE enchant banks earnings with full precision.** The built-in enchants (Explosive,
+  Layer, Nuke, Laser Beam) already did; now the add-ons match them. Below ~9 quadrillion there's no
+  visible difference; above it, players are no longer short-changed (or over-paid) by rounding.
+
+### Drill & Cluster Bomb add-ons now pay out
+
+Both add-on enchants were breaking blocks **for free** — the blocks simply vanished, with no sale, no
+drops, and no effect on mine resets. Fixed using the same lightweight path the built-in area enchants
+use, so there is **no performance cost**.
+
+- Blocks they break are now **sold** (with auto-sell on) or **dropped to your inventory** (with it
+  off), Fortune and prestige bonus included.
+- They now **count toward mine-reset percentages**, on both normal mines and packet-based
+  PrivateMines.
+- Both send a **"you earned X" message** after the break. New config keys `earningsMessage` and
+  `currencyToGive` control it; the old `message` still fires on trigger if you want both.
+- **Drill, Cluster Bomb and the Animated Enchants packs 1 & 2** require X-Prison 2026.3.0.3 (Animated
+  Enchants packs → 1.0.3; reward amounts otherwise identical).
+
+### Stability
+
+- **Fixed a rare crash on "mining for others" payouts.** Some enchant/gang payouts that credit an
+  offline player could throw an error due to an operator-precedence bug; the guard now always runs
+  before the online-only step.
+- **Removed a potential server hang.** Buying or refunding enchant levels with the *Max* button ran
+  the balance change off the main thread while briefly holding a lock the main thread also needs —
+  under load that could stall. Those balance changes now run on the main thread.
+- **Login no longer races an earn.** A currency load arriving at the same instant as a payout could,
+  in a very narrow window, overwrite the freshly earned amount. The load never clobbers a newer
+  balance now, and the active-multiplier lists are safe to read while a login is loading.
+
+### For add-on developers
+
+- The **enchant prestige tier** is now exposed through the API, so add-on enchants can read and apply
+  it consistently with the core.
+
+---
+
 ## 2026.3.0.2 — Broader Server Support: Spigot, Paper & Everything Else 🧩
 
 X-Prison used to bundle its own copy of the **Adventure** text library inside the plugin jar. On Paper
