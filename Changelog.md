@@ -79,9 +79,24 @@ X-Prison no longer ships Adventure, so an addon that imports `net.kyori` directl
 but fail to load on Spigot — and nothing warns you at compile time, because Paper's API pulls
 Adventure in transitively. Addons remain unaffected on Paper.
 
-A String-in/String-out text API is being added to `X-PrisonAPI` so addons can render MiniMessage
-through X-Prison and stay portable across both. Until it ships, the safe options are to target Paper
-or to bundle (and relocate) Adventure inside your own addon.
+`X-PrisonAPI` now ships a String-in/String-out text API so your addon can render MiniMessage through
+X-Prison and stay portable across both, without ever touching Adventure:
+
+```java
+XPrisonTextAPI text = XPrisonAPI.getInstance().getTextApi();
+
+text.sendMessage(player, "<gradient:#FFD700:#FFAA00>Well mined!</gradient>");
+text.sendActionBar(player, "<green>+100 tokens");
+
+String forHologram = text.toLegacySection(configLine);   // legacy section codes
+String plain       = text.stripTags(gangName);           // no tags, for length checks
+if (text.isRich()) { /* hover and click are available */ }
+```
+
+Pass raw config text — MiniMessage tags and/or legacy `&` codes — and X-Prison renders it correctly
+for whichever server it is running on. Do not pre-render it yourself; rendering twice is how
+player-supplied values end up recolouring the text around them. Every method is thread-safe and never
+throws on malformed input.
 
 ---
 

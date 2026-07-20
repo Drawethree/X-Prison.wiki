@@ -223,6 +223,57 @@ Your enchant class overrides these methods:
 
 ---
 
+## Text API
+
+**Use this instead of depending on Adventure directly.** X-Prison does not shade Adventure — it uses
+the copy Paper bundles, and on servers that provide none (Spigot, CraftBukkit) it renders MiniMessage
+down to classic colour codes instead. An addon that imports `net.kyori` itself therefore works on
+Paper but fails to link on Spigot, and nothing warns you at compile time, because Paper's API pulls
+Adventure in transitively.
+
+```java
+XPrisonTextAPI text = api.getTextApi();
+
+// Sending — PlaceholderAPI placeholders are resolved for you
+text.sendMessage(player, "<gradient:#FFD700:#FFAA00>Well mined!</gradient>");
+text.sendMessage(player, List.of("<gray>Line one", "<gray>Line two"));
+text.sendActionBar(player, "<green>+100 tokens");
+text.sendTitle(player, "<gold><bold>LEVEL UP", "<gray>You reached level %level%", 10, 40, 10);
+
+// Rendering to a String, for sinks that take coloured text rather than sending it
+String hologramLine = text.toLegacySection(configLine);  // legacy section codes
+String plain        = text.stripTags(gangName);          // no tags at all
+
+// Feature check — hover and click cannot be shown on Spigot
+if (text.isRich()) {
+    text.sendMessage(player, "<click:open_url:'https://example.com'>Click me</click>");
+} else {
+    text.sendMessage(player, "<gray>Visit https://example.com");
+}
+```
+
+| Method | Description |
+|--------|-------------|
+| `sendMessage(CommandSender, String)` | Send one message |
+| `sendMessage(CommandSender, List<String>)` | Send several lines |
+| `sendActionBar(Player, String)` | Send an action bar message |
+| `sendTitle(Player, String, String, int, int, int)` | Title, subtitle and timings **in ticks** |
+| `toLegacySection(String)` | Render to legacy `§` codes for holograms, scoreboards, PAPI returns |
+| `stripTags(String)` | Plain text, for length limits and name comparisons |
+| `isRich()` | `true` when hover, click and fonts are available (Paper-family servers) |
+
+> **Pass raw config text.** MiniMessage tags and legacy `&` codes are both accepted, and X-Prison
+> renders once, for whichever server it is on. Do not pre-render before passing it in — rendering
+> twice is how player-supplied values (names, nicknames) end up recolouring the message around them.
+
+> **Never use `ChatColor.stripColor` on config text.** It does nothing to MiniMessage tags, so a name
+> written as `<gradient:#FFD700:#FFAA00>Elite</gradient>` measures 5 characters through `stripTags()`
+> and 46 through `stripColor`. Use `stripTags()` for every length check and name comparison.
+
+All methods are thread-safe and never throw on malformed input.
+
+---
+
 ## Ranks API
 
 ```java
