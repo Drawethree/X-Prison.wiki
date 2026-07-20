@@ -3,8 +3,16 @@
 debug-mode: false
 # Should plugin log all SQL queries?
 debug-sql-queries: false
-# Should plugin use mini message for all messages/texts/prefixes ?
-# Only takes effect on Paper or Folia. On Spigot/Bukkit this setting is ignored and legacy & color codes are used instead.
+# Should plugin use MiniMessage for all messages/texts/prefixes ?
+#
+# You normally do not need to touch this. All configs are written in MiniMessage and are rendered
+# correctly on every server:
+#   - Paper / Folia : rendered with the server's Adventure library - gradients, hover and click all work.
+#   - Spigot / Bukkit : automatically rendered down to classic colour codes. Colours, gradients, hex
+#     and formatting still display; only hover and click text cannot be shown.
+#
+# Set this to false to force the classic colour-code renderer even on Paper - useful only if a proxy
+# or client-side mod mangles the modern chat format.
 use-minimessage: true
 # Player feedback sounds played on command outcomes (rankup, prestige, purchases,
 # admin actions, errors, etc.). Set command-sounds to false to disable all of them.

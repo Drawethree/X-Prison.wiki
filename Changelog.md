@@ -2,6 +2,89 @@
 
 ---
 
+## 2026.3.0.2 — Broader Server Support: Spigot, Paper & Everything Else 🧩
+
+X-Prison used to bundle its own copy of the **Adventure** text library inside the plugin jar. On Paper
+that meant two copies of the same library running on the server at once — yours and the one Paper
+already ships — which is a known source of hard-to-diagnose breakage whenever the two drift apart.
+
+That copy is gone. X-Prison now uses whatever the server already provides, and works properly on
+servers that provide nothing at all.
+
+### What this means for you 🎨
+
+- **On Paper and Folia — nothing changes.** X-Prison uses the server's own Adventure library.
+  Gradients, hover text, clickable links and all your MiniMessage configs render exactly as before.
+- **On Spigot and CraftBukkit — X-Prison now works out of the box.** Your MiniMessage configs are
+  rendered down to classic colour codes automatically. Colours, gradients, bold, italics and hex all
+  still display; only hover and click text cannot be shown, because Spigot has no way to send them.
+  **You do not need to edit a single config file.**
+- **On Minecraft 1.15 and older**, where the client has no hex colour support, gradients fall back to
+  the nearest classic colours instead of showing raw codes.
+- **A clear message at startup.** If your server cannot provide the full experience, X-Prison says so
+  once in the console, explains exactly what is affected, and points you at Paper.
+- **`use-minimessage: false` still works**, and now applies to the whole startup — including the
+  banner — instead of taking effect halfway through. You only need it if a proxy or client-side mod
+  mangles the modern chat format.
+- **The plugin jar is roughly 1.5 MB smaller.**
+
+> Every message in the default configs was checked line by line: all **968** of them render
+> identically on Paper and on Spigot.
+
+### ⚠️ Upgrade note for Spigot servers
+
+This only affects **Spigot/CraftBukkit** — Paper and Folia servers are unaffected.
+
+Because X-Prison used to bundle Adventure, *other* plugins on the same server could quietly borrow it
+from X-Prison. Spigot allows one plugin to load another plugin's classes, so some plugins have been
+running on Spigot only because X-Prison happened to supply Adventure for them.
+
+Now that X-Prison no longer ships it, those plugins will fail to enable on Spigot with an error
+mentioning `net.kyori`. **X-Prison itself is fine** — every module still loads.
+
+If you hit this:
+
+- **Run Paper instead of Spigot.** This is the recommended fix and resolves it for every plugin at
+  once. Paper bundles Adventure for all plugins, which is what the affected plugins were relying on.
+- Or ask the author of the affected plugin to bundle Adventure itself, rather than depending on
+  another plugin to provide it.
+
+When an X-Prison **addon** is affected, X-Prison now names it directly in the console instead of
+printing a bare error:
+
+```
+Addon 'Example Addon' needs the Adventure library, which this server does not provide.
+Run the server on Paper, or ask the addon author to rebuild it without Adventure.
+```
+
+### Fixes that came with it 🔧
+
+- **Gang names** written with MiniMessage are now measured and matched by the text players actually
+  see. Previously the formatting tags counted toward the gang name length limit and broke `/gang`
+  name lookups.
+- **Auto Miner action bar messages** ("Auto Miner enabled", "no pickaxe", …) were showing raw colour
+  codes instead of being coloured. They now render like every other message.
+- **Colour codes no longer leak** between a message and the values inserted into it, so a player or
+  gang name can no longer recolour the rest of a broadcast.
+- **`&k` (obfuscated)** and bare **`#RRGGBB`** hex codes now work everywhere, instead of only in some
+  places.
+- **Pickaxe lore** renders correctly whether or not `use-minimessage` was changed since startup, and
+  its cache is now safe when the Auto Miner refreshes lore in the background.
+- **`/xprison reload`** now picks up a changed `use-minimessage` setting immediately, instead of
+  requiring a full restart.
+
+### For addon developers 🧑‍💻
+
+X-Prison no longer ships Adventure, so an addon that imports `net.kyori` directly will run on Paper
+but fail to load on Spigot — and nothing warns you at compile time, because Paper's API pulls
+Adventure in transitively. Addons remain unaffected on Paper.
+
+A String-in/String-out text API is being added to `X-PrisonAPI` so addons can render MiniMessage
+through X-Prison and stay portable across both. Until it ships, the safe options are to target Paper
+or to bundle (and relocate) Adventure inside your own addon.
+
+---
+
 ## 2026.3.0.1 — Area-Enchant Performance & Packet-Mine Polish ⚡
 
 The stability pass on top of 2026.3.0.0. Area enchants were the biggest remaining TPS cost on large

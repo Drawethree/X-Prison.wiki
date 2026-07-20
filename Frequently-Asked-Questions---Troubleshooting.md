@@ -131,7 +131,14 @@ X-Prison uses [MiniMessage](https://docs.advntr.net/minimessage/format.html) for
 | Bold | `<bold>`, `</bold>` |
 | Reset | `<reset>` |
 
-The `use-minimessage: true` setting in `config.yml` must remain enabled (it is on by default).
+**These work on every server.** On Paper and Folia they are rendered with the server's Adventure
+library. On Spigot and CraftBukkit X-Prison automatically renders them down to classic colour codes —
+colours, gradients, hex and formatting all still display, and you do not need to change your configs.
+Only hover and click text cannot be shown on Spigot, because the server has no way to send them.
+
+The `use-minimessage: true` setting in `config.yml` is on by default and normally should be left
+alone. Setting it to `false` forces the classic colour-code renderer even on Paper, which is only
+useful if a proxy or client-side mod mangles the modern chat format.
 
 ---
 
