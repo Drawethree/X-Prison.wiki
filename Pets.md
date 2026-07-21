@@ -17,6 +17,8 @@ Because a pet *is* its item, everything about it (rarity, level, prestige, mined
 | **Pickaxe Levels module** | Optional — only needed for the Pickaxe Pet |
 | **PlaceholderAPI** | Optional — only needed for the placeholders below |
 
+> **Without the Currencies module** pets cannot be upgraded, prestiged or fused. Since 1.2.0 the addon logs an error at startup naming what stops working, and menus tell players the economy is unavailable instead of reporting "you can't afford that" for a free upgrade. Activating pets, boosts, eggs and mined XP still work.
+
 > **Currencies:** a currency pet boosts a currency by its internal name (`tokens`, `money`, `gems`, …) and is upgraded with the currency set in its `cost-currency`. Those currencies must be registered in [currencies.yml](https://github.com/Drawethree/X-Prison/wiki/currencies.yml).
 
 > **Folia is not supported.** X-Prison core and this addon both schedule through helper's Bukkit-backed scheduler, so the addon is no more Folia-capable than the core it plugs into.
@@ -36,6 +38,36 @@ Because a pet *is* its item, everything about it (rarity, level, prestige, mined
 > Upgrading from 1.0.x: the Pet Egg's display name moved out of `gui.yml` (`egg-item.name`) into each egg's `name` in the new `eggs.yml`. If you customised it, it is copied onto your default egg automatically.
 >
 > `pets.yml` is deliberately **never** auto-merged, because it holds your own pet definitions. New optional blocks such as `xp:` and `milestones:` must be added by hand — pets without them simply keep the old behaviour.
+
+---
+
+## Validating your configuration
+
+*Since 1.2.0.*
+
+Most configuration mistakes here are not syntax errors — the file parses, the server starts, and the problem only appears when a player clicks something. An egg that silently vanishes, a pet charging a price you never set, a button that never draws. Those are very hard to diagnose from a bug report.
+
+So the addon **checks your configuration every time it loads it** (at startup and on `/petsadmin reload`) and prints what it finds to the console, prefixed `[Pets]`. Nothing aborts startup: a server with one bad pet keeps running, just loudly. Run **`/petsadmin validate`** to re-check on demand and get the report in chat.
+
+A clean server logs one line:
+
+```
+[Pets] Configuration validated — no problems found.
+```
+
+Otherwise you get one line per problem, then a count. What it checks:
+
+| Area | Examples |
+|---|---|
+| **Rarities** | None defined; every weight `0`, so nothing can ever roll |
+| **Pets** | No bands; a band whose `min` exceeds its `max` (the pet gets *weaker* as it levels); a band of `0`–`0`; `max-level` above the supported ceiling; milestones or prestige rewards set beyond the pet's own maximum, which can never pay out; every pet weighted `0` |
+| **Formulas** | A `cost-formula` or XP `formula` that exp4j cannot parse. These **silently** fall back to a default curve, so a typo like `pow(1.15, levle)` charges a price you never configured and nothing else tells you |
+| **Currencies** | A `cost-currency` or currency boost target X-Prison does not have; a pickaxe pet while the Pickaxe Levels module is off |
+| **Eggs** | An empty pool; a pool naming a pet `pets.yml` does not define; all rarity weights `0`; and **dead-end eggs** — a rarity the egg can roll that none of its pets support, so the roll succeeds, finds no pet, and the egg is consumed for nothing |
+| **Menus** | A `slot` or `pet-slots` entry outside that menu's `rows`; two buttons on the same slot; a material that will not resolve |
+| **Fusion** | `amount` below 2; a `chance` of `0`, so the fusion can never succeed; an override for a rarity that does not exist; a broken `cost-formula` |
+
+> **Dead-end eggs** deserve the extra attention. An egg's odds span *every* rarity in `config.yml` unless the egg zeroes one out — so adding a new rarity can turn a previously fine egg into one that sometimes gives nothing, without you changing that egg at all.
 
 ---
 
@@ -99,6 +131,22 @@ general:
   max-total-boost: -1        # ceiling on COMBINED boost per target (-1 = none)
   diminishing-returns: 1.0   # falloff per extra active pet (1.0 = plain addition)
   icon-cache-size: 512       # rendered menu icons kept in memory (0 = no caching)
+  permission-cache-seconds: 30   # how long a player's active-pet limit stays cached (0 = never)
+  snapshot-max-age-seconds: 60   # backstop rescan interval for a player's active pets
+
+# Server-wide handling of XP that pets have already earned. NOT the same as the
+# per-pet 'xp:' block in pets.yml — see "Pet XP" below.
+xp:
+  write-interval-seconds: 60   # periodic write-back of banked XP (0 = only on level-up/logout)
+  require-active: true         # false lets pets level from the inventory too
+  rarity-multiplier-step: 0.25
+  actionbar:
+    enabled: false
+    throttle-ticks: 20
+  bar:                         # appearance of %xp_bar%
+    length: 20
+    filled: "<green>|"
+    empty: "<dark_gray>|"
 
 permissions:
   use: true                  # true (everyone) | op | false (nobody)
@@ -182,8 +230,17 @@ The addon is built to stay out of the way on a busy server:
 - **The hot paths bail out early.** A currency gain for a currency no pet boosts, or pickaxe XP with
   no pickaxe pets configured, costs essentially nothing — no inventory is scanned to reach that
   conclusion.
-- **Active pets are cached per player** and refreshed by events (inventory changes, death, toggling,
-  upgrading, fusing) rather than on a timer, so mining does not repeatedly re-scan inventories.
+- **Active pets are cached per player** and refreshed by events rather than on a timer, so mining does
+  not repeatedly re-scan inventories. Since 1.2.0 an inventory event only triggers a rescan when a
+  **pet** is actually involved — clicking, dropping or picking up ore does not, which on a mining
+  server is the overwhelming majority of those events. Death, respawn and closing a container still
+  rescan unconditionally, and `snapshot-max-age-seconds` is the backstop for pets moved by another
+  plugin's API calls.
+- **The active-pet limit is cached** (`permission-cache-seconds`, default 30). Resolving
+  `xprison.pets.active.<n>` means scanning every permission a player holds — routinely thousands of
+  nodes under LuckPerms — and it previously happened on every rescan, i.e. behind block breaks.
+  Players with `xprison.pets.active.*` or `xprison.pets.limit.bypass` skip the scan entirely. Granting
+  a new limit takes effect within the cache window, or instantly on rejoin.
 
 ### Which gains pets boost
 
@@ -291,15 +348,40 @@ With `show-odds: true` the tooltip lists each possible rarity with its real prob
 
 By default pets only grow when a player spends currency, which means a pet makes no progress while its owner is actually playing. Add an `xp:` block to a pet and it earns experience per block mined and levels itself up.
 
+> **Two different `xp:` blocks.** The one below lives in **`pets.yml`**, per pet, and decides *whether and how fast* that pet earns XP. There is also a global **`xp:`** block in **`config.yml`** (write-back interval, `require-active`, rarity step, action bar, bar appearance) which decides what the addon does with XP already earned. Same key name, different files — check which file an example is showing before copying it.
+
+### Per-pet curve (`pets.yml`)
+
 | Key | Effect |
 |---|---|
 | `enabled` | Turns mined XP on for this pet. |
-| `level-source` | `PURCHASE` (buy only), `XP` (mine only — the upgrade button is hidden), `BOTH`. |
+| `level-source` | `PURCHASE` (buy only), `XP` (mine only — `/pets` shows a "Levels by Mining" button in place of the upgrade button, and purchases are refused), `BOTH`. |
 | `per-block` | XP granted per block broken. |
 | `rarity-multiplier` | Scale `per-block` by the pet's rarity: each step up the ladder earns 25% faster. |
 | `formula` | exp4j expression, variable `level` — the XP needed for the **next** level. |
 
-XP is stored in the item, so this keeps the addon's no-database design. It is banked in memory and written to the item only when a pet actually levels, on logout and on shutdown — so an area enchant breaking hundreds of blocks costs one item write, not hundreds. XP banked for a pet that is traded away before the write is discarded rather than applied to another pet. A pet at its level cap stops banking XP.
+> `level-source: XP` was **not enforced before 1.2.0** — such a pet could still be levelled with currency through `/pets`. If you configured one on an earlier version, players may have bought levels the setting was meant to prevent.
+
+XP is stored in the item, so this keeps the addon's no-database design. It is banked in memory and written to the item when a pet levels, on logout and on shutdown — so an area enchant breaking hundreds of blocks costs one item write, not hundreds. XP banked for a pet that is traded away before the write is discarded rather than applied to another pet. A pet at its level cap stops banking XP.
+
+Since 1.2.0 banked XP is **also written back on a timer** (`xp.write-interval-seconds` in `config.yml`, default 60). Before that, a crash or `kill -9` discarded every online player's unbanked XP; now it costs at most one interval. Set it to `0` to restore the old behaviour.
+
+### Server-wide settings (`config.yml`)
+
+| Key | Default | Effect |
+|---|---|---|
+| `xp.write-interval-seconds` | `60` | How often banked XP is written back to items. `0` = only on level-up, logout and shutdown. |
+| `xp.require-active` | `true` | Whether a pet must be active (boosting) to earn XP. `false` lets inventory pets level too. |
+| `xp.rarity-multiplier-step` | `0.25` | How much faster each rarity step earns, when the pet's `rarity-multiplier` is on. `0` = every rarity earns alike. |
+| `xp.actionbar.enabled` | `false` | Show live progress above the hotbar while mining. |
+| `xp.actionbar.throttle-ticks` | `20` | Minimum ticks between two updates for the same player. |
+| `xp.bar.length` / `filled` / `empty` | `20`, `<green>\|`, `<dark_gray>\|` | Appearance of `%xp_bar%`. |
+
+### Showing progress
+
+Pets that earn XP get an extra lore block on the item, from `pet-item.lore-xp` in `gui.yml`. It is appended **only** to pets whose type earns XP, so purchase-only pets look exactly as before. Blank the list to hide it.
+
+Placeholders available in that block (and in `pet_xp_actionbar`): `%xp%`, `%xp_needed%`, `%xp_percent%`, `%xp_bar%`.
 
 ---
 
@@ -343,6 +425,7 @@ A bulk purchase that vaults several milestones at once fires **each one exactly 
 | `/petsadmin give <player> <type> <rarity> [amount]` | Give a pet | `xprison.pets.admin` |
 | `/petsadmin give-egg <player> [egg] [rarity] [amount]` | Give Pet Egg(s) | `xprison.pets.admin` |
 | `/petsadmin reload` | Reload the configs | `xprison.pets.admin` |
+| `/petsadmin validate` | Re-check your configuration and report problems | `xprison.pets.admin` |
 
 Aliases: `/pet`, `/petadmin` (configurable). Renaming a command in `config.yml` takes effect on `/petsadmin reload` — no restart needed.
 
@@ -395,6 +478,9 @@ Requires PlaceholderAPI. Identifier `xprisonpets`. All `active_*` values describ
 | `%xprisonpets_active_prestige%` | Its prestige |
 | `%xprisonpets_active_boost%` | Its effective boost, e.g. `0.42` |
 | `%xprisonpets_active_boost_percent%` | The same value as `42.0%` |
+| `%xprisonpets_active_xp%` | Mined XP on that pet (1.2.0+) |
+| `%xprisonpets_active_xp_needed%` | XP required for its next level (1.2.0+) |
+| `%xprisonpets_active_xp_percent%` | Progress to the next level, e.g. `63.4%` (1.2.0+) |
 
 These read a snapshot maintained on the main thread, so they are safe for scoreboard, tab and chat plugins to resolve asynchronously.
 
@@ -439,3 +525,11 @@ Candidate targets to build on this seam: a **sell-multiplier** on shop/AutoSell 
 **A player has more pets than fit in the menu.** All menus paginate; use the arrows at the bottom.
 
 **Why didn't my pets start earning XP after upgrading?** `pets.yml` is never auto-merged, since it holds your own pet definitions. Add an `xp:` block to each pet you want levelling by mining.
+
+**My console shows `[Pets]` warnings at startup. Is the addon broken?** No — that is the configuration validator (1.2.0+) telling you something in your files will not do what you intended. The addon keeps running; the named feature is what misbehaves. Fix the file, `/petsadmin reload`, then `/petsadmin validate` to confirm. See [Validating your configuration](#validating-your-configuration).
+
+**What happens if the Currencies module is off?** Pets cannot be upgraded, prestiged or fused. Before 1.2.0 players were simply told they could not afford it — even for a free upgrade. Now startup logs a clear error and menus say the economy is unavailable. A fusion is refused *before* any pets are consumed, so nothing is destroyed. Activating pets, boosts, eggs and mined XP are unaffected.
+
+**Does banked pet XP survive a crash?** Since 1.2.0, all but the last `xp.write-interval-seconds` (default 60) of it. Earlier versions wrote XP to the item only on level-up, logout and a clean shutdown, so a crash or `kill -9` discarded every online player's unbanked progress. A clean `stop` was always safe, and still is.
+
+**I set `level-source: XP` but players still buy levels.** That setting was not enforced before 1.2.0. On 1.2.0+ those pets show a "Levels by Mining" button and purchases are refused.
