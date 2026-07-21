@@ -54,13 +54,13 @@ XPrisonAPI api = XPrisonAPI.getInstance();
 Each module exposes its own sub-API through the main API instance:
 
 ```java
-api.getEnchantsAPI()      // Enchant system
-api.getRanksAPI()         // Ranks
-api.getPrestigesAPI()     // Prestiges
-api.getRebirthAPI()       // Rebirths
-api.getBlocksAPI()        // Block tracking
+api.getEnchantsApi()      // Enchant system
+api.getRanksApi()         // Ranks
+api.getPrestigesApi()     // Prestiges
+api.getRebirthApi()       // Rebirths
+api.getBlocksApi()        // Block tracking
 api.getCurrencyApi()      // Currency balances
-api.getGangsAPI()         // Gangs
+api.getGangsApi()         // Gangs
 api.getMultipliersApi()   // Global, player, and rank multipliers
 api.getAutoSellApi()      // Auto-sell prices and regions
 api.getMinesApi()         // Mine management
@@ -203,7 +203,7 @@ Custom enchants must extend `XPrisonEnchantment` and are driven by JSON config f
 @Override
 public void onEnable(XPrisonAddonContext context) {
     MyCustomEnchant enchant = new MyCustomEnchant();
-    context.getAPI().getEnchantsAPI().registerEnchant(enchant);
+    context.getAPI().getEnchantsApi().registerEnchant(enchant);
 }
 
 @Override
@@ -220,6 +220,61 @@ Your enchant class overrides these methods:
 | `onUnequip(Player, ItemStack, int)` | Player removes or drops the pickaxe |
 | `onBlockBreak(BlockBreakEvent, int)` | A block is broken in a mine with this enchant active |
 | `reload()` | The plugin is reloaded — re-read your config values here |
+
+### Area (multi-block) enchants
+
+If your enchant breaks **many blocks at once**, extend **`AreaBreakEnchant`**
+(`dev.drawethree.xprison.api.enchants.area`) instead of implementing `onBlockBreak` yourself. You
+override `selectTargets(...)` to say *which* blocks are affected; drops, auto-sell, Fortune,
+prestige scaling, currency payout, the proc message, mine-reset accounting, pickaxe progression and
+packet-mine support are all handled by the shared pipeline.
+
+Full guide, including the available hooks and the `eventStrategy` performance trade-off:
+[Area Enchants: AreaBreakEnchant](Creating-Custom-Enchants#area-enchants-areabreakenchant).
+
+### Building your own break pipeline (1.9)
+
+If you cannot extend `AreaBreakEnchant` — for example your enchant already extends something else —
+these API methods expose the individual pieces. **All of them are `default`, so an addon compiled
+against 1.9 still loads on an older core** (the feature simply becomes a no-op).
+
+```java
+XPrisonEnchantsAPI enchants = api.getEnchantsApi();
+
+// The cuboid an area enchant may affect (highest-priority region that permits enchants).
+Optional<AreaBounds> region = enchants.getEnchantRegionBounds(location);
+
+// Fortune level on a pickaxe, and blocks Fortune must not multiply.
+int fortune = enchants.getItemFortuneLevel(pickaxe);
+boolean skip = enchants.isFortuneBlacklisted(block);
+
+// Suppress X-Prison's own gated listeners for a synthetic BlockBreakEvent you fire.
+enchants.ignoreBlockBreakEvent(event);
+
+XPrisonBlocksAPI blocks = api.getBlocksApi();
+
+// Run the shared post-break pipeline once for a set of blocks: blocks-broken statistic,
+// lucky blocks, and the aggregate XPrisonBlockBreakEvent that quests / battle pass /
+// block boosters consume. Call this ONLY when you are not firing a Bukkit event per
+// block — otherwise X-Prison's own listener already ran it and you would double-count.
+blocks.handleBlockBreak(player, brokenBlocks, countBlocksBroken);
+
+// Bulk form for breaks too large to enumerate (a whole packet mine): O(block types).
+blocks.handleBulkBlockBreak(player, typeCounts);
+
+// Credit the pickaxe with blocks and XP from a named source.
+api.getPickaxeLevelsApi()
+   .addBlocksAndExp(player, pickaxe, blockCount, exp, PickaxeExpSource.AREA_ENCHANTS);
+
+// Currencies can be capped, so credit and report what was ACTUALLY added — otherwise a
+// "you earned %amount%" message overstates the payout whenever the cap clamps it.
+BigDecimal credited = api.getCurrencyApi()
+        .addBalance(player, currency, amount, ReceiveCause.MINING);
+
+// Drops belong in the backpack, not the inventory, when this is on. Note UltraBackpacks
+// reads real world state, so bypass it whenever the affected blocks are virtual.
+boolean backpacks = api.isUltraBackpacksEnabled();
+```
 
 ---
 
@@ -277,7 +332,7 @@ All methods are thread-safe and never throw on malformed input.
 ## Ranks API
 
 ```java
-XPrisonRanksAPI ranks = api.getRanksAPI();
+XPrisonRanksAPI ranks = api.getRanksApi();
 
 // Online and offline reads
 Rank rank = ranks.getPlayerRank(player);
@@ -309,7 +364,7 @@ Rank byId = ranks.getRankById(id);
 ## Prestiges API
 
 ```java
-XPrisonPrestigesAPI prestiges = api.getPrestigesAPI();
+XPrisonPrestigesAPI prestiges = api.getPrestigesApi();
 
 Prestige prestige = prestiges.getPlayerPrestige(player);
 Prestige prestige = prestiges.getPlayerPrestigeOffline(uuid);   // offline lookup
@@ -333,7 +388,7 @@ Prestige max = prestiges.getMaxPrestige();
 ## Rebirth API
 
 ```java
-XPrisonRebirthAPI rebirth = api.getRebirthAPI();
+XPrisonRebirthAPI rebirth = api.getRebirthApi();
 
 Rebirth r = rebirth.getPlayerRebirth(player);
 Rebirth r = rebirth.getPlayerRebirthOffline(uuid);   // offline lookup
@@ -452,6 +507,11 @@ Map<String, Double> prices = region.getPrices();
 
 autoSell.addRegionSellPrice(String regionId, MineBlock block, double price);
 autoSell.removeRegionSellPrice(String regionId, MineBlock block);
+
+// 1.9 — exact-precision pricing. Prefer this when multiplying one type's price by a
+// large count (an area enchant prices per block *type* and multiplies by how many were
+// broken), where a double would lose precision on OP-scale servers.
+BigDecimal exact = autoSell.getSellPriceForBlockExact(mineBlock);
 ```
 
 ---
@@ -486,6 +546,7 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
 | `XPrisonBlockBreakEvent` | No | Fired for every block broken by an X-Prison pickaxe |
+| `XPrisonBulkBlockBreakEvent` | Yes | *(1.9)* Fired once for a break too large to enumerate block-by-block — notably a whole packet ("virtual") mine, whose blocks have no real `Block` handles. Carries a `Map<MineBlock, Long>` of type → count plus `getTotalBlocks()`, so consumers scale in O(distinct block types) instead of O(blocks). Listen to this **in addition to** `XPrisonBlockBreakEvent` if your plugin tracks mined volume. |
 
 ### Gang Events
 

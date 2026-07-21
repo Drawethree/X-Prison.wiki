@@ -42,3 +42,7 @@
   }
 }
 ```
+
+Explosive is an **area enchant**, so it also accepts the optional `removeBlocks`, `eventStrategy`
+and `maxBlocks` keys — see [Shared area-enchant settings](Enchants#shared-area-enchant-settings).
+The `useEvents` key above is the legacy form of `eventStrategy` and still works.

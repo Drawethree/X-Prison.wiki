@@ -2,6 +2,108 @@
 
 ---
 
+## 2026.3.0.4 — One Area-Enchant Engine & Configs That Update Themselves ⛏️
+
+Area enchants (the ones that break many blocks at once) now all run through a single, shared engine —
+in the core plugin *and* in every add-on. Same rewards, same statistics, same mine-reset behaviour,
+no matter which enchant broke the blocks. Alongside it, config files finally update themselves
+properly when a new version adds options.
+
+### For players
+
+- **Mine resets stay accurate.** Every area enchant announces the blocks it breaks the same way, so
+  mine plugins — including PrivateMines, in both normal and packet mode — count them toward the reset
+  percentage correctly.
+- **Nothing stops counting.** Blocks broken, lucky blocks, quests, Battle Pass progress and pickaxe XP
+  all keep working exactly as before, with no double counting.
+- **Big enchants are lighter on the server.** On packet mines, an enchant that clears the whole mine is
+  now resolved in one bulk step instead of block-by-block, so huge procs no longer cause a lag spike.
+
+### For server owners
+
+- New optional per-enchant setting **`eventStrategy`**: `PER_BLOCK` (default — most compatible, every
+  other plugin sees each block), `AGGREGATE` (cheapest that still counts internally) or `NONE` (fastest,
+  fully silent). Your existing `useEvents: true/false` values keep working and are mapped automatically,
+  so **no configuration changes are required**.
+- New optional per-enchant setting **`maxBlocks`** — a safety cap on how many blocks one proc may break.
+  Defaults to `0`, meaning no cap (unchanged behaviour).
+- **`removeBlocks` now works on every area enchant**, not just Nuke. Set it to `false` to make an enchant
+  **reward-only**: it pays the player for the blocks but destroys nothing, changes no block state and
+  sends no update packets — the cheapest way to run an area enchant. Defaults to `true`, so every
+  existing enchant keeps clearing exactly as before.
+- Reward-only enchants are automatically silent (`eventStrategy: NONE`) and do **not** advance the mine's
+  reset percentage — nothing was broken, so nothing is reported as broken. This stops a mine from
+  resetting while it is still full.
+- **Much faster whole-mine enchants on packet mines.** A mine-wide enchant is now answered from the mine's
+  running block census instead of scanning every position, so its cost no longer depends on mine size —
+  a reward-only Nuke went from ~10 ms per proc to ~0.002 ms.
+
+See [Shared area-enchant settings](Enchants#shared-area-enchant-settings) for the full reference.
+
+### Config auto-updater
+
+- **New options now actually appear in your config files.** Until now, a new setting added *inside*
+  a section you already had — a new message, a new GUI item, a new module toggle — was applied
+  invisibly and never written to the file, so there was nothing to find or edit. Every new option
+  is now written into your file on the next start, in the same position and with the same
+  explanatory comments as a freshly generated config. Options that used to be tacked onto the end
+  of the file as a bare, comment-free block are placed properly too.
+- **Your settings are never touched.** Values you changed, entries you added (extra ranks, custom
+  mines, your own block prices) and comments you wrote are all preserved. A server that is already
+  up to date has its files left byte-for-byte alone.
+- **Options that changed shape are carried over.** When a simple on/off setting later grew
+  sub-options (for example `auto-smelt: false` becoming `auto-smelt:` with `enabled` and `map`),
+  your on/off choice is moved onto the new `enabled` flag instead of being reset.
+- **The console tells you what changed.** Each file reports how many new options it gained and
+  which ones, so you can see the update happen.
+- **`/xprison reload` now really reloads config.yml.** Edits to `prefix`, `debug-mode`,
+  `supported-pickaxes` and the number format were being ignored until a full restart.
+- **`/xprison healthcheck` no longer reports false module mismatches** for modules added in a
+  newer version than your config file.
+- Config files whose names contain a dot (a mine an admin called `mine.1`, for example) are no
+  longer split into nested sections when the file is rewritten.
+- The console no longer logs a "could not save, file already exists" warning for every config on
+  every startup.
+
+> **Comments are preserved on Minecraft 1.18.1+.** On older servers, where the YAML library cannot
+> round-trip comments, the merge still happens in memory — your configs are simply not rewritten,
+> exactly as before.
+
+### For developers
+
+- New public **`AreaBreakEnchant`** base class in the API: extend it, implement `selectTargets(...)`,
+  and drops, auto-sell, Fortune, prestige, currency payout, mine accounting and packet-mine support
+  are all handled for you — see
+  [Area Enchants: AreaBreakEnchant](Creating-Custom-Enchants#area-enchants-areabreakenchant).
+- New `XPrisonBulkBlockBreakEvent` for breaks too large to enumerate block-by-block (a whole packet
+  mine), carrying block type → count.
+- New API helpers for hand-rolled break pipelines: `getEnchantRegionBounds`, `handleBlockBreak`,
+  `handleBulkBlockBreak`, `getSellPriceForBlockExact`, `addBlocksAndExp`, `getItemFortuneLevel` and a
+  `BigDecimal`-returning `addBalance` that reports what was *actually* credited after any balance cap.
+  All are `default` methods, so an addon built against 1.9 still loads on an older core.
+- Fixed a long-standing bug in the API's `JsonUtils`: `getOptionalInt` / `getOptionalDouble` /
+  `getOptionalBoolean` rejected plain JSON numbers and booleans and silently returned the default.
+
+### Setup bundles
+
+The Casual Prison and OP Prison bundles (and the matching X-PrisonMines, XPrisonRobots and
+XPrisonArmors bundles) have been brought fully up to date — **re-download the zips**, several fixes
+change what your players earn:
+
+- **OP Prison was running 26 quests instead of 12.** Its quests were named differently from the ones
+  the plugin ships, so servers ran *both* — the OP quests and fourteen defaults paying casual-sized
+  rewards.
+- **Missing entries no longer pull in unbalanced defaults.** Anything a bundle left out (Casual's
+  Auto Miner tiers 4–5 and Large/Mega bombs, four quests, Rebirth 0, Prestige 0, an Auto Miner
+  region) was silently filled in at default prices. Every one is now defined with the numbers that
+  bundle was balanced around.
+- **~450 previously invisible GUI, sound and title keys** are now written out and editable (Ranks,
+  Prestiges, Rebirths, Gangs, Enchant Upgrade and Disenchant menus).
+- Removed two dead config files (`tokens.yml`, `gems.yml`) and a dead `item-migrator` block.
+- Every remaining `&`-style colour code is now MiniMessage.
+
+---
+
 ## 2026.3.0.3 — Exact Payouts, Add-on Enchant Fixes & Stability 💰
 
 A precision-and-stability release: every mining payout is now exact to the last unit, two add-on

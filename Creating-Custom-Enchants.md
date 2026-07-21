@@ -130,12 +130,12 @@ private MyEnchant enchant;
 @Override
 public void onEnable() {
     enchant = new MyEnchant();
-    XPrison.getInstance().getAPI().getEnchantsAPI().registerEnchant(enchant);
+    XPrison.getInstance().getAPI().getEnchantsApi().registerEnchant(enchant);
 }
 
 @Override
 public void onDisable() {
-    XPrison.getInstance().getAPI().getEnchantsAPI().unregisterEnchant(enchant);
+    XPrison.getInstance().getAPI().getEnchantsApi().unregisterEnchant(enchant);
 }
 ```
 
@@ -173,6 +173,97 @@ depend: [X-Prison]
 | `gui.slot` | int | Inventory slot in the enchant GUI |
 | `gui.description` | string[] | Lore lines (supports MiniMessage) |
 
+Area enchants additionally accept `removeBlocks`, `eventStrategy`, `maxBlocks`,
+`countBlocksBroken`, `currencyToGive` and `message` — see
+[Shared area-enchant settings](Enchants#shared-area-enchant-settings).
+
+---
+
+## Area Enchants: `AreaBreakEnchant`
+
+**Since X-Prison 2026.3.0.4 / X-PrisonAPI 1.9.**
+
+If your enchant breaks **more than one block at a time** (an explosion, a layer, a beam, a tunnel,
+a whole-mine nuke), do **not** break them yourself — extend `AreaBreakEnchant` instead.
+
+Breaking a set of blocks correctly on a prison server is far more than clearing them: drops have to
+be given or auto-sold at the right Fortune multiple, earnings prestige-scaled and paid into the
+right currency, the mine's reset counter advanced, the pickaxe credited with blocks and XP,
+quests / battle pass / lucky blocks progressed, protection plugins allowed to veto individual
+blocks — and all of it has to behave identically on a normal world mine and on a packet-based
+(virtual) mine where the blocks never exist server-side.
+
+`AreaBreakEnchant` does all of that. You supply only **which blocks to affect**.
+
+### Minimal implementation
+
+```java
+public final class SphereEnchant extends AreaBreakEnchant {
+
+    private int radius;
+
+    public SphereEnchant(File configFile) {
+        super(configFile);
+    }
+
+    @Override
+    protected void loadAreaProperties(JsonObject config) {
+        this.radius = JsonUtils.getOptionalInt(config, "radius", 2);
+    }
+
+    @Override
+    protected List<Block> selectTargets(Player player, Block origin, AreaBounds region, int level) {
+        List<Block> blocks = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++)
+            for (int y = -radius; y <= radius; y++)
+                for (int z = -radius; z <= radius; z++)
+                    blocks.add(origin.getRelative(x, y, z));
+        return blocks;
+    }
+
+    @Override
+    public String getAuthor() {
+        return "You";
+    }
+}
+```
+
+That's the whole enchant. Everything else — drops, auto-sell, Fortune, prestige scaling, currency
+payout, the proc message, mine accounting, pickaxe progression and packet-mine support — is handled
+by the shared pipeline.
+
+### What you get for free
+
+- **Target filtering.** Blocks outside the enchant-enabled region, blocks that are already air (and
+  not backed by a virtual block), the origin block itself, and anything beyond the configured
+  `maxBlocks` cap are all discarded before a single block is touched.
+- **Shared configuration**, parsed straight out of your JSON: `chance`, `removeBlocks`,
+  `eventStrategy` (or legacy `useEvents`), `maxBlocks`, `countBlocksBroken`, `currencyToGive` and
+  `message`.
+- **Packet-mine support.** No `VirtualBlockProviders` code needed — the pipeline resolves virtual
+  blocks for pricing, drops and removal on your behalf.
+
+### Hooks worth knowing
+
+| Override | When to use it |
+|----------|----------------|
+| `loadAreaProperties(JsonObject)` | Read your own settings (radius, depth, timings). Called after the shared settings load. Do **not** override `loadCustomProperties` — it is `final`. |
+| `selectTargets(player, origin, region, level)` | **Required.** Return the candidate blocks. `region` may be `null` if no enchant region applies. |
+| `breaksEntireRegion()` | Return `true` if the enchant clears the whole mine. On a packet mine this switches to a bulk path that answers from the mine's block census in O(distinct block types) — no per-block world access at all. |
+| `defaultEventStrategy()` | Change the fallback strategy when the config specifies none (default `PER_BLOCK`). |
+| `dispatchWithEffect(...)` | Run an animation and resolve the break later (used by the Animated Enchants packs). |
+| `onBreakStart` / `onBreakComplete` | Sounds, particles, extra effects. |
+
+### Performance
+
+The dominant cost of an area enchant is **announcing** the break, not clearing it. See
+[`eventStrategy`](Enchants#shared-area-enchant-settings): `PER_BLOCK` costs one Bukkit event per
+block and is the only mode third-party plugins understand; `AGGREGATE` is one event per proc;
+`NONE` is free.
+
+If your enchant covers a whole region, override `breaksEntireRegion()` — a reward-only whole-mine
+enchant went from ~10 ms per proc to ~0.002 ms with it.
+
 ---
 
 ## Supporting Packet-Based (Virtual) Mines
@@ -180,6 +271,9 @@ depend: [X-Prison]
 Since **X-Prison 2026.3.0.0**, a mine can be **packet-based**: the ore exists only on players'
 clients and in an in-memory store, and the real block at that location is **air**. (This is what
 X-PrivateMines' *Packet Mines* mode uses — see its wiki for the concept.)
+
+> **Extending `AreaBreakEnchant`? Skip this section.** Packet mines are handled for you — the
+> pipeline resolves virtual blocks for pricing, drops and removal automatically.
 
 Whether your enchant needs any changes depends on what it does:
 

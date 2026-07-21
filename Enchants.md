@@ -84,9 +84,43 @@ Everything on this screen — the title, size, info icon, each upgrade button (w
 | Enchant | Effect |
 |---------|--------|
 | Explosive | Breaks blocks in a radius |
-| Nuke | Clears the entire mine. **Off by default (`removeBlocks: false`) for performance** — set `removeBlocks: true` in `nuke.json` to enable the full mine-clear (TPS-heavy on large mines). |
+| Nuke | Clears the entire mine. **Reward-only by default (`removeBlocks: false`) for performance** — set `removeBlocks: true` in `nuke.json` to enable the full mine-clear. |
 | Layer / Jackhammer | Breaks an entire horizontal layer |
 | Laser Beam | Breaks a straight line of blocks |
+
+Since **2026.3.0.4** all area enchants — the four above *and* every add-on area enchant (Drill,
+Cluster Bomb, the Animated Enchants packs, …) — run through one shared engine, so the settings
+below behave identically on all of them.
+
+#### Shared area-enchant settings
+
+These keys are optional in any area enchant's `.json`. Leave them out and the enchant behaves
+exactly as it always has.
+
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `removeBlocks` | boolean | `true` | Whether the blocks are actually destroyed. `false` makes the enchant **reward-only**: the player is paid for the blocks but nothing is broken, no block state changes and no update packets are sent — the cheapest way to run an area enchant. |
+| `eventStrategy` | string | `PER_BLOCK` | How the break is announced to the rest of the server (see below). |
+| `maxBlocks` | int | `0` | Safety cap on how many blocks a single proc may affect. `0` means no cap. |
+| `countBlocksBroken` | boolean | `false` | Whether the break advances the blocks-broken statistic and pickaxe progression. |
+| `currencyToGive` | string | `money` | Currency that auto-sell earnings are paid into. |
+| `message` | string | *(none)* | Proc message; supports `%amount%` and `%currency%`. Empty disables it. |
+
+**`eventStrategy` values**
+
+| Value | Cost per proc | Who sees the break |
+|-------|---------------|--------------------|
+| `PER_BLOCK` | One Bukkit event per block | **Everything.** Any third-party plugin (mine resets, protection, jobs/quests) observes each block, and per-block protection can veto individual blocks. This is the default and the most compatible. |
+| `AGGREGATE` | One event per proc | X-Prison's own systems only — quests, battle pass, block boosters, blocks statistics, lucky blocks. Plugins that only listen to the Bukkit event will **not** see these breaks. |
+| `NONE` | Nothing | Nobody. The enchant still sells/drops and pays out, but announces nothing. Fastest. |
+
+> **Upgrading:** the old `useEvents: true/false` key still works and is mapped automatically
+> (`true` → `PER_BLOCK`, `false` → `AGGREGATE`), so **no config changes are required**. If both
+> keys are present, `eventStrategy` wins.
+
+> **Reward-only enchants are always silent.** With `removeBlocks: false` the strategy is forced to
+> `NONE` and the break does **not** count toward a mine's reset percentage — nothing was destroyed,
+> so reporting it as broken would reset a mine that is still full.
 
 ### Multiplier Enchants
 | Enchant | Effect |
