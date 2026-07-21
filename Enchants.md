@@ -43,6 +43,11 @@ Clicking an enchant in the main enchant menu opens that enchant's own **upgrade 
 
 Everything on this screen — the title, size, info icon, each upgrade button (which you can add, remove or re-price), the toggle look, and the prestige/back buttons — is configurable. The upgrade amounts are **not hard-coded**: change the `amount` of any button (an integer, or `max`) to offer whatever tiers you like.
 
+**On the pickaxe itself**, each enchant line in the pickaxe lore reflects its state:
+
+- An enchant at its **max level** shows a configurable **MAX** badge in place of the number — set `Pickaxe.max-level-format` in `enchants.yml` (raw MiniMessage; leave empty to always show the plain level).
+- An enchant a player has **toggled off** is restyled with `Pickaxe.disabled-format` (ships as a struck-through, greyed line with a red **[OFF]** tag). Leave it empty to render toggled-off enchants the same as active ones.
+
 ---
 
 ## Enchant Categories
@@ -163,7 +168,7 @@ exactly as it always has.
 
 **Max level** — set `max-level` in the enchant JSON. Set to `-1` for unlimited levels.
 
-**Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level.
+**Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot`, so you can arrange them however you like.
 
 **Choose pickaxe slot** — the enchant menu includes a **Pickaxe Slot** button (`enchant_menu.pickaxe_slot_item`) that opens a *Choose Pickaxe Slot* screen. Players pick which of the 9 hotbar slots their pickaxe lives in; the choice is saved on the pickaxe itself and the pickaxe is automatically moved back to that slot on join, respawn, and pickup so it never drifts around the hotbar. The whole screen — title, size, slot layout, and the selected / available / back / pickaxe-preview items — is configurable under the `pickaxe_slot_menu` section of `enchants.yml`.
 

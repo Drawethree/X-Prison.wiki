@@ -219,6 +219,23 @@ enchant_menu:
       - '<gray><italic>your pickaxe sits in ))</italic></gray>'
       - ''
       - '<italic:false><white>Click to choose</white>'
+  # Placeholder shown IN PLACE OF an enchant whose required pickaxe level the player has not reached
+  # yet, hiding the real enchant behind a mysterious "locked" icon until they are strong enough.
+  # Set enabled: false to always show the real enchant (with its %status% lore instead).
+  # Placeholders: %enchant% (real enchant name), %required_pickaxe_level% (level needed).
+  locked_item:
+    enabled: true
+    material: GRAY_DYE
+    custom_model_data: 0
+    name: '<gray><bold>???</bold> <dark_gray>Locked Enchant</dark_gray>'
+    lore:
+      - ''
+      - '<italic:false><gray><italic>A mysterious enchant, hidden</italic></gray>'
+      - '<italic:false><gray><italic>until you''re strong enough...</italic></gray>'
+      - ''
+      - '<italic:false><yellow>▎</yellow> <white>Unlocks at Pickaxe Level <yellow>%required_pickaxe_level%</yellow>'
+      - ''
+      - '<italic:false><gray><italic>(( Reach Pickaxe Level %required_pickaxe_level% to unlock! ))</italic></gray>'
 
 # Per-enchant upgrade menu. Opened when a player clicks an enchant in the enchant_menu above.
 # Lets players buy a fixed number of levels (or MAX) and personally toggle the enchant on/off.
@@ -488,6 +505,15 @@ Pickaxe:
   # ROMAN = All levels as roman numbers
   # FIXED = First 10 levels as roman,
   level-format: NUMBER
+  # Shown in place of the level number once an enchant reaches its maxLevel.
+  # Raw MiniMessage. Use %Level% inside it if you still want the number (e.g. '<gold>MAX</gold> <gray>(%Level%)'.
+  # Leave empty ('') to always show the plain level, even when maxed.
+  max-level-format: '<gradient:#FFD700:#FFA500><bold>MAX</bold></gradient>'
+  # Shown for enchants the player has personally toggled OFF on their pickaxe.
+  # Unlike max-level-format this replaces the WHOLE enchant line, so you can grey the name out too.
+  # Raw MiniMessage. Placeholders: %Enchant% (name), %Level% (formatted level).
+  # Leave empty ('') to render toggled-off enchants the same as active ones.
+  disabled-format: '<strikethrough><gray>%Enchant% %Level%</gray></strikethrough> <red>[OFF]</red>'
   # Number of blocks the lore will be updated
   lore-update-interval: 5
   lore:
