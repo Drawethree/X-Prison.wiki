@@ -58,3 +58,16 @@ Replace the whole `commands` block with a single entry that omits the rarity. Th
   { "commands": ["petsadmin give-egg %player% 1"], "chance": 100 }
 ]
 ```
+
+### Dropping a specific egg tier
+
+Since Pets 1.1.0 you can define several kinds of egg in `plugins/X-Prison/addons/Pets/eggs.yml`, each with its own icon, pet pool and rarity odds. Name one in the command to drop it instead of the default egg — the egg's own `rarity-weights` then decide the outcome, so a premium egg can be made unable to roll the low rarities at all:
+
+```json
+"commands": [
+  { "commands": ["petsadmin give-egg %player% basic 1"],          "chance": 90 },
+  { "commands": ["petsadmin give-egg %player% legendary_egg 1"],  "chance": 10 }
+]
+```
+
+The egg id, the rarity and the amount are all optional and are matched by what they are rather than by position, so `give-egg %player% legendary_egg pristine 1` is also valid — and every command written for Pets 1.0.x keeps working unchanged.
