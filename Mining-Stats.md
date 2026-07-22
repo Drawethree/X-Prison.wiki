@@ -43,7 +43,7 @@ After the configured interval, a formatted summary is sent to the player's chat 
 
 The HUD is an optional, continuously-refreshing **action bar** (the line just above the hotbar) shown to players while they are actively mining. Where the chat summary is a once-a-minute recap, the HUD shows **live rates** that update every second and smoothly fade out a few seconds after the player stops mining.
 
-Configure it in the `mining-hud` section of `mining-stats.yml`. It is **disabled by default** for existing servers; the Casual Prison and OP Prison setup bundles ship with it enabled.
+Configure it in the `mining-hud` section of `mining-stats.yml`. It is **enabled by default**, in the plugin's own defaults and in both the Casual Prison and OP Prison setup bundles - so if you are upgrading and do not want it, set `mining-hud.enabled: false`.
 
 **Example line:**
 ```
@@ -70,7 +70,7 @@ Currency values already include that currency's own prefix (`$` / `⛃` / `💠`
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `mining-hud.enabled` | `false` | Turn the HUD on/off |
+| `mining-hud.enabled` | `true` | Turn the HUD on/off |
 | `mining-hud.refresh-ticks` | `20` | How often the HUD redraws, in ticks (20 = 1s) |
 | `mining-hud.window-seconds` | `60` | Rolling window used for the per-minute rates |
 | `mining-hud.bps-window-seconds` | `1` | Rolling window used for the BPS figure |

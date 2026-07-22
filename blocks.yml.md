@@ -12,7 +12,9 @@ messages:
 lucky-blocks:
   SPONGE:
     - tokens give %player% 1000
-# This value determines when will the next weekly top reset be. Updated automatically with /resetblockstopweekly command
+# Unix timestamp (ms) of the next weekly blocks-top reset. Set automatically by
+# /blockstopweeklyreset, and checked once on server start - if the time has passed, the
+# weekly leaderboard resets then. A server that never restarts never resets it.
 next-reset-weekly: 0
 # Interval in minutes for saving player data into database
 player_data_save_interval: 10
