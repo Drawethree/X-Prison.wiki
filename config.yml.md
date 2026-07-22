@@ -86,6 +86,7 @@ modules:
   autominer: true
   pickaxe_levels: true
   pickaxe_skins: true
+  pickaxe_quality: true
   gangs: true
   mines: true
   bombs: true

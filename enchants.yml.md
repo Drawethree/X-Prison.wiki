@@ -187,6 +187,21 @@ enchant_menu:
       - '<italic:false><yellow><bold>* </bold></yellow><white>Toggle each enchant <green>ON</green><white>/<red>OFF</red> <white>for yourself.</white>'
       - ' '
       - '<gray><italic>(( Click on the enchant to begin ))</italic></gray>'
+  # Opens the Pickaxe Quality menu (requires the pickaxe_quality module to be enabled).
+  quality_item:
+    enabled: true
+    material: NETHER_STAR
+    custom_model_data: 0
+    slot: 3
+    name: '<gradient:#00E5FF:#00838F><bold>PICKAXE QUALITY</bold></gradient>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Upgrade your pickaxe''s quality tier</gray>'
+      - '<italic:false><gray>for permanent mining boosts.</gray>'
+      - ' '
+      - '<italic:false><white>Current: </white>%tier_name% <dark_gray>(%tier%/%max_tier%)</dark_gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to open Pickaxe Quality ))</italic></gray>'
   disenchant_item:
     enabled: true
     material: ANVIL

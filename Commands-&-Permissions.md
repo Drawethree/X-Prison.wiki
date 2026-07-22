@@ -199,6 +199,17 @@ The command alias is configurable via `pickaxeskins-command-aliases` in `config.
 
 ---
 
+## Pickaxe Quality
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/pickaxequality` | `xprison.pickaxequality` | Open the Pickaxe Quality menu. Aliases: `/pquality`, `/pq` |
+| `/pickaxequality set <player> <tier>` | `xprison.pickaxequality.admin` | Set a player's pickaxe quality tier |
+
+Individual tiers may additionally require their own permission via the `permission` key in `pickaxe-quality.yml`.
+
+---
+
 ## History
 
 | Command | Permission | Description |

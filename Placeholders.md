@@ -95,6 +95,19 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 
 ---
 
+## Pickaxe Quality
+
+Resolved from the pickaxe the player is holding, falling back to the first pickaxe in their inventory.
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_pickaxe_quality%` | Current quality tier (numeric) of the pickaxe |
+| `%xprison_pickaxe_quality_name%` | Display name of the current quality tier |
+| `%xprison_pickaxe_quality_max%` | Highest configured quality tier |
+| `%xprison_pickaxe_quality_multiplier_[currency]%` | The tier's multiplier for that currency, e.g. `%xprison_pickaxe_quality_multiplier_tokens%` |
+
+---
+
 ## Enchants
 
 Resolved from the pickaxe the player is currently holding. Replace `[enchant]` with an enchant's
