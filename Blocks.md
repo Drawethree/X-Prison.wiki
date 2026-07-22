@@ -36,15 +36,8 @@ lucky-blocks:
 - You can safely add or edit lucky blocks while the server is running — your changes are kept across restarts. Run `/xprison reload blocks` or restart the server to apply them.
 
 ### Top Blocks
-Players can view two leaderboards: all-time (`/blockstop`) and weekly (`/blockstopweekly`). How many
-players each lists is set by `top_players_amount` in `blocks.yml`, and the layout of both is fully
-templated (`blocks-top-format` / `blocks-top-weekly-format`).
-
-**How the weekly reset actually works:** `blocks.yml` holds `next-reset-weekly`, a timestamp. The
-module checks it **once, when the server starts** - if that time has passed, the weekly leaderboard
-resets and the timestamp moves forward seven days. There is no background timer, so a server that
-stays up for weeks will not reset on its own; run `/blockstopweeklyreset` to reset it immediately
-(which also re-arms the timestamp).
+Players can view the all-time mining leaderboard with `/blockstop`. How many players it lists is set
+by `top_players_amount` in `blocks.yml`, and its layout is fully templated via `blocks-top-format`.
 
 ---
 
@@ -52,14 +45,12 @@ stays up for weeks will not reset on its own; run `/blockstopweeklyreset` to res
 
 ```
 /blocks [player]                              View blocks mined (own or another player)
-/blockstop                                    View the all-time blocks leaderboard
-/blockstopweekly                              View the weekly blocks leaderboard
+/blockstop                                    View the blocks leaderboard
 /blocksadmin <add|set|remove> <player> <n>    Edit a player's block count
-/blockstopweeklyreset                         Reset the weekly leaderboard now
 ```
 
-**Aliases:** `/blocksa` for `/blocksadmin`, `/blockstopw` for `/blockstopweekly`. The aliases for
-`/blockstop` are configurable via `blocks-top-command-aliases` in `blocks.yml`.
+**Aliases:** `/blocksa` for `/blocksadmin`. The aliases for `/blockstop` are configurable via
+`blocks-top-command-aliases` in `blocks.yml`.
 
 ---
 
@@ -92,10 +83,6 @@ All of these resolve for offline players too.
 | `%xprison_blocks_2%` | Same as above |
 | `%xprison_blocks_1%` | Total blocks mined, raw number (`1234567`) |
 | `%xprison_blocks_3%` | Total blocks mined, short format (`1.2M`) |
-| `%xprison_blocks_weekly%` | Blocks mined this week, comma-separated |
-| `%xprison_blocks_weekly_2%` | Same as above |
-| `%xprison_blocks_weekly_1%` | Blocks mined this week, raw number |
-| `%xprison_blocks_weekly_3%` | Blocks mined this week, short format |
 
 ---
 

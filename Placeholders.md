@@ -34,10 +34,6 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | `%xprison_blocks_1%` | `1000000` | Total blocks mined, raw number |
 | `%xprison_blocks_2%` | `1,000,000` | Total blocks mined, comma-formatted |
 | `%xprison_blocks_3%` | `1.0M` | Total blocks mined, abbreviated |
-| `%xprison_blocks_weekly%` | `500,000` | Blocks mined this week, comma-formatted (same as `blocks_weekly_2`) |
-| `%xprison_blocks_weekly_1%` | `500000` | Blocks mined this week, raw number |
-| `%xprison_blocks_weekly_2%` | `500,000` | Blocks mined this week, comma-formatted |
-| `%xprison_blocks_weekly_3%` | `500.0k` | Blocks mined this week, abbreviated |
 
 ---
 

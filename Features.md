@@ -150,7 +150,6 @@ Throwable items that explode a section of a mine. Bomb types and radii are confi
 Tracks total blocks mined per player with leaderboards:
 
 - All-time blocks leaderboard
-- Weekly blocks leaderboard (resettable)
 - Admin add/remove/set commands
 - PlaceholderAPI support with multiple format options (raw, comma-separated, abbreviated)
 

@@ -170,11 +170,9 @@ Time units: `DAYS`, `HOURS`, `MINUTES`, `SECONDS`
 |---------|-----------|-------------|
 | `/blocks [player]` | `xprison.blocks.other` (for other players only) | View your or another player's total blocks mined |
 | `/blockstop` | — | View the all-time blocks leaderboard |
-| `/blockstopweekly` | — | View the weekly blocks leaderboard |
 | `/blocksadmin add <player> <amount>` | `xprison.blocks.admin` | Add blocks to a player's count |
 | `/blocksadmin remove <player> <amount>` | `xprison.blocks.admin` | Remove blocks from a player's count |
 | `/blocksadmin set <player> <amount>` | `xprison.blocks.admin` | Set a player's block count |
-| `/blockstopweeklyreset` | `xprison.blocks.admin` | Reset the weekly leaderboard |
 
 The `/blockstop` command alias is configurable via `blockstop-command-aliases` in `config.yml`.
 
