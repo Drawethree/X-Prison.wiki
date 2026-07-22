@@ -26,7 +26,7 @@ currencies:
   money:
     enabled: true # If false, players won't be able to use this currency
     starting-amount: 1000000  # Initial balance for new players
-    max-amount: "1E48"  # Max allowed balance — effectively unlimited; set a plain number to cap
+    max-amount: "1E48"  # Effectively unlimited (supports S-scale and beyond); set a plain number to impose a cap
     display-name: "Money"  # Shown in GUI or messages
     format: "#,##0.##"  # Number formatting
     short-format: true  # Enables short formatting like 1M, 1B
@@ -42,7 +42,7 @@ currencies:
   tokens:
     enabled: true
     starting-amount: 1000000
-    max-amount: "1E48"  # Effectively unlimited; set a plain number to cap
+    max-amount: "1E48"  # Effectively unlimited (supports S-scale and beyond); set a plain number to impose a cap
     display-name: "Tokens"
     format: "#.##"
     short-format: true
@@ -58,7 +58,7 @@ currencies:
   gems:
     enabled: true
     starting-amount: 1000000
-    max-amount: "1E48"  # Effectively unlimited; set a plain number to cap
+    max-amount: "1E48"  # Effectively unlimited (supports S-scale and beyond); set a plain number to impose a cap
     display-name: "Gems"
     format: "#.##"
     short-format: true
@@ -93,7 +93,6 @@ currency-admin-help-menu:
   - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
 # How often player data is saved (in seconds)
 player_data_save_interval: 60
-
 ```
 
 ## Handling very large amounts (OP servers)

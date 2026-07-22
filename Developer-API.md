@@ -266,6 +266,13 @@ blocks.handleBulkBlockBreak(player, typeCounts);
 api.getPickaxeLevelsApi()
    .addBlocksAndExp(player, pickaxe, blockCount, exp, PickaxeExpSource.AREA_ENCHANTS);
 
+// Read a pickaxe's permanent quality tier and what it multiplies. Absent tag = tier 0 = 1.0x.
+XPrisonPickaxeQualityAPI quality = api.getPickaxeQualityApi();
+double tokenBonus = quality.getCurrencyMultiplier(pickaxe, "tokens");
+
+// PlayerPickaxeQualityUpgradeEvent is cancellable and its cost is mutable, so an addon can
+// block an upgrade or discount it before the player is charged.
+
 // Currencies can be capped, so credit and report what was ACTUALLY added — otherwise a
 // "you earned %amount%" message overstates the payout whenever the cap clamps it.
 BigDecimal credited = api.getCurrencyApi()

@@ -29,6 +29,10 @@ Pickaxes gain experience (blocks broken) and level up over time, unlocking highe
 
 Players can apply cosmetic skins to their pickaxe that provide passive stat bonuses. Skins are configured in `pickaxe-skins.yml` and managed through a GUI.
 
+### Pickaxe Quality
+
+A permanent, buyable tier stored on the pickaxe itself. Every pickaxe starts at Tier 0 with no bonus; each tier a player buys permanently multiplies what that pickaxe earns while mining — currency, pickaxe experience and Battle Pass XP, each switchable independently. Tiers are generated from a cost/multiplier formula or defined by hand in `pickaxe-quality.yml`, priced in any configured currency, and bought through a config-driven menu reachable from the pickaxe menu or `/pickaxequality`. Quality stacks multiplicatively with Pickaxe Skins and the Multipliers module.
+
 ### Config Auto-Update
 
 When the plugin is updated, new keys in enchant JSON files are automatically merged into existing server configs — your customizations are never overwritten.

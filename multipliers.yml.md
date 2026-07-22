@@ -60,38 +60,18 @@ The highest-matching rank entry wins (entries are checked in config order from t
 
 ```yaml
 messages:
-  multi_received: "<gradient:#FFD700:#FFAA00><bold>MULTIPLIER</bold> <dark_gray>»</dark_gray></gradient> <gray>You've <gradient:#FFD700:#FFAA00><bold>ENABLED</bold></gradient> <gray>%currency% Multiplier x%multiplier% for %time%."
-  multi_reset: "<gradient:#FFD700:#FFAA00><bold>MULTIPLIER</bold> <dark_gray>»</dark_gray></gradient> <red>Your %currency% Multiplier was reset."
-
-# ── Rank Multipliers ──────────────────────────────────────────────────────────
-# Each key is either a LuckPerms group name (when use-luckperms-groups: true)
-# or the suffix of an xprison permission (xprison.multiplier.<key>).
-# Under each key, map currency name → multiplier value.
-# Players inherit the multiplier for the highest matching rank.
-rank-multipliers:
-  # Example — uncomment and adapt to your rank names:
-  # small:
-  #   tokens: 1.25
-  #   gems: 1.25
-  #   money: 1.25
-  # medium:
-  #   tokens: 1.5
-  #   gems: 1.5
-  # legendary:
-  #   tokens: 2.0
-
-# true  = match against LuckPerms group name  (e.g. group "vip"   → key "vip")
-# false = match against permission suffix      (e.g. perm "xprison.multiplier.vip" → key "vip")
+ multi_received: "<gradient:#FFD700:#FFAA00><bold>MULTIPLIER</bold> <dark_gray>»</dark_gray></gradient> <gray>You've <gradient:#FFD700:#FFAA00><bold>ENABLED</bold></gradient> <gray>%currency% Multiplier x%multiplier% for %time%."
+ multi_reset: "<gradient:#FFD700:#FFAA00><bold>MULTIPLIER</bold> <dark_gray>»</dark_gray></gradient> <red>Your %currency% Multiplier was reset."
+# Rank Multipliers settings
+rank-multipliers: {}
+  #small: #Permission node / LuckPerms group
+    #tokens: 1.25 #Currency name + multiplier
+    #gems: 1.25
+    #money: 1.25
+# Should the plugins check for LuckPerms groups instead of Xprison permissions?
 use-luckperms-groups: true
-
-# How often (in seconds) online players' rank multipliers are refreshed.
-# Increase this on servers with many players to reduce overhead.
+# Interval for refreshing online players rank mulipliers in seconds
 rank-multiplier-update-time: 60
-
-# ── Per-currency caps ─────────────────────────────────────────────────────────
-# global-max: ceiling for /gmulti values
-# player-max: ceiling for /pmulti values
-# Rank multipliers are not capped here.
 currency-multipliers:
   money:
     global-max: 10.0

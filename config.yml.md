@@ -92,12 +92,9 @@ modules:
   bombs: true
   history: true
   mining_stats: true
-# Item migrator config
-item-migrator:
-  enabled: true
-  bind:
-    join: true
-    inventory: false
+  battlepass: true
+  quests: true
+  dailyrewards: true
 # List of supported pickaxes by UPC Enchants
 supported-pickaxes:
   - DIAMOND_PICKAXE

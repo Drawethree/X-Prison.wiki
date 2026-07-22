@@ -36,7 +36,7 @@ inventory_full_notification:
 # Live action bar showing earnings while auto-selling / using /sellall.
 # Earnings are batched and shown once every flush-ticks to avoid spam while mining.
 earnings-actionbar:
-  enabled: true
+  enabled: false
   # %price% = total earned this mining session, %currency% = currency display name
   format: '<green>+ %price% %currency%'
   # How often (in server ticks, 20 = 1s) the action bar is refreshed

@@ -441,10 +441,9 @@ gui:
       - "<gold>Rewards"
       - "%rewards%"
   # %status% is the short label shown in the tile name; %status_desc% is the description
-  # line in the lore. One entry per tier state. The optional 'material' overrides each
-  # tier's display icon for tiles in this state (omit it to keep the tier's own artwork) -
-  # here it shows a Minecart with Chest while a reward is unclaimed and an empty Minecart
-  # once claimed.
+  # line in the lore. One entry per tier state. The optional 'material' overrides each tier's
+  # display icon for tiles in this state (omit it to keep the tier's own artwork) - here it
+  # shows a Minecart with Chest while a reward is unclaimed and an empty Minecart once claimed.
   status:
     claimed:
       material: MINECART

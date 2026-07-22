@@ -24,7 +24,7 @@ mining-summary:
 #       (autosell.yml -> earnings-actionbar.enabled: false) so the two don't fight
 #       over the same action-bar line.
 mining-hud:
-  enabled: false
+  enabled: true
   # How often the HUD is redrawn, in server ticks (20 ticks = 1 second).
   refresh-ticks: 20
   # Rolling window (seconds) used for the per-minute rates. 60 = "earned in the last minute".
@@ -48,5 +48,4 @@ mining-hud:
   #     %vault_eco_balance%, %luckperms_prefix%, ...
   # Currency values already include that currency's own prefix ($ / ⛃ / 💠) and short format (T/B/M).
   format: "<light_purple>✦ P%xprison_prestige_id%  <green>%money_per_min%<gray>/m  <gold>%tokens_per_min%<gray>/m  <aqua>%gems_per_min%<gray>/m  <dark_aqua>%blocks_per_sec% <gray>BPS"
-
 ```

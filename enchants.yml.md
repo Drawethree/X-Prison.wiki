@@ -52,6 +52,7 @@ messages:
   enchants_admin_no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
   no_permission_enchantmenu: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the enchant menu!'
   no_permission_disenchant: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the disenchant menu!'
+  no_permission_feature: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this.'
   cannot_pickup_not_owner: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <white>This pickaxe is soulbound to <yellow>%owner%</yellow>.'
   cannot_use_not_owner: '<gradient:#FFFF00:#FFD700:#FFA500><bold>SOULBOUND</bold></gradient> <dark_gray>»</dark_gray> <white>You can''t use a pickaxe soulbound to <yellow>%owner%</yellow>.'
   cannot_drop_pickaxe: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You can''t drop your pickaxe.'
@@ -214,7 +215,7 @@ enchant_menu:
     enabled: true
     material: DIAMOND_PICKAXE
     custom_model_data: 0
-    slot: 45
+    slot: 7
     name: '<light_purple><bold>SKINS</bold></light_purple>'
     lore:
       - ' '
@@ -403,8 +404,7 @@ enchant_upgrade_menu:
   decorations: {}
 
 # "Choose Pickaxe Slot" menu. Players pick which hotbar slot (1-9) their pickaxe stays in.
-# The choice is remembered on the pickaxe itself and it is automatically moved back into that
-# slot on join, respawn & pickup, so it never drifts around the hotbar.
+# The choice is remembered and the pickaxe is auto-moved back to it on join, respawn & pickup.
 pickaxe_slot_menu:
   title: '<gradient:#55FF55:#00AA00>Choose Pickaxe Slot</gradient>'
   lines: 3
@@ -445,8 +445,9 @@ disenchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
-  # How many levels each click refunds. Keys are click types (LEFT, RIGHT, MIDDLE, SHIFT_RIGHT, DROP);
-  # values are a number of levels or the literal "max" to refund every level at once.
+  # How many levels each click refunds in the disenchant menu.
+  # Keys are click types (LEFT, RIGHT, MIDDLE, SHIFT_RIGHT, DROP); values are a number of levels
+  # or the literal "max" to refund every level at once.
   click-amounts:
     LEFT: 1
     RIGHT: 10

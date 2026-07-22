@@ -2,6 +2,99 @@
 
 ---
 
+## 2026.3.1.0 — Pickaxe Quality, Complete Admin Menus & A Leaner Blocks Module ⭐
+
+A new permanent pickaxe upgrade, admin menus that finally list every module, and the removal of the
+weekly blocks leaderboard.
+
+### New module: Pickaxe Quality ⭐
+
+A permanent, buyable upgrade that lives on the pickaxe itself. Every pickaxe starts at **Tier 0** with no bonus at all; each tier a player buys permanently multiplies what that pickaxe earns while mining.
+
+- **Multiplies what you mine** — mining currency (block rewards, sell enchants, AutoSell, Auto Miner), pickaxe experience, and Battle Pass XP. Each of the three can be switched on or off independently. Quest progress and shared payouts (currency an enchant pays out to *everyone else* online) are deliberately left alone.
+- **Stacks with what you already have** — quality multiplies on top of Pickaxe Skins and the Multipliers module, so a Tier 10 pickaxe with a skin and an active global multiplier compounds all three.
+- **Priced however you like** — every tier declares its own currency and price from `currencies.yml`. Prices are read as text, so OP-scale numbers such as `'2.5E30'` stay exact.
+- **Ten tiers out of the box** — generated from a single cost/multiplier formula (Tier 1 = 1.1x, Tier 10 = 2x). Override any individual tier by hand for a custom price, currency, permission, required pickaxe level or reward commands, or define every tier yourself.
+- **Fully configurable menu** — new `pickaxe-quality.yml` controls the whole GUI: title, size, decorations, the info item, "buy 1" and "buy MAX" buttons, the maxed indicator and the back button.
+- **Two ways in** — a new **Pickaxe Quality** button in the pickaxe menu (slot 3, configurable) and the `/pickaxequality` command (`/pquality`, `/pq`).
+- **Show it off** — new placeholders `%xprison_pickaxe_quality%`, `%xprison_pickaxe_quality_name%`, `%xprison_pickaxe_quality_max%` and `%xprison_pickaxe_quality_multiplier_<currency>%`, plus `%PickaxeQuality%` / `%PickaxeQualityName%` for the pickaxe lore.
+- **Admins** — `/pickaxequality set <player> <tier>` (`xprison.pickaxequality.admin`).
+- **Addon developers** — new `XPrisonPickaxeQualityAPI` and a cancellable `PlayerPickaxeQualityUpgradeEvent` that also lets you discount an upgrade.
+- **Admin menus** — the Module Manager and the Help menu now list **every** module, Pickaxe Quality included. **Blocks** and **Mining Stats** had never appeared in either menu, so they could not be reloaded or toggled from the GUI at all and had no help page; both are now there. The two menus were rebuilt on a shared 7x3 grid, grouped by what each module does (economy and progression, the mining loop, then everything built on top), so a module sits in the same place in both.
+
+Nothing changes for existing pickaxes until a player buys their first tier, and the module can be switched off entirely with `pickaxe_quality: false` in `config.yml`.
+
+Both setup bundles (Casual Prison and OP Prison) ship with the module enabled and tuned to their own economies.
+
+### Removed: weekly blocks leaderboard 🧹
+
+The weekly blocks leaderboard has been removed. Only the all-time blocks statistic and leaderboard remain.
+
+**What is gone**
+- The `/blockstopweekly` (`/blockstopw`) and `/blockstopweeklyreset` commands.
+- The `%xprison_blocks_weekly%`, `_weekly_1`, `_weekly_2` and `_weekly_3` placeholders. **If you use any of these on a scoreboard or hologram, remove them** — they no longer resolve.
+- The `next-reset-weekly` and `blocks-top-weekly-format` options in `blocks.yml`. Leaving them in your file is harmless; they are simply ignored.
+
+**Your data is safe.** The `UltraPrison_BlocksBrokenWeekly` database table is left exactly as it is — nothing is dropped or deleted. The plugin just stops reading and writing it, and never creates it on new installs. If you want the table gone, drop it yourself once you are happy with the update.
+
+All-time block counts, `/blocks`, `/blockstop`, `/blocksadmin`, block rewards and lucky blocks are unaffected.
+
+### Season reset now works with disabled modules 🔁
+
+#### Fixed
+
+- **Resetting player data no longer fails when a module is turned off.** Wiping player data
+  from the main menu (either "reset all" or a single module) crashed with an error the moment
+  it reached a module you had disabled in `config.yml` — and everything after it in the list
+  was skipped, so a season reset silently left data behind.
+- **Disabled modules are now wiped too.** Data belonging to a module you have turned off is
+  cleared along with everything else, so re-enabling Ranks, Gangs, Quests or any other module
+  after a season reset no longer brings the old season's progress back with it.
+- A module that stores no player data now says so instead of reporting a reset it never did.
+
+### Setup Configurations — Casual Prison & OP Prison refresh 📦
+
+Both ready-to-use setups (and the matching bundles for X-PrisonMines, XPrisonRobots and
+XPrisonArmors) have been brought fully up to date with 2026.3.0.4. **Re-download the zips** —
+several of these fixes change what your players actually earn.
+
+#### Fixed
+
+- **Quests are no longer duplicated on OP Prison.** The OP bundle's quests were named
+  differently from the ones the plugin ships, so servers ended up running *both* — the OP
+  quests *and* fourteen default quests paying casual-sized rewards. The OP quest pool is now
+  exactly the twelve quests it is meant to be.
+- **Missing entries no longer pull in unbalanced defaults.** Anything a bundle left out —
+  Casual's Auto Miner tiers 4–5, Casual's Large and Mega bombs, four quests, the Rebirth 0
+  and Prestige 0 entries, an Auto Miner region — was silently filled in from the plugin's
+  own defaults, at default prices. Every one of these is now defined with the numbers that
+  bundle was balanced around.
+- **Nuke no longer clears the whole mine.** It pays out exactly as before, but skips the
+  full-region scan that was the enchant's main performance cost.
+- **Removed two dead config files** (`tokens.yml`, `gems.yml`) and a dead `item-migrator`
+  block that no longer do anything.
+
+#### Added
+
+- **Complete, editable configs.** Every menu the plugin has is now written out in the
+  bundles and styled to match: the Ranks, Prestiges, Rebirths, Gangs, Enchant Upgrade and
+  Disenchant GUIs, plus the rank-up / prestige / rebirth titles and sounds. Previously these
+  worked but were invisible in your config files, so there was nothing to edit.
+- **Private mine performance options.** The X-PrisonMines bundles now include the packet
+  (virtual) mine settings and the Q-to-reset hotkey. OP Prison ships with packet mines and
+  instant-break **on**; Casual Prison ships with them off.
+- Soulbound-pickaxe and enchant-toggle messages, the AutoSell "nothing to sell" message and
+  earnings action-bar options, and the hologram-without-DecentHolograms warning.
+
+#### Changed
+
+- Every remaining `&`-style colour code in the bundles is now MiniMessage, matching the rest
+  of the configs.
+- Casual Prison ships five bomb tiers (up to 11x11) instead of three; OP Prison is unchanged
+  at six (up to 25x25).
+
+---
+
 ## 2026.3.0.5 — MAX Badges, Locked Enchants & A Tidier Pickaxe Menu ⛏️
 
 A pass over how enchants *read* — on the pickaxe itself and in the enchant menu. Maxed enchants stop

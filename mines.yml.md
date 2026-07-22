@@ -1,4 +1,5 @@
 ```yaml
+# Messages sent to players for mine-related actions. Supports MiniMessage formatting.
 messages:
   no_permission: "<gradient:#FFD700:#FFAA00><bold>(!)</bold></gradient> <white>You do not have a permission to do that!"
   selection_valid: "<gradient:#FFD700:#FFAA00>Your selection is valid.</gradient> <gray>You can now create a mine by <yellow>/mines create <name>"
@@ -20,6 +21,7 @@ messages:
   mine_saved: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>saved."
   mine_already_reset: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>is already resetting!"
   mine_hologram_create: "<gradient:#FFD700:#FFAA00>Hologram <yellow>%type%</gradient> <gray>for mine <yellow>%mine%</yellow> created at your location."
+  mine_hologram_create_no_decentholograms: "<gradient:#FFD700:#FFAA00>Hologram <yellow>%type%</gradient> <gray>for mine <yellow>%mine%</yellow> was saved, but <red>DecentHolograms is not installed</red> so it won't show. <gray>Install the DecentHolograms plugin and it will appear automatically."
   mine_hologram_delete: "<gradient:#FFD700:#FFAA00>Hologram <yellow>%type%</gradient> <gray>for mine <yellow>%mine%</yellow> was removed."
   mine_migration_invalid_plugin: "<gradient:#FFD700:#FFAA00>You have specified plugin we do not currently allow migration from.</gradient>"
   mine_migration_plugin_not_present: "<gradient:#FFD700:#FFAA00>Cannot contact <yellow>%plugin%</gradient><gray>'s API. Migration aborted."
@@ -33,22 +35,35 @@ messages:
   mine_all_reset_success: "<gradient:#FFD700:#FFAA00>All mines were reset.</gradient>"
   mine_all_reset_started: "<gradient:#FFD700:#FFAA00>Started reset of all mines.</gradient>"
   mine_renamed: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>was renamed to <yellow>%new_name%</yellow>."
+
+# WorldGuard region settings applied when a mine is created.
+# Requires WorldGuard to be installed for any of these to take effect.
 region-settings:
+  # Automatically create a WorldGuard region with the settings below when a new mine is created.
   auto-create-wg-region: true
+  # Region name pattern. %mine% is replaced with the mine's name.
   name: "%mine%"
+  # WorldGuard region priority.
   priority: 2
+  # WorldGuard flags set on every auto-created mine region. Add or remove flags as needed.
   flags:
     block-break: ALLOW
     upc-enchants: ALLOW
+
+# Lines displayed by the hologram that floats above each mine.
+# Supports legacy color codes (&a, &7, etc.). Placeholders: %mine%, %blocks%, %time%.
 holograms:
+  # Hologram shown when the mine resets based on remaining block percentage.
   blocks_left:
     - ' '
     - '&7-- &6There are &3%blocks%% &6blocks left in mine &3%mine% &7--'
     - ' '
+  # Hologram shown after a reset listing how many blocks were mined.
   blocks_mined:
     - ' '
     - '&7-- &3%blocks% blocks &ahave been mined &7--'
     - ' '
+  # Hologram shown for timed resets, counting down to the next reset.
   timed_reset:
     - ' '
     - '&7-- &3%time% &6left till next reset &7--'
