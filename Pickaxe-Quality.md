@@ -101,7 +101,10 @@ apply-to:
   battlepass-xp: true   # Battle Pass XP earned from mining
 ```
 
-Quest progress is deliberately never multiplied — quest objectives count discrete actions ("mine 5,000 blocks"), so scaling them would change what the objective means.
+Two things are deliberately never multiplied:
+
+- **Quest progress** — quest objectives count discrete actions ("mine 5,000 blocks"), so scaling them would change what the objective means.
+- **Shared payouts** — currency an enchant like *Blessing* pays out to *everyone else* online. The recipient's own pickaxe did not earn it, so their quality tier does not apply to it.
 
 **Multiplier stacking** — quality stacks multiplicatively with Pickaxe Skins and the Multipliers module. A Tier 10 pickaxe (`2×` tokens) with a `2.2×` skin and a `1.5×` global multiplier earns `2 × 2.2 × 1.5 = 6.6×` tokens.
 
