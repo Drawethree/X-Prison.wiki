@@ -2,6 +2,50 @@
 
 ---
 
+## 2026.3.1.1 — Pickaxe Duplication Fix, Reward Command Hardening & A Lighter Block Break 🛠
+
+### Fixed: pickaxes could be duplicated ⭐
+
+Triggering an area enchant with a delayed effect (any Animated Enchant, Drill or Cluster Bomb) and then switching hotbar slots before it finished could leave a player holding a **second copy of their pickaxe**, or destroy whatever item was in the slot they switched to.
+
+Pickaxes now carry a permanent identity tag, and every update — blocks mined, pickaxe XP, enchant levels, prestige, quality tiers, skins — is written back only to the slot that still holds that exact pickaxe. If the pickaxe was moved away, stashed or dropped in the meantime, the update is dropped instead of being written somewhere it does not belong. No duplicate can be created.
+
+Fixed in the core, so **your addons need no update**.
+
+Alongside it:
+
+- **Area enchants no longer lose the blocks and XP they earned.** A Drill or Cluster Bomb proc had its progress overwritten by the block break that triggered it; those gains now count.
+- **The enchant menu stops closing on its own.** It used to shut the moment an enchant proc or Auto Miner tick rewrote the pickaxe. It now stays open, and each purchase is applied to the pickaxe as it is right now — no more silently lost purchases.
+- **Buying is charged only when the upgrade lands.** If the pickaxe cannot be found, the purchase is cancelled instead of taking the currency.
+- **Pickaxe XP granted by other plugins/addons now applies** instead of being silently discarded.
+- **Duplicate detection** — if a player carries two pickaxes with the same identity (from the old bug), the console logs one warning naming the player and the slots. Nothing is ever deleted for you.
+
+### Fixed: reward commands and forgiving configs 🛠
+
+- **Empty reward commands no longer spam your console** — a blank line in any reward command list (prestige, rank, rebirth, pickaxe level, pickaxe quality, block rewards, lucky blocks, Auto Miner region commands, Battle Pass / Quests / Daily Rewards) used to crash the server's command dispatcher with an `ArrayIndexOutOfBoundsException`. Blank entries are now simply skipped.
+- **Commands may be written with or without a leading `/`** — `/money give %player% 100` and `money give %player% 100` both work everywhere reward commands are configured.
+- **A trailing comma in an enchant JSON list no longer breaks the enchant.** `["a", "b",]` used to smuggle an empty entry into the list, which crashed enchants such as Key Finder with a `NullPointerException` on roughly every fourth proc. Those entries are now dropped, and the console names the enchant file to tidy up.
+- **Key Finder / Keyalls no longer error when they have no commands** — a missing or empty `commands` list logs a clear warning naming the enchant instead of throwing on every trigger.
+- **Fortune blacklists survive a typo** — an unknown material in `fortune.json` is skipped instead of stopping the enchant from loading.
+
+### Performance: a lighter block break ⚡
+
+Mining is the hot path on a busy server, so this release removes work that was being repeated for every single block:
+
+- **The pickaxe is read once per break, not four times.** Enchants, pickaxe levels, Fortune and Pickaxe Quality now share one read of the pickaxe instead of each decoding its NBT again.
+- **Pickaxe lore costs nothing on skipped updates.** The lore-update interval is now checked *before* the item is decoded rather than after, and it counts blocks since the last update — so a big area-enchant proc can no longer step over the interval and leave the lore frozen.
+- **Enchant formulas are compiled once** instead of being re-parsed on every proc and on every level of a buy-max. This also fixes a rare wrong-price bug when two players used buy-max at the same moment.
+- **WorldGuard region checks are cheaper** — the enchant-region flag is resolved directly instead of building and scanning a flag table for every region, for every block.
+- **The pickaxe-XP event is only fired when a plugin is actually listening for it.**
+- **Removed a global lock** in the enchant manager that made every miner queue behind every other one.
+- Supported-pickaxe checks now use a constant-time lookup.
+
+None of this is configurable and nothing changes for players — the same numbers, less work per block.
+
+**No configuration changes.** Update the jar and restart.
+
+---
+
 ## 2026.3.1.0 — Pickaxe Quality, Complete Admin Menus & A Leaner Blocks Module ⭐
 
 A new permanent pickaxe upgrade, admin menus that finally list every module, and the removal of the

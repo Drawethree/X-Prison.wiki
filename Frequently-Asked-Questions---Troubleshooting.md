@@ -78,6 +78,22 @@ Set `keep-pickaxes-on-death: true` in `enchants.yml`. This is enabled by default
 
 ---
 
+**Q: My console logs `Duplicated pickaxe detected: <player> holds the same pickaxe (...) in slots X and Y`.**
+
+That player carries two copies of the same pickaxe. Since **2026.3.1.1** every pickaxe has a permanent identity tag, and two stacks sharing one tag can only come from a duplicate created **before** that update (switching hotbar slots while a delayed area enchant was resolving).
+
+X-Prison never deletes anything on its own — decide yourself which copy to keep (normally the one with the higher blocks/exp) and remove the other. New duplicates can no longer be created.
+
+---
+
+**Q: An enchant shows 100% activation chance but does not seem to fire on every block.**
+
+Blocks destroyed *by* an enchant are not player breaks, so they never trigger enchants again — otherwise one proc would cascade into thousands. An enchant that clears a large area therefore procs far less often than blocks disappear. On packet ("virtual") mines this is more visible: digging a block the mine plugin has already removed produces no break event at all.
+
+Check the enchant's prestige **activation counter** in its menu — if it rises by one per block you personally break, the enchant is working as configured.
+
+---
+
 **Q: The enchant prestige progress always shows 0 activations.**
 
 This was a bug fixed in **2026.2.2.0-BETA**. Update to the latest version.
