@@ -705,7 +705,6 @@ Wipe selected player data in bulk. Each operation can be individually toggled:
 | Reset Prestiges | Resets all players to prestige 0 | Yes |
 | Reset Rebirths | Resets all players to rebirth 0 | Yes |
 | Reset Blocks | Resets all block counts to 0 | Yes |
-| Reset Weekly Blocks | Resets the weekly leaderboard | Yes |
 | Reset Currencies | Resets all currency balances to 0 | Yes |
 | Reset Auto-Miner Time | Resets all auto-miner time to 0 | Yes |
 | Reset Player Multipliers | Clears all personal multipliers | No |
