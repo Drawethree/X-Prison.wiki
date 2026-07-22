@@ -48,6 +48,8 @@ Everything on this screen — the title, size, info icon, each upgrade button (w
 - An enchant at its **max level** shows a configurable **MAX** badge in place of the number — set `Pickaxe.max-level-format` in `enchants.yml` (raw MiniMessage; leave empty to always show the plain level).
 - An enchant a player has **toggled off** is restyled with `Pickaxe.disabled-format` (ships as a struck-through, greyed line with a red **[OFF]** tag). Leave it empty to render toggled-off enchants the same as active ones.
 
+The two combine: an enchant that is **both maxed and toggled off** keeps its MAX badge inside the disabled styling (`Explosive MAX [OFF]`), because `%Level%` in `disabled-format` resolves to the `max-level-format` badge once the enchant is maxed.
+
 ---
 
 ## Enchant Categories

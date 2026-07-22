@@ -511,7 +511,8 @@ Pickaxe:
   max-level-format: '<gradient:#FFD700:#FFA500><bold>MAX</bold></gradient>'
   # Shown for enchants the player has personally toggled OFF on their pickaxe.
   # Unlike max-level-format this replaces the WHOLE enchant line, so you can grey the name out too.
-  # Raw MiniMessage. Placeholders: %Enchant% (name), %Level% (formatted level).
+  # Raw MiniMessage. Placeholders: %Enchant% (name), %Level% (the formatted level, or the
+  # max-level-format badge above once the enchant is maxed).
   # Leave empty ('') to render toggled-off enchants the same as active ones.
   disabled-format: '<strikethrough><gray>%Enchant% %Level%</gray></strikethrough> <red>[OFF]</red>'
   # Number of blocks the lore will be updated
