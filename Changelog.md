@@ -2,6 +2,28 @@
 
 ---
 
+## 2026.3.1.3 — Packet-Mine Performance Auto-Tuning ⚡ (2026-07-23)
+
+### Automatic protection against a packet-mine lag trap
+
+Some AoE / area enchants (Explosive, Layer, Nuke, Laser Beam — and every **Animated Enchants** add-on pack) can be configured with `useEvents: true`, which fires a full Bukkit block-break event for *every single block* an enchant destroys. On **packet mines** that setting does nothing useful — the mine is already told about the break directly — but it costs a huge amount of main-thread time when big enchants proc, which players feel as TPS drops and **high ping / lag spikes** while mining.
+
+X-Prison now detects and defuses this automatically. When a packet-mines plugin is active, area enchants are optimised without any tuning on your part:
+
+- **Per-block events are dropped where they're useless.** Any area enchant set to `useEvents: true` is transparently switched to the cheaper aggregate event — the mine is already told about the break directly. Everything you rely on (quests, battle pass, boosters, block statistics, mine reset) keeps working exactly as before, and it's logged once per enchant so you can see what happened.
+- **Rewards are calculated in bulk.** Instead of pricing and handing out drops one block at a time, a proc now groups blocks by type and does the math once per type — the payout and items you receive are identical, with far less work per proc.
+- **Redundant block clearing is skipped.** The mine no longer re-clears blocks the enchant already removed.
+
+On normal (real-block) mines nothing changes, so per-block events still work where they're genuinely needed. All of this also applies to every **Animated Enchants** pack automatically — no add-on update needed.
+
+Controlled by a single `optimize-packet-mining` option in [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml) (**on by default**). Set it to `false` only if a third-party plugin specifically needs a per-block break event for packet-mined blocks.
+
+### Smoother block clearing on real-block mines 🧱
+
+The **Explosive**, **Layer/Jackhammer** and **Laser Beam** enchants now clear their blocks without triggering neighbour physics updates (matching how **Nuke** already worked). On normal (real-block) mines this removes a burst of redundant physics/lighting recalculation on every proc — less server work for the same result.
+
+---
+
 ## X-Prison Pets Addon 1.3.0 — Enchant Pet 🐾 (2026-07-23)
 
 ### New: a pet that boosts your enchants
