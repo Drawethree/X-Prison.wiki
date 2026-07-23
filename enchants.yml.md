@@ -92,6 +92,19 @@ use-unbreakable-permission: false
 #  false (default): every enchant works unless that permission is explicitly set to false (negative gate).
 #  true: an enchant only works if the player explicitly has its use permission (positive grant).
 require-enchant-use-permission: false
+# Packet-mine safety optimisation for AoE / area enchants (Explosive, Layer, Nuke, Laser Beam, addons).
+#  true (default, recommended): when a packet-mines plugin is active, X-Prison automatically applies
+#    several safe optimisations to area enchants so heavy AoE mining does not tank TPS / spike player ping:
+#      - any enchant set to 'useEvents: true' is downgraded to the aggregate break event (per-block events
+#        buy nothing on packet mines but cost one full event dispatch per broken block);
+#      - drops and sell earnings are calculated in bulk (once per block type) instead of per block;
+#      - blocks the enchant already removed are not re-cleared by the mine.
+#    Everything you rely on (quests, battle pass, boosters, statistics, mine reset) keeps working, and the
+#    downgrade is logged once per enchant. Applies to all Animated Enchants packs automatically.
+#  false: honour the configured behaviour unchanged. Only needed if a THIRD-PARTY plugin must see a
+#    per-block BlockBreakEvent for packet-mined blocks. Expect TPS loss under heavy AoE.
+# On normal (real-block) mines nothing changes.
+optimize-packet-mining: true
 # Fly enchant settings.
 fly:
   # When a pickaxe is put away, the Fly enchant normally revokes flight.
