@@ -533,8 +533,8 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 |-------|-------------|-------------|
 | `XPrisonEnchantPreTriggerEvent` | Yes | Fired before a chance-based enchant rolls to trigger. Exposes the enchantment, `getLevel()` and `getChanceToTrigger()` (mutable) — adjust the proc chance or cancel the trigger. Also fired for reward-multiplier enchants (Token/Gem Merchant). |
 | `XPrisonEnchantTriggerEvent` | No | Fired when an enchant successfully triggers. Exposes the enchantment and `getLevel()`. |
-| `XPrisonPlayerEnchantEvent` | Yes | Fired when a player buys enchant levels. Exposes `getTokenCost()` (mutable) and `getLevel()`. Cancelling prevents the purchase. |
-| `XPrisonEnchantDisenchantEvent` | Yes | Fired when a player refunds enchant levels. Exposes the enchantment, `getCurrentLevel()`, `getLevelsRemoved()`, `isAdmin()` and `getRefundAmount()` (mutable). Cancelling prevents the disenchant. |
+| `XPrisonPlayerEnchantEvent` | Yes | Fired when a player buys enchant levels. Exposes `getTokenCostExact()` (`BigDecimal`, mutable via `setTokenCostExact`) and `getLevel()`. `getTokenCost()`/`setTokenCost()` remain as a saturating `long` view. Cancelling prevents the purchase. |
+| `XPrisonEnchantDisenchantEvent` | Yes | Fired when a player refunds enchant levels. Exposes the enchantment, `getCurrentLevel()`, `getLevelsRemoved()`, `isAdmin()` and `getRefundAmountExact()` (`BigDecimal`, mutable via `setRefundAmountExact`). `getRefundAmount()`/`setRefundAmount()` remain as a saturating `long` view. Cancelling prevents the disenchant. |
 | `XPrisonEnchantPrestigeEvent` | Yes | Fired when a player prestiges an enchant. Exposes `getOldPrestige()`, `getNewPrestige()` (mutable), and the enchantment. Cancelling prevents the prestige. |
 | `XPrisonEnchantRegisterEvent` / `XPrisonEnchantUnregisterEvent` | No | Fired when an enchant is registered/unregistered in the repository (e.g. by an addon). |
 | `PickaxeSoulbindEvent` | Yes | Fired when a pickaxe is soulbound to a player (including automatic bind-on-first-hold). Exposes `getPlayer()` (new owner) and `getItemStack()`. Cancelling prevents the bind. |

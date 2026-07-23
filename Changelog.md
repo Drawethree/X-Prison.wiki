@@ -2,6 +2,33 @@
 
 ---
 
+## 2026.3.1.2 — Enchant Pricing Overflow Fix & Never-Lose Bombs 🪙
+
+### Fixed: buying many enchant levels at once could show a negative price 🪙
+
+On high-level enchants with a steep, exponential cost curve (for example **Salary** near its max level), buying a large batch of levels — e.g. "buy 1000 levels" or **Buy Max** — could roll over into a **negative** amount, so instead of charging you it looked like it *paid* you (a message like "bought 1000 levels for -3.785Q Tokens").
+
+The cause was an internal number overflow: enchant prices were tracked in a whole-number type that maxes out around 9 quintillion, and summing many top-tier levels blew past that limit and wrapped around. The entire enchant pricing pipeline — per-level cost, bulk-buy totals, refunds, Buy Max, and the pickaxe "value" display — now uses the same exact big-number math the currency balances already use, so prices stay correct at any scale no matter how expensive the enchant gets.
+
+- Buying, Buy Max, and refunds are all charged/paid the true amount.
+- Cost and refund figures shown in the enchant menus are exact, even past quintillions.
+- Addon developers get a new precise `getCostAtLevelExact(...)` on the enchant API; the old `getCostAtLevel(...)` still works and now safely caps instead of overflowing.
+
+### Fixed: bombs could destroy blocks with no reward 💣
+
+When a **bomb** exploded, it always tried to auto-sell the broken blocks — even for players who had AutoSell turned **off**, and even for block types with no configured sell price. Any block that couldn't be sold was simply destroyed, so it looked like your loot had "disappeared." This was most noticeable inside packet (private/virtual) mines.
+
+Bombs now behave exactly like the area enchants (Explosive, Nuke, etc.):
+
+- **AutoSell ON** → blocks are sold for currency, as before (the `items_sold` message).
+- **AutoSell OFF** → the broken blocks go straight into your **inventory** instead of vanishing (the new `items_collected` message).
+- **No sell price** → the block is still given to your inventory rather than being lost.
+- Works identically on both normal mines and packet/virtual mines.
+
+> A new `items_collected` message was added to `bombs.yml`. Existing configs pick up the default automatically.
+
+---
+
 ## 2026.3.1.1 — Pickaxe Duplication Fix, Reward Command Hardening & A Lighter Block Break 🛠
 
 ### Fixed: pickaxes could be duplicated ⭐

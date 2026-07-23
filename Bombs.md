@@ -11,7 +11,7 @@ The Bombs module adds throwable explosive items that clear large areas of a mine
 | Storage | Config (no DB) |
 | Throw trigger | Right-click (configurable) |
 | Explosion delay | Configurable per type (default: 3 s) |
-| AutoSell on explode | Optional |
+| On explode | Sells if player's AutoSell is on, else blocks go to inventory (never lost) |
 | Custom model data | Yes — resource-pack compatible |
 | Throw cooldown | Configurable (default: 3 s) |
 
@@ -70,7 +70,7 @@ bombs:
 
 **Throw cooldown** — set `throw-cooldown` (seconds) to prevent players from spamming bombs. The cooldown is shared across all bomb types.
 
-**AutoSell on explode** — when `auto-sell-on-explosion: true`, blocks cleared by the bomb are immediately sold at the current AutoSell prices.
+**AutoSell on explode** — blocks cleared by a bomb are never destroyed for nothing. If the player has **AutoSell on**, they are sold at the current AutoSell prices (the `items_sold` message). If AutoSell is **off**, or a block has no configured sell price, the blocks are placed into the player's **inventory** instead (the `items_collected` message), exactly like the area enchants. This works on both normal and packet/virtual mines.
 
 **Granting bombs via rewards** — use the `/bombs give` command in crate or vote reward configs:
 ```
