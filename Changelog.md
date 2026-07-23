@@ -2,6 +2,20 @@
 
 ---
 
+## X-Prison Pets Addon 1.3.0 — Enchant Pet 🐾 (2026-07-23)
+
+### New: a pet that boosts your enchants
+
+Pets could boost a currency or Pickaxe XP. They can now boost **enchant proc chance** — how often a chance-based pickaxe enchant fires while mining. Point a pet at the new `enchant_proc` boost-target and, while it is active, every one of that player's chance-based pickaxe enchants triggers a little more often. The bonus stacks, prestiges and honours the total-boost cap like every other pet, and is applied *before* the core clamps each enchant to its own ceiling — so it is correct whatever odds you have configured.
+
+- Ships a ready-to-use **Enchant Pet** (an enchanted book, upgraded with tokens) in the default `pets.yml`.
+- **Needs the [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) module.** An enchant pet configured while that module is off is reported at startup and by `/petsadmin validate`, the same way a pickaxe pet is when Pickaxe Levels is off — instead of silently doing nothing.
+- **No cost when unused.** The enchant path only does work when at least one pet actually boosts `enchant_proc`; with none configured it is skipped entirely.
+
+> `pets.yml` is never auto-merged, so the example `enchant_pet` is **not** added to an existing install — copy it from the shipped file, or define your own pet with `boost-target: enchant_proc`. See the [Pets wiki page](https://github.com/Drawethree/X-Prison/wiki/Pets#enchant-proc-boosts).
+
+---
+
 ## 2026.3.1.2 — Enchant Pricing Overflow Fix & Never-Lose Bombs 🪙
 
 ### Fixed: buying many enchant levels at once could show a negative price 🪙

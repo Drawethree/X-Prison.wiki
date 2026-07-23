@@ -15,6 +15,7 @@ Because a pet *is* its item, everything about it (rarity, level, prestige, mined
 | **Paper / Spigot** | 1.16 – latest (custom GUIs require MiniMessage) |
 | **Currencies module** | Required — pets boost mining income and are upgraded with currency |
 | **Pickaxe Levels module** | Optional — only needed for the Pickaxe Pet |
+| **Enchants module** | Optional — only needed for the Enchant Pet (1.3.0+) |
 | **PlaceholderAPI** | Optional — only needed for the placeholders below |
 
 > **Without the Currencies module** pets cannot be upgraded, prestiged or fused. Since 1.2.0 the addon logs an error at startup naming what stops working, and menus tell players the economy is unavailable instead of reporting "you can't afford that" for a free upgrade. Activating pets, boosts, eggs and mined XP still work.
@@ -62,7 +63,7 @@ Otherwise you get one line per problem, then a count. What it checks:
 | **Rarities** | None defined; every weight `0`, so nothing can ever roll |
 | **Pets** | No bands; a band whose `min` exceeds its `max` (the pet gets *weaker* as it levels); a band of `0`–`0`; `max-level` above the supported ceiling; milestones or prestige rewards set beyond the pet's own maximum, which can never pay out; every pet weighted `0` |
 | **Formulas** | A `cost-formula` or XP `formula` that exp4j cannot parse. These **silently** fall back to a default curve, so a typo like `pow(1.15, levle)` charges a price you never configured and nothing else tells you |
-| **Currencies** | A `cost-currency` or currency boost target X-Prison does not have; a pickaxe pet while the Pickaxe Levels module is off |
+| **Currencies** | A `cost-currency` or currency boost target X-Prison does not have; a pickaxe pet while the Pickaxe Levels module is off; an enchant pet while the Enchants module is off |
 | **Eggs** | An empty pool; a pool naming a pet `pets.yml` does not define; all rarity weights `0`; and **dead-end eggs** — a rarity the egg can roll that none of its pets support, so the roll succeeds, finds no pet, and the egg is consumed for nothing |
 | **Menus** | A `slot` or `pet-slots` entry outside that menu's `rows`; two buttons on the same slot; a material that will not resolve |
 | **Fusion** | `amount` below 2; a `chance` of `0`, so the fusion can never succeed; an override for a rarity that does not exist; a broken `cost-formula` |
@@ -77,7 +78,7 @@ Otherwise you get one line per problem, then a count. What it checks:
 2. **Right-click a pet** in hand to toggle it **active**, or **shift-click** it in the `/pets` menus. Active pets are marked with a subtle glint and count toward the active-pet limit (`general.max-active-pets`, raised per-player with the `xprison.pets.active.<n>` permission).
 
    > Pets are **carried, not worn**. Most pets are player heads, which vanilla would otherwise let a player equip into the helmet slot; every route to doing so (clicking, dragging, number-key swapping, shift-clicking and dispensers) is blocked, and the message is configurable as `pet_cannot_be_worn`. Shift-clicking a pet still moves it between hotbar and inventory normally.
-3. An active pet applies its **boost**. A currency pet multiplies that currency's income; the Pickaxe Pet multiplies Pickaxe XP. Which gains qualify is configurable — see [Which gains pets boost](#which-gains-pets-boost).
+3. An active pet applies its **boost**. A currency pet multiplies that currency's income; the Pickaxe Pet multiplies Pickaxe XP; the Enchant Pet raises how often pickaxe enchants trigger. Which gains qualify is configurable — see [Which gains pets boost](#which-gains-pets-boost).
 4. Open **`/pets`** to browse every pet type and its per-rarity boost table, and to open the **Pet Upgrades**, **Pet Prestiges** and **Pet Fusion** pickers.
 5. **Upgrade** a pet to raise its level from the band **minimum** toward the band **maximum**, paying its `cost-currency` per level (buy one, or bulk-buy as many as you can afford). Pets can also earn levels by **mining**, if you enable [Pet XP](#pet-xp-levelling-by-mining).
 6. **Prestige** a maxed pet to reset its level and gain a **permanent boost multiplier** that stacks every prestige.
@@ -94,7 +95,7 @@ effectiveBoost = levelValue * (1 + prestige * per-prestige-percent)
 
 ## Pets
 
-Four pets ship by default. Add, edit or remove any of them in `pets.yml`.
+Five pets ship by default. Add, edit or remove any of them in `pets.yml`.
 
 | Pet | Boosts | Upgrade currency | Max level | Max prestige |
 |---|---|---|---|---|
@@ -102,6 +103,9 @@ Four pets ship by default. Add, edit or remove any of them in `pets.yml`.
 | Money Pet | Mining **Money** income | money | 40 | 10 |
 | Gem Pet | Mining **Gems** income | gems | 40 | 10 |
 | Pickaxe Pet | All mining **Pickaxe XP** (multiplicative) | tokens | 100 | 15 |
+| Enchant Pet *(1.3.0+)* | **Pickaxe enchant trigger chance** — how often chance-based enchants proc | tokens | 100 | 15 |
+
+The **Enchant Pet** needs the [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) module. While it is active, every chance-based pickaxe enchant that player owns rolls a little more often; the bonus is a plain multiplier applied to the enchant's proc chance *before* the core clamps it to its own ceiling, so it stays correct whatever odds you have each enchant set to. See [Enchant proc boosts](#enchant-proc-boosts).
 
 ## Rarities
 
@@ -253,6 +257,20 @@ Both lists were hard-coded before 1.1.0 and are now yours to set:
 
 Unknown entries are logged and ignored. Leaving `API` out of the pickaxe list (the default) means Pickaxe XP granted directly by other addons is never boosted.
 
+### Enchant proc boosts
+
+*Since 1.3.0. Requires the [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) module.*
+
+A pet with `boost-target: enchant_proc` raises the **trigger (proc) chance** of a player's chance-based pickaxe enchants while it is active. It applies to *every* chance-based enchant on the pickaxe at once — there is no per-enchant setting; the pet simply makes them all fire more often.
+
+The boost is a plain multiplier on each enchant's roll: a pet giving `+0.50` makes an enchant that would trigger 20% of the time trigger 30% of the time. Because it is applied *before* the core clamps the chance to that enchant's own ceiling, it is correct whether an enchant expresses its odds as `0–1` or `0–100`, and it can never push an enchant past the cap the core already enforces.
+
+- The boost **stacks and prestiges** like any other pet, and honours `general.max-total-boost` and `general.diminishing-returns`.
+- The enchant path **costs nothing when unused** — if no pet in `pets.yml` boosts `enchant_proc`, the addon never touches the enchant roll at all.
+- If the Enchants module is off, an enchant pet does nothing; the [configuration validator](#validating-your-configuration) reports this at startup so it is not a silent no-op.
+
+The shipped `pets.yml` includes a ready-to-use **Enchant Pet** (an enchanted book, upgraded with tokens). As with every default pet, `pets.yml` is never auto-merged, so an existing install must copy the `enchant_pet` block from the shipped file — or define its own pet with `boost-target: enchant_proc` — to use it.
+
 ---
 
 ## Pet definitions (`pets.yml`)
@@ -264,7 +282,7 @@ pets:
   token_pet:
     display-name: "<gradient:#f7971e:#ffd200>Token Pet</gradient>"
     description: "increases the <yellow>Tokens</yellow><gray> you earn while mining"
-    boost-target: tokens          # a currency name, or "pickaxe_xp"
+    boost-target: tokens          # a currency name, "pickaxe_xp", or "enchant_proc"
     boost-display: "Token"
     material: PLAYER_HEAD
     head-texture: "<base64 skin value>"
@@ -488,7 +506,7 @@ These read a snapshot maintained on the main thread, so they are safe for scoreb
 
 ## Extending Boost Targets
 
-Out of the box a pet's `boost-target` is either **`pickaxe_xp`** or any **currency name** (optionally `currency:<name>`).
+Out of the box a pet's `boost-target` is **`pickaxe_xp`**, **`enchant_proc`** (1.3.0+), or any **currency name** (optionally `currency:<name>`).
 
 A boost target is a strategy that decides for itself whether it applies to a given gain:
 
@@ -500,9 +518,9 @@ public interface BoostTarget {
 }
 ```
 
-`BoostContext` carries a `kind` (`currency`, `pickaxe_xp`, …) and a `qualifier` (the currency name, for instance). Register your implementation with the addon's `BoostTargetRegistry` before configs load; listeners never branch on concrete target types, so **adding a target requires no changes to any existing class**.
+`BoostContext` carries a `kind` (`currency`, `pickaxe_xp`, `enchant_proc`, …) and a `qualifier` (the currency name, for instance). Register your implementation with the addon's `BoostTargetRegistry` before configs load; listeners never branch on concrete target types, so **adding a target requires no changes to any existing class**. The built-in `enchant_proc` target (1.3.0+) is itself just such an implementation — added without touching any existing listener.
 
-Candidate targets to build on this seam: a **sell-multiplier** on shop/AutoSell income, a flat **gem/beacon/mob-coin** drop bonus, an **enchant proc-chance** ("crit") boost, or a **vanilla-XP** boost.
+Candidate targets to build on this seam: a **sell-multiplier** on shop/AutoSell income, a flat **gem/beacon/mob-coin** drop bonus, or a **vanilla-XP** boost.
 
 ---
 
@@ -519,6 +537,8 @@ Candidate targets to build on this seam: a **sell-multiplier** on shop/AutoSell 
 **Can I turn off the hatching animation?** Yes — set `pet-egg.hatching.enabled: false` and eggs grant their pet instantly.
 
 **Can I add my own pets, rarities or eggs?** Yes — add entries under `pets:`, `rarities:` and `eggs:`. A pet may define bands for any subset of rarities; it can only roll at rarities it has a band for.
+
+**What does the Enchant Pet do, and which enchants does it affect?** *(1.3.0+)* It raises how often your **chance-based pickaxe enchants trigger** while it is active — all of them at once, not a specific one. It needs the [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) module; without it the pet does nothing and the validator says so at startup. Because `pets.yml` is never auto-merged, upgrading installs do not get the example `enchant_pet` automatically — copy it from the shipped file or add a pet with `boost-target: enchant_proc`. See [Enchant proc boosts](#enchant-proc-boosts).
 
 **Do prestige boosts stack?** Yes — each prestige adds a permanent `+per-prestige-percent` multiplier on top of the level boost, forever.
 
