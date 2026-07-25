@@ -2,7 +2,7 @@
 
 ---
 
-## 2026.3.1.4 — Pickaxe Settings 🛠️ (2026-07-25)
+## 2026.3.1.5 — Pickaxe Settings 🛠️ (2026-07-26)
 
 ### New: a per-player Pickaxe Settings menu
 
