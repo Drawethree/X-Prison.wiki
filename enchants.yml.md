@@ -49,6 +49,8 @@ messages:
   enchant_prestiged: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>%enchant% <yellow>prestiged to <gold>Level %prestige%</gold>!</yellow> Multiplier: <green>+%multiplier%%</green>'
   enchant_toggled_on: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have <green><bold>ENABLED</bold></green> <reset>%enchant%</reset><white>.'
   enchant_toggled_off: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have <red><bold>DISABLED</bold></red> <reset>%enchant%</reset><white>.'
+  # Shown for every enchant proc while the "All Enchants Proc Message" pickaxe setting is ON. Placeholder: %enchant%.
+  all_proc_message: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>Your <yellow>%enchant%</yellow> <white>enchant procced!'
   enchants_admin_no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
   no_permission_enchantmenu: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the enchant menu!'
   no_permission_disenchant: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the disenchant menu!'
@@ -252,6 +254,18 @@ enchant_menu:
   # yet, hiding the real enchant behind a mysterious "locked" icon until they are strong enough.
   # Set enabled: false to always show the real enchant (with its %status% lore instead).
   # Placeholders: %enchant% (real enchant name), %required_pickaxe_level% (level needed).
+  # Opens the "Pickaxe Settings" menu (pickaxe_settings section below).
+  settings_item:
+    enabled: true
+    material: COMPARATOR
+    custom_model_data: 0
+    slot: 5
+    name: '<gradient:#FFA500:#FFD700><bold>PICKAXE SETTINGS</bold></gradient>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Adjust how your pickaxe behaves.</gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to open settings ))</italic></gray>'
   locked_item:
     enabled: true
     material: GRAY_DYE
@@ -418,6 +432,150 @@ enchant_upgrade_menu:
 
 # "Choose Pickaxe Slot" menu. Players pick which hotbar slot (1-9) their pickaxe stays in.
 # The choice is remembered and the pickaxe is auto-moved back to it on join, respawn & pickup.
+# "Pickaxe Settings" menu. Per-pickaxe preferences the player controls from the enchant menu.
+# Every toggle is stored on the pickaxe (per-pickaxe NBT). New pickaxes start at the default-states below.
+pickaxe_settings:
+  title: '<gradient:#FFA500:#FFD700>Pickaxe Settings</gradient>'
+  lines: 5
+  empty_slots: BLACK_STAINED_GLASS_PANE
+  # Starting state for a pickaxe the player has never toggled. Once a player flips a setting, their choice is kept.
+  default-states:
+    summary: true
+    all-proc-message: false
+    virtual-break: false
+    enchant-notifications: true
+  # If enabled, a summary of the currencies earned from mining is shown periodically while you mine.
+  summary_toggle:
+    slot: 10
+    enabled_state:
+      material: PAPER
+      custom_model_data: 0
+      name: '<white>Last Minute Summary: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>A summary of currencies earned from</gray>'
+        - '<italic:false><gray>mining is shown periodically while you mine.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: PAPER
+      custom_model_data: 0
+      name: '<white>Last Minute Summary: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>The periodic mining summary is hidden.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # If enabled, a message is displayed when ANY enchantment on your pickaxe procs.
+  all_proc_toggle:
+    slot: 12
+    enabled_state:
+      material: COMPARATOR
+      custom_model_data: 0
+      name: '<white>All Enchants Proc Message: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>A message is displayed whenever any</gray>'
+        - '<italic:false><gray>enchantment on your pickaxe procs.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: COMPARATOR
+      custom_model_data: 0
+      name: '<white>All Enchants Proc Message: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>No message is shown when your</gray>'
+        - '<italic:false><gray>enchantments proc.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # If enabled, area enchant procs give rewards without visually breaking blocks.
+  virtual_break_toggle:
+    slot: 14
+    enabled_state:
+      material: GLASS
+      custom_model_data: 0
+      name: '<white>Virtual Block Breaking: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Area enchant procs give rewards</gray>'
+        - '<italic:false><gray>without visually breaking blocks.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: GLASS
+      custom_model_data: 0
+      name: '<white>Virtual Block Breaking: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Area enchant procs break blocks</gray>'
+        - '<italic:false><gray>in the world as normal.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # Opens the per-enchant notification menu (enchant_notifications section below).
+  enchant_notifications_button:
+    slot: 16
+    material: DIAMOND_PICKAXE
+    custom_model_data: 0
+    name: '<gradient:#FF55FF:#AA00AA><bold>ENCHANT NOTIFICATIONS</bold></gradient>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Choose which enchants notify you</gray>'
+      - '<italic:false><gray>when they proc.</gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to open ))</italic></gray>'
+  # Returns to the enchant menu.
+  back_item:
+    slot: 40
+    material: COMPASS
+    custom_model_data: 0
+    name: '<red><bold>BACK</bold></red>'
+    lore:
+      - '<gray><italic>(( Return to the enchant menu ))</italic></gray>'
+  # Optional decorative border/filler items. Empty by default.
+  decorations: {}
+
+# "Enchant Notifications" menu. Lists only the enchants that send a proc message; each can be
+# silenced per-pickaxe here. The enchant still procs - only its message is turned off.
+enchant_notifications:
+  title: '<gradient:#FF55FF:#AA00AA>Enchant Notifications</gradient>'
+  lines: 6
+  empty_slots: BLACK_STAINED_GLASS_PANE
+  # Where the per-enchant toggles are placed, in order.
+  slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+  # Shown for an enchant whose notifications are ON. Placeholder: %enchant%.
+  enabled_state:
+    material: LIME_STAINED_GLASS_PANE
+    custom_model_data: 0
+    name: '<white>%enchant%<white>: <green><bold>ON</bold></green>'
+    lore:
+      - ' '
+      - '<italic:false><gray>You receive notifications for</gray>'
+      - '<italic:false><gray>this enchant.</gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+  # Shown for an enchant whose notifications are OFF. Placeholder: %enchant%.
+  disabled_state:
+    material: RED_STAINED_GLASS_PANE
+    custom_model_data: 0
+    name: '<white>%enchant%<white>: <red><bold>OFF</bold></red>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Notifications for this enchant</gray>'
+      - '<italic:false><gray>are turned off.</gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # Returns to the Pickaxe Settings menu.
+  back_item:
+    slot: 49
+    material: COMPASS
+    custom_model_data: 0
+    name: '<red><bold>BACK</bold></red>'
+    lore:
+      - '<gray><italic>(( Return to Pickaxe Settings ))</italic></gray>'
+  # Optional decorative border/filler items. Empty by default.
+  decorations: {}
+
 pickaxe_slot_menu:
   title: '<gradient:#55FF55:#00AA00>Choose Pickaxe Slot</gradient>'
   lines: 3

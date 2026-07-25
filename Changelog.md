@@ -2,6 +2,21 @@
 
 ---
 
+## 2026.3.1.4 — Pickaxe Settings 🛠️ (2026-07-25)
+
+### New: a per-player Pickaxe Settings menu
+
+Players can now fine-tune how their pickaxe behaves from a new **Pickaxe Settings** menu, opened with a button in the enchant menu. Every setting is stored **on the pickaxe itself**, so it travels with the tool and each player controls their own experience. New pickaxes start from the defaults you choose in `enchants.yml` (`pickaxe_settings.default-states`).
+
+- **Last Minute Summary** — toggle the periodic "currencies earned from mining" summary on or off.
+- **All Enchants Proc Message** — when on, a short message is shown every time any enchant on the pickaxe procs. Off by default.
+- **Virtual Block Breaking** — when on, area-enchant procs pay out **without visually breaking blocks** (reward-only): the player still gets the full reward, the blocks stay standing, and the break does not advance the mine reset. Works for every area enchant, including the **Animated Enchants** packs, **Drill** and **Cluster Bomb**. Off by default.
+- **Enchant Notifications** — a sub-menu listing every enchant that sends a proc message (Blessing, Charity, Double Blocks, area enchants). Each can be silenced individually — the enchant still procs and still pays out, only its message is turned off.
+
+Everything is configurable: the menu layout, item icons, the message and the default states all live in `enchants.yml` under `enchant_menu.settings_item`, `pickaxe_settings` and `enchant_notifications`. A new permission `xprison.enchants.settings` gates the menu (allowed by default). See the [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) page.
+
+---
+
 ## 2026.3.1.3 — Packet-Mine Performance Auto-Tuning ⚡ (2026-07-23)
 
 ### Automatic protection against a packet-mine lag trap

@@ -19,6 +19,7 @@
 * [Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels)
 * [Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins)
 * [Pickaxe Quality](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Quality)
+* [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings)
 * [Gangs](https://github.com/Drawethree/X-Prison/wiki/Gangs)
 * [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers)
 * [Blocks](https://github.com/Drawethree/X-Prison/wiki/Blocks)
