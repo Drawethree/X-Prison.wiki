@@ -13,6 +13,7 @@ A brand-new pickaxe starts from the defaults you choose in `enchants.yml` (`pick
 | **Last Minute Summary** | Toggles the periodic "currencies earned from mining" summary (from the Mining Stats module) for this player | On |
 | **All Enchants Proc Message** | When on, a short message is shown every time *any* enchant on the pickaxe procs | Off |
 | **Virtual Block Breaking** | When on, area-enchant procs pay out **without visually breaking blocks** (reward-only) | Off |
+| **Enchant Animations** | When on, enchant animations play when an enchant is activated | On |
 | **Enchant Notifications** | A sub-menu that silences the proc message of individual enchants that send one | On (per enchant) |
 
 ---
@@ -32,6 +33,11 @@ When on, **area / AoE enchant** procs (Explosive, Layer, Nuke, Laser Beam, and e
 - The blocks are left standing, and the break does **not** advance the mine's reset.
 
 This is the smoothest, lowest-overhead way to mine on packet / virtual mines. It is **off by default**, so area enchants clear blocks in the world as normal until a player opts in. The setting applies uniformly to every area enchant, bundled or add-on.
+
+### Enchant Animations
+When on, the visual animations that play when an enchant procs are shown; when off, they are suppressed while the enchant still fires and pays out normally. Turning it off is useful for players who want less on-screen clutter or a smoother client on heavy AoE mining.
+
+It covers **every area enchant** — the bundled Explosive/Layer/Laser Beam effects and every add-on AoE enchant (the **Animated Enchants** packs, **Cluster Bomb**, **Drill**) — handled centrally, so any current or future AoE add-on obeys it automatically. **Lucky Block**'s celebration particles/sound also obey it. Proc *messages* are a separate setting (see Enchant Notifications) and are not affected. On by default.
 
 ### Enchant Notifications
 Some enchants send the player a message when they proc — for example **Blessing** and **Charity** (when their `messagesEnabled` is on), **Double Blocks** (Block Booster), and any area enchant configured with a `message`. The Enchant Notifications sub-menu lists exactly those enchants and lets the player silence each one individually.
@@ -55,7 +61,7 @@ The node is **default-allow**: players may open the menu unless it is explicitly
 Everything lives in `enchants.yml`:
 
 - `enchant_menu.settings_item` — the button that opens the menu from the pickaxe menu (slot 5 by default; set `enabled: false` to remove it).
-- `pickaxe_settings` — the menu itself: title, size, decorations, the three toggle items and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
+- `pickaxe_settings` — the menu itself: title, size, decorations, the four toggle items (`summary_toggle`, `all_proc_toggle`, `virtual_break_toggle`, `animations_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
 - `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, and the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore).
 - `pickaxe_settings.default-states` — the starting state for a pickaxe the player has never touched:
 
@@ -66,6 +72,7 @@ pickaxe_settings:
     all-proc-message: false
     virtual-break: false
     enchant-notifications: true
+    enchant-animations: true
 ```
 
 See the full [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml) reference for every field.

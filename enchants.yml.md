@@ -444,6 +444,7 @@ pickaxe_settings:
     all-proc-message: false
     virtual-break: false
     enchant-notifications: true
+    enchant-animations: true
   # If enabled, a summary of the currencies earned from mining is shown periodically while you mine.
   summary_toggle:
     slot: 10
@@ -510,6 +511,29 @@ pickaxe_settings:
         - ' '
         - '<italic:false><gray>Area enchant procs break blocks</gray>'
         - '<italic:false><gray>in the world as normal.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # If enabled, enchant animations are played when an enchant is activated.
+  animations_toggle:
+    slot: 28
+    enabled_state:
+      material: BLAZE_POWDER
+      custom_model_data: 0
+      name: '<white>Enchant Animations: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Enchant animations are played</gray>'
+        - '<italic:false><gray>when an enchant is activated.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: GUNPOWDER
+      custom_model_data: 0
+      name: '<white>Enchant Animations: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Enchant animations are hidden</gray>'
+        - '<italic:false><gray>when an enchant is activated.</gray>'
         - ' '
         - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
   # Opens the per-enchant notification menu (enchant_notifications section below).
