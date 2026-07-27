@@ -597,6 +597,28 @@ enchant_notifications:
     name: '<red><bold>BACK</bold></red>'
     lore:
       - '<gray><italic>(( Return to Pickaxe Settings ))</italic></gray>'
+  # Page navigation. Both buttons only appear when there is more than one page of enchants,
+  # and each one only while there is a page to go to. Placeholders: %page%, %total_pages%.
+  previous_page:
+    slot: 48
+    material: ARROW
+    custom_model_data: 0
+    name: '<yellow><bold>PREVIOUS PAGE</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Page <white>%page%</white> of <white>%total_pages%</white></gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to go back a page ))</italic></gray>'
+  next_page:
+    slot: 50
+    material: ARROW
+    custom_model_data: 0
+    name: '<yellow><bold>NEXT PAGE</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Page <white>%page%</white> of <white>%total_pages%</white></gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to go forward a page ))</italic></gray>'
   # Optional decorative border/filler items. Empty by default.
   decorations: {}
 

@@ -62,7 +62,7 @@ Everything lives in `enchants.yml`:
 
 - `enchant_menu.settings_item` — the button that opens the menu from the pickaxe menu (slot 5 by default; set `enabled: false` to remove it).
 - `pickaxe_settings` — the menu itself: title, size, decorations, the four toggle items (`summary_toggle`, `all_proc_toggle`, `virtual_break_toggle`, `animations_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
-- `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, and the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore).
+- `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, and the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore). If there are more notifying enchants than `slots`, the menu pages automatically — configure the navigation buttons with `previous_page` and `next_page` (both support `%page%` and `%total_pages%`). They only show up when there is more than one page.
 - `pickaxe_settings.default-states` — the starting state for a pickaxe the player has never touched:
 
 ```yaml

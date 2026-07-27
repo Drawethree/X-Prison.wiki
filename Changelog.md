@@ -2,6 +2,22 @@
 
 ---
 
+## 2026.3.1.6 — Paged Enchant Notifications 📖 (2026-07-27)
+
+### Improvement: the Enchant Notifications menu now pages
+
+With a lot of enchants installed (the bundled set plus add-ons such as Animated Enchants, Cluster Bomb, Drill, Vanguard, Ascendant and Lucky Block), the **Enchant Notifications** sub-menu ran out of room: it filled the configured `slots` and everything after that was simply not shown, so those enchants could not be silenced at all.
+
+The menu now splits across as many pages as it needs:
+
+- **Previous Page / Next Page** buttons appear only when there is more than one page, and each one only while there is a page to go to in that direction.
+- Enchants are listed in **enchant-ID order**, so a given enchant always sits in the same place — it does not move around between openings.
+- Both buttons are fully configurable in `enchants.yml` under `enchant_notifications.previous_page` and `enchant_notifications.next_page` (slot, material, custom model data, name, lore). Their name and lore support the `%page%` and `%total_pages%` placeholders.
+
+The new keys are added to your existing `enchants.yml` automatically on update — nothing to merge by hand. See the [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) page.
+
+---
+
 ## 2026.3.1.5 — Pickaxe Settings 🛠️ (2026-07-26)
 
 ### New: a per-player Pickaxe Settings menu
