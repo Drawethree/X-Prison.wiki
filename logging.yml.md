@@ -24,10 +24,9 @@ file:
   # Minimum level written to the file: DEBUG, INFO, WARN, ERROR or OFF.
   # This is independent of what the console shows.
   #
-  # Note: X-Prison prints its debug output at INFO level (so the console shows
-  # it when debug-mode is on), so DEBUG and INFO both keep everything here.
-  # Set this to WARN if you want to run with debug-mode: true for a while but
-  # keep the file down to problems only.
+  # Debug output does not come through here at all while debug-file is enabled
+  # below - it goes to its own file instead, so latest.log stays readable even
+  # with debug-mode: true.
   level: INFO
 
   # How often buffered lines are written out, in milliseconds.
@@ -70,6 +69,17 @@ error-file:
   enabled: true
   name: errors.log
   max-size-mb: 5
+
+# Debug output (produced only when 'debug-mode: true' in config.yml) goes to its
+# own file, so it cannot drown out latest.log. Debug is high-volume by nature -
+# on a busy server it can be tens of thousands of lines a minute - which is why
+# it gets a bigger size cap and its own rotation.
+#
+# Set enabled: false to fold debug back into latest.log instead.
+debug-file:
+  enabled: true
+  name: debug.log
+  max-size-mb: 50
 
 # Write a summary at the top of each log file: plugin and server versions, Java
 # version, database type, enabled modules and loaded add-ons. Saves a round of
