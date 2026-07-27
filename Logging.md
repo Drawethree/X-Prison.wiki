@@ -27,6 +27,7 @@ plugin on the server, a bug report becomes "attach `errors.log`", or simply `/xp
 |------|---------------|
 | `latest.log` | Everything X-Prison logged during the current session |
 | `errors.log` | Warnings and errors only — **this is the file to attach to a bug report** |
+| `debug.log` | Everything produced by `debug-mode: true`, kept out of `latest.log` |
 | `2026-07-27-1.log.gz` | A rolled archive of a previous `latest.log` |
 | `errors-2026-07-27-1.log.gz` | A rolled archive of a previous `errors.log` |
 | `xprison-support-*.zip` | A support bundle produced by `/xprison logs dump` |
@@ -114,9 +115,18 @@ into their exception messages.
 still controlled by `debug-mode` in
 [`config.yml`](https://github.com/Drawethree/X-Prison/wiki/config.yml).
 
-X-Prison prints its debug output at `INFO` level, so once `debug-mode: true` is set, that output goes
-to the file as well. If you want to leave debug on for a while without filling the log, set
-`file.level: WARN` — the console keeps showing everything, the file keeps only problems.
+Debug output goes to its **own file**, `logs/debug.log`, so switching `debug-mode: true` on does not
+drown out `latest.log`. Debug lines are marked `[DEBUG]` and carry the module that produced them:
+
+```
+[2026-07-27 21:10:58.296] [DEBUG] [Server thread       ] [Auto Sell      ] Loaded Global Sell price STONE 1.0
+```
+
+Because debug is high-volume by nature, `debug.log` gets its own size cap (`debug-file.max-size-mb`,
+50 MB by default) and rotates independently. Set `debug-file.enabled: false` to fold debug back into
+`latest.log` instead.
+
+The console is unaffected either way — it keeps showing debug exactly as it always has.
 
 ---
 
