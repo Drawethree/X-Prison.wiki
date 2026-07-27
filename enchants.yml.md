@@ -95,17 +95,14 @@ use-unbreakable-permission: false
 #  true: an enchant only works if the player explicitly has its use permission (positive grant).
 require-enchant-use-permission: false
 # Packet-mine safety optimisation for AoE / area enchants (Explosive, Layer, Nuke, Laser Beam, addons).
-#  true (default, recommended): when a packet-mines plugin is active, X-Prison automatically applies
-#    several safe optimisations to area enchants so heavy AoE mining does not tank TPS / spike player ping:
-#      - any enchant set to 'useEvents: true' is downgraded to the aggregate break event (per-block events
-#        buy nothing on packet mines but cost one full event dispatch per broken block);
-#      - drops and sell earnings are calculated in bulk (once per block type) instead of per block;
-#      - blocks the enchant already removed are not re-cleared by the mine.
-#    Everything you rely on (quests, battle pass, boosters, statistics, mine reset) keeps working, and the
-#    downgrade is logged once per enchant. Applies to all Animated Enchants packs automatically.
-#  false: honour the configured behaviour unchanged. Only needed if a THIRD-PARTY plugin must see a
-#    per-block BlockBreakEvent for packet-mined blocks. Expect TPS loss under heavy AoE.
-# On normal (real-block) mines nothing changes.
+#  true (default, recommended): when a packet-mines plugin is active, any area enchant set to
+#    'useEvents: true' (fire a Bukkit BlockBreakEvent per block) is automatically downgraded to the
+#    aggregate event. Per-block events buy nothing on packet mines - the mine is already told about the
+#    break directly - but cost one full event dispatch per broken block, which drops TPS and spikes ping.
+#    X-Prison's own systems (quests, battle pass, boosters, statistics, mine reset) keep working.
+#  false: honour the configured 'useEvents' value unchanged. Only needed if a THIRD-PARTY plugin must
+#    see a per-block BlockBreakEvent for packet-mined blocks. Expect TPS loss under heavy AoE.
+# Either way, the situation is logged once per enchant so you can see what happened.
 optimize-packet-mining: true
 # Fly enchant settings.
 fly:
@@ -250,10 +247,6 @@ enchant_menu:
       - '<gray><italic>your pickaxe sits in ))</italic></gray>'
       - ''
       - '<italic:false><white>Click to choose</white>'
-  # Placeholder shown IN PLACE OF an enchant whose required pickaxe level the player has not reached
-  # yet, hiding the real enchant behind a mysterious "locked" icon until they are strong enough.
-  # Set enabled: false to always show the real enchant (with its %status% lore instead).
-  # Placeholders: %enchant% (real enchant name), %required_pickaxe_level% (level needed).
   # Opens the "Pickaxe Settings" menu (pickaxe_settings section below).
   settings_item:
     enabled: true
@@ -266,6 +259,10 @@ enchant_menu:
       - '<italic:false><gray>Adjust how your pickaxe behaves.</gray>'
       - ' '
       - '<italic:false><gray><italic>(( Click to open settings ))</italic></gray>'
+  # Placeholder shown IN PLACE OF an enchant whose required pickaxe level the player has not reached
+  # yet, hiding the real enchant behind a mysterious "locked" icon until they are strong enough.
+  # Set enabled: false to always show the real enchant (with its %status% lore instead).
+  # Placeholders: %enchant% (real enchant name), %required_pickaxe_level% (level needed).
   locked_item:
     enabled: true
     material: GRAY_DYE
@@ -430,8 +427,6 @@ enchant_upgrade_menu:
   # Optional decorative border/filler items (see other menus). Empty by default.
   decorations: {}
 
-# "Choose Pickaxe Slot" menu. Players pick which hotbar slot (1-9) their pickaxe stays in.
-# The choice is remembered and the pickaxe is auto-moved back to it on join, respawn & pickup.
 # "Pickaxe Settings" menu. Per-pickaxe preferences the player controls from the enchant menu.
 # Every toggle is stored on the pickaxe (per-pickaxe NBT). New pickaxes start at the default-states below.
 pickaxe_settings:
@@ -622,6 +617,8 @@ enchant_notifications:
   # Optional decorative border/filler items. Empty by default.
   decorations: {}
 
+# "Choose Pickaxe Slot" menu. Players pick which hotbar slot (1-9) their pickaxe stays in.
+# The choice is remembered and the pickaxe is auto-moved back to it on join, respawn & pickup.
 pickaxe_slot_menu:
   title: '<gradient:#55FF55:#00AA00>Choose Pickaxe Slot</gradient>'
   lines: 3
