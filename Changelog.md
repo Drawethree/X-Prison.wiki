@@ -2,6 +2,22 @@
 
 ---
 
+## Unreleased — X-Prison writes its own log file 📄
+
+X-Prison now keeps its own log in `plugins/X-Prison/logs/`, instead of only printing into the shared server console where its lines sit mixed in with every other plugin's. See the [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging) page.
+
+- **`logs/latest.log`** — everything X-Prison logged this session, timestamped, with the thread and source it came from, and with colour codes removed so the file is readable. **Add-on output is included too**, tagged `[Addon:Name]`, so you can see the core and the add-on side by side.
+- **`logs/errors.log`** — warnings and errors only. This is the file to attach to a bug report. Stack traces are kept in full, `Caused by:` chains included.
+- **A summary at the top of every file** — X-Prison version, server version and platform, Java version, database type, how many modules are enabled and how many add-ons loaded. That is most of a support request answered before it is asked.
+- **Automatic rotation and cleanup** — a new file is started when the current one passes 25 MB or the date changes, rolled files are compressed to `.gz`, and anything past 14 days (or over a 500 MB total) is removed. All configurable; it can never fill your disk.
+- **`/xprison logs`** shows where the log is and how big it is. **`/xprison logs dump`** packages the logs plus a **credentials-redacted** copy of your `config.yml` into a single zip. Database credentials are masked in the log files themselves too, since JDBC drivers routinely put the connection string into their exception messages.
+
+Everything is configurable in the new [`logging.yml`](https://github.com/Drawethree/X-Prison/wiki/logging.yml), and the whole thing can be switched off with `enabled: false`. Writing happens off the server thread, so logging never costs you TPS — if the disk cannot keep up, X-Prison drops lines and says so in the file rather than making the server wait.
+
+Console output is unchanged, and no existing setting changes meaning: `debug-mode` in `config.yml` still controls what X-Prison *reports*, while `logging.yml` controls what is *written to disk*.
+
+---
+
 ## 2026.3.1.6 — Paged Enchant Notifications 📖 (2026-07-27)
 
 ### Improvement: the Enchant Notifications menu now pages

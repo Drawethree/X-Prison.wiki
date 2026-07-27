@@ -6,6 +6,7 @@
 * [Mines Migration](https://github.com/Drawethree/X-Prison/wiki/Migrating-Mines)
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
+* [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging)
 * [Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 ### Modules
 * [Currencies](https://github.com/Drawethree/X-Prison/wiki/Currencies)
@@ -48,6 +49,7 @@
 * [_bombs.yml_](https://github.com/Drawethree/X-Prison/wiki/bombs.yml)
 * [_blocks.yml_](https://github.com/Drawethree/X-Prison/wiki/blocks.yml)
 * [_history.yml_](https://github.com/Drawethree/X-Prison/wiki/history.yml)
+* [_logging.yml_](https://github.com/Drawethree/X-Prison/wiki/logging.yml)
 * [_mining-stats.yml_](https://github.com/Drawethree/X-Prison/wiki/mining-stats.yml)
 * [_rebirths.yml_](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml)
 * [_battlepass.yml_](https://github.com/Drawethree/X-Prison/wiki/battlepass.yml)

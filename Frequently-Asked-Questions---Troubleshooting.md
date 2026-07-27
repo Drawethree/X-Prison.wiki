@@ -173,4 +173,10 @@ If your issue is not listed here, please:
 2. Open a ticket on Discord for direct support.
 3. Report confirmed bugs on [GitHub Issues](https://github.com/Drawethree/X-Prison/issues).
 
-When reporting a bug, always include your **server version**, **X-Prison version**, and the **full console error** (use a paste site).
+When reporting a bug, the quickest thing you can do is run **`/xprison logs dump`** and attach the zip
+it produces. It contains X-Prison's own log, the errors-only log, and a copy of your `config.yml` with
+the database credentials removed — which is everything normally asked for in the first reply.
+
+Failing that, attach `plugins/X-Prison/logs/errors.log`, or include your **server version**,
+**X-Prison version**, and the **full console error** (use a paste site). See the
+[Logging](https://github.com/Drawethree/X-Prison/wiki/Logging) page for details.

@@ -12,6 +12,8 @@
 | `/xprison help` | `xprison.admin` | Open the admin help GUI |
 | `/xprison setup` | `xprison.admin` | Open the in-game setup wizard (database, modules) |
 | `/xprison health-check` | `xprison.admin` | Print a colour-coded config health report. Aliases: `healthcheck`, `diagnostics` |
+| `/xprison logs` | `xprison.admin` | Show where X-Prison's [log file](https://github.com/Drawethree/X-Prison/wiki/Logging) is and how large it is. Alias: `log` |
+| `/xprison logs dump` | `xprison.admin` | Package the logs and a credentials-redacted `config.yml` into a zip for a bug report |
 
 The main command also accepts `/prison` by default. Aliases are configurable via `main-command-aliases` in `config.yml`.
 
