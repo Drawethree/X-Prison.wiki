@@ -7,7 +7,7 @@ debug-sql-queries: false
 #
 # You normally do not need to touch this. All configs are written in MiniMessage and are rendered
 # correctly on every server:
-#   - Paper / Folia : rendered with the server's Adventure library - gradients, hover and click all work.
+#   - Paper         : rendered with the server's Adventure library - gradients, hover and click all work.
 #   - Spigot / Bukkit : automatically rendered down to classic colour codes. Colours, gradients, hex
 #     and formatting still display; only hover and click text cannot be shown.
 #

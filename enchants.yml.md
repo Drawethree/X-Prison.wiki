@@ -86,7 +86,7 @@ inventory-protection:
   prevent-dropping: true
   # Prevent storing enchanted pickaxes in chests, shulkers, ender chests, hoppers, item frames, etc.
   block-storing-in-containers: true
-  # Prevent enchanted pickaxes from despawning while on the ground (Paper/Folia only).
+  # Prevent enchanted pickaxes from despawning while on the ground (Paper only).
   prevent-ground-despawn: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false

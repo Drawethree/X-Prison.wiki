@@ -33,7 +33,6 @@ All mine commands are under `/mines` (alias `/mine`):
 /mines rename <name> <new_name>  Rename a mine
 /mines list                      List all mines
 /mines save <name>               Force-save mine data to disk
-/mines migrate <plugin>          Import mines from another plugin
 /mines help                      Show the help menu
 ```
 
@@ -82,6 +81,5 @@ Replace `<name>` with the internal mine name (case-sensitive).
 ## Related Pages
 
 - [mines.yml — Default Config](https://github.com/Drawethree/X-Prison/wiki/mines.yml)
-- [Migrating Mines](https://github.com/Drawethree/X-Prison/wiki/Migrating-Mines)
 - [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 - [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)

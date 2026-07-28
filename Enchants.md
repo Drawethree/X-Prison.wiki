@@ -22,7 +22,6 @@ The Enchants module is the pickaxe upgrade system at the heart of X-Prison. Play
 ```
 /enchantmenu                          Open the enchant upgrade GUI
 /disenchant                           Open the disenchant (sell back) GUI
-/value                                Check the total value of your pickaxe's enchants
 /createpickaxe <player> <JSON>        Admin: create a pickaxe from a JSON definition
 /givefirstjoinpickaxe <player>        Admin: give a player their first-join pickaxe
 ```
@@ -145,8 +144,6 @@ exactly as it always has.
 | `xprison.enchants.admin` | Admin enchant commands |
 | `xprison.enchantmenu` | Open the enchant menu |
 | `xprison.disenchant` | Open the disenchant menu |
-| `xprison.value` | Use the `/value` command |
-| `xprison.value.cooldown.bypass` | Bypass the value command cooldown |
 | `xprison.enchants.use.<enchant_name>` | Use a specific enchant (all granted by default) |
 | `xprison.pickaxe.unbreakable` | Keep pickaxe unbreakable regardless of Unbreaking level |
 | `xprison.enchants.bypass.worlds` | Use enchants in worlds where they are disabled |

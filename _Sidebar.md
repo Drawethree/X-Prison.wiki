@@ -3,7 +3,6 @@
 * [Home](https://github.com/Drawethree/X-Prison/wiki)
 * [Features](https://github.com/Drawethree/X-Prison/wiki/Features)
 * [Setup](https://github.com/Drawethree/X-Prison/wiki/Setup)
-* [Mines Migration](https://github.com/Drawethree/X-Prison/wiki/Migrating-Mines)
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
 * [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging)

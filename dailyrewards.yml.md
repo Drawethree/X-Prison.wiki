@@ -22,6 +22,7 @@ messages:
   claimed: "<green>Daily reward claimed! You're on a <yellow>%streak%<green>-day streak."
   already-claimed: "<red>You have already claimed your daily reward today. Come back tomorrow!"
   claim-available: "<green>Your daily reward is ready! Claim it with <yellow>/daily<green>."
+  no_permission: "<red>You do not have permission to use this command."
 
 # ----------------------------------------------------------------------------
 #  On-screen titles & sounds for key moments. Each block has an optional 'title'

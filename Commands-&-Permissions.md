@@ -81,7 +81,6 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 | `/createpickaxe [type]` | `/cpickaxe` | `xprison.enchants.admin` | Create a pickaxe with custom enchants |
 | `/givefirstjoinpickaxe [player]` | — | `xprison.enchants.admin` | Give the configured starter pickaxe |
 | `/unsoulbind` | `/clearsoulbind` | `xprison.unsoulbind` | Clear the soulbound owner of your held pickaxe so it can be re-bound or traded |
-| `/value` | — | `xprison.value` | Show the value of your held pickaxe |
 
 The enchant menu can also be opened by right-clicking with your pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`). Right-click also respects the `xprison.enchantmenu` permission.
 
@@ -242,7 +241,7 @@ Individual tiers may additionally require their own permission via the `permissi
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/daily` | — | Open the daily rewards menu. Aliases: `/dailyreward`, `/dailyrewards` |
+| `/daily` | `xprison.dailyrewards.use` | Open the daily rewards menu. Aliases: `/dailyreward`, `/dailyrewards` |
 
 ---
 
@@ -277,6 +276,7 @@ Individual tiers may additionally require their own permission via the `permissi
 | `xprison.blocks.other` | `true` | Run `/blocks <player>` to view another player's count |
 | `xprison.mines.list` | `true` | Run `/mines list` to view the mine list (read-only) |
 | `xprison.gangs.chat` | `true` | Toggle and use gang chat (`/gang chat`) |
+| `xprison.dailyrewards.use` | `true` | Open the daily rewards menu (`/daily`) |
 | `xprison.autosell.toggle` | — | Allow toggling auto-sell on/off |
 | `xprison.gangs.create` | — | Allow creating a gang |
 | `xprison.battlepass.premium` | — | Treats the player as Battle Pass premium (configurable key) |
@@ -284,9 +284,7 @@ Individual tiers may additionally require their own permission via the `permissi
 | `xprison.ranks.maxrankup` | — | Allow `/maxrankup` |
 | `xprison.prestiges.maxprestige` | — | Allow `/maxprestige` |
 | `xprison.mines.tp.<name>` | — | Teleport to a specific mine |
-| `xprison.value` | — | Use the `/value` command |
 | `xprison.multiplier.<rank>` | — | Passive rank-based earnings multiplier |
-| `xprison.value.cooldown.bypass` | `false` | Bypass the `/value` command cooldown |
 | `xprison.enchants.bypass.worlds` | `false` | Use enchants in worlds listed under `disabled-worlds` |
 | `xprison.unsoulbind` | `false` | Use `/unsoulbind` (`/clearsoulbind`) to clear a pickaxe's soulbound owner |
 | `xprison.soulbind.bypass` | `false` | Bypass all soulbinding & pickaxe inventory-protection restrictions (staff) |

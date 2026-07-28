@@ -2,7 +2,7 @@
 # X-Prison
 ![Discord](https://img.shields.io/discord/1387881708581290257?label=Discord&logo=Discord)
 
-X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot/Folia servers. It includes a complete pickaxe progression system with 20+ enchantments, a prestige system for enchants, ranks, prestiges, rebirths, gangs, mines, multipliers, auto-sell, and much more — all configurable through YAML and JSON files without touching any code.
+X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot servers. It includes a complete pickaxe progression system with 20+ enchantments, a prestige system for enchants, ranks, prestiges, rebirths, gangs, mines, multipliers, auto-sell, and much more — all configurable through YAML and JSON files without touching any code.
 
 ## 💎 Get X-Prison
 
@@ -32,7 +32,6 @@ We also offer **a lot more for prison servers** — addons, setups and premium e
 * [Home](https://github.com/Drawethree/X-Prison/wiki)
 * [Features](https://github.com/Drawethree/X-Prison/wiki/Features)
 * [Setup](https://github.com/Drawethree/X-Prison/wiki/Setup)
-* [Mines Migration](https://github.com/Drawethree/X-Prison/wiki/Migrating-Mines)
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
 * [Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)

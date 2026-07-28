@@ -7,7 +7,7 @@
 | Requirement | Notes |
 |-------------|-------|
 | **Java 17+** | Required |
-| **Paper, Spigot, or Folia** | 1.13 – latest. Paper or Folia required for MiniMessage / Adventure formatting. |
+| **Paper or Spigot** | 1.13 – latest. Paper required for MiniMessage / Adventure formatting. |
 | **WorldEdit** | Required by WorldGuard |
 | **WorldGuard** | Required for mines and auto-sell regions |
 | **Vault** | Required for economy integration |

@@ -22,6 +22,7 @@ The Daily Rewards module gives players a reason to log in **every day**. Each da
 
 ```
 /daily   Open the daily rewards menu (aliases: /dailyreward, /dailyrewards)
+         Permission: xprison.dailyrewards.use (granted to everyone by default)
 ```
 
 ---

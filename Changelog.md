@@ -2,6 +2,36 @@
 
 ---
 
+## 2026.3.1.8 — Fixes & housekeeping 🧹 (2026-07-28)
+
+A maintenance release: a handful of long-standing defects, and the removal of two features that had stopped doing anything.
+
+### Fixes
+
+- **Season reset now clears global multipliers.** Resetting a module's player data wiped personal multipliers but left every global multiplier untouched, so boosts granted during the old season quietly carried into the new one. Both are cleared together now, in a single transaction.
+- **`/blocks`, `/blocksadmin` and `/blockstop` were registered twice** on startup. Registered once now.
+- **A failed database index is no longer silent.** Index creation ignored *every* error in order to stay quiet about indexes that already existed — which also meant a genuinely failed index (wrong column, missing table, insufficient permission) was never reported and simply never existed, leaving queries to get slower over time with no clue why. Only the "already exists" case is ignored now; anything else is logged as a warning.
+- **SQLite now works out of the box.** The SQLite driver was never actually shipped, so `database_type: SQLite` only worked if your server jar happened to bundle it. It is loaded like the other database drivers now.
+- **H2 aligned** to the version X-Prison is built against.
+- **RobotFinder / VoucherFinder** print a single clear line saying the enchant lives in an add-on, instead of an alarming stack trace on every startup, if their old JSON is still sitting in your `enchants/` folder.
+
+### Daily Rewards permission
+
+`/daily` had no permission check at all. It is now controlled by **`xprison.dailyrewards.use`**.
+
+**Nothing changes for existing servers** — the command stays available to everyone unless you explicitly deny that permission. A `no_permission` message has been added to `dailyrewards.yml` and will appear in your file automatically on update.
+
+### Removed
+
+- **`/mines migrate` has been removed**, along with its menus and the `mine_migration_*` messages in `mines.yml`. The feature had been non-functional for a long time: whichever plugin you named, it always answered that migration from it was unsupported. Leaving a command that cannot succeed in the help menus was worse than not having it.
+- **`/value` has been removed.** It had been deprecated for some time. The same information is on the pickaxe in the enchant menu, and in the `%xprison_pickaxe_value%` placeholder.
+
+### A note on Folia
+
+X-Prison previously advertised Folia support that was never actually implemented — on a real Folia server it would not have worked. The claim has been withdrawn from the plugin and from this wiki rather than left to mislead. **Paper and Spigot are unaffected.** Proper Folia support is on the roadmap as its own piece of work.
+
+---
+
 ## 2026.3.1.7 — X-Prison writes its own log file 📄 (2026-07-27)
 
 X-Prison now keeps its own log in `plugins/X-Prison/logs/`, instead of only printing into the shared server console where its lines sit mixed in with every other plugin's. See the [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging) page.

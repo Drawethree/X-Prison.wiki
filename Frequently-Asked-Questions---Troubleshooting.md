@@ -6,7 +6,8 @@
 
 **Q: What Minecraft versions are supported?**
 
-X-Prison supports Paper, Spigot, and Folia from version **1.13 to the latest release**.
+X-Prison supports Paper and Spigot from version **1.13 to the latest release**. Folia is not
+currently supported.
 
 ---
 
@@ -147,7 +148,7 @@ X-Prison uses [MiniMessage](https://docs.advntr.net/minimessage/format.html) for
 | Bold | `<bold>`, `</bold>` |
 | Reset | `<reset>` |
 
-**These work on every server.** On Paper and Folia they are rendered with the server's Adventure
+**These work on every server.** On Paper they are rendered with the server's Adventure
 library. On Spigot and CraftBukkit X-Prison automatically renders them down to classic colour codes —
 colours, gradients, hex and formatting all still display, and you do not need to change your configs.
 Only hover and click text cannot be shown on Spigot, because the server has no way to send them.

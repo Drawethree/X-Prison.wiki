@@ -1,6 +1,6 @@
 # Features
 
-X-Prison is a fully modular prison plugin for Paper and Folia servers. Every feature listed below is its own module — any module can be disabled in `config.yml` if you prefer a different plugin for that responsibility.
+X-Prison is a fully modular prison plugin for Paper and Spigot servers. Every feature listed below is its own module — any module can be disabled in `config.yml` if you prefer a different plugin for that responsibility.
 
 ---
 
