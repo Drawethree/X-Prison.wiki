@@ -12,7 +12,7 @@ A maintenance release: a handful of long-standing defects, and the removal of tw
 - **`/blocks`, `/blocksadmin` and `/blockstop` were registered twice** on startup. Registered once now.
 - **A failed database index is no longer silent.** Index creation ignored *every* error in order to stay quiet about indexes that already existed — which also meant a genuinely failed index (wrong column, missing table, insufficient permission) was never reported and simply never existed, leaving queries to get slower over time with no clue why. Only the "already exists" case is ignored now; anything else is logged as a warning.
 - **SQLite now works out of the box.** The SQLite driver was never actually shipped, so `database_type: SQLite` only worked if your server jar happened to bundle it. It is loaded like the other database drivers now.
-- **H2 aligned** to the version X-Prison is built against.
+- **H2 version pinned consistently.** X-Prison was compiled against a newer H2 than it loaded at runtime. Both now name the same version — the one your existing database files were written with. **Your data is untouched and no migration is required.**
 - **RobotFinder / VoucherFinder** print a single clear line saying the enchant lives in an add-on, instead of an alarming stack trace on every startup, if their old JSON is still sitting in your `enchants/` folder.
 
 ### Daily Rewards permission
