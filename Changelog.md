@@ -2,6 +2,103 @@
 
 ---
 
+## X-Prison Dashboard Addon 1.4.0 — Core parity 🎛️ (2026-07-29)
+
+**Requires X-Prison 2026.3.1.9 or newer.** On an older core the addon still starts, but X-Prison warns on startup and **applying a pickaxe skin from the panel will silently do nothing** — that fix ships in 2026.3.1.9. Everything else works on 2026.3.1.8.
+
+X-Prison shipped a lot between 2026.2.9.x and 2026.3.1.9, and the Dashboard had fallen behind. This release closes the gap: every module the plugin ships is now visible and manageable from the browser.
+
+### Pickaxe Quality ⛏️
+
+The [Pickaxe Quality](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Quality) module has been in X-Prison since 2026.3.1.0, and the panel could not see it at all. There is now a **Pickaxe Quality** page showing the full tier ladder — cost, required pickaxe level, permission and every currency multiplier per tier — plus editors for the tier formula and for individual tier overrides.
+
+The ladder shown is the one X-Prison itself computed, not a copy of the formula re-evaluated in the browser, so what you see is what your players get.
+
+Each player's tier is on the new **Pickaxe** tab of their profile, where you can also set it.
+
+### Pickaxe Skins & Pickaxe Levels
+
+- **[Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins)** — browse the catalogue, edit names, descriptions, multipliers, permissions and custom model data, and apply or clear a skin on a player's pickaxe.
+- **[Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels)** — edit the XP curve, which XP sources count, XP per block (with the material picker, custom blocks included) and per-level rewards.
+
+The levels editor refuses an `exp_required` above the generated curve and tells you the value it expected. A ladder that does not increase makes X-Prison discard `levels-formula` entirely and fall back to the hand-written list — a silent failure that is very hard to diagnose after the fact.
+
+### Logs 📄
+
+Read `latest.log`, `errors.log`, `debug.log` and rotated archives straight from the browser — no SSH, no file manager. Filter by level, search the text, choose how many lines to tail, turn on auto-refresh, and download any file. Compressed `.gz` rolls are read transparently.
+
+Log access is its own permission and is **not** granted to demo accounts, since logs contain player names, UUIDs and file paths.
+
+### Live Mining 📊
+
+See who is mining right now, how many blocks they have broken, what they have earned and which enchants are firing.
+
+These figures are a rolling window over players who are **currently online** — the same window [Mining Stats](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats) uses for the mining summary, 60 seconds by default. The counters reset at the end of every window, and the page says so rather than presenting them as session or lifetime totals. Players who have not mined show "Not mining" instead of a misleading zero.
+
+The mining summary and Mining HUD settings are editable on the same page.
+
+### Gang management
+
+Gangs could only be disbanded. You can now **set or add gang value**, **kick members** and **transfer ownership**. Two new leaderboard tabs as well: **Gangs** by value, and **Auto Miner Time**.
+
+### Mine management
+
+**Rename** a mine, change its **reset interval**, or **delete** it. Deleting asks you to type the mine name first, since it shares a permission with far less destructive edits.
+
+Renaming warns you that AutoSell sell regions are keyed by mine name and cannot be renamed with the mine, so the sell region will detach.
+
+### Settings — Logging & History
+
+Two new Settings tabs. **Logging** covers everything in [`logging.yml`](https://github.com/Drawethree/X-Prison/wiki/logging.yml) — rotation, retention, and the separate error and debug files. **History** covers retention, the in-game view limit, and which events are recorded at all.
+
+### Season Reset, rebuilt
+
+Season Reset used to work by running console commands. That made it fragile: when X-Prison renamed or removed a command, the matching option silently stopped working — which is exactly what happened to the weekly-blocks option.
+
+It now calls X-Prison's API directly, and two long-standing bugs went with the change:
+
+- **Ranks** assumed a rank literally named `A` existed. It now resets to your configured default rank, whatever it is called.
+- **Currencies** guessed a command name from the currency name. Any currency without a matching command was skipped **without warning**. All currencies are now reset properly.
+
+Four new operations: **Battle Pass progress**, **Battle Pass new season**, **Quests** and **Daily Rewards**.
+
+The list of operations is served by the plugin, so the panel can no longer offer something your server does not support, and operations whose module is disabled appear greyed out instead of failing halfway through a run.
+
+### Live updates
+
+The activity stream now also carries rank ups, prestiges, rebirths, pickaxe level ups, pickaxe quality upgrades, Battle Pass tier ups, quest completions, and gang creation and disbanding.
+
+Currency gains are deliberately **not** streamed — on a busy mining server that fires many times a second per player and would crowd out everything else.
+
+### Fixes
+
+- **Live updates never actually worked.** The event stream opened, authenticated, and was then closed again immediately, so no event ever reached the browser. The live player list on the home page and the automatic refresh after a mine reset have never functioned in any previous version. They do now.
+- **Hex colours in display names** rendered with a stray `x` — a pickaxe level named `&x&F&F&D&7&0&0Gold` appeared as `xFFD700Gold`. Names are stripped correctly everywhere now.
+- **Player history** loaded a player's entire history on every request and trimmed it in the browser. On a server with 30 days of retention that is tens of thousands of rows per page view. It is properly paginated now, with page controls on the History tab. The first page was also empty due to an off-by-one — also fixed.
+- **The panel could edit the wrong pickaxe.** Players routinely carry more than one. The Pickaxe tab now lists **every** X-Prison pickaxe in the player's inventory with its slot, level and tier, and you choose which one to act on.
+- **Settings sub-pages were not permission-checked.** The new Logging and History editors are now behind the same permission as the rest of Settings.
+- **The live event stream ignored permissions.** Every signed-in account received every event regardless of what it was allowed to see. Events are now filtered per account, and the stream rejects half-finished 2FA logins and revoked sessions.
+
+### Removed
+
+- **The Enchant Creator has been removed.** It required a declarative-enchants API that is not part of any released X-Prison, so the page could never have worked against a real server — it failed as soon as it was opened. It will return if and when that feature ships in the plugin.
+
+---
+
+## 2026.3.1.9 — Pickaxe Skins API fix 🎨 (2026-07-29)
+
+A single-fix release for add-on and plugin developers. **Nothing changes for players, and no configuration or data is affected.**
+
+### Fix
+
+- **`XPrisonPickaxeSkinsAPI.setPickaxeSkin` and `removePickaxeSkin` never applied anything.** Internally, applying a skin builds a *new* item rather than modifying the existing one — the in-game Skins menu handles that correctly, which is why skins have always worked for players. The public API method, however, discarded that new item, so any add-on calling the documented method got no error, no return value and no change to the pickaxe.
+
+  Both methods now write the updated pickaxe back to the player's inventory themselves.
+
+  The API's method signatures are unchanged, so **`X-PrisonAPI` does not move and no add-on needs recompiling** — existing add-ons simply start working. This was found while testing the Dashboard add-on, which is the first consumer to call it.
+
+---
+
 ## 2026.3.1.8 — Fixes & housekeeping 🧹 (2026-07-28)
 
 A maintenance release: a handful of long-standing defects, and the removal of two features that had stopped doing anything.

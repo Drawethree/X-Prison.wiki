@@ -8,9 +8,9 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.2.7` or newer (`2026.2.6.0`+ for Quests / Battle Pass / Daily Rewards management) |
+| **X-Prison** | `2026.3.1.9` or newer — on an older core the addon still loads with a startup warning, but applying a pickaxe skin silently does nothing |
 | **Java 17+** | Required |
-| **Paper / Spigot / Folia** | 1.13 – latest |
+| **Paper / Spigot** | 1.13 – latest |
 
 ---
 
@@ -194,6 +194,21 @@ Clicking **Edit** opens a modal with a dropdown of all configured ranks / presti
 - A separate "Rank Multiplier" row shows the multiplier applied by the player's rank permission node
 - Tab is hidden and shows a notice if the player is offline
 
+**Tab: Pickaxe**
+
+Everything stored on the player's pickaxe item, which means this tab is **only available while the player is online** — an offline player shows an explanation rather than a misleading tier of 0.
+
+Players commonly carry more than one pickaxe. The tab lists **every** X-Prison pickaxe in the inventory with its slot, level, quality tier and material, marks which one is currently held, and lets you choose which to act on.
+
+| Section | Notes |
+|---|---|
+| **Quality** | Current tier with its display name and currency multipliers, and the cost of the next tier. Set a tier directly *(requires `PLAYERS_MANAGE`)* |
+| **Skin** | The applied skin with its custom model data. Apply a different skin or clear it |
+| **In-game settings** | Virtual block breaking, enchant animations, and any enchants the player has muted — **read-only**, see below |
+| **Auto Sell** | Toggle the player's auto-sell on or off (online players only) |
+
+> The in-game settings are read-only by design. They are the player's own choices from the pickaxe menu, and X-Prison's API exposes no way to write them — the panel reports them rather than pretending it can change them.
+
 **Tab 4: Auto Miner**
 - Shows the player's remaining Auto Miner time, current tier, and lifetime stats (blocks mined & money earned); estimated income per cycle is shown while the player is online
 - **Manage** controls: add/set Auto Miner time (seconds / minutes / hours / days), set the tier, and reset lifetime stats
@@ -251,6 +266,13 @@ Expandable card list — one card per configured mine.
 **Expanded card — Reset Type** *(requires `MINES_MANAGE`)*
 - Toggle between `INSTANT` and `GRADUAL` — takes effect immediately on click
 
+**Expanded card — Mine Settings** *(requires `MINES_MANAGE`)*
+- **Rename** the mine
+- **Reset interval** in seconds
+- **Delete mine** — the button stays disabled until you type the mine's name, since deleting shares a permission with far less destructive edits
+
+> **Renaming detaches the mine's sell region.** AutoSell sell regions are keyed by mine name and there is no way to rename one alongside the mine, so a renamed mine will no longer match its region. Recreate the region under the new name on the [Sell Prices](#sell-prices) page afterwards.
+
 Mine data refreshes in real time when a reset completes via SSE.
 
 ---
@@ -285,7 +307,12 @@ Top-N leaderboard tables for all progression types and currencies.
 - **Rank** — highest rank reached
 - **Prestige** — highest prestige reached
 - **Rebirth** — highest rebirth reached
+- **Pickaxe Level** — highest pickaxe level
+- **Gangs** — gangs ranked by total gang value
+- **Auto Miner Time** — remaining Auto Miner time, shown as a duration
 - One tab per configured currency (labelled with display name, prefix, and suffix)
+
+> The **Pickaxe Level** board ranks **online players only** — pickaxe level is stored on the pickaxe item, so it cannot be read for a player who is offline. The **Gangs** board lists gangs rather than players, so those rows have no avatar or player link.
 
 **Controls**
 - **Show N entries** dropdown: 10, 25, 50, 100
@@ -352,7 +379,14 @@ Requires the `GIVE_PICKAXE` permission.
 - Formatted gang value
 - Member list: online-status indicator, player avatar, name (link to Player Detail), rank prefix, owner badge
 - Pending invites section (shown when invites are present)
-- **Disband Gang** section — requires typing the gang name to confirm; action is audit-logged
+
+**Manage** *(requires `GANGS_MANAGE`)*
+- **Gang value** — set an absolute value or add a delta
+- **Kick member** — a Kick button on each member row; the owner cannot be kicked, transfer ownership first
+- **Transfer ownership** — pick any current member as the new owner
+- **Disband Gang** — requires typing the gang name to confirm
+
+Every action is audit-logged.
 
 ---
 
@@ -506,6 +540,77 @@ Requires `DAILYREWARDS_VIEW` to open and `DAILYREWARDS_MANAGE` to edit. Per-play
 
 ---
 
+### Pickaxe Quality
+
+*Requires the `pickaxe_quality` module.*
+
+**Tier Ladder** lists every quality tier with its display name, cost and cost currency, required pickaxe level, permission, and each currency multiplier. This is the ladder X-Prison itself resolved from `pickaxe-quality.yml` — formula and per-tier overrides already applied — so it matches exactly what your players are buying.
+
+Costs are shown formatted, with the exact value available on hover. Quality costs reach OP-prison scale, and the panel carries them at full precision rather than rounding.
+
+**Formula** edits the `tier-formula` block: max tier, cost currency and cost expression, display name, per-currency multiplier expressions, and the pickaxe-EXP and Battle-Pass-XP multipliers. Saving reloads the module immediately — no restart.
+
+**Settings** toggles `apply-to` for currencies, pickaxe EXP and Battle Pass XP, and sets the base (tier 0) display name.
+
+Clicking a tier opens its **override**, letting you pin a specific display name, cost, cost currency, required level, permission or reward commands for that one tier, leaving the rest on the formula. Removing the override returns the tier to the generated values.
+
+> The `quality_menu` block is deliberately not editable here. GUI layout — slots, decorations, lore — is a different kind of editing, and round-tripping it through a web form risks losing decoration entries. Edit that block in the file directly.
+
+---
+
+### Pickaxe Skins
+
+*Requires the `pickaxe_skins` module.*
+
+A card per skin showing its rendered name, description, custom model data, currency multipliers and permission. Create, edit and delete skins, all written to `pickaxe-skins.yml` and hot-reloaded.
+
+A player's active skin is shown on the **Pickaxe** tab of their profile, where you can apply a different one or clear it.
+
+> The panel can show a skin's **custom model data number**, but not the model itself — the appearance comes from your server's resource pack, which the browser has no access to.
+
+---
+
+### Pickaxe Levels
+
+*Requires the `pickaxe_levels` module.*
+
+**Curve** edits the `levels-formula` block (formula, max level, display name) and shows the resolved ladder — every level with the EXP required to reach it. Clicking a level opens its override for a custom display name, explicit `exp_required` or reward commands.
+
+**Sources** toggles which activities grant pickaxe EXP (manual mining, area enchants, Auto Miner, other plugins via the API) and configures the progress bar.
+
+**XP per block** edits `exp-per-block`, using the same material picker as the rest of the panel — vanilla blocks plus ItemsAdder, Nexo and Oraxen custom blocks.
+
+> If you enter an `exp_required` **higher** than the generated curve for that level, the panel refuses it and tells you the expected value. A ladder whose EXP requirement does not increase causes X-Prison to discard `levels-formula` entirely and fall back to the explicit `levels` list — a silent change in behaviour that is very hard to trace back afterwards.
+
+---
+
+### Live Mining
+
+*Requires the `mining_stats` module.*
+
+**Live** shows every online player, how many blocks they have broken, what they have earned per currency, and which enchants have fired.
+
+> **These are not lifetime totals.** They cover a rolling window — the same one [Mining Stats](https://github.com/Drawethree/X-Prison/wiki/Mining-Stats) uses for the mining summary, 60 seconds by default — and reset at the end of every window. Only players who are **currently online** appear; a player who has not mined this window shows "Not mining" rather than `0`. The page states the window length it is using.
+
+**Settings** edits the mining summary (enabled, window length, message lines and formats) and the Mining HUD (enabled, refresh rate, rate windows, PlaceholderAPI parsing, format). If the HUD is enabled while AutoSell's earnings action bar is also on, the page warns you — both write to the same line.
+
+---
+
+### Logs
+
+Reads X-Prison's own log directory, so you do not need SSH or a file manager to answer "what happened".
+
+- Pick any file: `latest.log`, `errors.log`, `debug.log`, or any rotated archive. Compressed `.gz` rolls are read transparently.
+- Filter by level, search the text, and choose how many lines to tail (up to 2000).
+- Optional 5-second auto-refresh.
+- Download any file for attaching to a bug report.
+
+If file logging is switched off in [`logging.yml`](https://github.com/Drawethree/X-Prison/wiki/logging.yml), the page says so and links to Settings.
+
+> **`LOGS_VIEW` is not granted to demo accounts.** Log files contain real player names, UUIDs, file paths and sometimes IP addresses.
+
+---
+
 ### Settings
 
 Edit the most important `config.yml` options live without opening files or restarting the server. Changes are saved to disk and reloaded immediately.
@@ -524,6 +629,15 @@ Edit the most important `config.yml` options live without opening files or resta
 **Main Command Aliases** — additional aliases for the `/xprison` command (e.g. `prison`, `xp`). Takes effect after a server restart.
 
 ---
+
+
+The page is split into three tabs:
+
+- **General** — the `config.yml` settings described above.
+- **Logging** — everything in [`logging.yml`](https://github.com/Drawethree/X-Prison/wiki/logging.yml): whether file logging is on, the directory and level, flush behaviour, rotation size and daily rolling, compression, retention by age and total size, and the separate `errors.log` and `debug.log` files.
+- **History** — [History](https://github.com/Drawethree/X-Prison/wiki/History) retention (max age, cleanup interval, clean on startup), the in-game view limit, and per-event toggles controlling which events are recorded at all.
+
+Saving Logging re-reads the config and reconfigures the log handler live. Saving History reloads the History module. Neither needs a restart.
 
 ### Modules
 
@@ -589,29 +703,36 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Players | Manage players | Set rank / prestige / rebirth, adjust currency, kick, message, view/set multipliers |
 | Mines | View mines | List mines and their current state |
 | Mines | Reset mines | One-click mine reset |
-| Mines | Manage mines | Edit block palette, effects, and reset type |
+| Mines | Manage mines | Edit block palette, effects and reset type; rename, set reset interval, delete |
 | Leaderboards | View leaderboards | Read leaderboard tables |
 | Auto Miner | View Auto Miner | View the Auto Miner page (regions & tiers) and a player's Auto Miner data |
 | Auto Miner | Manage Auto Miner | Set a player's Auto Miner time & tier, and reset their lifetime stats |
 | Gameplay | Give Pickaxe | Build and give custom enchanted pickaxes (Pickaxe Creator) |
+| Pickaxe | Pickaxe Quality (view / manage) | View the tier ladder; edit the formula, tier overrides and a player's tier |
+| Pickaxe | Pickaxe Skins (view / manage) | View the skin catalogue; create/edit/delete skins and set a player's skin |
+| Pickaxe | Pickaxe Levels (view / manage) | View the level curve; edit the formula, XP sources, XP per block and level rewards |
+| Mining Stats | Mining Stats (view / manage) | View live mining activity; edit the mining summary and HUD settings |
 | Engagement | Quests (view / manage) | View the Quests editor; create/edit/delete quests and manage a player's quests |
 | Engagement | Battle Pass (view / manage) | View the Battle Pass editor; edit season, tiers & rewards, start a new season, set a player's XP |
 | Engagement | Daily Rewards (view / manage) | View the Daily Rewards editor; edit the cycle & milestones, and manage a player's streak |
 | Gangs | View gangs | List gangs and view member rosters |
-| Gangs | Manage gangs | Disband gangs |
+| Gangs | Manage gangs | Set gang value, kick members, transfer ownership, disband |
 | Economy | Multipliers | View and set global multipliers |
 | Economy | Sell prices | View and edit global / region sell prices |
 | Economy | Currencies | View, create, edit, and delete currencies |
 | Economy | Block Rewards (view) | View block milestone rewards |
 | Economy | Block Rewards (manage) | Create, edit, and delete block milestone rewards |
-| Server Config | Settings | View and edit `config.yml` values |
+| Server Config | Settings | View and edit `config.yml`, `logging.yml` and `history.yml` values |
 | Server Config | Modules | View and toggle module enabled state |
 | Server Config | Addons | View, toggle, upload, and load addons |
 | Admin Tools | Audit Log | View the full dashboard action log |
+| Admin Tools | Logs | Read and download X-Prison's log files |
 | Admin Tools | Danger Zone | Send broadcasts and run season reset |
 | Admin Tools | Give Bomb | Give explosion bombs to online players |
 
-> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, and Give Bomb regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
+> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, Give Bomb, Pickaxe Quality, Pickaxe Skins, Pickaxe Levels and Mining Stats regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
+>
+> **Logs are the one exception: DEMO accounts cannot read them.** Log files contain real player names, UUIDs and file paths, which a demo account shown to a stranger must not expose.
 
 **Managing accounts**
 - You cannot edit or delete your own account from this page.
@@ -762,6 +883,16 @@ The dashboard maintains a persistent connection to the server using **Server-Sen
 | Player quit | Dashboard (online player list + count), Players list (status badge) |
 | Mine reset | Mines page (card refreshes automatically) |
 | Season reset progress | Danger Zone (progress bar and step counter) |
+| Rank up / Prestige / Rebirth | Home activity feed, open player profile |
+| Pickaxe level up | Home activity feed, Pickaxe leaderboard |
+| Pickaxe quality upgrade | Home activity feed, player Pickaxe tab |
+| Battle Pass tier up | Home activity feed, Battle Pass page |
+| Quest complete | Home activity feed, Quests page |
+| Gang created / disbanded | Gangs page |
+
+Events are filtered by permission — an account only receives events for data it is allowed to see.
+
+Currency gains are deliberately **not** streamed. On a busy mining server they fire many times a second per player, which would crowd out everything else on the connection.
 
 ---
 
