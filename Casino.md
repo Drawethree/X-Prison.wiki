@@ -14,11 +14,25 @@ players.
 
 ## Files
 
+Everything about a single game — its odds, its limits and its own menus — lives in that game's own
+file. Delete the file to remove the game; copy one to add your own.
+
 | File | Purpose |
 |---|---|
-| `plugins/X-Prison/addons/Casino/casino.yml` | Games, odds, wager limits, house edge |
-| `plugins/X-Prison/addons/Casino/casino-gui.yml` | Every menu — slots, items, titles, animation targets |
-| `plugins/X-Prison/addons/Casino/casino-messages.yml` | Every message, raw MiniMessage |
+| `Casino/casino.yml` | Settings shared by the whole casino: currencies, defaults, limits, animation, sounds |
+| `Casino/games/slots.yml` | Slots — odds, limits, bet menu, result menu |
+| `Casino/games/roulette.yml` | Roulette — pockets, bets, menus |
+| `Casino/games/dice.yml` | Dice — chance range, menus |
+| `Casino/games/crash.yml` | Crash — multiplier curve, bet menu, live menu |
+| `Casino/casino-gui.yml` | Menus not owned by a single game (the hub) |
+| `Casino/casino-messages.yml` | Every message, raw MiniMessage |
+| `Casino/state.yml` | Which tables are closed for maintenance (managed by the plugin) |
+
+All of it reloads with `/casino reload`. `state.yml` is written by the plugin — do not edit it by
+hand.
+
+Anything a game leaves unset falls back to the `defaults` block in `casino.yml`, so you can set a
+wager minimum or a house edge once and have every game inherit it.
 
 ---
 
@@ -55,19 +69,19 @@ Every reel is drawn from the same weighted symbol pool. A symbol's chance is its
 the total of all weights.
 
 ```yaml
-slots:
-  reels: 3
-  symbols:
-    CHERRY: 40
-    SEVEN: 1
-  payouts:
-    all-matching:      # every reel showing the same symbol
-      CHERRY: 2.0
-      SEVEN: 15000.0
-    two-matching: 1.2  # exactly two reels match; 0 disables it
+# games/slots.yml
+reels: 3
+symbols:
+  CHERRY: 40
+  SEVEN: 1
+payouts:
+  all-matching:      # every reel showing the same symbol
+    CHERRY: 2.0
+    SEVEN: 15000.0
+  two-matching: 1.2  # exactly two reels match; 0 disables it
 ```
 
-How each symbol *looks* is configured separately, in `casino-gui.yml` under `result.slots.symbols`.
+How each symbol *looks* is configured further down the same file, under `result.symbols`.
 
 The RTP is computed by enumerating every possible combination exactly. If your table has more
 combinations than can be checked (symbols raised to the power of reels), the game refuses to load
@@ -77,46 +91,56 @@ and asks you to reduce one of the two.
 One pocket is drawn from `0` to `pockets - 1`. Each bet declares how many of those pockets win it.
 
 ```yaml
-roulette:
-  pockets: 37
-  default-bet: "red"
-  bets:
-    red:
-      winning-pockets: 18     # an 18-in-37 chance
-      payout: 2.0555          # fair, because 37 ÷ 18 = 2.0555
-    green:
-      winning-pockets: 1
-      payout: 37.0
+# games/roulette.yml
+pockets: 37
+default-bet: "red"
+bets:
+  red:
+    winning-pockets: 18     # an 18-in-37 chance
+    payout: 2.0555          # fair, because 37 ÷ 18 = 2.0555
+  green:
+    winning-pockets: 1
+    payout: 37.0
 ```
+
+Add or remove bets freely — the menu and the RTP both follow whatever you define.
 
 ### Dice
 The player picks a win chance; the payout scales inversely with it. A 5% shot pays roughly twenty
 times the stake, a 90% shot barely more than the stake.
 
 ```yaml
-dice:
-  min-chance: 1
-  max-chance: 95      # must stay below 100, or the game could not lose
-  default-chance: 50
+# games/dice.yml
+min-chance: 1
+max-chance: 95      # must stay below 100, or the game could not lose
+default-chance: 50
 ```
+
+The one-click chances offered in the menu are `bet.chance-buttons` in the same file, and are yours
+to change.
 
 ### Crash
 A multiplier climbs from `1.00x`. Cash out before it crashes or lose the wager.
 
 ```yaml
-crash:
-  max-multiplier: 100.0
-  tick-interval: 4      # ticks between steps — lower is faster and tenser
-  growth-per-tick: 0.04
+# games/crash.yml
+max-multiplier: 100.0
+tick-interval: 4      # ticks between steps — lower is faster and tenser
+growth-per-tick: 0.04
 ```
+
+The chance of reaching any multiplier is `(1 − house-edge) ÷ x`, so at a 5% edge a player cashing
+out at `2.00x` wins **47.5%** of the time and one at `1.50x` wins 63%. The edge is real but only
+shows over volume, which is worth knowing before you judge it by a handful of rounds.
 
 Crash is the only game that settles while its menu is open, which makes it the only one that can be
 interrupted. Two safeguards cover that:
 
 - **Closing the menu cashes out** at the multiplier that was on screen. Logging out, dying or
   walking through a portal can never strand a wager.
-- **A server crash refunds the wager.** Open rounds are recorded in the database and refunded on the
-  next startup, with a line in the console saying how many.
+- **A server crash refunds the wager.** The round is recorded in the database *before* its menu is
+  built, so even a disconnect in the instant between paying and seeing the menu is covered. Anything
+  left open is refunded on the next startup, with a line in the console saying how many.
 
 ---
 
@@ -124,15 +148,68 @@ interrupted. Two safeguards cover that:
 
 ```yaml
 defaults:
-  currencies: [ "Tokens" ]   # which currencies may be wagered
-  min-wager: 1000
-  max-wager: 0               # 0 = no upper limit
+  currencies: [ "Tokens" ]        # which currencies may be wagered
+  min-wager: 1000000000
+  max-wager: 0                    # 0 = no upper limit; set per game instead
   house-edge: 0.05
   cooldown-seconds: 0
-  permission: ""             # extra permission on top of xprison.casino.game.<id>
+  permission: ""                  # extra permission on top of xprison.casino.game.<id>
+  max-payout: 10000000000000000   # the most any single round may pay. 0 = no ceiling
+  big-win-threshold: 1000000000000000
 ```
 
-Anything under `defaults` can be overridden per game under `games.<id>`.
+Every key here can be overridden in a game's own file.
+
+### The payout ceiling
+
+`max-payout` is the safety valve for whales, and it is the one limit worth understanding.
+
+A wager is **refused up front** if its best possible payout would pass the ceiling — never quietly
+short-paid on a win. A player allowed to place a wager is always paid in full.
+
+Because each game has a different top multiplier, one ceiling produces a different maximum wager per
+game. That is the point:
+
+| Game | Top multiplier | Max wager under a 10¹⁶ ceiling |
+|---|---|---|
+| Slots | 14,250× (three sevens) | 700B |
+| Roulette | 35.15× (green) | 280T |
+| Dice | 95× (a 1% chance) | 100T |
+| Crash | 100× (`max-multiplier`) | 100T |
+
+The shipped defaults set both — `max-payout` globally and a matching `max-wager` per game — so the
+two never disagree. If you raise one, raise the other.
+
+### Wager buttons
+
+The buttons in a bet menu are entirely yours. Each entry under `bet.wager-buttons` sets the wager to
+its own `amount`; add, remove or rename as many as you like, in any slots. Nothing assumes a
+particular number of them.
+
+```yaml
+bet:
+  wager-buttons:
+    tier1:
+      slot: 20
+      amount: 1000000000
+      material: IRON_NUGGET
+      name: "<white><bold>%amount%"
+```
+
+`%amount%` renders through that currency's own formatter, so a button always agrees with how the
+currency is written everywhere else on the server.
+
+Players can also **type a wager in chat**. The `custom-wager-button` closes the menu and reads the
+next thing they type, accepting the same short forms as `/currency give` — `10K`, `25M`, `10S`:
+
+```yaml
+input:
+  enabled: true
+  cancel-word: "cancel"
+  timeout-seconds: 30
+```
+
+### Daily loss limit
 
 ```yaml
 limits:
@@ -140,7 +217,7 @@ limits:
   bypass-permission: "xprison.casino.bypass.limits"
 ```
 
-The daily tally is kept in memory and survives a relog, so reconnecting cannot reset a player's
+The daily tally is kept in memory and **survives a relog**, so reconnecting cannot reset a player's
 limit. It does reset when the server restarts, and at midnight in the server's timezone.
 
 All amounts are exact `BigDecimal` values end to end — OP-scale balances above 10²⁴ wager and pay
@@ -148,11 +225,40 @@ out without losing a single digit.
 
 ---
 
+## Opening and closing the casino
+
+Tables can be closed without touching a config or restarting.
+
+```
+/casino maintenance all <on|off>       close or reopen the whole casino
+/casino maintenance <game> <on|off>    close or reopen one game
+```
+
+While a game is closed, its slot in the hub is replaced by a configurable **maintenance item**, and
+the game is refused at the hub, at the command, and at the wager itself — every route a round could
+take.
+
+```yaml
+# casino-gui.yml
+hub:
+  maintenance-item:
+    material: BARRIER
+    name: "<gradient:#ff9d9d:#c0392b><bold>%game% — CLOSED</bold></gradient>"
+    lore:
+      - "<gray>This table is closed for maintenance."
+```
+
+The state is stored in `state.yml`, so a restart in the middle of an incident cannot silently reopen
+a table you closed. Staff holding `xprison.casino.bypass.maintenance` can still play a closed table,
+which is how you test a fix before reopening it.
+
+---
+
 ## Nothing shown to a player is hardcoded
 
-Every piece of text a player can see comes from a config file. Menus and their items live in
-`casino-gui.yml`, messages in `casino-messages.yml`, and the small fragments the plugin has to
-substitute live under `display` in `casino.yml`:
+Every piece of text a player can see comes from a config file. Menus live in each game's own file
+(and `casino-gui.yml` for the hub), messages in `casino-messages.yml`, and the small fragments the
+plugin has to substitute live under `display` in `casino.yml`:
 
 ```yaml
 display:
@@ -166,14 +272,28 @@ Each game also takes a `display-name`, used everywhere the game is named — men
 broadcasts and `/casino stats`:
 
 ```yaml
-games:
-  slots:
-    display-name: "<gradient:#f5d76e:#e08f2c>Slots</gradient>"
+# games/slots.yml
+display-name: "<gradient:#f5d76e:#e08f2c>Slots</gradient>"
 ```
 
 Roulette bets take one too, so `red` can read as anything you like.
 
 All of it is raw MiniMessage, so gradients, hover and click tags work throughout.
+
+### Custom heads and models
+
+Any item in any menu accepts a **custom head** or a resource-pack model:
+
+```yaml
+material: BARRIER                 # fallback if the texture cannot be built
+head-texture: "eyJ0ZXh0dXJlcyI6..."   # base64 from minecraft-heads.com and friends
+custom_model_data: 1001
+```
+
+Heads are built **once at startup and cached**, never per click. They are resolved from the offline
+base64 value, so the server never contacts Mojang for them — building a head any other way makes
+Paper attempt a lookup on the main thread and hang until it times out. If a texture is malformed the
+item falls back to its `material` and says so once in the console.
 
 ---
 
@@ -203,7 +323,10 @@ Two cues climb in pitch rather than repeating flatly: `reel-tick` rises as the r
 `crash-tick` rises with the multiplier. `denied` is what a click that could not do anything sounds
 like — already at the wager cap, or only one currency to switch between.
 
-`big-win` replaces `win` whenever a payout reaches `broadcast.big-win-threshold`.
+`big-win` replaces `win` whenever a payout reaches that game's `big-win-threshold`.
+
+Sound names accept both spellings — the registry key `block.barrel.open` (optionally namespaced) and
+the legacy enum name `BLOCK_BARREL_OPEN`.
 
 ---
 
@@ -237,7 +360,11 @@ player. `/casino skip` toggles it back on.
 | `/casino top [currency]` | `xprison.casino.use` | Players who are up on the house |
 | `/casino skip` | `xprison.casino.use` | Toggles animation skipping |
 | `/casino rtp` | `xprison.casino.admin` | Prints each game's configured return to player |
-| `/casino reload` | `xprison.casino.reload` | Reloads all three config files |
+| `/casino maintenance <all\|game> <on\|off>` | `xprison.casino.admin` | Closes or reopens the casino, or one table |
+| `/casino reload` | `xprison.casino.reload` | Reloads every config file |
+
+Two permissions are worth granting deliberately: `xprison.casino.bypass.maintenance` lets staff play
+a closed table, and `xprison.casino.bypass.limits` lifts the daily loss cap.
 
 The command name and its aliases are set in `casino.yml` under `command`.
 
@@ -281,17 +408,40 @@ rather than numbers, because SQLite has no exact decimal type and would round OP
 
 ## Broadcasts
 
+A payout at or above a game's `big-win-threshold` is announced to the whole server and plays the
+`big-win` cue instead of the ordinary `win` one. It sits alongside that game's other limits, so a
+threshold that suits Slots does not have to suit Crash:
+
 ```yaml
-broadcast:
-  big-win-threshold: 10000000   # announce payouts at or above this; 0 = never
+# casino.yml — the shared default
+defaults:
+  big-win-threshold: 1000000000000000
+
+# games/slots.yml — this game only
+big-win-threshold: 1000000000000000
 ```
 
-The message itself is `big_win_broadcast` in `casino-messages.yml`.
+Set it to `0` to never announce. The message itself is `big_win_broadcast` in
+`casino-messages.yml`.
+
+---
+
+## Performance
+
+The casino is built to survive a full table of players spinning at once.
+
+- A menu's backdrop — its filler and decorations — is drawn **once**, not per animation frame.
+- A spinning menu redraws **only its reels**; the round's amounts are formatted once, not per frame.
+- Custom heads are built at startup and only cloned afterwards.
+- Round history is written **off the main thread**.
+
+If you ever want to spend even less, `animation.frame-interval-ticks` is the dial — raising it from
+`2` to `4` halves the work — and `animation.enabled: false` removes the cost entirely.
 
 ---
 
 ## Adding your own game
 
 The Casino is built around a `CasinoGame` interface. A new game is one class, one registry line and
-one config block — no existing code is edited. Developers can also listen for `CasinoWagerEvent`
+one file in `games/` — no existing code is edited. Developers can also listen for `CasinoWagerEvent`
 (cancellable, with a mutable amount) and `CasinoRoundSettledEvent`.
