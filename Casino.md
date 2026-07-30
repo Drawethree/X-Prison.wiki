@@ -148,6 +148,65 @@ out without losing a single digit.
 
 ---
 
+## Nothing shown to a player is hardcoded
+
+Every piece of text a player can see comes from a config file. Menus and their items live in
+`casino-gui.yml`, messages in `casino-messages.yml`, and the small fragments the plugin has to
+substitute live under `display` in `casino.yml`:
+
+```yaml
+display:
+  unlimited: "<gray>Unlimited"     # shown wherever a wager has no upper limit
+  selected: "<green><bold>✔"       # marks the bet or chance a player has picked
+  not-selected: ""
+  hidden: "<dark_gray>???"         # stands in for the Crash multiplier while it is secret
+```
+
+Each game also takes a `display-name`, used everywhere the game is named — menus, messages,
+broadcasts and `/casino stats`:
+
+```yaml
+games:
+  slots:
+    display-name: "<gradient:#f5d76e:#e08f2c>Slots</gradient>"
+```
+
+Roulette bets take one too, so `red` can read as anything you like.
+
+All of it is raw MiniMessage, so gradients, hover and click tags work throughout.
+
+---
+
+## Sounds
+
+Every cue is configurable, and any of them can be silenced with `enabled: false` or `sound: none`.
+
+```yaml
+sounds:
+  menu-open:    { enabled: true, sound: BLOCK_BARREL_OPEN,   volume: 0.5, pitch: 1.4 }
+  click:        { enabled: true, sound: UI_BUTTON_CLICK,     volume: 0.5, pitch: 1.6 }
+  wager-change: { enabled: true, sound: BLOCK_NOTE_BLOCK_HAT, volume: 0.6, pitch: 1.8 }
+  select:       { enabled: true, sound: BLOCK_NOTE_BLOCK_PLING, volume: 0.6, pitch: 1.5 }
+  denied:       { enabled: true, sound: BLOCK_NOTE_BLOCK_BASS, volume: 0.5, pitch: 0.7 }
+  round-start:  { enabled: true, sound: BLOCK_LEVER_CLICK,   volume: 0.9, pitch: 0.8 }
+  reel-tick:    { enabled: true, sound: BLOCK_NOTE_BLOCK_HAT, volume: 0.3, pitch: 1.2 }
+  win:          { enabled: true, sound: ENTITY_PLAYER_LEVELUP, volume: 0.8, pitch: 1.4 }
+  big-win:      { enabled: true, sound: UI_TOAST_CHALLENGE_COMPLETE, volume: 1.0, pitch: 1.0 }
+  loss:         { enabled: true, sound: ENTITY_VILLAGER_NO,  volume: 0.7, pitch: 0.9 }
+  push:         { enabled: true, sound: BLOCK_NOTE_BLOCK_BELL, volume: 0.6, pitch: 1.0 }
+  crash-tick:   { enabled: true, sound: BLOCK_NOTE_BLOCK_HAT, volume: 0.4, pitch: 1.0 }
+  crash-cashout:{ enabled: true, sound: ENTITY_PLAYER_LEVELUP, volume: 0.9, pitch: 1.6 }
+  crash-bust:   { enabled: true, sound: ENTITY_GENERIC_EXPLODE, volume: 0.7, pitch: 1.3 }
+```
+
+Two cues climb in pitch rather than repeating flatly: `reel-tick` rises as the reels slow down, and
+`crash-tick` rises with the multiplier. `denied` is what a click that could not do anything sounds
+like — already at the wager cap, or only one currency to switch between.
+
+`big-win` replaces `win` whenever a payout reaches `broadcast.big-win-threshold`.
+
+---
+
 ## Animation
 
 ```yaml
@@ -174,7 +233,7 @@ player. `/casino skip` toggles it back on.
 | `/casino` | `xprison.casino.use` | Opens the casino hub |
 | `/casino <game> [wager]` | `xprison.casino.game.<game>` | Opens that game's bet menu |
 | `/casino open <player>` | `xprison.menu.other` | Opens the hub on another player's screen (NPC support) |
-| `/casino stats [player]` | `xprison.casino.use` | Wins, losses and net result |
+| `/casino stats [player]` | `xprison.casino.use` | An overall line plus one line per game |
 | `/casino top [currency]` | `xprison.casino.use` | Players who are up on the house |
 | `/casino skip` | `xprison.casino.use` | Toggles animation skipping |
 | `/casino rtp` | `xprison.casino.admin` | Prints each game's configured return to player |
@@ -201,6 +260,7 @@ Requires PlaceholderAPI.
 | `%xcasino_biggest_win_<currency>%` | Largest payout in a specific currency |
 | `%xcasino_rtp_<game>%` | A game's configured return to player |
 | `%xcasino_min_wager_<game>%` | A game's minimum wager |
+| `%xcasino_<stat>_game_<game>%` | Any of the stats above, scoped to one game — e.g. `%xcasino_net_game_crash%` |
 
 ---
 
@@ -212,8 +272,9 @@ stats:
   retention-days: 30    # prune round history older than this on startup; 0 = keep forever
 ```
 
-Rounds are written to the X-Prison database as an audit trail, and running totals are kept per player
-per currency for `/casino stats`, `/casino top` and the placeholders. Amounts are stored as text
+Rounds are written to the X-Prison database as an audit trail, and running totals are kept per player,
+per currency **and per game** — which is what lets `/casino stats` show an overall line followed by
+one line for each game, and what the `_game_` placeholders read from. Amounts are stored as text
 rather than numbers, because SQLite has no exact decimal type and would round OP-scale wagers.
 
 ---
