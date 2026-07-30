@@ -220,11 +220,31 @@ stays visible instead of items vanishing from the menu.
 | `/blackmarket reload` | `xprison.blackmarket.admin` | Reload config and item pool |
 | `/blackmarket rotate` | `xprison.blackmarket.admin` | Force a restock |
 | `/blackmarket open` | `xprison.blackmarket.admin` | Force open (SCHEDULED mode only) |
+| `/blackmarket open <player>` | `xprison.menu.other` | Open the market **on that player's screen** (1.1.0+) |
 | `/blackmarket close` | `xprison.blackmarket.admin` | Force closed (SCHEDULED mode only) |
 | `/blackmarket resetlimits <player>` | `xprison.blackmarket.admin` | Clear a player's purchase counters |
 
 Aliases default to `/bm` and `/market`, and are configurable. A forced open/close is released
 automatically at the next natural schedule boundary.
+
+Note that `open` means two different things depending on whether you name a player: bare `open`
+force-opens the market for everyone, while `open <player>` opens the menu for that one player.
+
+### NPC support (1.1.0+, requires X-Prison 2026.3.2.0+)
+
+`/blackmarket open <player>` opens the market for the named player using their own balances,
+permissions and purchase limits, and stays fully interactive for them. Point an NPC at the console
+command to give players a Black Market trader — with Citizens:
+
+```
+/npc command add --type right blackmarket open <player>
+```
+
+The console always holds `xprison.menu.other`, so this works with no permission setup. The market's
+own gates still apply and are reported to whoever ran the command: a closed market, an empty market
+or a player lacking `command.permission` is refused rather than opened. See
+[Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions#opening-menus-for-other-players-npc-support)
+for the same feature across the rest of X-Prison.
 
 `reload` deliberately keeps the current rotation — it cannot be used to reroll stock.
 
@@ -236,6 +256,7 @@ automatically at the next natural schedule boundary.
 |---|---|
 | `xprison.blackmarket.admin` | Admin subcommands |
 | `xprison.blackmarket.bypass.limit` | Ignore per-player purchase limits |
+| `xprison.menu.other` | Open the market for another player via `/blackmarket open <player>` (console always has it) |
 
 ---
 

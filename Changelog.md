@@ -2,6 +2,41 @@
 
 ---
 
+## X-Prison 2026.3.2.0 — Open any menu for another player 🧍 (2026-07-30)
+
+**Every X-Prison menu can now be opened on another player's screen**, which is what you need to put a menu behind an NPC. Point a Citizens (or ZNPCs, Fancy NPCs, …) NPC at a console command and the menu opens for whoever clicked it, using their own data and fully interactive for them.
+
+Commands that take no arguments accept the player name directly:
+
+```
+/rankgui <player>       /prestigegui <player>     /rebirthgui <player>
+/daily <player>         /autominer <player>       /skins <player>
+/enchantmenu <player>   /disenchant <player>
+```
+
+Commands that already have sub-commands use the `open` keyword instead:
+
+```
+/battlepass open <player>       /quests open <player>      /gang open <player>
+/pickaxequality open <player>   /mines list <player>
+```
+
+- **New permission `xprison.menu.other`.** The console always has it, so NPCs work with no permission setup at all. Grant it to a staff rank if you also want your team to open menus for players in-game.
+- **New `menus:` section in `config.yml`** holding all four messages and an `open-for-others` switch to turn the feature off.
+- Permissions are checked against the player who *sees* the menu, so opening `/daily` for someone who lacks `xprison.dailyrewards.use` is correctly refused.
+- `/enchantmenu`, `/disenchant`, `/skins` and `/pickaxequality` read the **target's** pickaxe, so an NPC-driven enchant menu behaves exactly like the player typing the command themselves.
+- Opening a menu for somebody else confirms it in chat; the console stays silent, so NPC clicks do not flood your log.
+
+Full syntax table and an NPC setup example: [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions#opening-menus-for-other-players-npc-support).
+
+Nothing changes if you do not use this — every command behaves exactly as before when a player runs it on themselves.
+
+### Black Market add-on 1.1.0
+
+`/blackmarket open <player>` does the same for the [Black Market](https://github.com/Drawethree/X-Prison/wiki/Black-Market), using the target's balances, permissions and purchase limits. The existing admin `/blackmarket open` (force the market open) is unchanged — the two are told apart by whether you name a player. **Requires X-Prison 2026.3.2.0 or newer.**
+
+---
+
 ## X-Prison Dashboard Addon 1.4.0 — Core parity 🎛️ (2026-07-29)
 
 **Requires X-Prison 2026.3.1.9 or newer.** On an older core the addon still starts, but X-Prison warns on startup and **applying a pickaxe skin from the panel will silently do nothing** — that fix ships in 2026.3.1.9. Everything else works on 2026.3.1.8.

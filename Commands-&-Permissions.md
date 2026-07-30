@@ -4,6 +4,77 @@
 
 ---
 
+## Opening Menus for Other Players (NPC support)
+
+*Since 2026.3.2.0.*
+
+Every X-Prison menu can be opened **on another player's screen**. The menu uses that player's own
+data and stays fully interactive for them — this is what lets you put menus behind an NPC.
+
+Commands that take no arguments accept the player name directly:
+
+| Command | Menu |
+|---------|------|
+| `/rankgui <player>` | Ranks |
+| `/prestigegui <player>` | Prestiges |
+| `/rebirthgui <player>` | Rebirths |
+| `/daily <player>` | Daily Rewards |
+| `/autominer <player>` | Auto Miner |
+| `/enchantmenu <player>` | Enchants (uses the target's pickaxe) |
+| `/disenchant <player>` | Disenchant (uses the target's pickaxe) |
+| `/skins <player>` | Pickaxe Skins (uses the target's pickaxe) |
+
+Commands that already have sub-commands use the `open` keyword instead:
+
+| Command | Menu |
+|---------|------|
+| `/battlepass open <player>` | Battle Pass |
+| `/quests open <player>` | Quests |
+| `/gang open <player>` | Gang panel |
+| `/pickaxequality open <player>` | Pickaxe Quality |
+| `/mines list <player>` | Mine list |
+| `/blackmarket open <player>` | [Black Market](https://github.com/Drawethree/X-Prison/wiki/Black-Market) (add-on 1.1.0+) |
+
+| Permission | Description |
+|-----------|-------------|
+| `xprison.menu.other` | Required to open a menu for somebody else. **The console always has it**, so NPCs work with no permission setup. Grant it to a staff rank to let your team do the same in-game. |
+
+### Setting up an NPC
+
+Point the NPC at a **console** command and pass the clicking player's name. With Citizens:
+
+```
+/npc command add --type right blackmarket open <player>
+```
+
+Most NPC plugins substitute the clicker's name into `<player>` or `%player%` — check your plugin's
+own placeholder. The player must be online, which they always are when they click an NPC.
+
+### Configuration
+
+The `menus:` section of `config.yml` holds the switch and all four messages:
+
+```yaml
+menus:
+  open-for-others: true
+  messages:
+    players_only: '...'        # console ran a menu command without naming a player
+    no_permission: '...'       # sender may not open menus for others
+    player_not_online: '...'   # %player%
+    opened_for: '...'          # %player%, %menu% - never sent to console
+```
+
+Set `open-for-others: false` to disable the feature entirely.
+
+**Notes**
+
+- Permissions are checked against the player who *sees* the menu, so opening `/daily` for someone
+  without `xprison.dailyrewards.use` is refused.
+- Only online players can be targeted — a menu needs a live player to open on.
+- The confirmation message is only sent to player senders, so NPC clicks do not spam your console.
+
+---
+
 ## Plugin Administration
 
 | Command | Permission | Description |
