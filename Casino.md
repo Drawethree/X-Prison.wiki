@@ -137,7 +137,9 @@ Crash is the only game that settles while its menu is open, which makes it the o
 interrupted. Two safeguards cover that:
 
 - **Closing the menu cashes out** at the multiplier that was on screen. Logging out, dying or
-  walking through a portal can never strand a wager.
+  walking through a portal can never strand a wager. While a round is live the menu deliberately
+  offers no Back button, so cashing out is always something a player chose rather than something
+  that happened to them on the way out.
 - **A server crash refunds the wager.** The round is recorded in the database *before* its menu is
   built, so even a disconnect in the instant between paying and seeing the menu is covered. Anything
   left open is refunded on the next startup, with a line in the console saying how many.
@@ -251,6 +253,26 @@ hub:
 The state is stored in `state.yml`, so a restart in the middle of an incident cannot silently reopen
 a table you closed. Staff holding `xprison.casino.bypass.maintenance` can still play a closed table,
 which is how you test a fix before reopening it.
+
+### Tables a player cannot use
+
+A game a player lacks `xprison.casino.game.<id>` for (or the game's own extra `permission`) is drawn
+as a **locked item** rather than as a table they can click and be refused at:
+
+```yaml
+# casino-gui.yml
+hub:
+  locked-item:
+    material: IRON_BARS
+    name: "<dark_gray><bold>%game%</bold>"
+    lore:
+      - "<gray>You do not have access to this table."
+      - "<dark_gray>%permission%"
+```
+
+`%permission%` is the node they are missing, which makes this a natural place to advertise a rank
+perk. Delete the whole `locked-item` section and the game is shown normally, with the refusal
+message explaining it instead.
 
 ---
 
@@ -387,7 +409,7 @@ player. `/casino skip` toggles it back on.
 | `/casino` | `xprison.casino.use` | Opens the casino hub |
 | `/casino <game> [wager]` | `xprison.casino.game.<game>` | Opens that game's bet menu |
 | `/casino open <player>` | `xprison.menu.other` | Opens the hub on another player's screen (NPC support) |
-| `/casino stats [player]` | `xprison.casino.use` | An overall line plus one line per game |
+| `/casino stats [player] [currency]` | `xprison.casino.use` | An overall line plus one line per game |
 | `/casino top [currency]` | `xprison.casino.use` | Players who are up on the house |
 | `/casino skip` | `xprison.casino.use` | Toggles animation skipping |
 | `/casino rtp` | `xprison.casino.admin` | Prints each game's configured return to player |
@@ -428,6 +450,7 @@ Requires PlaceholderAPI.
 stats:
   enabled: true
   retention-days: 30    # prune round history older than this on startup; 0 = keep forever
+  top-limit: 10         # how many players /casino top lists
 ```
 
 Rounds are written to the X-Prison database as an audit trail, and running totals are kept per player,
@@ -444,15 +467,19 @@ A payout at or above a game's `big-win-threshold` is announced to the whole serv
 threshold that suits Slots does not have to suit Crash:
 
 ```yaml
-# casino.yml — the shared default
+# casino.yml
+broadcast:
+  enabled: true
+  permission: ""        # blank = everyone sees them; set a node to make them opt-in
+
 defaults:
-  big-win-threshold: 1000000000000000
+  big-win-threshold: 1000000000000000   # the shared default
 
 # games/slots.yml — this game only
 big-win-threshold: 1000000000000000
 ```
 
-Set it to `0` to never announce. The message itself is `big_win_broadcast` in
+Set the threshold to `0` to never announce, or `broadcast.enabled: false` to silence them all. The message itself is `big_win_broadcast` in
 `casino-messages.yml`.
 
 ---
