@@ -98,6 +98,7 @@
 * [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)
 * [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync)
 * [Coinflip](https://github.com/Drawethree/X-Prison/wiki/Coinflip)
+* [Casino](https://github.com/Drawethree/X-Prison/wiki/Casino)
 * [Shop](https://github.com/Drawethree/X-Prison/wiki/Shop)
 * [Black Market](https://github.com/Drawethree/X-Prison/wiki/Black-Market)
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
