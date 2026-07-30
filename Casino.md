@@ -328,6 +328,37 @@ like — already at the wager cap, or only one currency to switch between.
 Sound names accept both spellings — the registry key `block.barrel.open` (optionally namespaced) and
 the legacy enum name `BLOCK_BARREL_OPEN`.
 
+### Per-game cues
+
+A game file can declare its own `sounds:` block, overriding the casino-wide set **cue by cue**. Name
+only what should differ; everything else keeps the shared sound. This is what gives each table its
+own character:
+
+```yaml
+# games/roulette.yml
+sounds:
+  round-start:
+    sound: BLOCK_NOTE_BLOCK_CHIME    # the wheel set spinning
+    volume: 0.8
+    pitch: 0.8
+  reel-tick:
+    sound: BLOCK_STONE_BUTTON_CLICK_ON   # the ball rattling across the frets
+    volume: 0.45
+    pitch: 1.3
+```
+
+Out of the box each game already sounds distinct:
+
+| Game | Starting the round | While it plays out |
+|---|---|---|
+| Slots | a mechanical lever | reels clacking round |
+| Roulette | the wheel set spinning | the ball across the frets |
+| Dice | dice leaving the hand | dice tumbling |
+| Crash | a rocket leaving the pad | a climbing electronic tone |
+
+Any cue can be overridden this way, not just the animation ones — a game can have its own win, loss
+or denied sound just as easily.
+
 ---
 
 ## Animation
