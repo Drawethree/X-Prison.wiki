@@ -15,7 +15,9 @@ players.
 ## Files
 
 Everything about a single game — its odds, its limits and its own menus — lives in that game's own
-file. Delete the file to remove the game; copy one to add your own.
+file. **Delete the file and that table is gone from the casino**, with one line in the console
+saying so and nothing else to change. Copying a file does not create a new table: a new game is a
+developer job, described under [Adding your own game](#adding-your-own-game).
 
 | File | Purpose |
 |---|---|
@@ -30,6 +32,11 @@ file. Delete the file to remove the game; copy one to add your own.
 
 All of it reloads with `/casino reload`. `state.yml` is written by the plugin — do not edit it by
 hand.
+
+Your files are never rewritten by an update, so your comments and your edits survive. A message that
+a later version adds and your `casino-messages.yml` therefore has no line for falls back to the
+wording bundled in the jar, and the console names it once at startup so you can add and reword it
+when you want to.
 
 Anything a game leaves unset falls back to the `defaults` block in `casino.yml`, so you can set a
 wager minimum or a house edge once and have every game inherit it.
@@ -290,6 +297,19 @@ display:
   hidden: "<dark_gray>???"         # stands in for the Crash multiplier while it is secret
 ```
 
+A bet menu's `title` is live: it takes any placeholder that menu takes — `%wager%`, `%balance%`,
+`%currency%` — and is re-sent to the player as they change their wager, so the amount they are about
+to stake is readable without hunting for the item that holds it. The shipped titles use it:
+
+```yaml
+# games/dice.yml
+bet:
+  title: "<dark_gray>▎ <gradient:#7fe7ff:#2f86c4><bold>DICE</bold></gradient> <dark_gray>▏ <gray>%wager%"
+```
+
+Retitling an open window needs Minecraft 1.20 or newer. On anything older the menu simply keeps the
+title it opened with, which already carries the opening wager.
+
 Each game also takes a `display-name`, used everywhere the game is named — menus, messages,
 broadcasts and `/casino stats`:
 
@@ -398,7 +418,8 @@ The round is **already settled before its menu opens** — the animation is pure
 closing the menu, or logging out mid-spin cannot change or lose the result.
 
 With `remember-skip-choice: true`, clicking the skip button also skips future animations for that
-player. `/casino skip` toggles it back on.
+player. `/casino skip` toggles it back on. The choice is stored, so it survives a relog and a
+restart — a player who turns animations off stays turned off until they say otherwise.
 
 ---
 
@@ -407,9 +428,11 @@ player. `/casino skip` toggles it back on.
 | Command | Permission | What it does |
 |---|---|---|
 | `/casino` | `xprison.casino.use` | Opens the casino hub |
+| `/casino help` | `xprison.casino.use` | Lists the commands the sender can actually use |
 | `/casino <game> [wager]` | `xprison.casino.game.<game>` | Opens that game's bet menu |
 | `/casino open <player>` | `xprison.menu.other` | Opens the hub on another player's screen (NPC support) |
 | `/casino stats [player] [currency]` | `xprison.casino.use` | An overall line plus one line per game |
+| `/casino stats <someone else>` | `xprison.casino.stats.others` | Reading another player's record |
 | `/casino top [currency]` | `xprison.casino.use` | Players who are up on the house |
 | `/casino skip` | `xprison.casino.use` | Toggles animation skipping |
 | `/casino rtp` | `xprison.casino.admin` | Prints each game's configured return to player |
@@ -418,6 +441,9 @@ player. `/casino skip` toggles it back on.
 
 Two permissions are worth granting deliberately: `xprison.casino.bypass.maintenance` lets staff play
 a closed table, and `xprison.casino.bypass.limits` lifts the daily loss cap.
+
+The help text itself is `help_header`, `help_player` and `help_admin` in `casino-messages.yml` —
+both lists are yours to reword, extend or empty, and the admin lines are only ever sent to staff.
 
 The command name and its aliases are set in `casino.yml` under `command`.
 
