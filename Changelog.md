@@ -2,6 +2,17 @@
 
 ---
 
+## X-Prison 2026.3.2.1 — Auto Sell config resilience 🛡️ (2026-08-02)
+
+A sell region in `autosell.yml` that was missing its `world:` line took the **entire Auto Sell module** down on startup — no sell prices, no `/sellall`, no autosell toggle — with only a stack trace in the console to explain it.
+
+- A region with a missing or blank `world:` is now **skipped with a clear warning naming the region**, and every other region and your global sell prices load normally.
+- `auto-smelt: true` with the `auto-smelt.map` section deleted no longer fails the module either — you get a warning instead.
+
+Remember that every entry under `per-region-sell-prices` needs both a `world:` and the region name matching a WorldGuard region in that world — see [autosell.yml](https://github.com/Drawethree/X-Prison/wiki/autosell.yml). Nothing else changed; if your config was already valid, this build behaves exactly like 2026.3.2.0.
+
+---
+
 ## X-Prison 2026.3.2.0 — Open any menu for another player 🧍 (2026-07-30)
 
 **Every X-Prison menu can now be opened on another player's screen**, which is what you need to put a menu behind an NPC. Point a Citizens (or ZNPCs, Fancy NPCs, …) NPC at a console command and the menu opens for whoever clicked it, using their own data and fully interactive for them.
