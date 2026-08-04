@@ -11,7 +11,7 @@ The Blocks module tracks how many blocks every player has mined over their lifet
 | Storage | Database |
 | Leaderboard | Top 10 players by blocks mined |
 | Milestones | Configurable reward thresholds |
-| Lucky blocks | Reward commands fired when a specific block type is mined |
+| Lucky blocks | Chance-based reward drops fired when a specific block type is mined |
 
 ---
 
@@ -21,7 +21,9 @@ The Blocks module tracks how many blocks every player has mined over their lifet
 Define block-count thresholds in `block-rewards.yml`. When a player crosses a threshold a list of commands is executed (e.g. `give tokens`, broadcast, etc.).
 
 ### Lucky Blocks
-Mark specific block types as "lucky" in the `lucky-blocks` section of `blocks.yml`. Whenever a player mines a block of that type, the listed console commands run, with `%player%` replaced by their name. Make a block feel "lucky" by including it only rarely in your mine's block composition.
+Mark specific block types as "lucky" in the `lucky-blocks` section of `blocks.yml`. When a player mines a block of that type, its rewards are rolled and the winning console commands run, with `%player%` and `%block%` replaced.
+
+The short form runs every command on every block mined:
 
 ```yaml
 lucky-blocks:
@@ -32,8 +34,63 @@ lucky-blocks:
     - broadcast %player% hit a diamond lucky block!
 ```
 
+The full form adds drop chances:
+
+```yaml
+lucky-blocks:
+  EMERALD_BLOCK:
+    # 5% of mined Emerald Blocks are lucky
+    chance: 5.0
+    # each lucky one grants exactly one drop, weighted by chance
+    pick-one: true
+    rewards:
+      - chance: 70.0
+        commands:
+          - 'tokens give %player% 1000'
+      - chance: 29.0
+        messages:
+          - '<green>Lucky! <white>You found <green>10 Gems<white>!'
+        commands:
+          - 'gems give %player% 10'
+      - chance: 1.0
+        sound: ENTITY_PLAYER_LEVELUP
+        messages:
+          - '<gold><bold>JACKPOT! <white>A Legendary Key dropped out of that <gold>%block%<white>!'
+        commands:
+          - 'crate give %player% legendary 1'
+```
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `chance` | `100` | % chance (0–100) that mining the block is lucky at all |
+| `pick-one` | `false` | `true` = exactly one reward is drawn, weighted by its `chance`. `false` = every reward rolls its own `chance` independently, so several can fire at once |
+| `rewards` | — | List of drops. Each entry is either a plain command line (always granted) or a block with `chance`, `commands`, `messages` and `sound` |
+
+- A reward's `chance` defaults to `100`. When `pick-one: true` it acts as a **weight** — three rewards at `70`/`29`/`1` are drawn 70%, 29% and 1% of the time.
+- `messages` are sent to the player instead of the `lucky_block_reward` message from the `messages` section. Leave them out and the generic message is used.
+- Both forms can be mixed freely — a block written as a plain list keeps working exactly as before, which is the same as `chance: 100` with one always-granted reward.
 - Use the **Bukkit material name** (e.g. `DIAMOND_BLOCK`, not `DIAMONDBLOCK`). An invalid or unsupported name is skipped with a clear console warning and does **not** stop your other lucky blocks from working.
+- **Custom blocks work too.** A key may be a custom block id instead of a material name, using the same ids as your mine palettes and sell prices:
+
+  ```yaml
+  lucky-blocks:
+    nexo:ruby_block:          # Nexo
+      chance: 5.0
+      rewards:
+        - 'tokens give %player% 1000'
+    oraxen:ruby_block:        # Oraxen
+      chance: 5.0
+      rewards:
+        - 'tokens give %player% 1000'
+    myitems:sapphire_ore:     # ItemsAdder — its own namespace:id, no plugin prefix
+      chance: 2.5
+      rewards:
+        - 'gems give %player% 25'
+  ```
+
+  Custom ids are matched exactly, so two custom blocks built on the same vanilla base block no longer share a lucky-block entry. `%block%` resolves to the custom id.
 - You can safely add or edit lucky blocks while the server is running — your changes are kept across restarts. Run `/xprison reload blocks` or restart the server to apply them.
+- Chance is rolled per block mined, so AoE enchants roll each affected block separately. Keep `chance` low on block types that appear often in your mines.
 
 ### Top Blocks
 Players can view the all-time mining leaderboard with `/blockstop`. How many players it lists is set

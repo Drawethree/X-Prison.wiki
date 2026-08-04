@@ -2,6 +2,65 @@
 
 ---
 
+## X-Prison 2026.3.2.2 — Lucky Block drop tables 🍀 (2026-08-04)
+
+Lucky Blocks used to be all-or-nothing: every matching block a player mined ran every command on its list. You can now give a Lucky Block a trigger chance and build a proper weighted drop table for it, straight from [blocks.yml](https://github.com/Drawethree/X-Prison/wiki/blocks.yml).
+
+```yaml
+lucky-blocks:
+  EMERALD_BLOCK:
+    # 5% of mined Emerald Blocks are lucky
+    chance: 5.0
+    # each lucky one grants exactly one drop, weighted by chance
+    pick-one: true
+    rewards:
+      - chance: 70.0
+        commands:
+          - 'tokens give %player% 1000'
+      - chance: 29.0
+        messages:
+          - '<green>Lucky! <white>You found <green>10 Gems<white>!'
+        commands:
+          - 'gems give %player% 10'
+      - chance: 1.0
+        sound: ENTITY_PLAYER_LEVELUP
+        messages:
+          - '<gold><bold>JACKPOT! <white>A Legendary Key dropped out of that <gold>%block%<white>!'
+        commands:
+          - 'crate give %player% legendary 1'
+```
+
+- `chance` — % chance (0–100) that mining the block is lucky at all. Defaults to `100`, so nothing changes until you lower it.
+- `pick-one` — `true` draws exactly one reward, weighted by its `chance` (a `70`/`29`/`1` table drops those rewards 70%, 29% and 1% of the time). `false` rolls every reward independently, so several can land on the same block.
+- Each reward can carry its own `messages` and `sound`, so a jackpot announces itself differently from a common drop. `%player%` and `%block%` are replaced in commands and messages alike.
+- **Your existing config keeps working untouched.** The old list-of-commands form is still valid and still fires every time, and your current lucky blocks are carried over automatically on update.
+
+### Lucky Blocks now work with ItemsAdder, Nexo and Oraxen blocks 🧱
+
+Lucky Blocks were the last part of X-Prison still limited to vanilla materials. A lucky-block key can now be a custom block id — the same ids you already use in mine palettes and sell prices:
+
+```yaml
+lucky-blocks:
+  nexo:ruby_block:
+    chance: 5.0
+    rewards:
+      - 'tokens give %player% 1000'
+  myitems:sapphire_ore:     # ItemsAdder uses its own namespace:id
+    chance: 2.5
+    rewards:
+      - 'gems give %player% 25'
+```
+
+Custom ids are matched exactly, so two custom blocks sitting on the same vanilla base block no longer share one lucky-block entry. Servers that configure no custom lucky blocks keep the original material-only lookup on the block-break path, so there is no mining performance cost.
+
+### Lucky Blocks finally tell the player what happened 💬
+
+Mining a Lucky Block now sends the new `lucky_block_reward` message from `blocks.yml`, unless the reward that fired defines its own `messages`. The old `lucky_block_mined` key was never actually sent by the plugin and had a placeholder that could not be filled — it is replaced and can be deleted from your config.
+
+Full reference: [Blocks](https://github.com/Drawethree/X-Prison/wiki/Blocks#lucky-blocks) and [blocks.yml](https://github.com/Drawethree/X-Prison/wiki/blocks.yml).
+
+---
+
 ## X-Prison 2026.3.2.1 — Auto Sell config resilience 🛡️ (2026-08-02)
 
 A sell region in `autosell.yml` that was missing its `world:` line took the **entire Auto Sell module** down on startup — no sell prices, no `/sellall`, no autosell toggle — with only a stack trace in the console to explain it.
