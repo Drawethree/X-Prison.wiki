@@ -39,6 +39,16 @@ Verify that your database credentials in `config.yml` are correct and that the M
 
 ---
 
+**Q: The console shows "DATABASE HAS STOPPED ACCEPTING WRITES".**
+
+Your H2 database has entered a state where it rejects every write while still answering reads, so the server looks healthy but nothing is being saved. **Restart the server** — that is the only way to resume saving player data, and the state clears completely on restart. Any progress made after the banner appeared is lost.
+
+Then find the cause: check free disk space first (a host running out of disk mid-write is the most common trigger), and scroll up in the log to the **first** database error. That earlier error is the real cause; the banner is only its aftermath. If you run a large network, consider switching `database_type` to `mysql` in `config.yml`.
+
+X-Prison prints this banner once and then suppresses the repeats, with a short reminder every 200 discarded saves, so it will not drown your log.
+
+---
+
 **Q: A module shows as "Skipped" in the startup summary, or didn't load.**
 
 As of **2026.2.3.2**, a misconfigured module no longer takes the whole plugin down — it is disabled and listed on a `Skipped` line in the startup banner, while every other module loads normally. Scroll up in the console: X-Prison logs a clear `[X-Prison]` error naming the module and what went wrong. Fix that module's config, then restart (or `/xprison reload <module>`).

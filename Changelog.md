@@ -2,6 +2,45 @@
 
 ---
 
+## X-Prison 2026.3.2.4 — Silent database failures are now impossible to miss 🛟 (2026-08-11)
+
+On rare occasions an H2 database can end up in a state where it stops accepting **any** writes while still answering reads perfectly. The server looks completely healthy, players keep playing, and every save quietly fails — quests, currency, ranks, gangs and enchant data all discarded until the next restart. Until now the only sign was a wall of near-identical `Failed to execute batch` errors that was easy to scroll past.
+
+X-Prison now recognises that specific H2 failure and replaces the spam with a single, unmissable banner:
+
+```
+============================================================
+DATABASE HAS STOPPED ACCEPTING WRITES
+
+H2 rejected a write with "an old transaction with the same id is still open".
+This is an internal H2 storage state, not a problem with the query itself.
+Reads keep working, so the server looks healthy, but every insert and update
+now fails - quests, currency, ranks, gangs and enchant data are being lost.
+
+What to do:
+  1. Restart the server. That is the only way to resume saving player data.
+  2. Check free disk space - a full disk is the most common cause.
+  3. Scroll up to the FIRST database error in this log. That earlier error is
+     the real cause; this one is only its aftermath.
+
+Player data changed since this point will not survive the restart.
+============================================================
+```
+
+Further failures are suppressed, with a one-line reminder every 200 discarded saves so the problem stays visible without drowning your log.
+
+**If you ever see this banner:** restart the server as soon as you can, then check your disk space. The state clears completely on restart. The most common trigger is a host running out of disk mid-write, so it is worth confirming you have headroom.
+
+See [FAQ & Troubleshooting](https://github.com/Drawethree/X-Prison/wiki/Frequently-Asked-Questions---Troubleshooting#general).
+
+---
+
+## X-Prison 2026.3.2.3 — Drop-key compatibility fix 🖱️ (2026-08-07)
+
+If another plugin repurposes the drop key — X-PrivateMines' mine-reset hotkey is the common case — X-Prison no longer shows a misleading "you can't drop your pickaxe" message every time it is pressed. When another plugin has already cancelled the drop the pickaxe never leaves the inventory, so there is nothing for X-Prison to block.
+
+---
+
 ## X-Prison 2026.3.2.2 — Lucky Block drop tables 🍀 (2026-08-04)
 
 Lucky Blocks used to be all-or-nothing: every matching block a player mined ran every command on its list. You can now give a Lucky Block a trigger chance and build a proper weighted drop table for it, straight from [blocks.yml](https://github.com/Drawethree/X-Prison/wiki/blocks.yml).
