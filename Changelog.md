@@ -2,6 +2,30 @@
 
 ---
 
+## X-Prison 2026.3.2.6 — Colourable enchant upgrade menu title 🎨 (2026-08-16)
+
+### `%enchant_plain%` for the upgrade menu title
+
+Putting a colour around `%enchant%` in the `enchant_upgrade_menu` title looked like it did nothing:
+
+```yaml
+enchant_upgrade_menu:
+  title: '<dark_gray>%enchant%</dark_gray>'   # still showed the enchant's own colour
+```
+
+That is because `%enchant%` inserts the enchant's display name **together with the colours from its own enchant JSON** (`<yellow>Blessing</yellow>`, `<light_purple>Block Booster</light_purple>` ...), and that inner colour always wins over the one written around it.
+
+There is now a second placeholder, **`%enchant_plain%`**, which inserts the name *without* its colours — so the colour you write in the title is the colour you get:
+
+```yaml
+enchant_upgrade_menu:
+  title: '<dark_gray>%enchant_plain%</dark_gray>'   # every enchant's menu title is dark gray
+```
+
+`%enchant%` keeps working exactly as before, so nothing changes for existing configs. See [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) and [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml).
+
+---
+
 ## X-Prison 2026.3.2.5 — Max-level crash fix, auto-smelt everywhere, correct MAX pricing 🧨 (2026-08-16)
 
 ### `/pickaxelevel set` to the max level could kick everyone

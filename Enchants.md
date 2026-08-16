@@ -42,6 +42,25 @@ Clicking an enchant in the main enchant menu opens that enchant's own **upgrade 
 
 Everything on this screen — the title, size, info icon, each upgrade button (which you can add, remove or re-price), the toggle look, and the prestige/back buttons — is configurable. The upgrade amounts are **not hard-coded**: change the `amount` of any button (an integer, or `max`) to offer whatever tiers you like.
 
+### Colouring the upgrade menu title
+
+The title supports two placeholders:
+
+| Placeholder | Inserts |
+|---|---|
+| `%enchant%` | The enchant's display name **with** the colours defined in its own JSON (e.g. `<yellow>Blessing</yellow>`) |
+| `%enchant_plain%` | The same name **without** any colours, so the title's own colour applies |
+
+Because `%enchant%` already carries its own colour, wrapping it in a colour has no visible effect — the enchant's colour wins:
+
+```yaml
+# Stays yellow/light purple/etc. — the <dark_gray> is overridden by the enchant's own colour
+title: '<dark_gray>%enchant%</dark_gray>'
+
+# Actually renders dark gray for every enchant
+title: '<dark_gray>%enchant_plain%</dark_gray>'
+```
+
 **On the pickaxe itself**, each enchant line in the pickaxe lore reflects its state:
 
 - An enchant at its **max level** shows a configurable **MAX** badge in place of the number — set `Pickaxe.max-level-format` in `enchants.yml` (raw MiniMessage; leave empty to always show the plain level).

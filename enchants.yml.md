@@ -279,9 +279,12 @@ enchant_menu:
 
 # Per-enchant upgrade menu. Opened when a player clicks an enchant in the enchant_menu above.
 # Lets players buy a fixed number of levels (or MAX) and personally toggle the enchant on/off.
-# %enchant% in the title is the enchant's display name. Enchant-info placeholders
-# (%status%, %description%, %current_level%, %max_level%, %chance%, %prestige_info% ...) work in
-# enchant_display and prestige_item lore exactly like the main menu.
+# %enchant% in the title is the enchant's display name, WITH its own colors from the enchant JSON -
+# so a color you put around it in the title has no visible effect. Use %enchant_plain% instead to
+# insert the name without its colors and have the title's own color apply, e.g.
+# title: '<dark_gray>%enchant_plain%</dark_gray>'
+# Enchant-info placeholders (%status%, %description%, %current_level%, %max_level%, %chance%,
+# %prestige_info% ...) work in enchant_display and prestige_item lore exactly like the main menu.
 enchant_upgrade_menu:
   title: '%enchant%'
   lines: 5
