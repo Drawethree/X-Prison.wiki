@@ -104,6 +104,20 @@ require-enchant-use-permission: false
 #    see a per-block BlockBreakEvent for packet-mined blocks. Expect TPS loss under heavy AoE.
 # Either way, the situation is logged once per enchant so you can see what happened.
 optimize-packet-mining: true
+# Formatting of the %xprison_pickaxe_value% placeholder.
+# The placeholder adds up everything spent on the held pickaxe's enchants and groups the
+# total per currency, so Tokens and Gems are never mixed into one meaningless number.
+# Related placeholders:
+#  %xprison_pickaxe_value_<currency>%      - only that currency, formatted (e.g. tokens, gems)
+#  %xprison_pickaxe_value_<currency>_raw%  - only that currency, plain unformatted digits
+pickaxe-value:
+  # Rendered once per currency. %value% uses that currency's own format/prefix/suffix from
+  # currencies.yml, %currency% is its display-name.
+  entry-format: "%value% %currency%"
+  # Placed between two currency entries.
+  separator: "<gray>, </gray>"
+  # Shown when the held item has no enchants at all.
+  empty: "<gray>0</gray>"
 # Fly enchant settings.
 fly:
   # When a pickaxe is put away, the Fly enchant normally revokes flight.

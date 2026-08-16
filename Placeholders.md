@@ -107,11 +107,14 @@ Resolved from the pickaxe the player is holding, falling back to the first picka
 ## Enchants
 
 Resolved from the pickaxe the player is currently holding. Replace `[enchant]` with an enchant's
-`rawName` (e.g. `explosive`, `fortune`, `tokenfinder`).
+`rawName` (e.g. `explosive`, `fortune`, `tokenfinder`), and `[currency]` with a currency id from
+`currencies.yml` (e.g. `tokens`, `gems`, `money`).
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%xprison_pickaxe_value%` | Total token value of the held pickaxe's enchants, comma-formatted |
+| `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency and formatted — e.g. `⛃1.24M Tokens, 💠45.3k Gems` |
+| `%xprison_pickaxe_value_[currency]%` | Only that currency's share, formatted with its own `prefix`/`suffix`/`format` from `currencies.yml` |
+| `%xprison_pickaxe_value_[currency]_raw%` | Only that currency's share, as plain unformatted digits |
 | `%xprison_enchant_level_[enchant]%` | The held pickaxe's level of that enchant (`0` if not applied) |
 | `%xprison_enchant_prestige_[enchant]%` | The enchant's prestige level on the held pickaxe |
 | `%xprison_enchant_activations_[enchant]%` | How many times that enchant has triggered on the held pickaxe |

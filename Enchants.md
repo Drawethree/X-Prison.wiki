@@ -175,6 +175,9 @@ exactly as it always has.
 |-------------|---------|
 | `%xprison_pickaxe_level%` | Current pickaxe level |
 | `%xprison_pickaxe_progress%` | Progress bar toward next pickaxe level |
+| `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency (`⛃1.24M Tokens, 💠45.3k Gems`) |
+| `%xprison_pickaxe_value_[currency]%` | Only that currency's share, formatted |
+| `%xprison_pickaxe_value_[currency]_raw%` | Only that currency's share, as plain digits |
 
 ---
 
@@ -187,6 +190,15 @@ exactly as it always has.
 **Max level** — set `max-level` in the enchant JSON. Set to `-1` for unlimited levels.
 
 **Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot`, so you can arrange them however you like.
+
+**Pickaxe value wording** — `%xprison_pickaxe_value%` lists one entry per currency the pickaxe's enchants were bought with, in the order those currencies are defined in `currencies.yml`. Change how that line reads under `pickaxe-value` in `enchants.yml`:
+
+```yaml
+pickaxe-value:
+  entry-format: "%value% %currency%"   # %value% uses the currency's own format/prefix/suffix
+  separator: "<gray>, </gray>"          # between two currencies
+  empty: "<gray>0</gray>"               # when the held item has no enchants
+```
 
 **Choose pickaxe slot** — the enchant menu includes a **Pickaxe Slot** button (`enchant_menu.pickaxe_slot_item`) that opens a *Choose Pickaxe Slot* screen. Players pick which of the 9 hotbar slots their pickaxe lives in; the choice is saved on the pickaxe itself and the pickaxe is automatically moved back to that slot on join, respawn, and pickup so it never drifts around the hotbar. The whole screen — title, size, slot layout, and the selected / available / back / pickaxe-preview items — is configurable under the `pickaxe_slot_menu` section of `enchants.yml`.
 
