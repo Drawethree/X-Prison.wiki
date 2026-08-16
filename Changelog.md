@@ -2,6 +2,47 @@
 
 ---
 
+## X-Prison 2026.3.2.5 — Max-level crash fix, auto-smelt everywhere, correct MAX pricing 🧨 (2026-08-16)
+
+### `/pickaxelevel set` to the max level could kick everyone
+
+Setting a player to the **highest** configured pickaxe level could disconnect every player on the server.
+
+The cause was the progress bar in the pickaxe lore. A pickaxe on the last level has no "next level" to work towards, and if its stored EXP was still below that level's requirement the bar was drawn from a negative progress value. Nothing capped the result, so instead of the ~20 characters you configured the plugin built a bar of **hundreds of millions** of characters and put it in the item's lore — which no client can receive. That is why the lore turned into an endless wall of `|`, and why raising `max-level` to 101 appeared to fix it: level 100 was no longer the last level, so the numbers stayed small enough to survive.
+
+Progress bars are now always exactly the length you configured, and a pickaxe on the max level shows a **full** bar. The fix covers every progress bar in the plugin — [Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels), [Ranks](https://github.com/Drawethree/X-Prison/wiki/Ranks), [Prestiges](https://github.com/Drawethree/X-Prison/wiki/Prestiges) and the `%xprison_prestige_progress_bar%` placeholder.
+
+### Auto-smelt now applies to enchants and bombs
+
+The `auto-smelt` option in [autosell.yml](https://github.com/Drawethree/X-Prison/wiki/autosell.yml) only ever worked on blocks a player broke **by hand**. Blocks broken by an area enchant — Explosive, Jackhammer, Nuke, Layer and every AoE enchant from the add-on packs — went into the inventory raw, ignoring your smelt map entirely.
+
+Auto-smelt is now applied to every drop that lands in a miner's inventory, no matter what broke the block:
+
+```yaml
+auto-smelt:
+  enabled: true
+  map:
+    STONE: COBBLESTONE
+    IRON_ORE: IRON_INGOT
+```
+
+Two things worth knowing:
+
+- **Auto-smelt never changes AutoSell earnings.** Blocks sold through [AutoSell](https://github.com/Drawethree/X-Prison/wiki/AutoSell) are priced by block type and are never turned into items, so keep pricing the raw block. The setting matters for players who collect their drops.
+- Turning auto-smelt **off** and reloading now properly clears the loaded mappings — previously they stayed in memory until the next restart.
+
+### "Buy Max" no longer overcharges
+
+Buying an [enchant](https://github.com/Drawethree/X-Prison/wiki/Enchants) with the **MAX** button charged noticeably more than buying the same levels in smaller steps — going from Fortune 0 to Fortune 50 cost roughly **double** what it should have, and the steeper your cost curve, the worse the gap became.
+
+The cause was an off-by-two in the max-purchase calculation: it charged you for the two levels *above* each level you were buying. On a curve like `baseCost * pow(1.5, level)` that works out to an exact 2.25× overcharge.
+
+MAX now charges exactly the same total as buying those levels one at a time, and no longer bills for a level past the enchant's maximum.
+
+No configuration changes are needed for any of the above.
+
+---
+
 ## X-Prison 2026.3.2.4 — Silent database failures are now impossible to miss 🛟 (2026-08-11)
 
 On rare occasions an H2 database can end up in a state where it stops accepting **any** writes while still answering reads perfectly. The server looks completely healthy, players keep playing, and every save quietly fails — quests, currency, ranks, gangs and enchant data all discarded until the next restart. Until now the only sign was a wall of near-identical `Failed to execute batch` errors that was easy to scroll past.

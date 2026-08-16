@@ -12,7 +12,7 @@ The AutoSell module automatically sells mined blocks from a player's inventory a
 | Auto-enable on join | Configurable (default: true) |
 | Currency | Any registered currency (`money`, `tokens`, `gems`, …) |
 | Per-region prices | Optional WorldGuard-region overrides, with fallback to global prices |
-| Auto-smelt | Optional (e.g. convert raw ore → ingot before pricing) |
+| Auto-smelt | Optional — smelts drops kept in the inventory (raw ore → ingot); never changes sell prices |
 | Earnings action bar | Live "+ amount" feedback while mining/selling |
 | Full-inventory alert | Title + chat notification when inventory is full |
 
@@ -107,14 +107,24 @@ If mined blocks land in the inventory instead of being sold, check these in orde
 2. **Is `/autosell` enabled** for that player (and do they have `xprison.autosell.toggle`)?
 3. **Does the block have a price?** Check the exact material name in `global-sell-prices` (remember `DEEPSLATE_*` variants).
 4. **Is the `currency` name valid?** A typo here stops all selling.
-5. **Auto-smelt:** if `auto-smelt.enabled: true`, you must price the **smelted result** (e.g. price `IRON_INGOT`, not `IRON_ORE`).
+5. **Auto-smelt is not the cause.** Sold blocks are priced by the block that was mined, so always price the block itself (`IRON_ORE`), never the smelted item.
 6. **Still stuck?** Set `debug-mode: true` in `config.yml` and mine one block — the console logs the resolved sell price for that block and flags it if it's not priced.
 
 ---
 
 ## Other settings
 
-**Auto-smelt** — when `auto-smelt.enabled: true`, raw materials are converted to their smelted equivalent (per the `auto-smelt.map`) **before** the price lookup. Price the smelted output in `global-sell-prices`.
+**Auto-smelt** — when `auto-smelt.enabled: true`, every drop that lands in a player's inventory is converted to its smelted equivalent (per the `auto-smelt.map`). Since 2026.3.2.5 this covers **all** drops: blocks broken by hand, by an area enchant (Explosive, Jackhammer, Nuke, Layer and the AoE enchants from the add-on packs) and by Bombs.
+
+It never changes AutoSell earnings — blocks sold through AutoSell are priced by the block type that was mined and are never turned into items, so keep pricing the raw block (`IRON_ORE`) in `global-sell-prices`. Auto-smelt only matters for players who collect their drops instead of selling them.
+
+```yaml
+auto-smelt:
+  enabled: true
+  map:
+    STONE: COBBLESTONE
+    IRON_ORE: IRON_INGOT
+```
 
 **Auto-enable on join** — when `enable-autosell-automatically: true`, players start with auto-sell active whenever they connect (requires the toggle permission).
 
