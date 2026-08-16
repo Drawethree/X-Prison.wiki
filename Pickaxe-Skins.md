@@ -41,19 +41,30 @@ The Pickaxe Skins module lets players apply cosmetic skins to their pickaxes. Ea
 
 ```yaml
 skins:
-  plasma_surge:
-    display-name: "<gradient:#00BFFF:#7B68EE>Plasma Surge</gradient>"
-    permission: "pickaxeskins.skin.plasma_surge"
+  plasma:
+    name: "<gradient:#00ffff:#008b8b><bold>Plasma Surge</bold></gradient>"
+    description:
+      - "<gold>Money <white>1.8x"
+      - "<gold>Tokens <white>2.2x"
+      - "<gold>Gems <white>1.5x"
     custom-model-data: 110
     multipliers:
       money: 1.8
       tokens: 2.2
       gems: 1.5
-    lore:
-      - "<gray>Money: <white>1.8x"
-      - "<gray>Tokens: <white>2.2x"
-      - "<gray>Gems: <white>1.5x"
+    permission: "pickaxeskins.skin.plasma"
 ```
+
+**Removing a skin** — delete its block from `skins` and restart. From **2026.3.2.6** onwards a deleted
+skin stays deleted; older versions wrote the shipped `plasma` skin back into your file on every
+startup. To run with no skins at all, keep the heading and give it an empty value:
+
+```yaml
+skins: {}
+```
+
+A pickaxe that already has a removed skin applied keeps its look until the player clicks **Reset
+Skin** in the menu. The skin's multipliers stop applying as soon as it is gone from the config.
 
 **Custom model data** — set `custom-model-data` to the model ID defined in your resource pack. Set to `0` for no custom texture.
 
