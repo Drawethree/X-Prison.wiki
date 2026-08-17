@@ -86,7 +86,7 @@ inventory-protection:
   prevent-dropping: true
   # Prevent storing enchanted pickaxes in chests, shulkers, ender chests, hoppers, item frames, etc.
   block-storing-in-containers: true
-  # Prevent enchanted pickaxes from despawning while on the ground (Paper only).
+  # Prevent enchanted pickaxes from despawning while on the ground (Paper/Folia only).
   prevent-ground-despawn: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false
@@ -136,6 +136,40 @@ enchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
+  # Slots that hold enchant icons, and the order overflow fills them in.
+  # Every enchant keeps the `slot` (and optional `page`) set in its own file under enchants/.
+  # Anything that collides with an already-taken slot, or sits outside this list, is moved to
+  # the next free slot automatically - spilling onto extra pages - so you can add as many
+  # enchants as you like and none of them will ever go missing.
+  # NOTE: unlike enchant_notifications.slots, this list does NOT decide the order enchants
+  # appear in. It only decides which slots are usable, and the order overflow fills them.
+  # Keep these clear of the fixed items below (help, pickaxe, currency tabs, page arrows).
+  enchant_slots: [9, 10, 11, 12, 13, 14, 15, 16, 17,
+                  18, 19, 20, 21, 22, 23, 24, 25, 26,
+                  27, 28, 29, 30, 31, 32, 33, 34, 35,
+                  36, 37, 38, 39, 40, 41, 42, 43, 44]
+  # Page arrows. Only shown when there is more than one page of enchants.
+  # %page% = the page being viewed, %total_pages% = how many pages there are.
+  previous_page:
+    slot: 45
+    material: ARROW
+    custom_model_data: 0
+    name: '<yellow><bold>PREVIOUS PAGE</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Page <white>%page%</white> of <white>%total_pages%</white></gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to go back ))</italic></gray>'
+  next_page:
+    slot: 53
+    material: ARROW
+    custom_model_data: 0
+    name: '<yellow><bold>NEXT PAGE</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Page <white>%page%</white> of <white>%total_pages%</white></gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to go forward ))</italic></gray>'
   # How many levels each click adds in the ADMIN /createpickaxe menu.
   # Keys are click types (LEFT, RIGHT, MIDDLE, SHIFT_RIGHT); values are the number of levels to add.
   admin-click-amounts:
@@ -676,6 +710,37 @@ disenchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
+  # Slots that hold refundable enchant icons, and the order overflow fills them in.
+  # Each enchant keeps the `refund.guiSlot` (and optional `refund.guiPage`) from its own file
+  # under enchants/. Anything that collides, or sits outside this list, is moved to the next
+  # free slot automatically and spills onto extra pages, so nothing is ever hidden.
+  # Keep these clear of the fixed items below (help, pickaxe, currency tabs, page arrows).
+  enchant_slots: [9, 10, 11, 12, 13, 14, 15, 16, 17,
+                  18, 19, 20, 21, 22, 23, 24, 25, 26,
+                  27, 28, 29, 30, 31, 32, 33, 34, 35,
+                  36, 37, 38, 39, 40, 41, 42, 43, 44]
+  # Page arrows. Only shown when there is more than one page of enchants.
+  # %page% = the page being viewed, %total_pages% = how many pages there are.
+  previous_page:
+    slot: 45
+    material: ARROW
+    custom_model_data: 0
+    name: '<yellow><bold>PREVIOUS PAGE</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Page <white>%page%</white> of <white>%total_pages%</white></gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to go back ))</italic></gray>'
+  next_page:
+    slot: 53
+    material: ARROW
+    custom_model_data: 0
+    name: '<yellow><bold>NEXT PAGE</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Page <white>%page%</white> of <white>%total_pages%</white></gray>'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to go forward ))</italic></gray>'
   # How many levels each click refunds in the disenchant menu.
   # Keys are click types (LEFT, RIGHT, MIDDLE, SHIFT_RIGHT, DROP); values are a number of levels
   # or the literal "max" to refund every level at once.

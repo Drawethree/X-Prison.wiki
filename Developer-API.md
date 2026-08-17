@@ -644,6 +644,35 @@ Use this to check whether an enchant supports prestiging and read its configurat
 
 ---
 
+## GUI Pages
+
+**Since X-Prison 2026.3.3.0.** The enchant menus are paginated, and two interfaces gained a page
+accessor to go with the existing slot accessor:
+
+```java
+// dev.drawethree.xprison.api.enchants.model.XPrisonEnchantmentGuiProperties
+int getGuiSlot();
+default int getGuiPage() { return 1; }   // 1-based
+
+// dev.drawethree.xprison.api.enchants.model.RefundableEnchant
+int getRefundGuiSlot();
+default int getRefundGuiPage() { return 1; }   // 1-based
+```
+
+Both are `default` methods, so **existing addons keep compiling and running unchanged** — they simply
+report page 1. If you extend `XPrisonEnchantmentBase`, both values are read from your enchant's JSON
+for free: `gui.page` and `refund.guiPage`, each optional and defaulting to `1`.
+
+Pages are 1-based. You do not need to guarantee a free slot: if the slot or page you ask for is
+already taken, or falls outside the menu's configured content region, the core moves your enchant to
+the next free slot and onto a later page if required. An out-of-range slot can no longer throw and
+break the menu.
+
+`refund.guiSlot` is now optional too (defaulting to `-1`), so an enchant JSON that omits it still
+loads instead of failing outright.
+
+---
+
 ## Notes
 
 - The API jar is `provided` scope — do not shade it into your plugin or addon.

@@ -111,6 +111,7 @@ Place a JSON file in `plugins/X-Prison/enchants/myenchant.json` with at minimum:
     "material": "BOOK",
     "customModelData": 0,
     "slot": 35,
+    "page": 1,
     "description": [
       "<gray>This is my custom enchant.</gray>"
     ]
@@ -169,9 +170,31 @@ depend: [X-Prison]
 | `prestige.multiplierPerPrestige` | double | Reward multiplier bonus added per prestige tier |
 | `refund.enabled` | boolean | Allow this enchant to be refunded |
 | `refund.percentage` | double | Percentage of cost returned on refund |
+| `refund.guiSlot` | int | Inventory slot in the disenchant GUI |
+| `refund.guiPage` | int | Page of the disenchant GUI (1-based, optional, defaults to `1`) |
 | `gui.material` | string | Bukkit material name for the GUI item |
 | `gui.slot` | int | Inventory slot in the enchant GUI |
+| `gui.page` | int | Page of the enchant GUI (1-based, optional, defaults to `1`) |
 | `gui.description` | string[] | Lore lines (supports MiniMessage) |
+
+### Slots, pages and overflow
+
+**Since X-Prison 2026.3.3.0.** The enchant and disenchant menus are paginated, so there is no
+longer a limit on how many enchants a currency can have.
+
+- `gui.slot` is the slot the enchant *asks* for, and `gui.page` is the page it asks for. Leave
+  `page` out and the enchant lands on page 1 — exactly the behaviour of older versions.
+- Which slots are usable is set per menu by `enchant_slots` in `enchants.yml` (by default the
+  middle four rows, slots 9-44).
+- If an enchant cannot get the slot it asked for — because another enchant already claimed it, or
+  because the slot is not in `enchant_slots` — it is **moved to the next free slot** instead, and
+  pushed onto a later page if the current one is full. Nothing is ever hidden or dropped, and an
+  impossible slot can no longer stop the menu from opening.
+- When two enchants want the same slot, **the one with the lower `id` keeps it** and the other
+  moves. This is stable across restarts, so your layout will not shuffle.
+
+The page arrows are configured per menu as `previous_page` and `next_page` in `enchants.yml`, and
+only appear once there is more than one page.
 
 Area enchants additionally accept `removeBlocks`, `eventStrategy`, `maxBlocks`,
 `countBlocksBroken`, `currencyToGive` and `message` — see

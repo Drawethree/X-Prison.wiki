@@ -2,6 +2,52 @@
 
 ---
 
+## X-Prison 2026.3.3.0 — Paginated enchant menus 📖 (2026-08-17)
+
+### The enchant menu now has pages
+
+The pickaxe menu fitted roughly 20 enchants per currency tab, and the Tokens tab already used 17 of them. Add a few addon enchants on top and you simply ran out of room.
+
+**Every enchant menu now paginates.** Add as many enchants as you like to Tokens, Gems or Money and the menu grows to fit. Page arrows appear at the bottom as soon as there is a second page and stay hidden while everything fits on one, so a small setup looks exactly as it always did.
+
+This covers all four menus: the pickaxe menu, the disenchant menu, and both of their admin counterparts.
+
+You keep full control of the layout. Each enchant still sits in the `slot` from its own file in `enchants/`, and there is a new optional `page` beside it:
+
+```json
+"gui": {
+  "slot": 34,
+  "page": 1
+}
+```
+
+Leave `page` out and the enchant stays on page 1, exactly where it is today. The disenchant menu has its own `refund.guiPage`, so the two menus can be arranged independently.
+
+### Enchants can no longer go missing
+
+Two enchants asking for the same slot used to mean **one of them was simply invisible** — and because the order came from a hash map, *which* one vanished could change between restarts. A slot number that did not exist in the menu was worse: it stopped the whole menu from opening, leaving only a generic `Error redrawing GUI` line in console.
+
+Both are fixed. Any enchant that cannot get the slot it asked for is now placed in the next free one and pushed onto a later page if needed. If you install addons whose enchants happen to claim the same slot, you will see all of them. When two enchants want the same slot, the one with the lower `id` keeps it and the other moves — stable across restarts, so your layout will not shuffle on its own.
+
+### New options
+
+Two per menu in `enchants.yml`, under both `enchant_menu` and `disenchant_menu`:
+
+- **`enchant_slots`** — which slots hold enchant icons, and the order overflow fills them. Defaults to the middle four rows (slots 9-44).
+- **`previous_page`** / **`next_page`** — the page arrows, supporting `%page%` and `%total_pages%` in their name and lore.
+
+Turning a page plays a soft button click rather than the level-up chime used for purchases. It is configurable with the other feedback sounds via `feedback.sounds.click` in `config.yml`.
+
+### Upgrading
+
+If you use the **EchoBooster**, **ClusterBomb** or **LuckyBlock** addons, their icons used to sit on the bottom row beside the currency tabs (slots 51-53), which is outside the default grid — slot 53 is now where the next-page arrow goes. They move into the main grid with everything else. To pin them back, add those slots to `enchant_slots`, or give the enchant a `slot` inside the grid in the addon's own file.
+
+Your addons do not need updating.
+
+See [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants), [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml), [Creating Custom Enchants](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants) and [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API).
+
+---
+
 ## X-Prison 2026.3.2.6 — Colourable enchant upgrade menu title 🎨 (2026-08-16)
 
 ### `%enchant_plain%` for the upgrade menu title

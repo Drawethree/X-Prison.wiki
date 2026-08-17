@@ -181,6 +181,30 @@ exactly as it always has.
 
 ---
 
+## Menu Pages
+
+**Since 2026.3.3.0.** The pickaxe menu, the disenchant menu and both admin menus are **paginated**, so there is no limit on how many enchants a currency can have. Page arrows appear at the bottom of the menu as soon as a second page is needed, and stay hidden while everything fits on one — a small setup looks exactly as it always did.
+
+Two options per menu, under `enchant_menu` and `disenchant_menu` in `enchants.yml`:
+
+| Option | Meaning |
+|---|---|
+| `enchant_slots` | Which slots hold enchant icons, and the order overflow fills them. Defaults to the middle four rows (slots 9-44). |
+| `previous_page` / `next_page` | The page arrows. Support `%page%` and `%total_pages%` in name and lore. |
+
+Each enchant still chooses its own position with `gui.slot` in its JSON file, plus an optional `gui.page` (1-based, defaults to `1`). The disenchant menu uses `refund.guiSlot` and `refund.guiPage` so the two menus can be laid out independently.
+
+**Overflow is automatic.** If an enchant cannot get the slot it asked for — because another enchant already claimed it, or because the slot is not listed in `enchant_slots` — it is moved to the next free slot and pushed onto a later page if needed. Two consequences worth knowing:
+
+- Enchants can no longer silently disappear. Previously, two enchants sharing a slot meant one of them was invisible, and *which* one varied between restarts.
+- A slot number that does not exist in the menu can no longer stop the menu from opening.
+
+When two enchants want the same slot, the one with the **lower `id`** keeps it and the other moves. This is stable across restarts, so your layout will not shuffle on its own.
+
+> **Upgrading from an earlier version:** if you use the EchoBooster, ClusterBomb or LuckyBlock addons, their icons used to sit on the bottom row beside the currency tabs (slots 51-53), which is outside the default grid. They now move into the main grid with everything else. To pin them back where they were, add those slots to `enchant_slots`, or give the enchant a `slot` inside the grid in the addon's own JSON file.
+
+Your addons do not need updating for any of this.
+
 ## Configuration Tips
 
 **Creating custom enchants** — copy `custom-enchant.json` or `custom-currency-enchant.json` from the enchants folder, rename it, and reload. See [Creating Custom Enchants](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants).
@@ -189,7 +213,7 @@ exactly as it always has.
 
 **Max level** — set `max-level` in the enchant JSON. Set to `-1` for unlimited levels.
 
-**Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot`, so you can arrange them however you like.
+**Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot` (plus an optional `gui.page` — see [Menu Pages](#menu-pages)), so you can arrange them however you like.
 
 **Pickaxe value wording** — `%xprison_pickaxe_value%` lists one entry per currency the pickaxe's enchants were bought with, in the order those currencies are defined in `currencies.yml`. Change how that line reads under `pickaxe-value` in `enchants.yml`:
 

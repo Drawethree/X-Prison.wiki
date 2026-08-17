@@ -25,6 +25,8 @@ feedback:
     error: BLOCK_NOTE_BLOCK_BASS
     # Played on neutral/informational actions (toggles, listings, ...)
     info: BLOCK_NOTE_BLOCK_PLING
+    # Played when turning a menu page with the previous/next arrows.
+    click: UI_BUTTON_CLICK
 # How large numbers are abbreviated in short-format displays and parsed from command input
 # (e.g. /<currency> give <player> 10Q). One suffix per 10^3 tier, smallest first.
 # Case-sensitive - note q and Q are different tiers:
