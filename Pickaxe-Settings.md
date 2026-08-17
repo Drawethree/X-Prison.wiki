@@ -59,6 +59,8 @@ Some enchants send the player a message when they proc — for example **Blessin
 
 Silencing an enchant here only turns off its **message** — the enchant still procs and still pays out. Enchants that never send a proc message do not appear in this menu.
 
+The menu also has a **one-click switch for the whole list** (`enchant_notifications.toggle_all_item`, slot 46 by default). It follows the current state of the list: while at least one notification is still on it shows `enabled_state` and silences everything; once they are all off it shows `disabled_state` and turns them back on. Its name and lore support `%enabled%`, `%disabled%` and `%total%` for live counts. Every flag is written to the pickaxe in a single pass, so it stays one instant click regardless of how many notifying enchants you have.
+
 ---
 
 ## Permissions
@@ -77,7 +79,7 @@ Everything lives in `enchants.yml`:
 
 - `enchant_menu.settings_item` — the button that opens the menu from the pickaxe menu (slot 5 by default; set `enabled: false` to remove it).
 - `pickaxe_settings` — the menu itself: title, size, decorations, the five toggle items (`summary_toggle`, `all_proc_toggle`, `virtual_break_toggle`, `animations_toggle`, `hide_maxed_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
-- `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, and the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore). If there are more notifying enchants than `slots`, the menu pages automatically — configure the navigation buttons with `previous_page` and `next_page` (both support `%page%` and `%total_pages%`). They only show up when there is more than one page.
+- `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore), and `toggle_all_item` (its own `enabled_state` / `disabled_state`, with `%enabled%` / `%disabled%` / `%total%`). If there are more notifying enchants than `slots`, the menu pages automatically — configure the navigation buttons with `previous_page` and `next_page` (both support `%page%` and `%total_pages%`). They only show up when there is more than one page.
 - `pickaxe_settings.default-states` — the starting state for a pickaxe the player has never touched:
 
 ```yaml

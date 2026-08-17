@@ -671,6 +671,35 @@ enchant_notifications:
       - '<italic:false><gray>are turned off.</gray>'
       - ' '
       - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # One-click switch for every enchant listed above. While at least one notification is ON it shows
+  # `enabled_state` and turning it off silences them all; once they are all OFF it shows
+  # `disabled_state` and turning it on restores them. Placeholders: %enabled%, %disabled%, %total%.
+  toggle_all_item:
+    slot: 46
+    enabled_state:
+      material: LIME_DYE
+      custom_model_data: 0
+      name: '<green><bold>DISABLE ALL</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><white>Enabled: </white><green>%enabled%</green><gray>/</gray><white>%total%</white>'
+        - ' '
+        - '<italic:false><gray>Silence every enchant notification</gray>'
+        - '<italic:false><gray>on this pickaxe at once.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn them all OFF ))</italic></gray>'
+    disabled_state:
+      material: GRAY_DYE
+      custom_model_data: 0
+      name: '<red><bold>ENABLE ALL</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><white>Enabled: </white><red>0</red><gray>/</gray><white>%total%</white>'
+        - ' '
+        - '<italic:false><gray>Every enchant notification is</gray>'
+        - '<italic:false><gray>currently turned off.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn them all ON ))</italic></gray>'
   # Returns to the Pickaxe Settings menu.
   back_item:
     slot: 49

@@ -2,6 +2,24 @@
 
 ---
 
+## X-Prison 2026.3.4.1 — Category memory + bulk notification switch ✅ (2026-08-17)
+
+### The pickaxe menu remembers your category
+
+Opening the Gem enchants, clicking an enchant and closing its upgrade menu dropped you back on Token enchants. The same happened returning from the refund menu, Pickaxe Settings, the Pickaxe Slot picker and the Pickaxe Quality menu — the pickaxe menu always reopened on the first category tab.
+
+It now reopens on the category you were actually browsing, so working through one currency's enchants no longer means re-selecting the tab after every purchase.
+
+### Enable / disable all enchant notifications
+
+The **Enchant Notifications** menu has a new one-click switch for the whole list (`enchant_notifications.toggle_all_item`, slot 46 by default).
+
+It follows the list's current state: while at least one notification is on it reads **DISABLE ALL** and silences everything; once they are all off it flips to **ENABLE ALL**. The lore supports `%enabled%`, `%disabled%` and `%total%` for live counts, and all flags are written to the pickaxe in one pass.
+
+See [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) and [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml).
+
+---
+
 ## X-Prison 2026.3.4.0 — Proc counts in lore, and a menu that shrinks as you finish it ✅ (2026-08-17)
 
 ### `%activations%` — how many times an enchant has procced
