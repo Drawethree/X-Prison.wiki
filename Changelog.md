@@ -2,25 +2,7 @@
 
 ---
 
-## X-Prison 2026.3.4.1 — Category memory + bulk notification switch ✅ (2026-08-17)
-
-### The pickaxe menu remembers your category
-
-Opening the Gem enchants, clicking an enchant and closing its upgrade menu dropped you back on Token enchants. The same happened returning from the refund menu, Pickaxe Settings, the Pickaxe Slot picker and the Pickaxe Quality menu — the pickaxe menu always reopened on the first category tab.
-
-It now reopens on the category you were actually browsing, so working through one currency's enchants no longer means re-selecting the tab after every purchase.
-
-### Enable / disable all enchant notifications
-
-The **Enchant Notifications** menu has a new one-click switch for the whole list (`enchant_notifications.toggle_all_item`, slot 46 by default).
-
-It follows the list's current state: while at least one notification is on it reads **DISABLE ALL** and silences everything; once they are all off it flips to **ENABLE ALL**. The lore supports `%enabled%`, `%disabled%` and `%total%` for live counts, and all flags are written to the pickaxe in one pass.
-
-See [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) and [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml).
-
----
-
-## X-Prison 2026.3.4.0 — Proc counts in lore, and a menu that shrinks as you finish it ✅ (2026-08-17)
+## X-Prison 2026.3.4.0 — Proc counts in lore, a menu that shrinks as you finish it, and menu polish ✅ (2026-08-17)
 
 ### `%activations%` — how many times an enchant has procced
 
@@ -48,6 +30,18 @@ Switch it on and finished enchants drop out of the pickaxe menu — and the surv
 An enchant only counts as finished when there is nothing left to do with it: it must be at max level, **and** if it has prestige, its prestige must be maxed too. So a maxed enchant sitting ready to prestige never disappears, which would have taken its prestige button with it. Enchants with no level ceiling are never hidden.
 
 Like every pickaxe setting it is stored per pickaxe, and it defaults to **off**, so nothing changes for anyone until a player turns it on. Set the starting state for new pickaxes with `pickaxe_settings.default-states.hide-maxed`. The refund menu and the admin `/createpickaxe` menu always list every enchant.
+
+### The pickaxe menu remembers your category
+
+Opening the Gem enchants, clicking an enchant and closing its upgrade menu dropped you back on Token enchants. The same happened returning from the refund menu, Pickaxe Settings, the Pickaxe Slot picker and the Pickaxe Quality menu — the pickaxe menu always reopened on the first category tab.
+
+It now reopens on the category you were actually browsing, so working through one currency's enchants no longer means re-selecting the tab after every purchase.
+
+### Enable / disable all enchant notifications
+
+The **Enchant Notifications** menu has a new one-click switch for the whole list (`enchant_notifications.toggle_all_item`, slot 46 by default).
+
+It follows the list's current state: while at least one notification is on it reads **DISABLE ALL** and silences everything; once they are all off it flips to **ENABLE ALL**. The lore supports `%enabled%`, `%disabled%` and `%total%` for live counts, and all flags are written to the pickaxe in one pass.
 
 See [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings), [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) and [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml).
 
