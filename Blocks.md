@@ -64,9 +64,22 @@ lucky-blocks:
 |-----|---------|-------------|
 | `chance` | `100` | % chance (0–100) that mining the block is lucky at all |
 | `pick-one` | `false` | `true` = exactly one reward is drawn, weighted by its `chance`. `false` = every reward rolls its own `chance` independently, so several can fire at once |
+| `give-block` | `true` | `true` = the block also drops/sells as usual. `false` = the block is consumed and only its rewards are granted |
 | `rewards` | — | List of drops. Each entry is either a plain command line (always granted) or a block with `chance`, `commands`, `messages` and `sound` |
 
 - A reward's `chance` defaults to `100`. When `pick-one: true` it acts as a **weight** — three rewards at `70`/`29`/`1` are drawn 70%, 29% and 1% of the time.
+- **Prize only, no block.** Set `give-block: false` and mining the block hands out its rewards and nothing else — no item in the inventory, no vanilla drop and no auto-sell money:
+
+  ```yaml
+  lucky-blocks:
+    SPONGE:
+      chance: 100.0
+      give-block: false
+      rewards:
+        - 'tokens give %player% 1000'
+  ```
+
+  The block still counts towards blocks broken and towards the mine's reset, and it behaves the same when broken by an area enchant, a bomb or on a packet mine. Combine it with a low `chance` only on purpose: the rolls that come up unlucky then give the player nothing at all.
 - `messages` are sent to the player instead of the `lucky_block_reward` message from the `messages` section. Leave them out and the generic message is used.
 - Both forms can be mixed freely — a block written as a plain list keeps working exactly as before, which is the same as `chance: 100` with one always-granted reward.
 - Use the **Bukkit material name** (e.g. `DIAMOND_BLOCK`, not `DIAMONDBLOCK`). An invalid or unsupported name is skipped with a clear console warning and does **not** stop your other lucky blocks from working.
