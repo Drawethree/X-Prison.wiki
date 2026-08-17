@@ -207,6 +207,12 @@ enchant_menu:
     - ' <italic:false><yellow>▎</yellow> <white>Bonus: </white><yellow>+%prestige_multiplier%%</yellow>'
   prestige_ready_lore:
     - ' <italic:false><green>✔ Shift+Left Click to Prestige!</green>'
+  # Replaces %selected% in the currency-enchants-items below - usable in both `name` and `lore`.
+  # The category you are currently viewing gets `selected`, every other category gets `unselected`.
+  # Leave a value empty to drop the %selected% line from that state's tooltip entirely.
+  currency-status:
+    selected: '<italic:false><green><bold>SELECTED</bold></green>'
+    unselected: '<italic:false><gray>Click to view this category</gray>'
   currency-enchants-items:
     tokens:
       enabled: true
@@ -215,7 +221,7 @@ enchant_menu:
       custom_model_data: 0
       name: '<yellow><bold>Token Enchants</bold></yellow>'
       lore:
-        - '<italic:false><gray>Click to view this category</gray>'
+        - '%selected%'
     gems:
       enabled: true
       material: EMERALD
@@ -223,7 +229,7 @@ enchant_menu:
       custom_model_data: 0
       name: '<green><bold>Gem Enchants</bold></green>'
       lore:
-        - '<italic:false><gray>Click to view this category</gray>'
+        - '%selected%'
     money:
       enabled: true
       material: PAPER
@@ -231,7 +237,7 @@ enchant_menu:
       custom_model_data: 100
       name: '<gold><bold>Money Enchants</bold></gold>'
       lore:
-        - '<italic:false><gray>Click to view this category</gray>'
+        - '%selected%'
   help_item:
     enabled: true
     material: BOOK
@@ -785,6 +791,12 @@ disenchant_menu:
       - '<italic:false><yellow><bold>* </bold></yellow><yellow>Press Q </yellow><dark_gray>» </dark_gray><white>Disenchant MAX</white>'
       - ' '
       - '<gray><italic>(( Click on the enchant to disenchant ))</italic></gray>'
+  # Replaces %selected% in the currency-enchants-items below - usable in both `name` and `lore`.
+  # The category you are currently viewing gets `selected`, every other category gets `unselected`.
+  # Leave a value empty to drop the %selected% line from that state's tooltip entirely.
+  currency-status:
+    selected: '<italic:false><green><bold>SELECTED</bold></green>'
+    unselected: '<italic:false><gray>Click to view this category</gray>'
   currency-enchants-items:
     tokens:
       enabled: true
@@ -793,7 +805,7 @@ disenchant_menu:
       custom_model_data: 0
       name: '<yellow><bold>Token Enchants</bold></yellow>'
       lore:
-        - '<italic:false><gray>Click to view this category</gray>'
+        - '%selected%'
     gems:
       enabled: true
       material: EMERALD
@@ -801,7 +813,7 @@ disenchant_menu:
       custom_model_data: 0
       name: '<green><bold>Gem Enchants</bold></green>'
       lore:
-        - '<italic:false><gray>Click to view this category</gray>'
+        - '%selected%'
     money:
       enabled: true
       material: PAPER
@@ -809,7 +821,7 @@ disenchant_menu:
       custom_model_data: 100
       name: '<gold><bold>Money Enchants</bold></gold>'
       lore:
-        - '<italic:false><gray>Click to view this category</gray>'
+        - '%selected%'
 # Format of every pickaxe that has UPC Enchants on it
 # %Enchant-X% represents the name + level of specific enchant (X = id)
 Pickaxe:

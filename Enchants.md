@@ -205,6 +205,28 @@ When two enchants want the same slot, the one with the **lower `id`** keeps it a
 
 Your addons do not need updating for any of this.
 
+## Marking the selected currency category
+
+**Since 2026.3.3.1.** The Tokens / Gems / Money buttons support a **`%selected%`** placeholder in their `name` and `lore`, so players can see at a glance which category they are looking at. It renders one of two configurable texts:
+
+```yaml
+enchant_menu:
+  currency-status:
+    selected: '<italic:false><green><bold>SELECTED</bold></green>'
+    unselected: '<italic:false><gray>Click to view this category</gray>'
+  currency-enchants-items:
+    tokens:
+      name: '<yellow><bold>Token Enchants</bold></yellow>'
+      lore:
+        - '%selected%'
+```
+
+The category currently on screen gets `selected`; every other category gets `unselected`. Set either value to an empty string and the `%selected%` line is removed from that state's tooltip entirely instead of leaving a blank gap.
+
+The disenchant menu has its own `disenchant_menu.currency-status`, and both admin menus use the same settings as their player-facing counterparts.
+
+> On an existing server, add `%selected%` to your `currency-enchants-items` `lore` (or `name`) yourself — your current lore is never overwritten on update, so nothing changes until you do. The `currency-status` block itself is added to your config automatically.
+
 ## Configuration Tips
 
 **Creating custom enchants** — copy `custom-enchant.json` or `custom-currency-enchant.json` from the enchants folder, rename it, and reload. See [Creating Custom Enchants](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants).

@@ -2,6 +2,34 @@
 
 ---
 
+## X-Prison 2026.3.3.1 — Mark the selected enchant category ✅ (2026-08-17)
+
+### `%selected%` in the currency category buttons
+
+The Tokens / Gems / Money buttons at the bottom of the pickaxe menu gave no indication of which category was currently on screen. There is now a **`%selected%`** placeholder you can put in their `name` or `lore`, rendering one of two configurable texts:
+
+```yaml
+enchant_menu:
+  currency-status:
+    selected: '<italic:false><green><bold>SELECTED</bold></green>'
+    unselected: '<italic:false><gray>Click to view this category</gray>'
+  currency-enchants-items:
+    tokens:
+      name: '<yellow><bold>Token Enchants</bold></yellow>'
+      lore:
+        - '%selected%'
+```
+
+The category you are viewing reads **SELECTED** in green; the others keep saying *Click to view this category*. Set either value to an empty string and the `%selected%` line disappears for that state rather than leaving a blank gap in the tooltip.
+
+The disenchant menu has its own `disenchant_menu.currency-status`, and both admin menus follow their player-facing counterparts.
+
+**On an existing server**, add `%selected%` to the `lore` (or `name`) of your `currency-enchants-items` yourself — your current lore is never overwritten on update, so nothing changes until you do. The `currency-status` block is added to your config automatically.
+
+See [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) and [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml).
+
+---
+
 ## X-Prison 2026.3.3.0 — Paginated enchant menus 📖 (2026-08-17)
 
 ### The enchant menu now has pages
