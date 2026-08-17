@@ -14,6 +14,7 @@ A brand-new pickaxe starts from the defaults you choose in `enchants.yml` (`pick
 | **All Enchants Proc Message** | When on, a short message is shown every time *any* enchant on the pickaxe procs | Off |
 | **Virtual Block Breaking** | When on, area-enchant procs pay out **without visually breaking blocks** (reward-only) | Off |
 | **Enchant Animations** | When on, enchant animations play when an enchant is activated | On |
+| **Hide Maxed Enchants** | When on, enchants the player has finished are hidden from the pickaxe menu and the rest close up the gaps | Off |
 | **Enchant Notifications** | A sub-menu that silences the proc message of individual enchants that send one | On (per enchant) |
 
 ---
@@ -39,6 +40,20 @@ When on, the visual animations that play when an enchant procs are shown; when o
 
 It covers **every area enchant** — the bundled Explosive/Layer/Laser Beam effects and every add-on AoE enchant (the **Animated Enchants** packs, **Cluster Bomb**, **Drill**) — handled centrally, so any current or future AoE add-on obeys it automatically. **Lucky Block**'s celebration particles/sound also obey it. Proc *messages* are a separate setting (see Enchant Notifications) and are not affected. On by default.
 
+### Hide Maxed Enchants
+A late-game pickaxe menu is mostly `MAX` badges, which buries the handful of enchants the player is actually still buying. When this is on, finished enchants are dropped from the pickaxe menu and the survivors **close up the gaps** — a menu with four enchants left shows four icons in a row, not four icons scattered across two pages of empty slots.
+
+An enchant only counts as finished when there is genuinely nothing left to do with it:
+
+- it is at its `maxLevel`, **and**
+- if it has prestige enabled, its prestige is also maxed.
+
+So a maxed enchant that is ready to prestige stays visible — hiding it would take the prestige button with it. Enchants with no level ceiling are never hidden.
+
+Because the grid compacts, each enchant's configured `gui.slot` / `gui.page` is ignored **while the setting is on**; enchants are laid out in enchant-id order across `enchant_menu.enchant_slots`. Turning it back off restores the exact layout you configured.
+
+The refund (disenchant) menu and the admin `/createpickaxe` menu always show every enchant, regardless of this setting. Off by default.
+
 ### Enchant Notifications
 Some enchants send the player a message when they proc — for example **Blessing** and **Charity** (when their `messagesEnabled` is on), **Double Blocks** (Block Booster), and any area enchant configured with a `message`. The Enchant Notifications sub-menu lists exactly those enchants and lets the player silence each one individually.
 
@@ -61,7 +76,7 @@ The node is **default-allow**: players may open the menu unless it is explicitly
 Everything lives in `enchants.yml`:
 
 - `enchant_menu.settings_item` — the button that opens the menu from the pickaxe menu (slot 5 by default; set `enabled: false` to remove it).
-- `pickaxe_settings` — the menu itself: title, size, decorations, the four toggle items (`summary_toggle`, `all_proc_toggle`, `virtual_break_toggle`, `animations_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
+- `pickaxe_settings` — the menu itself: title, size, decorations, the five toggle items (`summary_toggle`, `all_proc_toggle`, `virtual_break_toggle`, `animations_toggle`, `hide_maxed_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
 - `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, and the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore). If there are more notifying enchants than `slots`, the menu pages automatically — configure the navigation buttons with `previous_page` and `next_page` (both support `%page%` and `%total_pages%`). They only show up when there is more than one page.
 - `pickaxe_settings.default-states` — the starting state for a pickaxe the player has never touched:
 
@@ -73,6 +88,7 @@ pickaxe_settings:
     virtual-break: false
     enchant-notifications: true
     enchant-animations: true
+    hide-maxed: false
 ```
 
 See the full [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml) reference for every field.

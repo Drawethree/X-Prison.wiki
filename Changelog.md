@@ -2,6 +2,39 @@
 
 ---
 
+## X-Prison 2026.3.4.0 — Proc counts in lore, and a menu that shrinks as you finish it ✅ (2026-08-17)
+
+### `%activations%` — how many times an enchant has procced
+
+Your pickaxe has been counting every enchant proc all along — it is what feeds the prestige progress bar — but the number could not reach the menu lore. Now it can, as an **`%activations%`** placeholder for any enchant icon:
+
+```yaml
+enchant_menu:
+  item:
+    lore:
+      - ' <yellow>▎</yellow> <white>Times Procced: </white><yellow>%activations%</yellow>'
+```
+
+It works in the pickaxe menu, the disenchant menu and both lores of the per-enchant upgrade menu, and is thousands-separated. The count lives on the pickaxe, so each pickaxe keeps its own tally, and it always agrees with `%prestige_progress%` on prestige-enabled enchants because both read the same number.
+
+It is deliberately **not** in the default lore: passive enchants such as Fly, Haste and Night Vision never proc and would sit at `0` forever, so where the line belongs is your call.
+
+Nothing was added to the mining hot path — the counter was already being written on every proc. If you already use `%xprison_enchant_activations_<enchant>%` through PlaceholderAPI, that is unchanged.
+
+### Hide Maxed Enchants
+
+A late-game pickaxe menu is mostly `MAX` badges, burying the few enchants a player is actually still buying. There is now a **Hide Maxed Enchants** toggle in **Pickaxe Settings** (`pickaxe_settings.hide_maxed_toggle`, slot 30 by default).
+
+Switch it on and finished enchants drop out of the pickaxe menu — and the survivors **close up the gaps** instead of leaving a grid full of empty panes.
+
+An enchant only counts as finished when there is nothing left to do with it: it must be at max level, **and** if it has prestige, its prestige must be maxed too. So a maxed enchant sitting ready to prestige never disappears, which would have taken its prestige button with it. Enchants with no level ceiling are never hidden.
+
+Like every pickaxe setting it is stored per pickaxe, and it defaults to **off**, so nothing changes for anyone until a player turns it on. Set the starting state for new pickaxes with `pickaxe_settings.default-states.hide-maxed`. The refund menu and the admin `/createpickaxe` menu always list every enchant.
+
+See [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings), [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) and [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml).
+
+---
+
 ## X-Prison 2026.3.3.1 — Mark the selected enchant category ✅ (2026-08-17)
 
 ### `%selected%` in the currency category buttons

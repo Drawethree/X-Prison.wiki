@@ -177,6 +177,10 @@ enchant_menu:
     RIGHT: 10
     MIDDLE: 100
     SHIFT_RIGHT: 100
+  # Lore of every enchant icon. Placeholders: %status%, %description%, %current_level%, %max_level%,
+  # %base_chance%, %chance%, %next_chance%, %cost%, %refund%, %currency%, %pickaxe_level%,
+  # %prestige_info% and %activations% (how many times this enchant has procced on this pickaxe).
+  # These work the same way in disenchant_menu.item.lore and in the enchant_upgrade_menu lores.
   item:
     lore:
       - '<italic:false><white>%status%</white>'
@@ -497,6 +501,7 @@ pickaxe_settings:
     virtual-break: false
     enchant-notifications: true
     enchant-animations: true
+    hide-maxed: false
   # If enabled, a summary of the currencies earned from mining is shown periodically while you mine.
   summary_toggle:
     slot: 10
@@ -586,6 +591,31 @@ pickaxe_settings:
         - ' '
         - '<italic:false><gray>Enchant animations are hidden</gray>'
         - '<italic:false><gray>when an enchant is activated.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # If enabled, enchants you have finished with are hidden from the pickaxe menu and the remaining
+  # ones close up the gaps. An enchant counts as finished once it is at max level - and, when it has
+  # prestige, once its prestige is maxed too, so a prestige-ready enchant never disappears on you.
+  hide_maxed_toggle:
+    slot: 30
+    enabled_state:
+      material: HOPPER
+      custom_model_data: 0
+      name: '<white>Hide Maxed Enchants: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Only enchants you can still upgrade</gray>'
+        - '<italic:false><gray>are shown in the pickaxe menu.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: HOPPER
+      custom_model_data: 0
+      name: '<white>Hide Maxed Enchants: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Every enchant is shown, including</gray>'
+        - '<italic:false><gray>the ones you have already maxed.</gray>'
         - ' '
         - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
   # Opens the per-enchant notification menu (enchant_notifications section below).

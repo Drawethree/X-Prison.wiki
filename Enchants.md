@@ -205,6 +205,8 @@ When two enchants want the same slot, the one with the **lower `id`** keeps it a
 
 Your addons do not need updating for any of this.
 
+> **Hide Maxed Enchants:** while a player has that [Pickaxe Setting](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) turned on, the pickaxe menu ignores `gui.slot` / `gui.page` and packs the remaining enchants into `enchant_slots` in enchant-id order, so hiding an enchant leaves no hole behind. Turning the setting off restores the exact layout you configured.
+
 ## Marking the selected currency category
 
 **Since 2026.3.3.1.** The Tokens / Gems / Money buttons support a **`%selected%`** placeholder in their `name` and `lore`, so players can see at a glance which category they are looking at. It renders one of two configurable texts:
@@ -236,6 +238,28 @@ The disenchant menu has its own `disenchant_menu.currency-status`, and both admi
 **Max level** — set `max-level` in the enchant JSON. Set to `-1` for unlimited levels.
 
 **Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot` (plus an optional `gui.page` — see [Menu Pages](#menu-pages)), so you can arrange them however you like.
+
+**Enchant icon lore** — every enchant icon's lore comes from `enchant_menu.item.lore` (and `disenchant_menu.item.lore` / the `enchant_upgrade_menu` lores, which accept the same placeholders):
+
+| Placeholder | Renders |
+|-------------|---------|
+| `%status%` | Locked / unlocked / maxed status message |
+| `%description%` | The `gui.description` lines from the enchant's own JSON |
+| `%current_level%` / `%max_level%` | The player's level and the ceiling (`∞` when unlimited) |
+| `%base_chance%` / `%chance%` / `%next_chance%` | Proc chance at level 1, at the current level, at the next level |
+| `%cost%` / `%refund%` / `%currency%` | Price of the next level, refund for the current one, currency name |
+| `%pickaxe_level%` | Pickaxe level this enchant unlocks at |
+| `%activations%` | **How many times this enchant has procced on this pickaxe** |
+| `%prestige_info%` | Expands into the `prestige_info_lore` block (prestige-enabled enchants only) |
+
+`%activations%` is the same counter that drives `%prestige_progress%`, so on a prestige-enabled enchant the two always agree. It lives on the pickaxe, so each pickaxe keeps its own tally and a fresh pickaxe starts at `0`. It is not in the default lore on purpose — passive enchants such as Fly, Haste and Night Vision never "proc" and would always read `0`, so add the line only where it makes sense:
+
+```yaml
+enchant_menu:
+  item:
+    lore:
+      - ' <yellow>▎</yellow> <white>Times Procced: </white><yellow>%activations%</yellow>'
+```
 
 **Pickaxe value wording** — `%xprison_pickaxe_value%` lists one entry per currency the pickaxe's enchants were bought with, in the order those currencies are defined in `currencies.yml`. Change how that line reads under `pickaxe-value` in `enchants.yml`:
 
