@@ -24,6 +24,10 @@ The Pickaxe Skins module lets players apply cosmetic skins to their pickaxes. Ea
 
 **Aliases:** `/pickskin`, `/skin`
 
+The menu is also reachable from the **Skins** button in the pickaxe menu and in the admin
+`/createpickaxe` menu. From **2026.3.4.1** onwards, closing it — or applying or resetting a skin —
+reopens the menu it was opened from; opened with `/skins` it simply closes.
+
 ---
 
 ## Permissions

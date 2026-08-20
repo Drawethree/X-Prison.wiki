@@ -2,6 +2,29 @@
 
 ---
 
+## X-Prison 2026.3.4.1 — The Skins menu returns to the menu it was opened from ✅ (2026-08-20)
+
+### Closing Pickaxe Skins no longer drops you out of the menus
+
+Opening **Skins** from the pickaxe menu was a one-way trip: pressing `ESC` in the skins menu, or
+applying a skin, dropped the player straight back into the game. Every other sub-menu — Disenchant,
+Pickaxe Settings, the Pickaxe Slot picker, Pickaxe Quality — already returned to the pickaxe menu,
+so this was the odd one out.
+
+The skins menu now remembers where it was opened from:
+
+- Opened from the **pickaxe menu** → closing it, applying a skin or clicking **Reset Skin** reopens
+  the pickaxe menu, already showing the freshly skinned pickaxe.
+- Opened from the admin **`/createpickaxe`** menu → closing it reopens the creator, with the pickaxe
+  still held by the menu rather than left in the inventory.
+- Opened with **`/skins`** → unchanged, it simply closes.
+
+Nothing to configure, and no config changes are needed.
+
+See [Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins).
+
+---
+
 ## X-Prison 2026.3.4.0 — Proc counts in lore, a menu that shrinks as you finish it, and menu polish ✅ (2026-08-17)
 
 ### `%activations%` — how many times an enchant has procced
