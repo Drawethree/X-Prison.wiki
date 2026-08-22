@@ -104,6 +104,7 @@
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
 * [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
 * [Pets](https://github.com/Drawethree/X-Prison/wiki/Pets)
+* [Crystals](https://github.com/Drawethree/X-Prison/wiki/Crystals)
 * [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
 * [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)
 * [PlayerPoints Hook](https://github.com/Drawethree/X-Prison/wiki/PlayerPoints-Hook)
