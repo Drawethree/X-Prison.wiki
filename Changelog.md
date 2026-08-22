@@ -2,6 +2,55 @@
 
 ---
 
+## X-Prison 2026.3.5.0 — Level-ups now tell players what they are mining towards ✅ (2026-08-22)
+
+### The next enchant unlock, on every level-up
+
+Enchants can be locked behind a pickaxe level with `pickaxeLevelRequired` in the enchant's JSON, but
+nothing ever told a player what that grind was actually *for*. A level-up just said "you leveled up",
+and finding the next locked enchant meant scrolling the pickaxe menu hunting for greyed-out icons.
+
+Every level-up is now followed by a line naming the next enchant the player will unlock, the currency
+it is bought with, and exactly how many levels are left:
+
+```
+PICKAXE » Your pickaxe has leveled up to level 1666!
+> You will unlock Solar Flare (Gems) in 134 levels!
+```
+
+X-Prison picks whichever **enabled**, level-gated enchant unlocks soonest above the player's new level
+— enchants added by addons included — so the teaser always points at the very next thing on the
+ladder. Once there is nothing left to unlock the line simply disappears, so players at the top of the
+curve are never nagged with a dead target.
+
+The enchant is shown in its own colours, and `%currency%` prints the currency's **display name**
+(`Tokens`, `Gems`, or whatever you named your custom currencies), not its internal key.
+
+### Configuring it
+
+The new message lives under `messages` in `pickaxe-levels.yml` and is added to your config
+automatically on update:
+
+```yaml
+messages:
+  pickaxe-next-unlock: '<dark_gray>> <white>You will unlock %enchant% <dark_gray>(<aqua>%currency%<dark_gray>) <white>in <yellow>%levels% <white>levels!'
+```
+
+| Placeholder | Returns |
+|-------------|---------|
+| `%enchant%` | The enchant's display name, with its own colours |
+| `%currency%` | Display name of the currency the enchant is bought with |
+| `%levels%` | How many more pickaxe levels are needed |
+| `%required_level%` | The pickaxe level the enchant unlocks at |
+
+Set `pickaxe-next-unlock: ''` to switch the extra line off and keep the old single-line behaviour.
+
+Nothing was added to the mining hot path — the lookup only runs when a level-up actually fires.
+
+See [Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels).
+
+---
+
 ## X-Prison 2026.3.4.1 — The Skins menu returns to the menu it was opened from ✅ (2026-08-20)
 
 ### Closing Pickaxe Skins no longer drops you out of the menus

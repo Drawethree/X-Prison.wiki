@@ -122,6 +122,38 @@ No special permissions required for players — pickaxe levels progress automati
 
 ---
 
+## Next enchant unlock teaser
+
+Whenever a pickaxe levels up, X-Prison follows the level-up message with a second line naming the
+next enchant the player will unlock, the currency it is bought with, and how many levels are left:
+
+```
+PICKAXE » Your pickaxe just leveled up to Level 1666
+> You will unlock Solar Flare (Gems) in 134 levels!
+```
+
+The teaser picks whichever **enabled**, level-gated enchant has the lowest `pickaxeLevelRequired`
+above the player's new level — addon enchants included. Ties are broken by the lower enchant id.
+Once nothing is left to unlock the line is simply omitted.
+
+Configure it under `messages` in `pickaxe-levels.yml`:
+
+```yaml
+messages:
+  pickaxe-next-unlock: '<dark_gray>> <white>You will unlock %enchant% <dark_gray>(<aqua>%currency%<dark_gray>) <white>in <yellow>%levels% <white>levels!'
+```
+
+| Placeholder | Returns |
+|-------------|---------|
+| `%enchant%` | The enchant's display name, with its own colours |
+| `%currency%` | Display name of the currency the enchant is bought with |
+| `%levels%` | How many more pickaxe levels are needed |
+| `%required_level%` | The pickaxe level the enchant unlocks at |
+
+Set `pickaxe-next-unlock: ''` to disable the extra line.
+
+---
+
 ## PlaceholderAPI
 
 | Placeholder | Returns |
@@ -154,7 +186,7 @@ No special permissions required for players — pickaxe levels progress automati
 
 **XP bar** — set `show-pickaxe-level-progress-on-exp-bar: true` to use the vanilla XP bar as a visual indicator. This overrides normal XP display.
 
-**Linking to enchants** — in any enchant's JSON file, set `"required-pickaxe-level": 3` to prevent players from purchasing that enchant until they reach level 3.
+**Linking to enchants** — in any enchant's JSON file, set `"pickaxeLevelRequired": 3` to prevent players from purchasing that enchant until they reach level 3.
 
 **Tuning AFK progression** — lower `exp-sources.autominer` (e.g. `0.25`) if you don't want AFK automining to level pickaxes at full speed.
 

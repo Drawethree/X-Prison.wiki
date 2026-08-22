@@ -60,6 +60,12 @@ progress-bar-length: 20
 show-pickaxe-level-progress-on-exp-bar: true
 messages:
   pickaxe-level-up: '<yellow><bold>PICKAXE <dark_gray>» <white>Your pickaxe just leveled up to <yellow>Level %level%'
+  # Shown right after 'pickaxe-level-up' when a locked enchant is still ahead. Set to '' to hide it.
+  #   %enchant%        - the enchant's display name
+  #   %currency%       - the currency it is bought with
+  #   %levels%         - how many more levels are needed
+  #   %required_level% - the pickaxe level it unlocks at
+  pickaxe-next-unlock: '<dark_gray>> <white>You will unlock %enchant% <dark_gray>(<aqua>%currency%<dark_gray>) <white>in <yellow>%levels% <white>levels!'
   pickaxe-progress: '<yellow><bold>PICKAXE <dark_gray>» <gray>Current progress: <yellow>%exp%<gray>/<yellow>%exp_required% XP'
   no-permission: '<yellow><bold>PICKAXE <dark_gray>» <red>You do not have permission to use this command.'
   admin-usage: '<yellow><bold>PICKAXE <dark_gray>» <gray>Usage: <yellow>/pickaxelevel set <player> <level>'
