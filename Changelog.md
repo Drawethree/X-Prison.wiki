@@ -2,7 +2,7 @@
 
 ---
 
-## X-Prison 2026.3.5.0 — Level-ups now tell players what they are mining towards ✅ (2026-08-22)
+## X-Prison 2026.3.4.2 — Level-ups now tell players what they are mining towards ✅ (2026-08-22)
 
 ### The next enchant unlock, on every level-up
 
