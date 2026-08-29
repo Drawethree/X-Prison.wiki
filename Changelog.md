@@ -2,6 +2,316 @@
 
 ---
 
+## X-Prison 2026.3.5.0 — Netherite pickaxes work out of the box ⛏️ (2026-08-29)
+
+### Both pickaxe types supported by default
+
+`supported-pickaxes` in `config.yml` decides which materials X-Prison treats as prison pickaxes.
+Enchants, Pickaxe Levels, Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats all
+key off that one list — mine with anything not on it and every one of those features skips the block.
+
+The list has always been yours to edit, but the shipped default only had `DIAMOND_PICKAXE`, so a
+Netherite pickaxe did nothing on a fresh server until you found the setting. Fresh installs now ship
+with both:
+
+```yaml
+# Pickaxe types X-Prison treats as prison pickaxes. Enchants, Pickaxe Levels,
+# Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats only
+# work on the materials listed here. Add or remove any pickaxe you like.
+supported-pickaxes:
+  - DIAMOND_PICKAXE
+  - NETHERITE_PICKAXE
+```
+
+**Existing servers are left alone.** If you already have a `supported-pickaxes` list, the update does
+not touch it — add `NETHERITE_PICKAXE` yourself if you want it. Nothing about your setup changes
+underneath you.
+
+Any pickaxe material works here, not just these two. Gold, iron, stone, wood — put it on the list and
+every feature above follows it.
+
+### `/createpickaxe` can no longer build a pickaxe the plugin ignores
+
+`/createpickaxe` used to accept *any* pickaxe material. You could hand a player a fully enchanted
+golden pickaxe, watch none of the enchants fire, and have nothing in the console explaining why — the
+material simply was not in `supported-pickaxes`, so every listener skipped it.
+
+It now tab-completes and accepts only the pickaxes you actually support, and names them if you type
+something else:
+
+```
+That pickaxe is not supported! Allowed: DIAMOND_PICKAXE, NETHERITE_PICKAXE
+```
+
+### A typo in the starter pickaxe no longer breaks startup
+
+`first-join-pickaxe.material` in `enchants.yml` used to throw during config load if the material name
+was misspelled. It now falls back to your first supported pickaxe and logs a warning naming exactly
+what was wrong.
+
+The same warning appears when the material is a real pickaxe but is missing from
+`supported-pickaxes` — which used to hand every new player a starter pickaxe that silently did
+nothing at all.
+
+### Smaller things
+
+- The Enchants help page advertised `/givepickaxe`, a command that was never registered. It now shows
+  `/createpickaxe`, which is the command that actually does the job.
+- "You do not have any diamond pickaxe!" now reads "You do not have a supported pickaxe!", since the
+  supported type is no longer necessarily a diamond one.
+
+See [config.yml](https://github.com/Drawethree/X-Prison/wiki/config.yml).
+
+---
+
+## X-Prison Coinflip Addon 2.0.0 — Provably fair, exact to the digit 🪙 (2026-08-24)
+
+> Requires X-Prison **2026.3.4.1** or newer. Distributed as `X-Prison-Coinflip-2.0.0.jar`, placed in
+> `plugins/X-Prison/addons/`. Your existing win/loss records are carried over automatically.
+
+A rework of the whole addon. Three things were wrong underneath it, and the rest follows from
+fixing them.
+
+### Amounts are exact again
+
+Every amount in 1.0.x was a `double`. That is fine up to about nine quadrillion and silently wrong
+above it — which is exactly where OP-scale prison economies live. A wager of
+`100,000,000,000,000,000,000` could not be represented at all, so it was stored and paid out as
+whatever the nearest representable number happened to be.
+
+Everything is now exact `BigDecimal`, end to end: the wager, the pot, the house cut, the payout,
+and every running total. A wager of a hundred quintillion moves a hundred quintillion, digit for
+digit.
+
+Amounts also render in three spellings wherever they appear, so a lore line can pick whichever
+reads best:
+
+```yaml
+- "<gold>| <gray>Amount: <yellow>%amount_long% %currency% <gold>(%amount_short%)"
+# renders as: Amount: 100,000,000,000,000,000,000 Tokens (100Q)
+```
+
+`%amount_short%` uses the suffix ladder configured in your `config.yml`, so Coinflip reads the same
+way as every other menu on your server.
+
+### It now starts on SQLite
+
+`CREATE TABLE … BIGINT AUTO_INCREMENT` is MySQL syntax. SQLite rejects it outright, so the addon
+could never create its tables on a SQLite server. Ids are now handed out in Java, the way every
+other X-Prison table does it, and the schema is verified against H2, SQLite and MySQL on every
+build.
+
+A short numeric id is also what makes `/cf verify 4417` something a player can actually type.
+
+### Nothing may multiply a pot
+
+A coinflip pot is not income. It is currency two players already owned, taken from both and handed
+to one of them. A plugin that multiplies it on the way through prints money out of nothing — and
+the same applies to a refund, which would hand back more than it took.
+
+Coinflip now pins its own payouts and refunds to the exact figure it calculated. Anything that
+tries to change them is undone and named once in the console:
+
+```
+[Coinflip] Another plugin changed a coinflip COINFLIP_WIN from 1900 to 3800 tokens.
+Coinflip has put it back: a pot is currency that already existed, so scaling it would create
+currency out of nothing. Restrict that plugin's multiplier to mining causes.
+```
+
+The currency's own `max-amount` cap is still respected — a join is refused up front if the pot
+would not fit in either player's account, rather than the winner quietly receiving less than they
+staked.
+
+### Provably fair
+
+Every flip can now be checked by the players in it, without trusting the server.
+
+When a game is posted the server picks a secret and publishes only its SHA-256 hash — so it is
+committed to an answer before it knows who will join. Both players contribute a seed of their own,
+and the outcome is `HMAC-SHA256(serverSeed, clientSeed)`. Once the coin lands the secret is revealed.
+
+Each game carries a short id — eight hex characters, like `bd71e2e9` — shown on its head next to the
+**full** committed hash, wrapped over two lines. It is shown in full on purpose: half a hash proves
+nothing.
+
+```
+/cf verify bd71e2e9
+```
+
+prints the hash, the seed, the client seed and the roll, then re-runs the whole calculation and
+reports whether it still checks out. A player can do the same arithmetic themselves and get the same
+answer. `/cf fair` toggles the hash and seed onto every result message.
+
+### Your own seed
+
+```
+/cf seed <text>
+```
+
+sets the seed you contribute; `/cf seed` shows it and `/cf seed reset` clears it. A player who has
+not set one contributes their UUID.
+
+The composed client seed is `<challengerSeed>:<accepterSeed>:<gameId>`, so both sides are in it.
+Only the joining player's half is genuinely unpredictable to the server — it committed before it
+knew who would join — but including the challenger's means neither player can be told their seed
+did not count. Changing a seed cannot be used to fish for a good roll: the roll needs the server
+seed, and all anybody has before the flip is a hash of it.
+
+Flips stay checkable for `fair.retention-days` (7 by default). **Win/loss totals are never pruned**,
+so a player's record does not shrink when their oldest flips age out.
+
+### Statistics, per currency
+
+A new Statistics screen shows one icon per currency — drawn as that currency's own item, so the row
+reads like the rest of the server — with wins, losses, ratio, amount won, amount lost, taxes paid
+and biggest win. `/cf stats [player]` prints the same figures as text.
+
+Servers running an economy bridge (the Vault hook, CoinsEngine) register the same money twice, once
+natively and once by the bridge. Coinflip now collapses those into one row instead of listing Money
+twice and splitting one player's record across both.
+
+### Responsible gambling
+
+```
+/cf excludeself <currency> <days>    shut yourself out of one currency
+/cf excludeselfpermanent            shut yourself out of everything, for good
+/cf unexclude <player>              admin only, lifts every exclusion
+```
+
+Exclusion is **per currency**: somebody who wants to stop wagering their tokens has not necessarily
+decided to stop wagering everything. The permanent form is the exception and covers the lot.
+`self-exclusion.max-days` is a cap rather than a clamp — a request above it is refused and names the
+maximum, rather than silently becoming something shorter than was asked for.
+
+Both go through a confirmation screen, both cancel any game the player has up in that currency and
+refund it, and both survive a restart. A timed exclusion cannot be cut short by re-triggering it.
+There is deliberately **no button for this in the menu** — it is not something to click past on the
+way to a wager.
+
+### Games no longer expire
+
+A game has no timer. It stays up until somebody takes it, its owner runs `/cf cancel`, or its owner
+disconnects — in which case it is closed quietly and the wager handed straight back. That removes a
+whole class of problem: there is no timer that can fire against a game somebody is already joining.
+
+Crash safety follows the same principle. The wager is taken **before** the game is recorded, so a
+row that exists was always paid for and refunding it can never create currency. The round is
+recorded **before** the winner is paid, so a payout lost to a shutdown is completed on the next
+startup rather than vanishing. A game interrupted mid-join refunds both sides.
+
+### Menus
+
+One menu, not three. `/cf` opens a paginated board of every open game — public, so everyone sees
+every one of them — with the info book, the Statistics screen and your own game across the top.
+Games are posted with `/cf create <currency> <amount>` and taken down with `/cf cancel`.
+
+The result screen is now a **reel**: a strip of both players' heads sweeps across the window and
+slows to a stop with the winner under the marker, the way a slot machine settles. The strip is built
+backwards from a decision that has already been made — the round is resolved, recorded and paid
+before the menu exists — so skipping it, closing it or logging out mid-spin costs a player the
+spectacle and nothing else.
+
+Two long-standing menu bugs went with the rework:
+
+- **Clicking a game could join a different one.** The list was rendered once and read again on
+  click, indexed by slot. A game leaving the list in between shifted everything after it up by one,
+  so a player clicked the head they could see and joined somebody else's game for somebody else's
+  amount. Each item's click handler now closes over its own game id — there is no index left to go
+  stale.
+- **Help was a hand-written block of lines.** It is now built from the commands themselves and
+  paginated, so it cannot drift from what the addon does, and a player only sees the lines they have
+  permission to run. The page count is worked out after that filtering, so the footer never promises
+  a page that turns out to be empty.
+- **Item names and lore rendered italic.** Minecraft italicises custom item text unless the style
+  says otherwise, and the flag was being lost when text was rendered twice. Names and lore are now
+  written once, from the config source.
+
+### Commands
+
+| Command | Permission | What it does |
+|---|---|---|
+| `/cf` | `xprison.coinflip.use` | Open the board |
+| `/cf create <currency> <amount>` | `xprison.coinflip.use` | Put a coinflip up |
+| `/cf cancel` | `xprison.coinflip.use` | Take yours back down |
+| `/cf join <player>` | `xprison.coinflip.use` | Join the coinflip that player has up |
+| `/cf seed [seed]` | `xprison.coinflip.use` | View or set the seed you contribute |
+| `/cf stats [player]` | `.use` / `.stats.others` | Your record, currency by currency |
+| `/cf top <currency> [page]` | `xprison.coinflip.use` | Who is up on the house |
+| `/cf help [page]` | `xprison.coinflip.use` | The command listing, paginated |
+| `/cf fair` | `xprison.coinflip.use` | Toggle fairness details on results |
+| `/cf verify <id>` | `xprison.coinflip.use` | Check a flip for yourself |
+| `/cf excludeself <currency> <days>` | `xprison.coinflip.use` | Shut yourself out of one currency |
+| `/cf excludeselfpermanent` | `xprison.coinflip.use` | Shut yourself out for good |
+| `/cf unexclude <player>` | `xprison.coinflip.admin` | Let somebody back in |
+| `/cf reload` | `xprison.coinflip.reload` | Reload every config file |
+
+`xprison.coinflip.bypass.limits` ignores wager minimums and maximums;
+`xprison.coinflip.bypass.tax` pays no house cut.
+
+### Upgrading from 1.0.x
+
+Drop the new jar in and restart. On first startup the addon reads your old `xprison_coinflip_history`
+table, folds every round into the new tables and into each player's running totals, then renames the
+original to `xprison_coinflip_history_legacy` — kept, not dropped, so nothing is lost if anything
+reads wrong. Any wager left open by the old version is refunded on that same startup. Migrated flips
+carry no fairness proof, because those flips were never provably fair; `/cf verify` says so plainly
+rather than pretending otherwise.
+
+Game ids are eight hex characters rather than sequential numbers, so `xprison_coinflip_games` and
+`xprison_coinflip_rounds` are keyed on text. A database written by an earlier build of 2.0.0 is
+brought forward automatically: the games table is rebuilt after the refund pass has emptied it, and
+the rounds table — settled history — is copied across with its original rows parked under
+`xprison_coinflip_rounds_numeric_id` rather than dropped.
+
+**Removed:** `/cf challenge <player>` and targeted challenges — every game is public now. The
+in-menu Create screen, along with its preset buttons and chat prompt; games are posted by command.
+`challenge-expiry-seconds` and `house-cut`, replaced by per-currency `tax` rates.
+
+**Config files are never rewritten.** A setting a later version adds falls back to the copy bundled
+in the jar and is named once in the console, so your comments and edits survive every update.
+
+See [Coinflip](https://github.com/Drawethree/X-Prison/wiki/Coinflip).
+
+---
+
+## XPrison Armors 1.0.5 — The set multiplier applies to income only ⛏️ (2026-08-24)
+
+### An armour set was multiplying every currency a player received
+
+`PlayerCurrencyReceiveEvent` fires for every credit X-Prison makes, not just mining payouts, and the
+armour listener had no filter on it. A player in a full set therefore had their multiplier applied
+to things that are not income at all:
+
+- an admin running `/currency give Steve 1000000` handed over more than they typed
+- a coinflip pot paid to its winner was inflated — currency two players already owned, multiplied
+  into currency nobody had
+- a refunded wager came back larger than it went in
+- one player paying another arrived scaled
+
+All four create currency out of nothing. Which credits count as income is now configurable, and
+defaults to the two mining causes:
+
+```yaml
+multiplier-causes:
+  - MINING
+  - MINING_OTHERS
+```
+
+Any X-Prison `ReceiveCause` key works here, including ones registered by addons. The option is added
+to your `config.yml` automatically on update.
+
+> **Check your economy after updating.** If your server has been running a full armour set for a
+> while, admin grants and player-to-player payments have been inflated for as long as that has been
+> true.
+
+### Multipliers no longer round OP-scale payouts
+
+The multiplier was applied with `double` arithmetic. Above roughly nine quadrillion a `double` stops
+representing whole numbers, so a large payout was rounded on its way through. It is now exact
+`BigDecimal`, matching the rest of X-Prison.
+
+---
+
 ## X-Prison 2026.3.4.2 — Level-ups now tell players what they are mining towards ✅ (2026-08-22)
 
 ### The next enchant unlock, on every level-up

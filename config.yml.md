@@ -97,9 +97,12 @@ modules:
   battlepass: true
   quests: true
   dailyrewards: true
-# List of supported pickaxes by UPC Enchants
+# Pickaxe types X-Prison treats as prison pickaxes. Enchants, Pickaxe Levels,
+# Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats only
+# work on the materials listed here. Add or remove any pickaxe you like.
 supported-pickaxes:
   - DIAMOND_PICKAXE
+  - NETHERITE_PICKAXE
 # Aliases for main command
 main-command-aliases:
   - xprison

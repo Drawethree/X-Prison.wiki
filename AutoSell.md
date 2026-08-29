@@ -103,7 +103,7 @@ per-region-sell-prices:
 
 If mined blocks land in the inventory instead of being sold, check these in order:
 
-1. **Is the player using a supported pickaxe?** AutoSell only triggers for pickaxes listed under `supported-pickaxes` in `config.yml` (default: `DIAMOND_PICKAXE`). Mining with any other tool skips AutoSell entirely.
+1. **Is the player using a supported pickaxe?** AutoSell only triggers for pickaxes listed under `supported-pickaxes` in `config.yml` (default: `DIAMOND_PICKAXE` and `NETHERITE_PICKAXE`). Mining with any other tool skips AutoSell entirely.
 2. **Is `/autosell` enabled** for that player (and do they have `xprison.autosell.toggle`)?
 3. **Does the block have a price?** Check the exact material name in `global-sell-prices` (remember `DEEPSLATE_*` variants).
 4. **Is the `currency` name valid?** A typo here stops all selling.
