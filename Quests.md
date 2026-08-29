@@ -169,6 +169,26 @@ Players without the node simply never roll the quest — it stays out of their p
 
 `/quests` opens a paginated menu of the player's active quests, each showing a live progress bar and its state (in progress / completed / claimed). Completed quests are claimed by clicking. The progress bar characters and status labels are configurable under `gui` in `quests.yml`.
 
+### The reroll button
+
+**Since 2026.3.6.0.** When `reroll.enabled` is on, the menu shows a reroll button for the category
+the player is looking at, under `gui.items.reroll` in `quests.yml`. It only appears for players with
+`xprison.quests.reroll`, and only for a category rerolling is allowed on — weekly needs
+`reroll.allow-weekly`.
+
+The button reports its own state live, so a player never clicks it to be told no:
+
+| Placeholder | Returns |
+|-------------|---------|
+| `%category%` | `daily` or `weekly` |
+| `%cost%` | The reroll cost, formatted in its currency |
+| `%currency%` | Display name of the currency the reroll is charged in |
+| `%cooldown%` | Time remaining, empty when the reroll is ready |
+| `%status%` | One of `status-ready`, `status-cooldown` or `status-cannot-afford`, all configurable on the same block |
+
+Clicking it charges the cost and applies the cooldown exactly as `/quests reroll` does — the two
+share the same logic, so a reroll from either place counts against the same cooldown.
+
 ---
 
 ## Titles & Sounds

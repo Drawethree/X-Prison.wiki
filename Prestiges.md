@@ -38,6 +38,25 @@ The Prestiges module adds a second progression layer on top of ranks. When a pla
 
 ---
 
+## The first-prestige confirmation
+
+**Since 2026.3.6.0.** The very first prestige asks for confirmation, showing the player's current
+prestige, the one they are about to buy, and what it costs. After that it stays out of the way —
+players who prestige regularly are never prompted again.
+
+Configured under `first-prestige-confirm:` in `prestiges.yml`:
+
+| Option | Description |
+|--------|-------------|
+| `enabled` | Set `false` to remove the prompt entirely |
+| `title` | The screen's title |
+| `lore` | The body text. Supports `%current%`, `%next%` and `%cost%` |
+
+The cost check runs before the prompt, and nothing is deducted until the player confirms.
+`/maxprestige` is unaffected — it never prompts.
+
+---
+
 ## Permissions
 
 | Permission | Description |

@@ -18,6 +18,22 @@ reset_rank_after_prestige: true
 # Amount of players displayed in top lists
 top_players_amount: 10
 # Currency this module works with (eg. money, Tokens, Gems)
+# Ask for confirmation the FIRST time a player prestiges, showing what changes.
+# Only the first one - after that they know what they are doing.
+first-prestige-confirm:
+  enabled: true
+  title: 'Prestige?'
+  # Placeholders: %current%, %next%, %cost%
+  lore:
+    - ' '
+    - '<gray>Now: <white>%current%'
+    - '<gray>After: <white>%next%'
+    - '<gray>Cost: <white>%cost%'
+    - ' '
+    - '<gray>Prestiging resets your rank so you can'
+    - '<gray>climb it again for better rewards.'
+    - ' '
+
 currency: "money"
 #Should players auto prestige if they have enough currency to rank up ?
 auto-prestige: false

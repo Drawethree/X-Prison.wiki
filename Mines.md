@@ -32,9 +32,26 @@ All mine commands are under `/mines` (alias `/mine`):
 /mines reset <name>              Force a manual reset of a mine
 /mines rename <name> <new_name>  Rename a mine
 /mines list                      List all mines
+/mines info <name>               Show composition, volume, reset timer and who is inside
+/mines clone <source> <new_name> Copy a mine's blocks and settings into your current selection
 /mines save <name>               Force-save mine data to disk
 /mines help                      Show the help menu
 ```
+
+---
+
+## Inspecting and copying mines
+
+**`/mines info <name>`** answers the questions the panel does not: how big the mine is, how much of
+it is left, when it resets next, who is standing in it, and exactly what it is made of. Block types
+are listed highest percentage first, and if the percentages do not add up to 100% it says so — the
+remainder resets to air, which is almost never what you meant.
+
+**`/mines clone <source> <new_name>`** builds a new mine from your current selection and copies the
+source mine's block composition, reset type, reset percentage, reset interval, broadcast setting and
+potion effects into it. Select the new region with the wand first, exactly as you would for
+`/mines create`. On a progression of twenty mines this turns twenty rounds of clicking percentages
+into twenty commands.
 
 ---
 

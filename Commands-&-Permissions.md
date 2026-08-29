@@ -82,9 +82,13 @@ Set `open-for-others: false` to disable the feature entirely.
 | `/xprison reload [module\|all]` | `xprison.admin` | Reload the plugin or a specific module |
 | `/xprison help` | `xprison.admin` | Open the admin help GUI |
 | `/xprison setup` | `xprison.admin` | Open the in-game setup wizard (database, modules) |
-| `/xprison health-check` | `xprison.admin` | Print a colour-coded config health report. Aliases: `healthcheck`, `diagnostics` |
+| `/xprison health-check` | `xprison.admin` | Print a colour-coded config health report, including any config warnings raised at startup. Aliases: `healthcheck`, `health`, `diagnostics` |
 | `/xprison logs` | `xprison.admin` | Show where X-Prison's [log file](https://github.com/Drawethree/X-Prison/wiki/Logging) is and how large it is. Alias: `log` |
 | `/xprison logs dump` | `xprison.admin` | Package the logs and a credentials-redacted `config.yml` into a zip for a bug report |
+| `/xprison lint` | `xprison.admin` | Check your configuration for problems before your players find them. Aliases: `check-config`, `checkconfig` |
+| `/xprison player <name>` | `xprison.admin` | One card of everything X-Prison knows about a player. Works offline. Aliases: `playerinfo`, `lookup` |
+| `/xprison perms [player]` | `xprison.admin` | List every permission node with what it gates; add a player to see which they hold. Alias: `permissions` |
+| `/xprison sim <ranks\|prestige> <income per hour>` | `xprison.admin` | Estimate the hours to each rank or prestige. Alias: `simulate` |
 
 The main command also accepts `/prison` by default. Aliases are configurable via `main-command-aliases` in `config.yml`.
 
@@ -97,11 +101,12 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/<currency> [player]` | — | Show your balance or another player's |
-| `/<currency> give <player> <amount>` | `xprison.currency.command.give` or `xprison.currency.admin` | Give currency to a player |
+| `/<currency> give <player\|@online\|@all> <amount>` | `xprison.currency.command.give` or `xprison.currency.admin` | Give currency to one player, everyone online, or every player who has ever joined. `@all` asks for a typed confirmation first |
 | `/<currency> remove <player> <amount>` | `xprison.currency.command.remove` or `xprison.currency.admin` | Remove currency from a player |
 | `/<currency> set <player> <amount>` | `xprison.currency.command.set` or `xprison.currency.admin` | Set a player's exact balance |
 | `/<currency> pay <player> <amount>` | `xprison.currency.command.pay` | Send currency to another player |
 | `/<currency> withdraw <amount>` | `xprison.currency.command.withdraw` | Convert currency into a physical item |
+| `/<currency> top [page]` | `xprison.currency.top` | Show the richest players for that currency |
 | `/<currency> help` | — | Show currency command help |
 
 ---
@@ -172,6 +177,8 @@ The enchant menu can also be opened by right-clicking with your pickaxe (configu
 | `/mines reset <name>` | `xprison.mines.admin` | Force a manual mine reset |
 | `/mines save <name>` | `xprison.mines.admin` | Force-save a mine's configuration |
 | `/mines list` | `xprison.mines.list` | List all mines in a GUI (read-only; separate from admin) |
+| `/mines info <name>` | `xprison.mines.admin` | Show a mine's composition, volume, reset timer and who is inside |
+| `/mines clone <source> <new_name>` | `xprison.mines.admin` | Copy a mine's blocks and settings into your current selection. Alias: `copy` |
 | `/mines tp <name>` | `xprison.mines.tp.<name>` | Teleport to a mine |
 
 ---
@@ -316,6 +323,17 @@ Individual tiers may additionally require their own permission via the `permissi
 
 ---
 
+## Player Settings
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/toggles` | — | Open one menu holding every personal on/off switch. Alias: `/settings` |
+
+Modules and addons register their own switches into this menu, so anything you install appears
+automatically. Aliases are configurable via `toggles-menu.command-aliases` in `config.yml`.
+
+---
+
 ## Permissions Reference
 
 ### Administration
@@ -348,10 +366,11 @@ Individual tiers may additionally require their own permission via the `permissi
 | `xprison.mines.list` | `true` | Run `/mines list` to view the mine list (read-only) |
 | `xprison.gangs.chat` | `true` | Toggle and use gang chat (`/gang chat`) |
 | `xprison.dailyrewards.use` | `true` | Open the daily rewards menu (`/daily`) |
+| `xprison.currency.top` | `true` | View a currency's richest-players leaderboard (`/<currency> top`) |
 | `xprison.autosell.toggle` | — | Allow toggling auto-sell on/off |
 | `xprison.gangs.create` | — | Allow creating a gang |
 | `xprison.battlepass.premium` | — | Treats the player as Battle Pass premium (configurable key) |
-| `xprison.quests.reroll` | — | Allow rerolling daily quests (`/quests reroll`) |
+| `xprison.quests.reroll` | — | Allow rerolling quests, via `/quests reroll` or the reroll button in the quests menu |
 | `xprison.ranks.maxrankup` | — | Allow `/maxrankup` |
 | `xprison.prestiges.maxprestige` | — | Allow `/maxprestige` |
 | `xprison.mines.tp.<name>` | — | Teleport to a specific mine |

@@ -39,6 +39,29 @@ Opening `/autominer` shows a hub with:
 
 ---
 
+## Seeing what an upgrade buys
+
+**Since 2026.3.6.0.** The upgrade item in the `/autominer` GUI prints the gain next to each number,
+so a player can tell what they are paying for without remembering their current tier:
+
+```
+Blocks / cycle: 40 (+15)
+Reward multiplier: x2.5 (+0.5)
+Cycle speed: every 4s (-2s)
+```
+
+Three placeholders drive that, alongside the existing `%next_*%` ones:
+
+| Placeholder | Returns |
+|-------------|---------|
+| `%blocks_per_cycle_delta%` | Change in blocks per cycle, signed |
+| `%reward_multiplier_delta%` | Change in reward multiplier, signed |
+| `%reward_period_delta%` | Change in cycle length, signed |
+
+They are all configurable on the upgrade item's lore in `autominer.yml`.
+
+---
+
 ## Commands
 
 ```

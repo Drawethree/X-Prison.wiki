@@ -30,6 +30,7 @@
 * [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass)
 * [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests)
 * [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards)
+* [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones)
 ### Default Configs
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
 * [_autominer.yml_](https://github.com/Drawethree/X-Prison/wiki/autominer.yml)
@@ -54,6 +55,7 @@
 * [_battlepass.yml_](https://github.com/Drawethree/X-Prison/wiki/battlepass.yml)
 * [_quests.yml_](https://github.com/Drawethree/X-Prison/wiki/quests.yml)
 * [_dailyrewards.yml_](https://github.com/Drawethree/X-Prison/wiki/dailyrewards.yml)
+* [_milestones.yml_](https://github.com/Drawethree/X-Prison/wiki/milestones.yml)
 ### Enchant Configs — Passive
 * [_efficiency.json_](https://github.com/Drawethree/X-Prison/wiki/efficiency.json)
 * [_fortune.json_](https://github.com/Drawethree/X-Prison/wiki/fortune.json)

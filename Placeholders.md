@@ -4,6 +4,11 @@ X-Prison provides PlaceholderAPI placeholders for all major modules. Use these i
 
 Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens`, `gems`) and `[mine_name]` with the internal name of your mine.
 
+Leaderboard placeholders take a position, so `%xprison_currency_tokens_top_1_name%` is the richest
+player. They read from a snapshot refreshed in the background (see `leaderboard.cache-seconds` in
+`currencies.yml`), so a hologram can safely ask for them every tick without touching the database.
+A position nobody occupies yet returns the configured `unknown-player-name`.
+
 ---
 
 ## Plugin
@@ -23,6 +28,9 @@ Replace `[currency_name]` with the lowercase name of your currency (e.g. `tokens
 | `%xprison_currency_[currency_name]_suffix%` | Currency suffix |
 | `%xprison_currency_[currency_name]_bal%` | Player balance, formatted per currency config |
 | `%xprison_currency_[currency_name]_bal_raw%` | Player balance, raw number |
+| `%xprison_currency_[currency_name]_top_[n]_name%` | Name of the player in position `n` on that currency's leaderboard |
+| `%xprison_currency_[currency_name]_top_[n]_amount%` | That player's balance, formatted per currency config |
+| `%xprison_currency_[currency_name]_top_[n]_amount_raw%` | That player's balance, raw number |
 
 ---
 

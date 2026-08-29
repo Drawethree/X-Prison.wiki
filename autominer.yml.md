@@ -45,6 +45,8 @@ settings:
 #   stats item   : %blocks_mined% %money_earned%
 #   upgrade item : %next_tier% %next_blocks_per_cycle%
 #                  %next_reward_multiplier% %next_reward_period%
+#                  %blocks_per_cycle_delta% %reward_multiplier_delta%
+#                  %reward_period_delta%   (the gain over your current tier)
 #                  %upgrade_cost% %upgrade_currency%
 # ------------------------------------------------------------
 gui:
@@ -123,9 +125,9 @@ gui:
         - '<gray>Upgrade to the next tier:'
         - ' '
         - '<white>Next tier: %next_tier%'
-        - '<white>Blocks / cycle: <yellow>%next_blocks_per_cycle%'
-        - '<white>Reward multiplier: <yellow>x%next_reward_multiplier%'
-        - '<white>Cycle speed: <yellow>every %next_reward_period%s'
+        - '<white>Blocks / cycle: <yellow>%next_blocks_per_cycle% <dark_gray>(<green>%blocks_per_cycle_delta%<dark_gray>)'
+        - '<white>Reward multiplier: <yellow>x%next_reward_multiplier% <dark_gray>(<green>%reward_multiplier_delta%<dark_gray>)'
+        - '<white>Cycle speed: <yellow>every %next_reward_period%s <dark_gray>(<green>%reward_period_delta%s<dark_gray>)'
         - ' '
         - '<white>Cost: <green>%upgrade_cost% <gray>%upgrade_currency%'
         - ' '

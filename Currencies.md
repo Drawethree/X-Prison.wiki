@@ -26,18 +26,61 @@ Each currency gets its own root command, configured via `command-name` in `curre
 /<currency> remove <player> <amount>
 /<currency> set <player> <amount>
 /<currency> withdraw <amount>
+/<currency> top [page]
 /<currency> help
 ```
 
 | Subcommand | Description |
 |-----------|-------------|
 | `balance [player]` | View your (or another player's) balance |
-| `give <player> <amount>` | Admin: add currency to a player |
+| `give <player\|@online\|@all> <amount>` | Admin: add currency to one player, everyone online, or every player who has ever joined |
 | `pay <player> <amount>` | Transfer currency to another online player |
 | `remove <player> <amount>` | Admin: remove currency from a player |
 | `set <player> <amount>` | Admin: set a player's balance to an exact amount |
 | `withdraw <amount>` | Convert balance into a physical currency item |
+| `top [page]` | Show the richest players for this currency |
 | `help` | Show the help menu |
+
+---
+
+## Leaderboards
+
+`/<currency> top` ranks players by balance, and works for every currency including any you add
+yourself. Everything about it is configured under `leaderboard:` in `currencies.yml`:
+
+| Option | Description |
+|--------|-------------|
+| `players-per-page` | How many players one page shows |
+| `max-pages` | How far players can page back. Higher values mean heavier queries |
+| `cache-seconds` | Results are cached for this long so a busy server cannot hammer the database |
+| `unknown-player-name` | Shown when a UUID on the board has never been seen on this server |
+| `format` | The layout. A line starting with `{FOR_EACH_PLAYER}` is repeated once per player |
+
+The `format` list accepts `%currency%`, `%currency_name%` and `%page%` anywhere. On a
+`{FOR_EACH_PLAYER}` line you also get `%position%`, `%player%`, `%amount%` and `%amount_raw%`.
+
+The same data is available to holograms and scoreboards through
+`%xprison_currency_<name>_top_1_name%` and `_top_1_amount%` — see
+[Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders).
+
+---
+
+## Paying everybody at once
+
+`give` accepts two special targets:
+
+- **`@online`** — every player currently on the server.
+- **`@all`** — every player who has ever joined. This one asks for a typed confirmation first,
+  because it cannot be undone:
+
+```
+/tokens give @all 1000000
+> This gives 1,000,000 Tokens to 412 known player(s) and cannot be undone.
+> Run /tokens give @all 1000000 confirm to confirm.
+```
+
+Both run as one batched job off the main thread and report how many accounts were touched. Useful
+after downtime, when you want to compensate everyone without writing a loop.
 
 ---
 

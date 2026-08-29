@@ -15,6 +15,21 @@ messages:
   invalid-rebirth: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <red>Invalid rebirth ID.</red>"
   no-rebirth: "<gradient:#FFD700:#FFEA00><bold>REBIRTH</bold></gradient> <dark_gray>»</dark_gray> <gray>You have not yet reborn.</gray>"
 # Title shown to player on rebirth. Supports MiniMessage. Placeholders: %rebirth% (new rebirth ID), %rebirth_prefix% (new rebirth prefix)
+# Ask the player to confirm before a rebirth, showing what they trade away.
+# Rebirth resets rank and prestige and cannot be undone, so this is on by default.
+confirm:
+  enabled: true
+  title: 'Rebirth?'
+  # Placeholders: %current% (rebirth now), %next% (rebirth after)
+  lore:
+    - ' '
+    - '<gray>Now: <white>%current%'
+    - '<gray>After: <white>%next%'
+    - ' '
+    - '<red>Rebirthing resets your rank and prestige.'
+    - '<gray>This cannot be undone.'
+    - ' '
+
 rebirth-title:
   enabled: true
   title: '&c&lREBIRTH'

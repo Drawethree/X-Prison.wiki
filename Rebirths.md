@@ -35,6 +35,26 @@ Rebirths are a third progression layer beyond ranks and prestiges. A player who 
 
 ---
 
+## The confirmation screen
+
+**Since 2026.3.6.0.** Rebirthing resets rank and prestige, and there is no way back — so a player
+now sees exactly what they are trading before it happens. The screen shows their current rebirth,
+the one they are about to get, and a plain warning.
+
+It is configured under `confirm:` in `rebirths.yml`:
+
+| Option | Description |
+|--------|-------------|
+| `enabled` | Set `false` to rebirth immediately with no prompt, as older versions did |
+| `title` | The screen's title |
+| `lore` | The body text. `%current%` is their rebirth now, `%next%` the one they would get |
+
+Requirements are still checked *before* the prompt appears, so a player who cannot afford a rebirth
+gets the usual failure message rather than a confirmation they cannot complete. Nothing is charged
+until they click yes.
+
+---
+
 ## Permissions
 
 | Permission | Description |

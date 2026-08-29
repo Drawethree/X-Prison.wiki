@@ -534,4 +534,19 @@ gui:
       slot: 50
       material: ARROW
       name: "<yellow>Next Page"
+    # Shown only while 'reroll.enabled' is true and the player has xprison.quests.reroll.
+    # Placeholders: %category%, %cost%, %currency%, %cooldown%, %status%
+    reroll:
+      slot: 45
+      material: HOPPER
+      name: "<gold>Reroll %category% quests"
+      lore:
+        - "<gray>Swap your current %category% quests"
+        - "<gray>for a fresh set."
+        - " "
+        - "<gray>Cost: <white>%cost% %currency%"
+        - "%status%"
+      status-ready: "<green>Click to reroll"
+      status-cooldown: "<red>Available in %cooldown%"
+      status-cannot-afford: "<red>You cannot afford this"
 ```

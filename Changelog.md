@@ -2,6 +2,126 @@
 
 ---
 
+## X-Prison 2026.3.6.0 — Sixteen quality-of-life changes 🛠️ (2026-08-29)
+
+A quality-of-life release, drawn from an audit of the source rather than a wishlist. Nothing here
+changes your economy, and every new option ships switched on with sensible defaults. Existing
+configs keep working untouched.
+
+### Leaderboards for every currency
+
+`/tokens top`, `/gems top`, `/money top` — and the same for any currency you have added yourself.
+Pages back to a configurable depth, and results are cached so a busy server never hammers the
+database.
+
+The same data reaches holograms and scoreboards through new placeholders:
+
+```
+%xprison_currency_tokens_top_1_name%
+%xprison_currency_tokens_top_1_amount%
+```
+
+These read a snapshot refreshed in the background, so a hologram can ask for them every tick
+without touching the database. Everything is configured under `leaderboard:` in `currencies.yml`,
+including the layout itself. See [Currencies](https://github.com/Drawethree/X-Prison/wiki/Currencies).
+
+### Config problems are easier to find
+
+**Startup warnings are collected instead of scattered.** A config problem used to be one WARNING
+line lost in a startup log thousands of lines long. X-Prison now ends startup with a short digest
+naming how many there were and the first few, and `/xprison health` lists them all.
+
+**`/xprison lint` checks your setup before your players do.** It reports enchants fighting over the
+same menu slot, enchants priced in a currency that does not exist, an empty `supported-pickaxes`,
+and mines whose block percentages do not total 100% or that have no teleport point. The slot check
+is the valuable one — that kind of clash is invisible until a player opens the menu.
+
+### New admin commands
+
+- **`/xprison player <name>`** — balances, prestige, gang, blocks mined and quality tier on one
+  screen. Works on offline players.
+- **`/xprison perms [player]`** — every permission node grouped by module, each with a description
+  of what it actually gates. Add a player name and each node is ticked or crossed for them.
+- **`/xprison sim ranks|prestige <income per hour>`** — estimates the hours to each milestone and
+  flags any step costing more than ten times the one before it, so you can see a wall before your
+  players walk into it.
+
+### Mines can be inspected and copied
+
+**`/mines info <name>`** shows composition, volume, blocks remaining, reset timer and who is inside,
+and warns when the percentages do not add up to 100%.
+
+**`/mines clone <source> <new>`** copies a mine's blocks and settings into your current selection.
+Building a progression of twenty mines was twenty rounds of clicking percentages; now it is twenty
+commands.
+
+### Paying everybody at once
+
+`/<currency> give` accepts `@online` and `@all`. `@all` runs as one batched job and asks for a typed
+confirmation first, because it cannot be undone:
+
+```
+/tokens give @all 1000000
+> This gives 1,000,000 Tokens to 412 known player(s) and cannot be undone.
+> Run /tokens give @all 1000000 confirm to confirm.
+```
+
+`/setrank` and `/prestigeadmin set` now also work on players who are offline. The console tells you
+when rank-up commands and effects were skipped because nobody was there to receive them.
+
+### Filter the enchant menu
+
+A new button cycles the pickaxe menu through **All**, **Affordable**, **Not maxed** and **Owned**,
+remembered per player. On a server with a lot of addon enchants this is the difference between
+finding an enchant and hunting for it. It stacks with Hide Maxed Enchants, and can be renamed,
+moved or switched off under `enchant_menu.filter`.
+
+### One settings menu
+
+`/toggles` (or `/settings`) collects every personal on/off switch a player has into one place, so
+they no longer need to remember a different command for each. Modules and addons register their own
+switches, so anything you install appears there automatically.
+
+### Rebirth and first prestige ask first
+
+Rebirth resets rank and prestige and cannot be undone, so it now shows what you have and what you
+get before it happens. The **first** prestige asks too — after that it stays out of the way. Both
+are configurable and both can be switched off. Requirements and costs are still checked before the
+prompt appears, and nothing is charged until the player clicks yes.
+
+### A reroll button in the quests menu
+
+Rerolling has worked as `/quests reroll` for a while, but nothing in the menu ever mentioned it.
+There is now a button showing the cost and the cooldown live, and reporting when you cannot afford
+it — so a player never clicks it only to be told no. It shares its cooldown with the command.
+
+### Milestones
+
+First prestige, first rebirth, pickaxe level 100 and 1000 now get a title, a sound, a firework and a
+server broadcast. It is all driven by the new **`milestones.yml`**, where you can change the
+thresholds and wording, run your own commands, and add as many of your own moments as you like —
+watching ranks, prestiges, rebirths or pickaxe levels.
+
+See [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones).
+
+### A welcome back summary
+
+A few seconds after joining, players get a short list of what is actually waiting for them — an
+unclaimed daily reward, finished quests, AutoMiner time left. When nothing is waiting, nothing is
+sent. Configured under `welcome-back:` in `config.yml`.
+
+### Smaller things
+
+- **AutoMiner shows what an upgrade buys.** `Blocks / cycle: 40 (+15)` replaces having to remember
+  what you had, via new `%..._delta%` placeholders.
+- **Progress bars are yours to colour.** The bar used by ranks, prestige, pickaxe levels, the battle
+  pass and the placeholders was hardcoded green and red. Both colours are now config options under
+  `progress-bar:` in `config.yml`, in the same MiniMessage you use everywhere else. The unfilled
+  half now defaults to grey rather than red, which no longer reads as an error.
+- `/xprison health-check` picks up `health` as an alias.
+
+---
+
 ## X-Prison 2026.3.5.0 — Netherite pickaxes work out of the box ⛏️ (2026-08-29)
 
 ### Both pickaxe types supported by default

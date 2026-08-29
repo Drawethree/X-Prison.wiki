@@ -207,6 +207,34 @@ Your addons do not need updating for any of this.
 
 > **Hide Maxed Enchants:** while a player has that [Pickaxe Setting](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) turned on, the pickaxe menu ignores `gui.slot` / `gui.page` and packs the remaining enchants into `enchant_slots` in enchant-id order, so hiding an enchant leaves no hole behind. Turning the setting off restores the exact layout you configured.
 
+## Filtering the enchant list
+
+**Since 2026.3.6.0.** With addons installed a player can have well over thirty enchants across
+several pages. A filter button, configured under `enchant_menu.filter` in `enchants.yml`, cycles the
+list through four views:
+
+| Filter | Shows |
+|--------|-------|
+| **All enchants** | Everything, in the layout you configured |
+| **Affordable** | Only enchants the player can buy the next level of right now |
+| **Not maxed** | Only enchants with upgrading left to do |
+| **Owned** | Only enchants the player already has at least one level of |
+
+Anything other than *All enchants* packs the results together the way Hide Maxed Enchants does, so
+filtering never leaves holes in the grid. The choice is remembered for each player until the server
+restarts.
+
+Two placeholders are available on the button's `name` and `lore`: `%filter%` is the current view and
+`%next_filter%` is what one more click gives you. The four display names live under
+`enchant_menu.filter.names`, so you can rename or translate them. Set `enabled: false` to remove the
+button entirely.
+
+The filter and the [Hide Maxed Enchants](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings)
+setting stack — with both on, a player sees only unfinished enchants matching the current filter.
+
+> The default slot is **8**. If you have moved things around, make sure nothing else claims that
+> slot; `/xprison lint` reports GUI slot collisions for you.
+
 ## Marking the selected currency category
 
 **Since 2026.3.3.1.** The Tokens / Gems / Money buttons support a **`%selected%`** placeholder in their `name` and `lore`, so players can see at a glance which category they are looking at. It renders one of two configurable texts:

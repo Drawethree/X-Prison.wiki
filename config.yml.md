@@ -7,7 +7,7 @@ debug-sql-queries: false
 #
 # You normally do not need to touch this. All configs are written in MiniMessage and are rendered
 # correctly on every server:
-#   - Paper         : rendered with the server's Adventure library - gradients, hover and click all work.
+#   - Paper / Folia : rendered with the server's Adventure library - gradients, hover and click all work.
 #   - Spigot / Bukkit : automatically rendered down to classic colour codes. Colours, gradients, hex
 #     and formatting still display; only hover and click text cannot be shown.
 #
@@ -103,6 +103,45 @@ modules:
 supported-pickaxes:
   - DIAMOND_PICKAXE
   - NETHERITE_PICKAXE
+# One menu collecting every personal on/off switch a player has, so they don't
+# have to remember a different command for each one. Modules and addons register
+# their own switches here, so anything you install shows up automatically.
+toggles-menu:
+  command-aliases:
+    - toggles
+    - settings
+  title: '<gradient:#FFD700:#FFA500>Your Settings</gradient>'
+  rows: 3
+  slots: [10, 11, 12, 13, 14, 15, 16]
+  state-on: '<green><bold>ON</bold></green>'
+  state-off: '<red><bold>OFF</bold></red>'
+  # Placeholders: %toggle% (its name), %state% (the two strings above)
+  item:
+    material-on: LIME_DYE
+    material-off: GRAY_DYE
+    name: '<white>%toggle%: %state%'
+    lore:
+      - ' '
+      - '<italic:false><gray><italic>(( Click to switch ))</italic></gray>'
+
+# A short summary shown a few seconds after a player joins, listing only the things
+# actually waiting for them. If nothing is waiting, nothing is sent.
+welcome-back:
+  enabled: true
+  # Seconds to wait after joining, so the summary is not buried by join spam.
+  delay-seconds: 3
+  header: '<gradient:#FFD700:#FFA500><bold>WELCOME BACK</bold></gradient> <dark_gray>»</dark_gray> <white>You have things waiting:'
+  lines:
+    daily-reward: '<gray> • <white>Your daily reward is ready - <yellow>/daily'
+    quests: '<gray> • <white><yellow>%amount%</yellow> finished quest(s) to claim - <yellow>/quests'
+    autominer: '<gray> • <white><yellow>%time%</yellow> of AutoMiner time left - <yellow>/autominer'
+
+# Colours for every progress bar the plugin draws (rank, prestige, pickaxe level,
+# battle pass, and the %..._progress_bar% placeholders). Raw MiniMessage - any
+# tag works, including hex like <#55ff55> and gradients.
+progress-bar:
+  filled-color: '<green>'
+  empty-color: '<dark_gray>'
 # Aliases for main command
 main-command-aliases:
   - xprison
@@ -114,4 +153,23 @@ prefix: "<dark_gray>[</dark_gray><gradient:#f7b733:#fc4a1a><bold>X-PRISON</bold>
 player-data-save-interval: 5
 # Set to true once initial setup has been completed via /xprison setup
 setup-completed: false
+# Lets a menu be opened on another player's screen, which is how NPC plugins (Citizens, ZNPCs, ...)
+# hook into X-Prison menus - point the NPC at a console command such as 'blackmarket open %player%'.
+# Commands without sub-commands take the player directly:  /rankgui <player>, /daily <player>
+# Commands with sub-commands use the 'open' keyword:        /battlepass open <player>, /gang open <player>
+# The menu opens for the named player using their own data, and stays fully interactive for them.
+# Requires the 'xprison.menu.other' permission - the console always has it, so NPCs work out of the box.
+# Setting open-for-others to false disables the feature and answers with the no_permission message.
+menus:
+  open-for-others: true
+  messages:
+    # Sent when the console runs a menu command without naming a player.
+    players_only: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRISON</bold></gradient> <dark_gray>»</dark_gray> <white>This command can only be used by a player - name a player to open the menu for them.'
+    # Sent when the sender may not open menus for other players.
+    no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRISON</bold></gradient> <dark_gray>»</dark_gray> <white>You do not have permission to open menus for other players!'
+    # Sent when the named player is not online. Placeholders: %player%
+    player_not_online: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRISON</bold></gradient> <dark_gray>»</dark_gray> <white>Player <yellow>%player% <white>is not online!'
+    # Confirmation sent to a player who opened a menu for somebody else. Placeholders: %player%, %menu%
+    # The console never receives this, so NPC clicks do not spam the log. Leave empty to disable.
+    opened_for: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRISON</bold></gradient> <dark_gray>»</dark_gray> <white>Opened the <yellow>%menu% <white>menu for <yellow>%player%<white>.'
 ```

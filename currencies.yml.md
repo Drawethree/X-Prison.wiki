@@ -21,6 +21,32 @@ messages:
   player_not_online: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRISON</bold></gradient> <dark_gray>»</dark_gray> <white>Player <yellow>%player% <white>is not online!'
   currency_message_disabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>%currency% Messages <yellow><bold>OFF'
   currency_message_enabled: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>%currency% Messages <yellow><bold>ON'
+  bulk_confirm: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>This gives <yellow>%amount% %currency%</yellow> to <yellow>%targets%</yellow> and cannot be undone. Run <yellow>%command%</yellow> to confirm.'
+  bulk_started: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Paying <yellow>%targets%</yellow>...'
+  bulk_finished: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Gave <yellow>%amount% %currency%</yellow> to <yellow>%targets%</yellow> account(s).'
+  bulk_no_targets: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <red>No players matched that target.'
+  top_empty: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <white>Nobody has any %currency% yet.'
+  top_failed: '<gradient:#FFFF00:#FFD700:#FFA500><bold>CURRENCIES</bold></gradient> <dark_gray>»</dark_gray> <red>Could not load the leaderboard. Check the console.'
+# Richest-players leaderboard, shown by '/<currency> top [page]'.
+# Works for every currency below, including any you add yourself.
+leaderboard:
+  # How many players one page shows.
+  players-per-page: 10
+  # How far players can page back. Higher values mean heavier database queries.
+  max-pages: 10
+  # Results are cached for this many seconds so a busy server can't hammer the database.
+  cache-seconds: 60
+  # Shown when a UUID on the leaderboard has never been seen on this server.
+  unknown-player-name: 'Unknown Player'
+  # Placeholders: %currency%, %currency_name%, %page%
+  # On a {FOR_EACH_PLAYER} line you also get %position%, %player%, %amount%, %amount_raw%
+  format:
+    - ' '
+    - '<gradient:#FFD700:#FFA500><bold>TOP %currency%</bold></gradient> <dark_gray>(page %page%)'
+    - ' '
+    - '{FOR_EACH_PLAYER} <yellow>%position%.</yellow> <white>%player% <dark_gray>-</dark_gray> <gold>%amount%'
+    - ' '
+
 # Configuration for each available currency
 currencies:
   money:

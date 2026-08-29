@@ -3,7 +3,7 @@
 ```yaml
 messages:
   pickaxe_level_required: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>Your pickaxe must be <yellow>Level %pickaxe_level%</yellow> to buy this enchantment!'
-  no_pickaxe_found: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You do not have any diamond pickaxe!'
+  no_pickaxe_found: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You do not have a supported pickaxe!'
   enchant_max_level: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have already maxed out this enchantment.'
   enchant_max_level_exceed: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>This transaction would exceed the max level for this enchant.'
   enchant_min_level_exceed: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>This transaction would exceed the min level for this enchant.'
@@ -32,9 +32,6 @@ messages:
   value_no_pickaxe: '<gradient:#FFFF00:#FFD700:#FFA500><bold>VALUE</bold></gradient> <dark_gray>»</dark_gray> <white>You must hold a pickaxe in your hand.'
   value_value: '<gradient:#FFFF00:#FFD700:#FFA500><bold>VALUE</bold></gradient> <dark_gray>»</dark_gray> <yellow>%player%''s</yellow> <white>Pickaxe Value: <yellow>%amount%</yellow>'
   value_cooldown: '<gradient:#FFFF00:#FFD700:#FFA500><bold>VALUE</bold></gradient> <dark_gray>»</dark_gray> <white>Please wait <yellow>%time%</yellow> Seconds before using this command again.'
-  pickaxe_given: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have given pickaxe to <yellow>%player%</yellow>'
-  pickaxe_received: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have received pickaxe from <yellow>%sender%</yellow>'
-  pickaxe_inventory_full: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <yellow>%player%</yellow> <white>has full inventory!'
   prestige_finder: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE FINDER</bold></gradient> <dark_gray>»</dark_gray> <white>You''ve just found a <yellow>X%prestige%</yellow> Prestige Level while mining.'
   transaction_in_progress: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>Please wait for your other transaction to complete.'
   enchant_status_locked: '<gray>Locked Enchant'
@@ -136,6 +133,25 @@ enchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
+  # Cycles the enchant list through All -> Affordable -> Not maxed -> Owned.
+  # The choice is remembered per player until the server restarts.
+  # Placeholders: %filter% (current), %next_filter% (what one more click gives you)
+  filter:
+    enabled: true
+    slot: 8
+    material: HOPPER
+    name: '<white>Showing: <yellow><bold>%filter%</bold></yellow>'
+    lore:
+      - ' '
+      - '<italic:false><gray>Narrow the list down to the'
+      - '<italic:false><gray>enchants you actually want to see.'
+      - ' '
+      - '<italic:false><gray><italic>(( Click to show %next_filter% ))</italic></gray>'
+    names:
+      all: 'All enchants'
+      affordable: 'Affordable'
+      not-maxed: 'Not maxed'
+      owned: 'Owned'
   # Slots that hold enchant icons, and the order overflow fills them in.
   # Every enchant keeps the `slot` (and optional `page`) set in its own file under enchants/.
   # Anything that collides with an already-taken slot, or sits outside this list, is moved to
