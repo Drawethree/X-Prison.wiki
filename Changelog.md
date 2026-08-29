@@ -66,6 +66,9 @@ confirmation first, because it cannot be undone:
 > Run /tokens give @all 1000000 confirm to confirm.
 ```
 
+The command in that prompt is click-to-run and `confirm` tab-completes, so there is nothing to
+retype.
+
 `/setrank` and `/prestigeadmin set` now also work on players who are offline. The console tells you
 when rank-up commands and effects were skipped because nobody was there to receive them.
 

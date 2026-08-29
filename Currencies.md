@@ -79,6 +79,9 @@ The same data is available to holograms and scoreboards through
 > Run /tokens give @all 1000000 confirm to confirm.
 ```
 
+The command in that prompt is **click-to-run**, and `confirm` also tab-completes, so there is
+nothing to retype.
+
 Both run as one batched job off the main thread and report how many accounts were touched. Useful
 after downtime, when you want to compensate everyone without writing a loop.
 
