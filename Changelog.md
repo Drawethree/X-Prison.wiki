@@ -2,6 +2,76 @@
 
 ---
 
+## X-Prison 2026.3.6.1 — Readable symbols, clean lore, six fixes 🔧 (2026-08-31)
+
+A fix release for the two things players see first and four things owners hit when their setup is
+not the default one. No new options, no config changes — drop the jar in and restart.
+
+### Pickaxe lore no longer shows a stray `</white>`
+
+The pickaxe level progress bar was built as already-coloured text and then dropped into a lore line
+that still had colour tags of its own. The bar cancelled them, and the leftover closing tag was
+printed on the item:
+
+```
+Level: 2 [|||||||</white>]
+```
+
+The bar now carries its colours in the same form as the rest of the line, so the lore renders
+exactly as written. The same fix applies to the progress bar in the unlimited-prestige menu.
+`%xprison_pickaxe_progressbar%` is unchanged, so holograms and scoreboards keep working as they are.
+
+### The Tokens and Gems symbols render again
+
+Both currencies shipped with a prefix character that has no glyph in the standard Minecraft font, so
+every balance showed a white box instead of a symbol — in chat, in the mining summary, and anywhere
+else a currency prefix appears. Both defaults are now symbols the font actually has:
+
+```yaml
+tokens:
+  prefix: "✪"
+gems:
+  prefix: "✧"
+```
+
+If you already set your own `prefix` in `currencies.yml`, your value is kept — nothing is
+overwritten. See [Currencies](https://github.com/Drawethree/X-Prison/wiki/Currencies).
+
+### Rebirths work on servers without ranks
+
+Two fixes for [Rebirths](https://github.com/Drawethree/X-Prison/wiki/Rebirths), both of which bite
+setups built around private mines rather than public rank mines:
+
+- **The module loads with `modules.ranks: false`.** A rebirth's rank requirement was checked against
+  the Ranks module whether or not it was running, so the whole Rebirths module died with an internal
+  error at startup. Rank requirements are now skipped when Ranks is off, and a rebirth that still
+  enables one is reported as a config problem for that single rebirth instead of taking the module
+  down.
+- **`enabled: false` now really means off.** A disabled requirement was still *applied* when a player
+  rebirthed — a switched-off currency cost was deducted, and a switched-off rank or prestige
+  requirement still reset the player — even though it was correctly ignored when checking whether
+  they were eligible. Disabled requirements are now ignored in both places, so you can keep one in
+  the file as a template that costs nothing.
+
+### Rank multipliers pick the strongest rank
+
+When a player matched more than one entry under `rank-multipliers`, the entry listed **last** in the
+file won. A player who kept an old rank's permission after being promoted, or an owner who listed
+ranks strongest-first, quietly earned the weaker multiplier. X-Prison now compares what each matching
+rank grants and applies the highest, whatever order the file is in. See
+[Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers).
+
+### `/xprison player` reads properly and finds the pickaxe
+
+The Rebirth line printed the raw internal record, spilling that rebirth's entire requirement and
+reward list into chat instead of its prefix. The Pickaxe section only inspected the item in hand, so
+it was blank for any player whose pickaxe was elsewhere in their inventory — it now falls back to the
+first supported pickaxe it finds and says which one it used, and explains itself when the module is
+off or there is no pickaxe at all. Rank and Rebirth are read by UUID as well, so the whole card is
+accurate for offline players.
+
+---
+
 ## X-Prison 2026.3.6.0 — Sixteen quality-of-life changes 🛠️ (2026-08-29)
 
 A quality-of-life release, drawn from an audit of the source rather than a wishlist. Nothing here
