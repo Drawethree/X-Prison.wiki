@@ -10,6 +10,7 @@
   "maxLevel": 250,
   "chance": 0.0002,
   "initialCost": 2500,
+  "pickaxeLevelRequired": 1,
   "commands": [
     "cc give physical Coal 1 %player%",
     "cc give physical Iron 1 %player%",
@@ -34,7 +35,7 @@
     "name": "<blue>Key Finder</blue>",
     "material": "TRIPWIRE_HOOK",
     "customModelData": 0,
-    "slot": 22,
+    "slot": 20,
     "description": [
       "<gray>Increases your chance to find</gray>",
       "<gray>crate keys while mining.</gray>"

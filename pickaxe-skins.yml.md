@@ -90,5 +90,4 @@ skins-gui:
         - '<gray>and return to the plain pickaxe look.'
         - ' '
         - '<red>Click to reset'
-
 ```

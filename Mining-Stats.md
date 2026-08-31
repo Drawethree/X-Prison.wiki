@@ -47,7 +47,7 @@ Configure it in the `mining-hud` section of `mining-stats.yml`. It is **enabled 
 
 **Example line:**
 ```
-✦ $11.84T   $49.24T/m   ⛃21.28T/m   💠54.78B/m   20 BPS
+✦ $11.84T   $49.24T/m   ✪21.28T/m   ✧54.78B/m   20 BPS
 ```
 
 ### Placeholders
@@ -64,7 +64,7 @@ Compose the `format` line from any mix of these built-in placeholders (resolved 
 | `%xprison_prestige%` | Current prestige prefix (as configured) — via **PlaceholderAPI** |
 | any other `%...%` | Passed through to **PlaceholderAPI**, e.g. `%vault_eco_balance%`, `%luckperms_prefix%` |
 
-Currency values already include that currency's own prefix (`$` / `⛃` / `💠`) and short format (`T`/`B`/`M`), so you don't need to add them yourself.
+Currency values already include that currency's own prefix (`$` / `✪` / `✧`) and short format (`T`/`B`/`M`), so you don't need to add them yourself.
 
 ### Settings
 

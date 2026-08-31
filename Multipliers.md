@@ -148,7 +148,9 @@ Grant `xprison.multiplier.vip` through your permissions plugin to activate that 
 
 ### Which rank wins?
 
-If a player matches multiple rank keys, the **last matching key** in the config wins (keys are checked top-to-bottom, and the last match overrides earlier ones). Order your ranks from weakest to strongest in the config.
+If a player matches multiple rank keys, the **strongest** one wins: X-Prison compares the highest multiplier each matching key grants across all currencies and keeps the best. Config order does not matter, so a player who keeps a lower rank's permission after being promoted still gets their new rank's bonus.
+
+Older versions took the last matching key in file order instead, which meant a stale permission or a config listed strongest-first quietly gave the player the weaker multiplier.
 
 ---
 

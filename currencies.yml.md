@@ -73,7 +73,7 @@ currencies:
     format: "#.##"
     short-format: true
     trim-zeros: true
-    prefix: "⛃"
+    prefix: "✪"
     suffix: ""
     physical-item:
       material: SUNFLOWER
@@ -89,7 +89,7 @@ currencies:
     format: "#.##"
     short-format: true
     trim-zeros: true
-    prefix: "💠"
+    prefix: "✧"
     suffix: ""
     physical-item:
       custom_model_data: 0

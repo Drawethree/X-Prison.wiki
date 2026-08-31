@@ -9,6 +9,7 @@
   "maxLevel": 500,
   "currency": "TOKENS",
   "initialCost": 250,
+  "pickaxeLevelRequired": 1,
   "prestige": {
     "enabled": false,
     "maxPrestige": 5,

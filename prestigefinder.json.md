@@ -28,7 +28,7 @@
     "name": "<green>Prestige Finder</green>",
     "material": "ENDER_EYE",
     "customModelData": 0,
-    "slot": 23,
+    "slot": 24,
     "description": [
       "<gray>Increases your chance to discover</gray>",
       "<gray>prestige levels while mining.</gray>"

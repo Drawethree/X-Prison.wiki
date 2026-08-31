@@ -11,6 +11,7 @@
   "amountToGive": "level * 2500",
   "currency": "TOKENS",
   "initialCost": 10,
+  "pickaxeLevelRequired": 1,
   "currencyToGive": "TOKENS",
   "prestige": {
     "enabled": true,

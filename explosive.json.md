@@ -11,6 +11,7 @@
   "chance": 0.001,
   "currency": "GEMS",
   "initialCost": 5000,
+  "pickaxeLevelRequired": 1,
   "countBlocksBroken": false,
   "explosionType": "SPHERE",
   "currencyToGive": "MONEY",

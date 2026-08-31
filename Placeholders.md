@@ -120,7 +120,7 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency and formatted — e.g. `⛃1.24M Tokens, 💠45.3k Gems` |
+| `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency and formatted — e.g. `✪1.24M Tokens, ✧45.3k Gems` |
 | `%xprison_pickaxe_value_[currency]%` | Only that currency's share, formatted with its own `prefix`/`suffix`/`format` from `currencies.yml` |
 | `%xprison_pickaxe_value_[currency]_raw%` | Only that currency's share, as plain unformatted digits |
 | `%xprison_enchant_level_[enchant]%` | The held pickaxe's level of that enchant (`0` if not applied) |

@@ -77,21 +77,42 @@ until they click yes.
 
 ## Configuration Tips
 
-**Defining rebirth tiers** — each entry in `rebirths.yml` has an `id` and a `requirements` block. Requirements can include:
+**Defining rebirth tiers** — `rebirths:` is keyed by rebirth id. Each tier has a `prefix`, a list of
+`requirements`, and a `rewards.commands` list run from console when the player rebirths:
 
 ```yaml
 rebirths:
-  - id: 1
-    prefix: "<gradient:#FF0000:#FF6600>[R1]</gradient>"
+  '1':
+    prefix: "<gradient:#FF0000:#FF6600><bold>R1</bold></gradient>"
     requirements:
-      min-rank: 26         # player must be at rank 26 or higher
-      min-prestige: 10     # player must have prestige 10 or higher
-      money: 1000000       # player must spend 1,000,000 money
-    commands:
-      - "broadcast %player% has completed Rebirth 1!"
+      - type: rank
+        enabled: true
+        value: 26          # player must be at rank 26 or higher
+      - type: prestige
+        enabled: true
+        value: 10          # player must have prestige 10 or higher
+      - type: currency
+        enabled: true
+        currency: money
+        value: 10000000    # player must pay 10,000,000 money
+    rewards:
+      commands:
+        - "broadcast %player% has completed Rebirth 1!"
 ```
 
-**Multiple currency costs** — you can require more than one currency at once by listing multiple currency entries under `requirements`.
+**Multiple currency costs** — you can require more than one currency at once by listing several
+`type: currency` entries, each with its own `currency` and `value`.
+
+**`enabled: false` switches a requirement off completely.** A disabled requirement is not checked
+when deciding whether a player may rebirth, and it is not applied when they do. Versions up to
+2026.3.6.0 still applied it: a switched-off currency cost was deducted and a switched-off rank or
+prestige requirement still reset the player. Keep the entry with `enabled: false` if you want it as
+a template to turn on later; it now costs the player nothing.
+
+**Rank requirements need the Ranks module.** If you run `modules.ranks: false` — common on servers
+built around private mines — leave every `type: rank` requirement at `enabled: false`. A rank
+requirement that is still enabled with Ranks off is reported as a config problem for that one
+rebirth on startup; the rest of the module, and every other rebirth, loads normally.
 
 **Gradient prefixes** — rebirth prefixes support MiniMessage formatting, including gradients, for visually distinct tiers.
 

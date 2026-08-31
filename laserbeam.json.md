@@ -30,7 +30,7 @@
     "name": "<red>Laser</red>",
     "material": "REDSTONE",
     "customModelData": 0,
-    "slot": 21,
+    "slot": 23,
     "description": [
       "<gray>Shoots a powerful laser in the direction</gray>",
       "<gray>you're mining, breaking blocks instantly.</gray>",

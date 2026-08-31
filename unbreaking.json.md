@@ -8,6 +8,7 @@
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 500,
   "initialCost": 25,
+  "pickaxeLevelRequired": 1,
   "currency": "TOKENS",
   "prestige": {
     "enabled": false,

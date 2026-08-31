@@ -13,6 +13,7 @@
   "amountToGive": "level * 1000",
   "currency": "TOKENS",
   "initialCost": 20,
+  "pickaxeLevelRequired": 1,
   "currencyToGive": "MONEY",
   "prestige": {
     "enabled": false,
@@ -28,7 +29,8 @@
   "gui": {
     "name": "<yellow>Currency Finder</yellow>",
     "material": "SUNFLOWER",
-    "slot": 35,
+    "slot": 33,
+    "page": 1,
     "description": [
       "<gray>This is your custom currency finder enchant!</gray>",
       " ",

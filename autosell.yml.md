@@ -14,6 +14,10 @@ messages:
 enable-autosell-automatically: true
 
 # Should blocks be smelted when mined? Example: STONE -> COBBLESTONE, IRON_ORE -> IRON_INGOT
+# Applies to every drop that lands in the player's inventory, including blocks broken by area
+# enchants (Explosive, Jackhammer, Nuke, Layer, ...) and by Bombs.
+# It does not change AutoSell earnings: sold blocks are priced by block type and never become items,
+# so a player with AutoSell on is unaffected.
 auto-smelt:
   enabled: false
   map:

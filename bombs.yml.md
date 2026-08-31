@@ -93,5 +93,4 @@ messages:
   items_sold: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>Auto-sold %amount% items for <yellow>%price%<gray>."
   items_collected: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <gray>Collected <yellow>%amount%<gray> blocks into your inventory."
   cooldown: "<gradient:#FF5555:#AA0000:#550000><bold>BOMBS</bold></gradient> <dark_gray>»</dark_gray> <red>You can drop next bomb in %time% seconds."
-
 ```

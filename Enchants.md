@@ -175,7 +175,7 @@ exactly as it always has.
 |-------------|---------|
 | `%xprison_pickaxe_level%` | Current pickaxe level |
 | `%xprison_pickaxe_progress%` | Progress bar toward next pickaxe level |
-| `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency (`⛃1.24M Tokens, 💠45.3k Gems`) |
+| `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency (`✪1.24M Tokens, ✧45.3k Gems`) |
 | `%xprison_pickaxe_value_[currency]%` | Only that currency's share, formatted |
 | `%xprison_pickaxe_value_[currency]_raw%` | Only that currency's share, as plain digits |
 

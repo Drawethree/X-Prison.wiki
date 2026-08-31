@@ -8,6 +8,7 @@
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 2000,
   "initialCost": 1000,
+  "pickaxeLevelRequired": 1,
   "currency": "TOKENS",
   "blacklist": [
     "BEDROCK"

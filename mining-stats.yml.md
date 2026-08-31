@@ -46,6 +46,6 @@ mining-hud:
   #     %xprison_prestige_id%     - current prestige level (number)      [requires PlaceholderAPI]
   #     %xprison_prestige%        - current prestige prefix (as configured in prestiges.yml)
   #     %vault_eco_balance%, %luckperms_prefix%, ...
-  # Currency values already include that currency's own prefix ($ / ⛃ / 💠) and short format (T/B/M).
+  # Currency values already include that currency's own prefix ($ / ✪ / ✧) and short format (T/B/M).
   format: "<light_purple>✦ P%xprison_prestige_id%  <green>%money_per_min%<gray>/m  <gold>%tokens_per_min%<gray>/m  <aqua>%gems_per_min%<gray>/m  <dark_aqua>%blocks_per_sec% <gray>BPS"
 ```

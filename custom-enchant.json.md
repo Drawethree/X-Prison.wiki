@@ -29,6 +29,7 @@
     "material": "COMMAND_BLOCK",
     "customModelData": 0,
     "slot": 34,
+    "page": 1,
     "description": [
       "<gray>This is your custom enchant!</gray>",
       " ",

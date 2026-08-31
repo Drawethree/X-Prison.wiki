@@ -10,6 +10,7 @@
   "chance": 0.00002,
   "currency": "GEMS",
   "initialCost": 12500,
+  "pickaxeLevelRequired": 1,
   "prestige": {
     "enabled": false,
     "maxPrestige": 5,
@@ -25,7 +26,7 @@
     "name": "<light_purple>Block Booster</light_purple>",
     "material": "ENCHANTING_TABLE",
     "customModelData": 0,
-    "slot": 24,
+    "slot": 21,
     "description": [
       "<gray>Chance to activate a </gray><light_purple>x2 Block Boost </light_purple><gray>for</gray>",
       "<gray>5 minutes while mining.</gray>"

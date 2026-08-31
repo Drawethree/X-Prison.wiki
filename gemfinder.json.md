@@ -28,7 +28,7 @@
     "name": "<green>Gem Finder</green>",
     "material": "EMERALD",
     "customModelData": 0,
-    "slot": 33,
+    "slot": 34,
     "description": [
       "<gray>Increases your chance to discover rare gems</gray>",
       "<gray>while mining.</gray>"

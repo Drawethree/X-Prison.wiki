@@ -27,7 +27,7 @@
     "name": "<yellow>Autosell</yellow>",
     "material": "BOOK",
     "customModelData": 0,
-    "slot": 34,
+    "slot": 35,
     "description": [
       "<gray>Automatically sells all mined items</gray>",
       "<gray>directly to the shop as you mine.</gray>"

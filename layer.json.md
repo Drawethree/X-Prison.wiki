@@ -31,7 +31,7 @@
     "name": "<blue>Layer</blue>",
     "material": "HOPPER",
     "customModelData": 0,
-    "slot": 20,
+    "slot": 22,
     "description": [
       "<gray>Breaks an entire layer of blocks</gray>",
       "<gray>at once while mining.</gray>"
