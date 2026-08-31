@@ -48,7 +48,7 @@ tiers:
   '10':
     # Commands run when a player reaches this tier. %player% is their name.
     rewards:
-      - 'broadcast &b%player% &7has maxed out their pickaxe quality!'
+      - 'xprison broadcast &b%player% &7has maxed out their pickaxe quality!'
 # The menu opened by the command above and by the Quality button in the pickaxe menu.
 quality_menu:
   title: '<gradient:#00E5FF:#00838F>Pickaxe Quality</gradient>'

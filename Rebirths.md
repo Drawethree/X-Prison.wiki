@@ -97,7 +97,7 @@ rebirths:
         value: 10000000    # player must pay 10,000,000 money
     rewards:
       commands:
-        - "broadcast %player% has completed Rebirth 1!"
+        - "xprison broadcast %player% has completed Rebirth 1!"
 ```
 
 **Multiple currency costs** — you can require more than one currency at once by listing several

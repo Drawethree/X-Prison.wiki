@@ -31,7 +31,7 @@ lucky-blocks:
     - tokens give %player% 1000
   DIAMOND_BLOCK:
     - tokens give %player% 5000
-    - broadcast %player% hit a diamond lucky block!
+    - xprison broadcast %player% hit a diamond lucky block!
 ```
 
 The full form adds drop chances:

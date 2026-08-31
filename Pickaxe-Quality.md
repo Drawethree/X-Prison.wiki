@@ -85,7 +85,7 @@ tiers:
     permission: 'xprison.pickaxequality.tier5'
   '10':
     rewards:
-      - 'broadcast &b%player% &7has maxed out their pickaxe quality!'
+      - 'xprison broadcast &b%player% &7has maxed out their pickaxe quality!'
 ```
 
 Costs are read as text, so exponent notation (`'2.5E30'`) is safe on OP-scale servers.

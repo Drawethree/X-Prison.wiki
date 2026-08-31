@@ -89,6 +89,7 @@ Set `open-for-others: false` to disable the feature entirely.
 | `/xprison player <name>` | `xprison.admin` | One card of everything X-Prison knows about a player. Works offline. Aliases: `playerinfo`, `lookup` |
 | `/xprison perms [player]` | `xprison.admin` | List every permission node with what it gates; add a player to see which they hold. Alias: `permissions` |
 | `/xprison sim <ranks\|prestige> <income per hour>` | `xprison.admin` | Estimate the hours to each rank or prestige. Alias: `simulate` |
+| `/xprison broadcast <message>` | `xprison.admin` | Send a MiniMessage-formatted announcement to every online player. Use this instead of the server's `/broadcast` in reward command lists — EssentialsX escapes MiniMessage tags, so gradients would print as raw text. Alias: `bc` |
 
 The main command also accepts `/prison` by default. Aliases are configurable via `main-command-aliases` in `config.yml`.
 
