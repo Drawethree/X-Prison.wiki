@@ -30,6 +30,17 @@ confirm:
     - '<gray>This cannot be undone.'
     - ' '
 
+# Automatically rebirth players the moment they meet every requirement of their next rebirth.
+# Off by default - rebirth resets rank and prestige, so most servers want the player to choose.
+# The confirmation screen is skipped for an automatic rebirth.
+auto-rebirth: false
+# How often, in seconds, to check online players for an automatic rebirth.
+auto-rebirth-interval: 5
+# Whether a player who has never opened /toggles is auto-reborn. Each player overrides this
+# for themselves in /toggles; the toggle only appears while auto-rebirth above is true.
+auto-rebirth-default: true
+# Name of the Auto Rebirth entry in the /toggles menu.
+auto-rebirth-toggle-name: 'Auto Rebirth'
 rebirth-title:
   enabled: true
   title: '&c&lREBIRTH'
@@ -167,9 +178,3 @@ gui:
       name: '<yellow>Next Page »'
       lore: []
 ```
-
-## Big numbers (OP servers)
-
-A `currency` requirement's `value` accepts exact very large amounts — write the full number (e.g.
-`value: 1000000000000000000000000` for 10²⁴) for `S`-scale rebirth gates. The amount is compared
-against the player's balance and deducted **exactly**.

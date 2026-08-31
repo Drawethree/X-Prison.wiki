@@ -5,7 +5,7 @@ X-Prison keeps its own log file in `plugins/X-Prison/logs/`, separate from the s
 timestamped, with colour codes removed, and with full stack traces preserved.
 
 The point is support: instead of asking you to find X-Prison's lines in a log shared with every other
-plugin on the server, a bug report becomes "attach `errors.log`", or simply `/xprison logs dump`.
+plugin on the server, a bug report becomes "attach `errors/errors.log`", or simply `/xprison logs dump`.
 
 ---
 
@@ -21,19 +21,45 @@ plugin on the server, a bug report becomes "attach `errors.log`", or simply `/xp
 
 ---
 
-## The files
+## The folder
 
-| File | What it holds |
-|------|---------------|
+The folder holds **one file and four subfolders**, so `latest.log` is always the first thing you see:
+
+```
+plugins/X-Prison/logs/
+├── latest.log
+├── archive/
+│   ├── 2026-07-27-1.log.gz
+│   └── 2026-07-28-1.log.gz
+├── errors/
+│   ├── errors.log
+│   └── 2026-07-27-1.log.gz
+├── debug/
+│   ├── debug.log
+│   └── 2026-07-27-1.log.gz
+└── dumps/
+    └── xprison-support-2026-07-28-164512.zip
+```
+
+| Where | What it holds |
+|-------|---------------|
 | `latest.log` | Everything X-Prison logged during the current session |
-| `errors.log` | Warnings and errors only — **this is the file to attach to a bug report** |
-| `debug.log` | Everything produced by `debug-mode: true`, kept out of `latest.log` |
-| `2026-07-27-1.log.gz` | A rolled archive of a previous `latest.log` |
-| `errors-2026-07-27-1.log.gz` | A rolled archive of a previous `errors.log` |
-| `xprison-support-*.zip` | A support bundle produced by `/xprison logs dump` |
+| `archive/` | Rolled copies of `latest.log` |
+| `errors/errors.log` | Warnings and errors only — **this is the file to attach to a bug report** |
+| `errors/*.log.gz` | Rolled copies of `errors.log` |
+| `debug/debug.log` | Everything produced by `debug-mode: true`, kept out of `latest.log` |
+| `debug/*.log.gz` | Rolled copies of `debug.log` |
+| `dumps/` | Support bundles produced by `/xprison logs dump` |
+
+Rolled files are named after the day they cover, so `errors/2026-07-27-1.log.gz` is the first error
+file rolled on the 27th. They carry no prefix — the folder already says which log they came from.
 
 A new `latest.log` is started every time the server starts, so the live file always describes the
 current run.
+
+> **Updating from an older version?** Nothing to do. The first time X-Prison starts with this
+> layout it sorts any loose files already in `logs/` into the new folders and reports how many it
+> moved. Nothing is deleted.
 
 ---
 
@@ -85,8 +111,9 @@ the date changes. Rolled files are compressed to `.gz`, which typically shrinks 
 read them with `zgrep`, 7-Zip, or any archive tool.
 
 Old archives are removed automatically — anything past `retention.max-age-days` (14), and, if the
-folder still exceeds `retention.max-total-size-mb` (500), the oldest archives until it fits.
-`latest.log` and `errors.log` are never deleted.
+folder still exceeds `retention.max-total-size-mb` (500), the oldest archives until it fits. The cap
+covers `logs/` and all of its subfolders together. The three files being written right now —
+`latest.log`, `errors/errors.log` and `debug/debug.log` — are never deleted.
 
 > **Note on privacy:** logs contain player names and UUIDs, so `retention.max-age-days` doubles as
 > how long that information is kept on disk.
@@ -100,10 +127,14 @@ folder still exceeds `retention.max-total-size-mb` (500), the oldest archives un
 | `/xprison logs` | Where the log is, how large it is, how many lines this session |
 | `/xprison logs dump` | Package the logs into a zip, ready to attach to a bug report |
 
-`/xprison logs dump` collects `latest.log`, `errors.log`, the five most recent archives and a copy of
-your `config.yml` **with the database host, username and password removed**. Database credentials are
-also masked in the log files themselves, because JDBC drivers routinely put the connection string
-into their exception messages.
+`/xprison logs dump` writes its zip into `logs/dumps/`. It collects `latest.log`, `errors/errors.log`,
+`debug/debug.log`, the three most recent archives from `archive/` and from `errors/`, and a copy of
+your `config.yml` **with the database host, username and password removed** — keeping the folder
+structure inside the zip. Rolled debug archives are left out on purpose: they run to tens of
+megabytes each, and the live `debug.log` is already in there.
+
+Database credentials are also masked in the log files themselves, because JDBC drivers routinely put
+the connection string into their exception messages.
 
 `/xprison health-check` reports whether file logging is active and how large the file is.
 
@@ -115,7 +146,7 @@ into their exception messages.
 still controlled by `debug-mode` in
 [`config.yml`](https://github.com/Drawethree/X-Prison/wiki/config.yml).
 
-Debug output goes to its **own file**, `logs/debug.log`, so switching `debug-mode: true` on does not
+Debug output goes to its **own file**, `logs/debug/debug.log`, so switching `debug-mode: true` on does not
 drown out `latest.log`. Debug lines are marked `[DEBUG]` and carry the module that produced them:
 
 ```

@@ -41,3 +41,22 @@
   }
 }
 ```
+
+### The `commands` list
+
+`KeyallsEnchant` reads `commands` as a **plain list of strings** and picks one at random, with
+equal probability, on each proc — repeat a line to weight it. It is **not** the weighted
+`{ "commands": [...], "chance": N }` object form used by `custom-enchant.json`; mixing the two up
+breaks whichever file gets the wrong shape.
+
+Each command should give a key to *everyone online*, not to one player. The shipped default
+targets **CrazyCrates** (`cc giveall physical <crate> <n>`). For **ExcellentCrates**, which is what
+the OP Prison Server Setup ships, the equivalent takes no player argument:
+
+```json
+  "commands": [
+    "crate key giveall tokenkey 1",
+    "crate key giveall grindkey 1",
+    "crate key giveall normalkey 1"
+  ],
+```

@@ -6,8 +6,22 @@
 #  no longer have to dig X-Prison's lines out of the server-wide latest.log.
 #  Add-on output is included too, tagged [Addon:Name].
 #
-#  When reporting a problem, send plugins/X-Prison/logs/errors.log - or run
-#  /xprison logs dump, which packages everything up for you.
+#  The folder keeps one file and four subfolders, so latest.log is always the
+#  first thing you see:
+#
+#    logs/
+#      latest.log            <- the session running right now
+#      archive/              <- rolled copies of latest.log
+#      errors/errors.log     <- warnings and errors only, plus its own rolled copies
+#      debug/debug.log       <- debug output only, plus its own rolled copies
+#      dumps/                <- support bundles from /xprison logs dump
+#
+#  Rolled files are named by the day they cover - errors/2026-09-01-1.log.gz is
+#  the first error file rolled on the 1st. Folders left over from an older
+#  version are tidied into this layout automatically on the first start.
+#
+#  When reporting a problem, send plugins/X-Prison/logs/errors/errors.log - or
+#  run /xprison logs dump, which packages everything up for you.
 #
 #  IMPORTANT - this file controls what is WRITTEN TO DISK. What is *produced*
 #  is still controlled by 'debug-mode' and 'debug-sql-queries' in config.yml.
@@ -47,7 +61,8 @@ rotation:
   # Also start a new file when the date changes.
   daily: true
   # Compress rolled files to .gz. They shrink roughly tenfold; read them with
-  # zgrep, 7-Zip, or any archive tool.
+  # zgrep, 7-Zip, or any archive tool. Rolled files go to archive/, errors/ and
+  # debug/ - never next to latest.log.
   compress: true
 
 retention:
@@ -55,8 +70,9 @@ retention:
   # Note that logs contain player names and UUIDs, so this doubles as how long
   # that information is kept on disk.
   max-age-days: 14
-  # Hard cap on the total size of the logs folder; the oldest rolled files are
-  # deleted first. 0 disables it. latest.log and errors.log are never deleted.
+  # Hard cap on the total size of the logs folder and its subfolders; the oldest
+  # rolled files are deleted first. 0 disables it. The three files currently
+  # being written - latest.log, errors.log and debug.log - are never deleted.
   max-total-size-mb: 500
   # How often (in minutes) the cleanup runs.
   cleanup-interval-minutes: 60
@@ -64,7 +80,7 @@ retention:
   clean-on-startup: true
 
 # A second file containing only warnings and errors - the one to attach to a
-# bug report.
+# bug report. It lives in logs/errors/ together with its rolled copies.
 error-file:
   enabled: true
   name: errors.log
@@ -75,7 +91,8 @@ error-file:
 # on a busy server it can be tens of thousands of lines a minute - which is why
 # it gets a bigger size cap and its own rotation.
 #
-# Set enabled: false to fold debug back into latest.log instead.
+# It lives in logs/debug/ together with its rolled copies. Set enabled: false to
+# fold debug back into latest.log instead.
 debug-file:
   enabled: true
   name: debug.log

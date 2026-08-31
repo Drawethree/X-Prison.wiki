@@ -40,6 +40,7 @@ region-settings:
   flags:
     block-break: ALLOW
     upc-enchants: ALLOW
+    mine-bombs: ALLOW
 
 # Lines displayed by the hologram that floats above each mine.
 # Supports legacy color codes (&a, &7, etc.). Placeholders: %mine%, %blocks%, %time%.

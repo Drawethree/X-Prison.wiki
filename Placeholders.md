@@ -66,6 +66,7 @@ A position nobody occupies yet returns the configured `unknown-player-name`.
 |-------------|-------------|
 | `%xprison_prestige%` | Player's current prestige prefix |
 | `%xprison_prestige_id%` | Player's prestige level as a number |
+| `%xprison_prestige_id_formatted%` | Player's prestige level shortened with the `number-format.suffixes` from `config.yml` (`1,000,000` becomes `1.0M`) |
 | `%xprison_prestige_progress%` | Progress toward the next prestige as a percentage (e.g. `42%`) |
 | `%xprison_prestige_progress_bar%` | Visual progress bar toward the next prestige |
 
@@ -77,6 +78,7 @@ A position nobody occupies yet returns the configured `unknown-player-name`.
 |-------------|-------------|
 | `%xprison_rebirth%` | Player's current rebirth prefix |
 | `%xprison_rebirth_id%` | Player's current rebirth as a number (`0` if none) |
+| `%xprison_rebirth_id_formatted%` | Same, shortened with the `number-format.suffixes` from `config.yml` |
 
 ---
 

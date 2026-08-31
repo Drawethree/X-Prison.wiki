@@ -43,3 +43,26 @@
   }
 }
 ```
+
+### The `commands` list
+
+`KeyFinderEnchant` reads `commands` as a **plain list of strings** and picks one at random,
+with equal probability, on each proc. Repeat a line to make it more likely.
+
+This is **not** the same shape as `custom-enchant.json`, which extends `CommandRewardEnchantBase`
+and takes a list of `{ "commands": [...], "chance": N }` objects with explicit weights. Putting
+objects in this file makes every proc fail, and putting bare strings in `custom-enchant.json`
+stops that enchant loading at all.
+
+`%player%` is replaced with the miner's name. The shipped default targets **CrazyCrates**
+(`cc give physical <crate> <n> <player>`); if you run a different crate plugin, rewrite these lines
+for it. For **ExcellentCrates**, which is what the OP Prison Server Setup ships, the equivalent is:
+
+```json
+  "commands": [
+    "crate key give %player% tokenkey 1",
+    "crate key give %player% grindkey 1",
+    "crate key give %player% normalkey 1",
+    "crate key give %player% celestialkey 1"
+  ],
+```

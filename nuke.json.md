@@ -10,7 +10,7 @@
   "chance": 0.0002,
   "initialCost": 2500,
   "pickaxeLevelRequired": 1,
-  "removeBlocks": false,
+  "removeBlocks": true,
   "countBlocksBroken": false,
   "useEvents": true,
   "currency": "GEMS",
@@ -40,11 +40,12 @@
 }
 ```
 
-Nuke ships **reward-only** (`removeBlocks: false`): it pays out for the whole mine but destroys
-nothing, which is by far its cheapest mode. Set `removeBlocks: true` to make it actually clear the
-mine.
+Nuke ships `removeBlocks: true`, so it does what its description says: it clears the mine and the
+blocks it pays for are gone. Set `removeBlocks: false` to run it **reward-only** instead - it then
+pays out for the whole mine while destroying nothing, which is by far its cheapest mode but also
+means the payout costs the mine nothing at all. Do that only deliberately.
 
-As an **area enchant** it also accepts `eventStrategy` and `maxBlocks` — see
+As an **area enchant** it also accepts `eventStrategy` and `maxBlocks` - see
 [Shared area-enchant settings](Enchants#shared-area-enchant-settings). The `useEvents` key above is
-the legacy form of `eventStrategy`; note that while `removeBlocks` is `false` the strategy is forced
-to `NONE`, so `useEvents: true` has no effect until you enable block removal.
+the legacy form of `eventStrategy`; note that if you set `removeBlocks: false` the strategy is
+forced to `NONE`, so `useEvents: true` has no effect while block removal is off.

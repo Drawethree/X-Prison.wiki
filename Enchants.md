@@ -109,7 +109,7 @@ The two combine: an enchant that is **both maxed and toggled off** keeps its MAX
 | Enchant | Effect |
 |---------|--------|
 | Explosive | Breaks blocks in a radius |
-| Nuke | Clears the entire mine. **Reward-only by default (`removeBlocks: false`) for performance** — set `removeBlocks: true` in `nuke.json` to enable the full mine-clear. |
+| Nuke | Clears the entire mine. Set `removeBlocks: false` in `nuke.json` to make it **reward-only** — it then pays for the mine without destroying it, which is cheaper but means the payout costs the mine nothing. |
 | Layer / Jackhammer | Breaks an entire horizontal layer |
 | Laser Beam | Breaks a straight line of blocks |
 
@@ -217,7 +217,7 @@ list through four views:
 |--------|-------|
 | **All enchants** | Everything, in the layout you configured |
 | **Affordable** | Only enchants the player can buy the next level of right now |
-| **Not maxed** | Only enchants with upgrading left to do |
+| **Not maxed** | Only enchants with something left to do — levels to buy, or a prestige ready to claim |
 | **Owned** | Only enchants the player already has at least one level of |
 
 Anything other than *All enchants* packs the results together the way Hide Maxed Enchants does, so

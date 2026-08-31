@@ -66,6 +66,11 @@ The Ranks module provides classic prison rank progression. Players spend currenc
 
 **Auto rankup** — when `auto-rankup: true`, the plugin checks on the configured interval (default every 2 seconds) whether the player can afford another rank and ranks them up automatically. Each pass ranks the player up to the **highest rank they can currently afford** (like `/rankup max`), not just a single rank per interval. Disable it if you prefer a manual flow.
 
+**Since 2026.3.6.2** each player can switch auto rankup off for themselves in `/toggles` (the entry
+appears only while `auto-rank-up` is on). A player who has never touched it follows
+`auto-rank-up-default` (`true`). Rename the entry with `auto-rank-up-toggle-name`, or deny
+`xprison.ranks.autorankup` to hide it from a group.
+
 **Title animation** — a configurable title is shown on rankup. Customise the text, fade-in, stay, and fade-out times in `ranks.yml`.
 
 ---

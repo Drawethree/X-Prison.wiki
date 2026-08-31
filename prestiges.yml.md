@@ -4,6 +4,7 @@ messages:
   prestige_up: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>Congratulations, you prestiged up to <white>%Prestige%'
   not_enough_currency_prestige: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>You don''t have enough %currency% to prestige. You need <yellow>%cost% %currency%'
   last_prestige: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>You are at the last Prestige and have no more Prestiges.'
+  max_prestige_rebirth: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>You have reached the highest Prestige. Use <yellow>/rebirth <white>to keep going.'
   not_last_rank: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>You must be last rank to prestige.'
   top_updating: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient>  <white>currently updating...'
   prestige_set: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>You have set <yellow>%player%''s <white>prestige to <yellow>%amount%'
@@ -39,6 +40,11 @@ currency: "money"
 auto-prestige: false
 #Interval in seconds to check for possible prestige
 auto-prestige-interval: 2
+# Whether a player who has never opened /toggles is auto-prestiged. Each player overrides this
+# for themselves in /toggles; the toggle only appears while auto-prestige above is true.
+auto-prestige-default: true
+# Name of the Auto Prestige entry in the /toggles menu.
+auto-prestige-toggle-name: 'Auto Prestige'
 # Title shown to player on prestige. Supports MiniMessage. Placeholders: %prestige% (new prestige prefix), %old_prestige% (old prestige prefix)
 prestige-title:
   enabled: true
@@ -75,9 +81,11 @@ unlimited_prestiges:
   # Rewarding players after each prestige
   rewards-per-prestige:
     enabled: false
-    # Commands to be exectured
+    # Commands to be exectured. These run on every prestige, so a player who climbs
+    # several at once gets one chat line per grant - add -s to a currency give to
+    # hand it over silently and leave the prestige message on its own.
     rewards:
-      - 'money give %player% 1'
+      - 'money give %player% 1 -s'
   # Rewarding players on different prestiges
   rewards:
     10:
@@ -196,10 +204,3 @@ gui:
       name: '<yellow>Next Page »'
       lore: []
 ```
-
-## Big numbers (OP servers)
-
-`Cost` (fixed prestiges) and `unlimited_prestiges.prestige_cost` accept exact very large values — write
-the full number for `S`-scale prestige costs. Costs are compared and deducted **exactly**, including
-the `increase_cost` compounding, which is computed at high precision (exact for any cost a player can
-reach). *(Older versions capped costs at ~9.2 quintillion.)*

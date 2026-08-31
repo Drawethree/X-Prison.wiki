@@ -14,6 +14,8 @@ The Bombs module adds throwable explosive items that clear large areas of a mine
 | On explode | Sells if player's AutoSell is on, else blocks go to inventory (never lost) |
 | Custom model data | Yes — resource-pack compatible |
 | Throw cooldown | Configurable (default: 3 s) |
+| Where usable | Only inside a region flagged `mine-bombs: ALLOW` |
+| Blocks affected | Only blocks belonging to a mine, never the surrounding world |
 
 ---
 
@@ -67,6 +69,33 @@ bombs:
     explosion-delay: 3
     custom-model-data: 0
 ```
+
+**Bombs only work inside mines** — a bomb can only be thrown inside a WorldGuard region that has the `mine-bombs` flag set to `ALLOW`, exactly like the `upc-enchants` flag used by area enchants. Anywhere else the throw is cancelled, the bomb stays in the player's inventory, and they are shown the `not_in_mine` message.
+
+This exists because an explosion only ever removes blocks that belong to a mine — a bomb thrown at spawn or in a hub was silently consumed and broke nothing, costing the player the bomb for no reason. The flag stops the throw before that happens.
+
+Mines created by X-Prison get the flag automatically (it ships in `mines.yml` under `region-settings.flags`). For **hand-made regions and private mines**, set it yourself:
+
+```
+/rg flag <region> mine-bombs allow
+```
+
+For **private mines**, flag the whole plot region, not just the inner mine region. Players stand on the mine wall or elsewhere in their plot when they throw, and the explosion is filtered to mine blocks anyway, so the surrounding build is never at risk:
+
+```yaml
+    mine:
+      wg-flags:
+        block-break: ALLOW
+        upc-enchants: ALLOW
+        mine-bombs: ALLOW
+    region:
+      wg-flags:
+        build: DENY
+        block-break: DENY
+        mine-bombs: ALLOW
+```
+
+> **Upgrading?** Regions created before this version do not have the flag. Run the command above on every mine region (and add `mine-bombs: ALLOW` to your private-mine plugin's schematic flags) or bombs will do nothing there.
 
 **Throw cooldown** — set `throw-cooldown` (seconds) to prevent players from spamming bombs. The cooldown is shared across all bomb types.
 

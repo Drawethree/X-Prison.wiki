@@ -333,6 +333,16 @@ Individual tiers may additionally require their own permission via the `permissi
 Modules and addons register their own switches into this menu, so anything you install appears
 automatically. Aliases are configurable via `toggles-menu.command-aliases` in `config.yml`.
 
+**Since 2026.3.6.2** the menu also holds **Auto Rankup**, **Auto Prestige** and **Auto Rebirth**.
+Each one only appears while the matching server-wide setting (`auto-rank-up` in `ranks.yml`,
+`auto-prestige` in `prestiges.yml`, `auto-rebirth` in `rebirths.yml`) is on — the server decides
+whether the feature exists at all, the player decides whether it applies to them. A player's choice
+is stored in the database and survives relogs and restarts; players who have never touched the
+toggle follow the `*-default` setting in the same file (`true`, so nothing changes for a server that
+already runs these). Deny `xprison.ranks.autorankup`, `xprison.prestiges.autoprestige` or
+`xprison.rebirth.autorebirth` to hide a toggle from a group — they are allowed unless explicitly
+denied, so you can also sell them as a donor perk by denying them in the default group.
+
 ---
 
 ## Permissions Reference

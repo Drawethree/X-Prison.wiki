@@ -188,6 +188,6 @@ When reporting a bug, the quickest thing you can do is run **`/xprison logs dump
 it produces. It contains X-Prison's own log, the errors-only log, and a copy of your `config.yml` with
 the database credentials removed — which is everything normally asked for in the first reply.
 
-Failing that, attach `plugins/X-Prison/logs/errors.log`, or include your **server version**,
+Failing that, attach `plugins/X-Prison/logs/errors/errors.log`, or include your **server version**,
 **X-Prison version**, and the **full console error** (use a paste site). See the
 [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging) page for details.

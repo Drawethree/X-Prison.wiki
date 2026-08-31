@@ -15,6 +15,11 @@ currency: "money"
 auto-rank-up: false
 #Interval in seconds to check for possible auto rank up
 auto-rank-up-interval: 2
+# Whether a player who has never opened /toggles is auto-ranked. Each player overrides this
+# for themselves in /toggles; the toggle only appears while auto-rank-up above is true.
+auto-rank-up-default: true
+# Name of the Auto Rankup entry in the /toggles menu.
+auto-rank-up-toggle-name: 'Auto Rankup'
 # Title shown to player on rank-up. Supports MiniMessage. Placeholders: %rank% (new rank prefix), %old_rank% (old rank prefix)
 rankup-title:
   enabled: true
@@ -109,7 +114,3 @@ gui:
       name: '<yellow>Next Page »'
       lore: []
 ```
-
-## Big numbers (OP servers)
-
-`Cost` accepts exact very large values — write the full number (e.g. `Cost: 1000000000000000000000000` for 10²⁴) to configure `S`-scale rankups. The cost is compared against the player's balance and deducted **exactly**, so buying a rank leaves no leftover dust. *(Older versions capped `Cost` at ~9.2 quintillion.)*

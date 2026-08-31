@@ -72,6 +72,7 @@ The cost check runs before the prompt, and nothing is deducted until the player 
 |-------------|---------|
 | `%xprison_prestige%` | Current prestige display prefix (e.g. `[P5]`) |
 | `%xprison_prestige_id%` | Current prestige level as a number |
+| `%xprison_prestige_id_formatted%` | Current prestige level in short form (`1.0M` instead of `1,000,000`), using `number-format.suffixes` from `config.yml` |
 
 ---
 
@@ -82,6 +83,11 @@ The cost check runs before the prompt, and nothing is deducted until the player 
 **Unlimited prestiges** — set `unlimited-prestiges: true` to allow players to keep prestiging forever. Disable it and set `max-prestige` to cap progression.
 
 **Auto prestige** — set `auto-prestige: true` (with `auto-prestige-interval` in seconds) to prestige eligible players automatically. Each pass takes a player who is at max rank and holding enough currency straight to their **highest affordable prestige** (like `/maxprestige`), not just one prestige per interval.
+
+**Since 2026.3.6.2** each player can switch auto prestige off for themselves in `/toggles` (the
+entry appears only while `auto-prestige` is on). A player who has never touched it follows
+`auto-prestige-default` (`true`). Rename the entry with `auto-prestige-toggle-name`, or deny
+`xprison.prestiges.autoprestige` to hide it from a group.
 
 **Per-prestige rewards** — define `commands` under each prestige entry to run console commands when a player reaches that level (e.g. give items, broadcast messages).
 

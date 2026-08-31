@@ -91,7 +91,7 @@ Replace `<name>` with the internal mine name (case-sensitive).
 
 **Holograms** — mine holograms (timer countdown, blocks left, blocks mined) are powered by the free **[DecentHolograms](https://www.spigotmc.org/resources/96927/)** plugin. Install it, then create/position holograms from the mine panel. DecentHolograms is an optional (soft) dependency: if it isn't installed X-Prison runs normally, the holograms simply won't be displayed. Holograms are rebuilt automatically on every restart, so the timer countdown keeps updating reliably.
 
-**WorldGuard flags** — on creation, the plugin sets `block-break: ALLOW` and `upc-enchants: ALLOW` inside the region so enchant mechanics work correctly.
+**WorldGuard flags** — on creation, the plugin sets `block-break: ALLOW`, `upc-enchants: ALLOW` and `mine-bombs: ALLOW` inside the region so enchant and bomb mechanics work correctly.
 
 ---
 

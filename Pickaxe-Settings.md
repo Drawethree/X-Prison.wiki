@@ -43,12 +43,12 @@ It covers **every area enchant** — the bundled Explosive/Layer/Laser Beam effe
 ### Hide Maxed Enchants
 A late-game pickaxe menu is mostly `MAX` badges, which buries the handful of enchants the player is actually still buying. When this is on, finished enchants are dropped from the pickaxe menu and the survivors **close up the gaps** — a menu with four enchants left shows four icons in a row, not four icons scattered across two pages of empty slots.
 
-An enchant only counts as finished when there is genuinely nothing left to do with it:
+An enchant counts as finished when there is nothing the player can do with it right now:
 
 - it is at its `maxLevel`, **and**
-- if it has prestige enabled, its prestige is also maxed.
+- it is not ready to prestige — either prestige is disabled for it, its prestige is already maxed, or it has not yet collected the activations its next prestige needs.
 
-So a maxed enchant that is ready to prestige stays visible — hiding it would take the prestige button with it. Enchants with no level ceiling are never hidden.
+So a maxed enchant stays visible exactly when its prestige is **ready to claim**, and it reappears on its own the moment the activations are there. Enchants with no level ceiling are never hidden.
 
 Because the grid compacts, each enchant's configured `gui.slot` / `gui.page` is ignored **while the setting is on**; enchants are laid out in enchant-id order across `enchant_menu.enchant_slots`. Turning it back off restores the exact layout you configured.
 

@@ -72,6 +72,32 @@ until they click yes.
 |-------------|---------|
 | `%xprison_rebirth%` | Current rebirth display prefix (e.g. `[R2]`) |
 | `%xprison_rebirth_id%` | Current rebirth level as a number |
+| `%xprison_rebirth_id_formatted%` | Current rebirth level in short form, using `number-format.suffixes` from `config.yml` |
+
+---
+
+## Automatic rebirth
+
+**Since 2026.3.6.2.** A player at max prestige has nothing left to buy until they rebirth, and it is
+easy to miss that. Two settings close that gap:
+
+- **The hint.** The moment a player reaches the highest prestige, they are told they can rebirth.
+  Auto-prestige already stops there, so the message is what tells them why. Edit it under
+  `messages.max_prestige_rebirth` in `prestiges.yml`, or set it to `''` to turn it off. It is only
+  sent while the Rebirths module is on and the player still has a rebirth left.
+- **The automatic rebirth.** Set `auto-rebirth: true` in `rebirths.yml` and players are reborn as
+  soon as they meet every requirement of their next rebirth, checked every `auto-rebirth-interval`
+  seconds (default `5`). The confirmation screen is skipped for an automatic rebirth, so leave this
+  **off** if you want players to choose the moment themselves — rebirth resets rank and prestige.
+- **The player's own switch.** While `auto-rebirth` is on, every player gets an **Auto Rebirth**
+  entry in `/toggles` and can opt out. Players who have never touched it follow
+  `auto-rebirth-default` (`true`); rename the entry with `auto-rebirth-toggle-name`, or deny
+  `xprison.rebirth.autorebirth` to hide it from a group.
+
+```yaml
+auto-rebirth: false
+auto-rebirth-interval: 5
+```
 
 ---
 
