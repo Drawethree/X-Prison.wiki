@@ -102,7 +102,7 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/<currency> [player]` | — | Show your balance or another player's |
-| `/<currency> give <player\|@online\|@all> <amount>` | `xprison.currency.command.give` or `xprison.currency.admin` | Give currency to one player, everyone online, or every player who has ever joined. `@all` asks for a typed confirmation first |
+| `/<currency> give <player\|@online\|@all> <amount> [-s]` | `xprison.currency.command.give` or `xprison.currency.admin` | Give currency to one player, everyone online, or every player who has ever joined. `@all` asks for a typed confirmation first. Add `-s` to give it **silently**, without telling the receiving player — use it when a reward command already announces itself, so the player does not get two messages |
 | `/<currency> remove <player> <amount>` | `xprison.currency.command.remove` or `xprison.currency.admin` | Remove currency from a player |
 | `/<currency> set <player> <amount>` | `xprison.currency.command.set` or `xprison.currency.admin` | Set a player's exact balance |
 | `/<currency> pay <player> <amount>` | `xprison.currency.command.pay` | Send currency to another player |

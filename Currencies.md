@@ -33,7 +33,7 @@ Each currency gets its own root command, configured via `command-name` in `curre
 | Subcommand | Description |
 |-----------|-------------|
 | `balance [player]` | View your (or another player's) balance |
-| `give <player\|@online\|@all> <amount>` | Admin: add currency to one player, everyone online, or every player who has ever joined |
+| `give <player\|@online\|@all> <amount> [-s]` | Admin: add currency to one player, everyone online, or every player who has ever joined. `-s` gives it silently, without telling the receiving player |
 | `pay <player> <amount>` | Transfer currency to another online player |
 | `remove <player> <amount>` | Admin: remove currency from a player |
 | `set <player> <amount>` | Admin: set a player's balance to an exact amount |

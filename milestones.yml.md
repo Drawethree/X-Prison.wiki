@@ -6,7 +6,9 @@
 #  a title, a sound, a firework, a server-wide broadcast, or any commands you
 #  like. Every entry below is optional; delete the ones you don't want.
 #
-#  type:      rank | prestige | rebirth | pickaxe-level
+#  type:      rank | prestige | rebirth | pickaxe-level | blocks | playtime
+#             blocks and playtime are counters that climb in jumps, so they fire
+#             once when the threshold is crossed and ignore 'exact'.
 #  at:        the value that triggers it (rank id, prestige number, and so on)
 #  exact:     true  = fires only when the player lands exactly on 'at'
 #             false = fires every time they are at or past 'at'
@@ -65,11 +67,11 @@ milestones:
     firework: false
     commands: []
 
-  pickaxe-level-1000:
+  pickaxe-level-300:
     type: pickaxe-level
-    at: 1000
+    at: 300
     exact: true
-    title: '<gradient:#FFD700:#FFA500><bold>LEVEL 1000</bold></gradient>'
+    title: '<gradient:#FFD700:#FFA500><bold>LEVEL 300</bold></gradient>'
     subtitle: '<white>Four digits.'
     broadcast: '<gradient:#FFD700:#FFA500><bold>PICKAXE</bold></gradient> <dark_gray>»</dark_gray> <yellow>%player%</yellow><white>''s pickaxe reached <yellow>Level %value%</yellow>!'
     sound: ENTITY_PLAYER_LEVELUP

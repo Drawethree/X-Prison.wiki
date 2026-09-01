@@ -31,9 +31,9 @@ milestones:
 
 | Option | Description |
 |--------|-------------|
-| `type` | Which moment to watch: `rank`, `prestige`, `rebirth` or `pickaxe-level` |
-| `at` | The value that triggers it — a rank id, a prestige number, a pickaxe level |
-| `exact` | `true` fires only when the player lands exactly on `at`. `false` fires whenever they are at or past it |
+| `type` | Which moment to watch: `rank`, `prestige`, `rebirth`, `pickaxe-level`, `blocks` or `playtime` |
+| `at` | The value that triggers it — a rank id, a prestige number, a pickaxe level, a block count, a number of minutes played |
+| `exact` | `true` fires only when the player lands exactly on `at`. `false` fires whenever they are at or past it. **Ignored by `blocks` and `playtime`** — see below |
 | `title` | Big text on screen. Optional |
 | `subtitle` | Smaller text under the title. Optional |
 | `message` | A chat message to the player alone. Optional |
@@ -41,6 +41,36 @@ milestones:
 | `sound` | Any Bukkit sound name, e.g. `ENTITY_PLAYER_LEVELUP`. Optional |
 | `firework` | `true` launches a firework where the player is standing |
 | `commands` | Commands run from console. Optional |
+
+### Counters: `blocks` and `playtime`
+
+`blocks` watches the player's total blocks broken, as counted by the
+[Blocks](https://github.com/Drawethree/X-Prison/wiki/Blocks) module. `playtime` watches **minutes
+played**, so an hour is `at: 60`.
+
+Both are counters that climb in jumps rather than one step at a time — a single Nuke can move the
+block count by thousands, and playtime is checked on a timer rather than every second. Landing
+*exactly* on a threshold is therefore mostly luck, so these two fire **once, the moment the
+threshold is crossed**, and ignore `exact` entirely. The other four types are unchanged.
+
+```yaml
+  first-million-blocks:
+    type: blocks
+    at: 1000000
+    title: '<gradient:#55FFFF:#00AAAA><bold>1,000,000 BLOCKS</bold></gradient>'
+    broadcast: '<yellow>%player%</yellow> <white>just broke their millionth block!'
+    sound: ENTITY_PLAYER_LEVELUP
+    firework: true
+
+  ten-hours-played:
+    type: playtime
+    at: 600
+    message: '<green>Ten hours in. Here is something for your trouble.'
+    commands:
+      - 'xprison tokens give %player% 5000 -s'
+```
+
+---
 
 Every text field and every command supports two placeholders:
 

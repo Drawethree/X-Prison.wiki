@@ -2,6 +2,118 @@
 
 ---
 
+## X-Prison 2026.3.6.2 — A readable logs folder, calmer area enchants, per-player automation ⚙️ (2026-09-01)
+
+Three changes worth a release. None of them need a config edit: drop the jar in and restart, and
+every new key ships with the behaviour you already have.
+
+### The logs folder is a folder you can read again
+
+`plugins/X-Prison/logs/` used to be a flat pile — `latest.log` buried among every rolled archive of
+every kind, with `errors-`, `debug-` and date-stamped `.gz` files all side by side. It is now one
+file and four folders:
+
+```
+logs/
+├── latest.log            the session running right now
+├── archive/              rolled copies of latest.log
+├── errors/               errors.log plus its own rolled copies
+├── debug/                debug.log plus its own rolled copies
+└── dumps/                support bundles from /xprison logs dump
+```
+
+Rolled files no longer carry a prefix, because the folder already says which log they came from —
+`errors/2026-09-01-1.log.gz` is the first error file rolled on the 1st.
+
+**Nothing to do on your side.** The first time X-Prison starts after the update it sorts any loose
+files already in `logs/` into the new folders and tells you how many it moved. No log is deleted.
+
+Retention (`max-age-days`, `max-total-size-mb`) now sweeps the subfolders as well, so the size cap
+still covers the whole `logs/` folder, and the three files being written right now are never
+deleted. `/xprison logs dump` writes its bundle into `logs/dumps/` and keeps the folder structure
+inside the zip. See [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging).
+
+### Huge area enchants no longer land in a single tick
+
+A Nuke or Layer configured to clear a whole mine used to destroy every one of those blocks — plus
+the mine's reset accounting and the block-break event that quests and the battle pass listen to —
+inside one server tick. One player doing that is survivable; a full mine of players doing it is
+measurable lag.
+
+Above 1,500 blocks a proc is now spread over consecutive ticks, 1,500 blocks at a time. Procs at or
+below that size are completely unchanged, which is every stock enchant at its default cap.
+
+- **The money, the drops, the proc message and the pickaxe XP arrive instantly, exactly as before,
+  and exactly once.** They are settled the moment the enchant fires, before any block is cleared, so
+  nothing about the reward is spread out or can be lost part-way. Only the blocks themselves
+  disappear over the following ticks.
+- Two players procing the same enchant at the same time can never mix up their blocks or their
+  payouts, and logging out, dying or changing world part-way through cannot duplicate a payout or
+  strand one.
+- If the mine resets underneath a proc that is still running, the rest of the proc is cancelled
+  instead of eating into the mine that just refilled.
+
+### Auto Rankup, Auto Prestige and Auto Rebirth are now the player's choice
+
+All three used to be all-or-nothing server switches — turning `auto-prestige` on prestiged
+*everyone*, and a player who wanted to feel each rankup had no way out. The server switch now
+decides whether the feature **exists**; each player decides whether it **applies to them**, from
+`/toggles`. The choice is stored in the database, so it survives relogs and restarts.
+
+- Nothing changes for an existing server: players who have never touched a toggle follow the new
+  `auto-rank-up-default` / `auto-prestige-default` / `auto-rebirth-default` keys, which ship as
+  `true`.
+- A toggle only shows while its server switch is on, and can be hidden from a group by denying
+  `xprison.ranks.autorankup`, `xprison.prestiges.autoprestige` or `xprison.rebirth.autorebirth` —
+  they are allowed unless explicitly denied, so they can be sold as a donor perk.
+- Rename the entries with `auto-rank-up-toggle-name`, `auto-prestige-toggle-name` and
+  `auto-rebirth-toggle-name`.
+- New `XPrison_PlayerPreferences` table, created automatically on H2, SQLite and MySQL.
+
+### Also in this release
+
+- **Automatic rebirth.** `auto-rebirth: true` in
+  [`rebirths.yml`](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml) rebirths players as soon
+  as they meet every requirement, checked every `auto-rebirth-interval` seconds (default `5`). Off by
+  default, and it skips the confirmation screen — it mirrors how `auto-prestige` already works.
+  *Suggested by Ghourxy.*
+- **A rebirth hint at max prestige.** Reaching the highest prestige now tells the player they can
+  `/rebirth` to keep going, instead of leaving them at a silent ceiling. Text lives in
+  [`prestiges.yml`](https://github.com/Drawethree/X-Prison/wiki/prestiges.yml) under
+  `messages.max_prestige_rebirth`; set it to `''` to turn it off.
+- **`%xprison_prestige_id_formatted%`** and **`%xprison_rebirth_id_formatted%`** — the prestige or
+  rebirth number in short form, using the `number-format.suffixes` from `config.yml`. Prestige
+  `1,000,000` renders as `1.0M`, so a scoreboard or nametag stays readable at high prestige. The
+  plain `_id` placeholders are unchanged, and offline variants are included. See
+  [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders).
+- **`/xprison broadcast <message>`** (alias `/xprison bc`) sends a message to every online player
+  and to the console, as raw MiniMessage — so a colour, a gradient or a hover works exactly as it
+  does anywhere else in the config. Useful for a quick announcement without a second plugin. See
+  [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions).
+- **Two new milestone types: `blocks` and `playtime`.** Milestones could only fire on a rank,
+  prestige, rebirth or pickaxe level. They now also fire on total blocks broken and on minutes
+  played. Both are counters that climb in jumps rather than one step at a time, so they fire once
+  when the threshold is crossed and ignore `exact`. See
+  [`milestones.yml`](https://github.com/Drawethree/X-Prison/wiki/milestones.yml).
+- **A silent flag for `/xprison <currency> give`.** Adding `-s` gives the currency without telling
+  the receiving player — what you want when a reward command already announces itself, instead of
+  the player getting two messages. Works for a single player and for a bulk give, and is offered in
+  tab completion.
+
+### Fixed
+
+- **"Hide Maxed Enchants" now hides prestige enchants too.** A prestige-capable enchant sitting at
+  its max level was labelled `Maxed Enchant` in the menu but never hidden, because hiding only
+  counted an enchant as finished once its **prestige** was maxed as well. That is most of the
+  prestige-capable enchants — Explosive, Nuke, Layer, Laser Beam and the finders among them — so the
+  toggle looked broken. An enchant is now hidden whenever there is nothing to do with it right
+  now, and comes back the moment its next prestige is **ready to claim**. The *Not maxed* filter
+  follows the same rule.
+- **The *Affordable* filter** no longer offers a level that cannot be bought on an enchant already at
+  its ceiling.
+
+---
+
 ## X-Prison 2026.3.6.1 — Readable symbols, clean lore, six fixes 🔧 (2026-08-31)
 
 A fix release for the two things players see first and four things owners hit when their setup is

@@ -43,3 +43,20 @@
 Laser Beam is an **area enchant**, so it also accepts the optional `removeBlocks`, `eventStrategy`
 and `maxBlocks` keys — see [Shared area-enchant settings](Enchants#shared-area-enchant-settings).
 The `useEvents` key above is the legacy form of `eventStrategy` and still works.
+
+### `beamLength` scales with level, then stops at 100 blocks
+
+The beam is `beamLength x level` blocks long, **hard-clamped at 100**. The clamp is not
+configurable, and `beamLength` is read as a whole number, so a formula cannot be used here.
+
+That means `beamLength` really sets *how quickly the beam finishes growing*, not how long it ends up:
+
+| `beamLength` | full 100-block beam at level |
+|---:|---:|
+| 3 | 34 |
+| 10 | 10 |
+| 25 | 4 |
+
+On a long ladder the practical effect is that "increases in strength as it levels up" is true for a
+few dozen levels and then only the proc chance keeps rising. If your enchant description promises
+growing strength across the whole ladder, either say so honestly or move the growth into `chance`.
