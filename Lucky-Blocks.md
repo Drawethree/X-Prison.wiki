@@ -21,7 +21,7 @@ all run at the same time.
 
 ## How it works
 
-1. A player mines. Every broken block counts.
+1. A player mines. Every block they break **themselves** counts - see below.
 2. On each break there is a `drop.chance` (percent, per block) that a lucky block is found. If it
    hits, a rarity is picked from the weighted ladder and the item goes into the inventory.
 3. Each lucky block carries a **requirement** - how many further blocks must be mined before it opens.
@@ -32,6 +32,11 @@ all run at the same time.
    rolled.
 
 Every lucky block is unique, so they never stack and each takes one inventory slot.
+
+Lucky blocks **cannot be placed as blocks**. A placed block keeps none of the item's persistent data,
+so placing one would strip its identity and its progress and hand back a plain head when it was broken
+again. Attempts are cancelled and the player is told why (`cannot-place` in the messages file - empty
+the line to silence it). Wearing one in the helmet slot is allowed and still counts toward progress.
 
 ## Files
 
@@ -49,6 +54,13 @@ regenerate them with the current defaults, delete the folder and restart.
 Four ship configured: Rare, Epic, Legendary and Mythical, each on its own custom head. Declaration
 order is ladder order, and the list is taken exactly as you leave it - a rarity you delete stays
 deleted.
+
+| Rarity | Share of drops | Blocks to open | At 20 blocks/sec | Typically carried |
+|---|---|---|---|---|
+| Rare | 62.5% | 3,000 | 2.5 min | ~3.8 |
+| Epic | 25% | 7,500 | 6 min | ~3.8 |
+| Legendary | 10% | 10,000 | 8 min | ~2.0 |
+| Mythical | 2.5% | 13,500 | 11 min | ~0.7 |
 
 ```yaml
 rarities:
@@ -109,27 +121,52 @@ Point them at your own commands and your own numbers before going live.
 
 ```yaml
 drop:
-  chance: 0.35             # percent, per block mined
-  roll-mode: SCALED        # SCALED | PER_EVENT | PER_BLOCK
-  max-per-event: 1
-  count-aoe-blocks: true
+  chance: 0.2              # percent, per block the player breaks themselves
   require-permission: false
   on-inventory-full: DROP  # DROP | SKIP
 ```
 
-### Roll modes and area enchants
+`0.2` is one lucky block per 500 blocks mined. To pick your own:
+`chance = 100 / (blocks you want between drops)`.
 
-An area enchant can break hundreds of blocks in one swing, and the roll mode decides what that is
-worth.
+How many a player ends up carrying is the drop rate multiplied by how long one takes to open, so a
+generous chance and a long requirement compound rather than cancelling out. The console works this
+out for you on every boot and reload:
 
-| Mode | Behaviour |
-|---|---|
-| `SCALED` *(default)* | One draw sized to the block count. A 500-block nuke is exactly as likely to turn up a lucky block as 500 single breaks, from a single roll. **Use this one.** |
-| `PER_EVENT` | One draw per swing regardless of size. Heavily favours players who mine block by block. |
-| `PER_BLOCK` | One draw per block. Identical odds to `SCALED`, but does the work the long way - a busy mine full of area enchants pays for it in server performance. |
+```
+A player will carry about 10 lucky block(s) at once: one drops every 500 blocks mined
+and takes about 5088 more to open.
+```
 
-`count-aoe-blocks` (under both `drop:` and `progress:`) set to `false` makes a 500-block swing count
-as a single block for drops or for progress respectively.
+and warns if that number runs away.
+
+The shipped numbers are tuned around a player breaking roughly **20 blocks a second**: one lucky block
+turns up about every 25 seconds, each takes between 2 and 11 minutes of mining to open, and the two
+together leave about **ten on the go at once** - a full row of progress bars filling.
+
+That is a deliberately fast loop, and it means roughly **144 rewards an hour** per active miner. Check
+your reward pools against that before going live. To keep ten in flight at a calmer pace, scale
+`chance` and every `blocks-required` down together - halving both keeps the ratio and halves the
+payout rate.
+
+### What counts as a mined block
+
+Only a block the player broke themselves. Blocks broken **for** them by an area enchant - Explosive,
+Nuke, Layer, Drill, the Animated packs - never turn up a lucky block and never push a carried one
+closer to opening.
+
+That is deliberate, and it is not tunable. A single swing can clear several hundred blocks, so
+counting them would tie both the drop rate and the opening rate to how strong a pickaxe is rather
+than to how much someone actually mines - and no drop chance is small enough to survive that. With
+manual breaks only, a player who mines twice as long gets twice as much, which is the whole point.
+
+Enchants reach their blocks in one of two ways and both are excluded: they either fire synthetic
+break events, which the core marks as ignored, or they report their blocks in bulk on their own
+events, which this addon does not listen to.
+
+This works the same on ordinary mines and on packet (virtual) mines - a player breaking a virtual
+block still produces a real break event, which is what the core relies on for its own block
+statistics - and it covers custom blocks from ItemsAdder, Nexo and Oraxen.
 
 ## Carrying limits
 
@@ -197,7 +234,7 @@ Requires PlaceholderAPI. All of these describe the block **closest to opening**,
 The addon checks its configuration at startup and after every reload, and says so in the console
 rather than refusing to boot. Watch for:
 
-- *"drop.roll-mode is set to X, which is not a mode"* - valid values are `SCALED`, `PER_EVENT`, `PER_BLOCK`.
+- *"That is far faster than they can open them"* - your drop chance outruns your requirements, so lucky blocks will pile up and fill inventories. Lower `drop.chance` or raise `blocks-required`.
 - *"Every rarity has a weight of 0"* - nothing can drop from mining.
 - *"Rarity X has an empty reward pool"* - opening one pays nothing.
 - *"Rarity X has a head-texture that cannot be built"* - the base64 value is wrong; the material is
