@@ -527,6 +527,37 @@ BigDecimal exact = autoSell.getSellPriceForBlockExact(mineBlock);
 
 ---
 
+## Pickaxe Levels API
+
+Levelling **rebuilds** the pickaxe — it writes the level into NBT, regenerates the display name and
+re-applies the enchant lore — so it produces a *new* `ItemStack` rather than editing the one you
+passed in. Which method you want depends on where the pickaxe currently lives.
+
+```java
+XPrisonPickaxeLevelsAPI levels = api.getPickaxeLevelsApi();
+
+// The pickaxe is already in the player's inventory - the rebuilt item is stored back for you.
+levels.setPickaxeLevel(player, heldPickaxe, 25);
+
+// You are still holding the pickaxe yourself - use the returned item. (2026.3.7.1+)
+ItemStack pickaxe = new ItemStack(Material.DIAMOND_PICKAXE);
+pickaxe = levels.withPickaxeLevel(player, pickaxe, 25);
+player.getInventory().addItem(pickaxe);
+```
+
+> ⚠ **`setPickaxeLevel` only works on an item already in the player's inventory**, because that is
+> where it writes the rebuilt stack back to. An item you are still assembling has no slot to write
+> to, and the call is silently lost — use `withPickaxeLevel` for those.
+>
+> Before **2026.3.7.1** `setPickaxeLevel` discarded the rebuilt item entirely, so it silently did
+> nothing for every API caller. If you support older cores, guard the `withPickaxeLevel` call: it is
+> a `default` method that throws `UnsupportedOperationException` on them.
+
+Both methods fire `PlayerPickaxeLevelUpEvent`, and both are no-ops if the level does not exist or is
+outside the configured range.
+
+---
+
 ## Diagnostics API
 
 *Added in 2026.3.7.0.* Read-only access to X-Prison's own self-checks — the data behind

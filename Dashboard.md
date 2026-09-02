@@ -8,7 +8,7 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.7.0` or newer — on an older core the addon still loads with a startup warning, but **Config Health** and the per-player automation toggles report themselves as unavailable, because the APIs they read were added in that release |
+| **X-Prison** | `2026.3.7.1` or newer — on an older core the addon still loads with a startup warning, but **Config Health** and the per-player automation toggles report themselves as unavailable, because the APIs they read were added in that release |
 | **Java 17+** | Required |
 | **Paper / Spigot** | 1.13 – latest |
 
@@ -98,6 +98,8 @@ The dashboard uses a clean, dark-first "control panel" layout, with a light mode
 
 Only the pages your account has permission to see are shown, and empty groups are hidden automatically. A page whose X-Prison module is disabled appears with a lock icon and a "Module disabled" tooltip.
 
+**Collapsible groups** — click any group heading to fold it away. Your choice is remembered per browser, so the sidebar keeps the shape you left it in between visits.
+
 **Top bar** — a slim bar across the top of every page holds:
 - The **theme toggle** (dark / light)
 - A **user menu** (your account name) with **Change Credentials**, **Security** (two-factor authentication — hidden for demo accounts), and **Logout**
@@ -111,6 +113,15 @@ On mobile and tablet the sidebar collapses into a slide-out drawer opened from t
 ## Pages
 
 The sidebar shows only the pages the logged-in account has permission to access. Pages whose X-Prison module is disabled display a "Module Disabled" label in the nav and a contextual notice inside the view.
+
+**Colours are rendered, not printed.** Anything the plugin owns and the panel only displays — rank,
+prestige and rebirth prefixes, currency names and chips, gang member ranks, tier names — is rendered
+as MiniMessage, the same way the server renders it in-game. Fields you can *edit* deliberately show
+the raw tags instead, with a live preview beside them, because a config editor has to let you change
+the tags.
+
+**Long lists are paginated.** Battle Pass tiers, Pickaxe Levels, Sell Prices, the progression
+ladders, Quests, Milestones and Block Rewards page 25 rows at a time.
 
 ---
 

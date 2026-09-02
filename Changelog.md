@@ -2,9 +2,51 @@
 
 ---
 
+## X-Prison 2026.3.7.1 — Pickaxe levels can be set through the API again ⛏️ (2026-09-03)
+
+A fix release for addon and panel authors. Nothing changes for players, and no configuration is
+touched.
+
+### `setPickaxeLevel` silently did nothing
+
+`XPrisonPickaxeLevelsAPI.setPickaxeLevel(player, item, level)` returns `void`, which reads as
+"this edits the item you passed in". It does not: levelling **rebuilds** the pickaxe — it writes the
+level into the item's NBT, regenerates the display name and re-applies the enchant lore — and hands
+back a *new* `ItemStack`. The API threw that result away, so the level was applied to a stack that
+was immediately discarded.
+
+The effect was that **every** API caller silently failed. In-game commands were unaffected, because
+they use the manager directly and keep the returned item; only addons and the Dashboard hit it.
+This is the same shape as the Pickaxe Skins bug fixed in 2026.3.1.9, in a second place.
+
+Two things changed:
+
+- **`setPickaxeLevel` now stores the rebuilt item back** into the inventory slot it found the
+  original in, so existing addons start working without being recompiled.
+- **A new `withPickaxeLevel` returns the rebuilt item**, for callers holding a pickaxe that is not
+  in an inventory yet — the case the write-back above cannot help with, because there is no slot to
+  write to.
+
+```java
+// Preparing a pickaxe before giving it out:
+ItemStack pickaxe = new ItemStack(Material.DIAMOND_PICKAXE);
+pickaxe = api.getPickaxeLevelsApi().withPickaxeLevel(player, pickaxe, 25);
+player.getInventory().addItem(pickaxe);
+```
+
+`withPickaxeLevel` is a `default` method that throws `UnsupportedOperationException` on an older
+core, so an addon compiled against this version still loads on an older one. **No existing signature
+changed, so no addon needs recompiling.** See
+[Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API).
+
+> If you build pickaxes from an addon or the Dashboard's Pickaxe Creator, this is the release that
+> makes the level actually stick.
+
+---
+
 ## Dashboard 1.5.0 — Catching up with eight core releases 🖥️ (2026-09-02)
 
-Requires **X-Prison 2026.3.7.0 or newer**.
+Requires **X-Prison 2026.3.7.1 or newer**.
 
 The panel had not moved since core `2026.3.1.9`. X-Prison shipped eight releases in the meantime, and
 one feature here had stopped working outright rather than merely falling behind.
@@ -105,6 +147,29 @@ you are running.
   three lines, the `/toggles` menu layout, and the feedback sounds including the page-turn click.
 - **Menus & NPCs** — the *open a menu for another player* switch that makes NPC menus work, and its
   four messages.
+
+### MiniMessage is rendered everywhere it is displayed
+
+Rank, prestige and rebirth prefixes used to print their own tags — a prefix set to a gradient showed
+up in the panel as `<gradient:#FFD700:#FF8C00><bold>P9,506</bold></gradient>` rather than as coloured
+text. Anything the plugin owns and the panel merely displays now renders the way the server will
+render it in-game: progression prefixes, currency names and their prefix/suffix chips, gang member
+ranks, auto-miner tier names and the live mining currencies.
+
+**Editable fields are deliberately left raw.** A config editor has to show you the tags so you can
+change them, so every input still holds the real text and previews the result beside it. Only
+displays are rendered.
+
+### The sidebar collapses
+
+Every sidebar group can be collapsed by clicking its heading. The choice is remembered per browser,
+so the sidebar keeps the shape you left it in.
+
+### Long lists are paginated
+
+Battle Pass tiers, Pickaxe Levels, Sell Prices, the progression ladders, Quests, Milestones and
+Block Rewards now page 25 rows at a time instead of rendering the whole list. A 100-tier battle pass
+or a four-figure pickaxe level curve no longer builds a table thousands of rows long on every visit.
 
 ### Also in this release
 
