@@ -1,0 +1,206 @@
+# Lucky Blocks
+
+**Lucky Blocks** is a premium addon. While mining, players have a chance to find a **lucky block**: a
+unique item that goes into their inventory and takes a further number of mined blocks to open. Every
+lucky block a player is carrying advances off the same mining, so carrying several is worth it. When
+one reaches its requirement it is consumed and pays out the rewards configured for its rarity.
+
+> Requires X-Prison `2026.3.6.0+`. Drop `X-Prison-LuckyBlocks-1.0.0.jar` into
+> `plugins/X-Prison/addons/` and restart.
+
+## Which lucky blocks?
+
+There are three separate things in X-Prison with "lucky block" in the name. They are unrelated and can
+all run at the same time.
+
+| | What it does |
+|---|---|
+| **This addon** | Mining drops a collectible item of a rolled rarity. It opens after a further number of mined blocks and pays its rarity's rewards. |
+| Core `lucky-blocks:` in [blocks.yml](https://github.com/Drawethree/X-Prison/wiki/blocks.yml) | Breaking one particular block type has a chance to pay out instantly. No item, no carrying, no progress. |
+| The Lucky Block **enchant** addon | An enchant proc turns the block you broke into a sponge in the world. Breaking that sponge redeems a reward. |
+
+## How it works
+
+1. A player mines. Every broken block counts.
+2. On each break there is a `drop.chance` (percent, per block) that a lucky block is found. If it
+   hits, a rarity is picked from the weighted ladder and the item goes into the inventory.
+3. Each lucky block carries a **requirement** - how many further blocks must be mined before it opens.
+   The requirement is stamped onto the item when it drops.
+4. All of a player's lucky blocks advance off the same mining. A player carrying five is working on
+   five at once.
+5. When one reaches its requirement it is removed from the inventory and its rarity's reward pool is
+   rolled.
+
+Every lucky block is unique, so they never stack and each takes one inventory slot.
+
+## Files
+
+Everything lives in `plugins/X-Prison/addons/LuckyBlocks/`. Files are only written when missing - to
+regenerate them with the current defaults, delete the folder and restart.
+
+| File | Holds |
+|---|---|
+| `luckyblocks.yml` | Drop chance and roll mode, sources, worlds, carrying limits, progress writing, the progress bar |
+| `luckyblocks-rarities.yml` | The rarity ladder: odds, requirements, items, titles, sounds, rewards |
+| `luckyblocks-messages.yml` | Every player-facing line, in MiniMessage |
+
+## Rarities
+
+Four ship configured: Rare, Epic, Legendary and Mythical, each on its own custom head. Declaration
+order is ladder order, and the list is taken exactly as you leave it - a rarity you delete stays
+deleted.
+
+```yaml
+rarities:
+  rare:
+    display-name: '<aqua>Rare'
+    weight: 250              # share of drops = weight / total of all weights
+    blocks-required: 3000    # further blocks needed before it opens
+    item:
+      material: PLAYER_HEAD
+      head-texture: 'eyJ0ZXh0dXJlcyI6...'   # base64 skin; replaces the material when set
+      custom_model_data: 0
+      glow: false
+      name: '<aqua><bold>Lucky Block'
+      lore:
+        - '<gray>Progress: <white>%progress%<dark_gray>/<white>%required%'
+        - '%bar% <gray>%percent%<gray>%'
+    effects:
+      on-drop:
+        title: { enabled: false, title: '', subtitle: '', fade-in: 1, stay: 2, fade-out: 1 }
+        sound: { enabled: true, sound: ENTITY_ITEM_PICKUP, volume: 1.0, pitch: 1.2 }
+      on-complete:
+        title:
+          enabled: true
+          title: '<aqua><bold>LUCKY BLOCK'
+          subtitle: '<gray>You opened a <aqua>Rare <gray>block'
+          fade-in: 1
+          stay: 3
+          fade-out: 1        # times are in SECONDS
+        sound: { enabled: true, sound: ENTITY_PLAYER_LEVELUP, volume: 1.0, pitch: 1.0 }
+    rewards:
+      chance: 100.0          # chance the pool pays anything at all
+      pick-one: true         # true = one weighted winner; false = every entry rolls on its own
+      pool:
+        - chance: 65.0
+          commands: ['money give %player% 1000000 -s']
+          messages: ['<green>+ $1M']
+        - chance: 35.0
+          commands: ['tokens give %player% 2000 -s']
+          messages: ['<aqua>+ 2k tokens']
+```
+
+`weight` is not a percentage. A rarity's share is its weight divided by the total of every weight -
+with the shipped values the total is 400, so `weight: 250` is 62.5% of drops. A weight of `0` means it
+never drops from mining but can still be handed out with the give command.
+
+**The commands and amounts that ship are examples.** They assume `money` and `tokens` commands exist.
+Point them at your own commands and your own numbers before going live.
+
+### Placeholders inside a rarity
+
+| Where | Available |
+|---|---|
+| `item.name`, `item.lore` | `%rarity%` `%rarity_display%` `%progress%` `%required%` `%remaining%` `%percent%` `%bar%` |
+| `effects` titles | `%rarity%` `%rarity_display%` `%player%` |
+| `rewards.pool` commands, messages | `%player%` `%rarity%` `%rarity_display%` `%blocks%` |
+
+## Drop settings
+
+```yaml
+drop:
+  chance: 0.35             # percent, per block mined
+  roll-mode: SCALED        # SCALED | PER_EVENT | PER_BLOCK
+  max-per-event: 1
+  count-aoe-blocks: true
+  require-permission: false
+  on-inventory-full: DROP  # DROP | SKIP
+```
+
+### Roll modes and area enchants
+
+An area enchant can break hundreds of blocks in one swing, and the roll mode decides what that is
+worth.
+
+| Mode | Behaviour |
+|---|---|
+| `SCALED` *(default)* | One draw sized to the block count. A 500-block nuke is exactly as likely to turn up a lucky block as 500 single breaks, from a single roll. **Use this one.** |
+| `PER_EVENT` | One draw per swing regardless of size. Heavily favours players who mine block by block. |
+| `PER_BLOCK` | One draw per block. Identical odds to `SCALED`, but does the work the long way - a busy mine full of area enchants pays for it in server performance. |
+
+`count-aoe-blocks` (under both `drop:` and `progress:`) set to `false` makes a 500-block swing count
+as a single block for drops or for progress respectively.
+
+## Carrying limits
+
+Off by default.
+
+```yaml
+hold:
+  max-total: 0             # 0 = unlimited
+  max-per-rarity: 0        # 0 = unlimited
+  bypass-permission: xprison.luckyblocks.hold.bypass
+  on-hold-limit: SKIP      # DROP | SKIP
+```
+
+Raise the total for individual players with `xprison.luckyblocks.hold.<number>` - the highest number
+they have wins.
+
+## Progress and saving
+
+There is **no database**. Progress lives on the item, so a lucky block that is traded, dropped or
+stored in a chest keeps the mining it has already earned.
+
+Mining is counted the instant it happens. `progress.write-interval-seconds` (default 30) is only how
+often that count is written into the items, and progress is also written whenever a lucky block is
+about to leave an inventory - traded, dropped, lost on death - and when the player logs out. The only
+thing that interval risks is a server crash, which costs at most that many seconds of progress.
+
+## Commands
+
+| Command | Permission | Does |
+|---|---|---|
+| `/luckyblocks` | everyone | Lists what you are carrying and how close each one is |
+| `/luckyblocks give <player> <rarity> [amount]` | `xprison.luckyblocks.admin` | Hands lucky blocks over |
+| `/luckyblocks take <player> <rarity> [amount]` | `xprison.luckyblocks.admin` | Removes them |
+| `/luckyblocks clear <player>` | `xprison.luckyblocks.admin` | Removes every lucky block |
+| `/luckyblocks reload` | `xprison.luckyblocks.admin` | Re-reads all three files |
+
+The command name, its aliases and the admin permission are all set in `luckyblocks.yml`. Admin
+subcommands need the target to be **online** - lucky blocks live in the inventory, so there is
+nothing to change while a player is away.
+
+| Permission | Grants |
+|---|---|
+| `xprison.luckyblocks.admin` | The admin subcommands |
+| `xprison.luckyblocks.drop` | Finding lucky blocks, when `drop.require-permission` is on |
+| `xprison.luckyblocks.hold.<number>` | Raises the carrying limit |
+| `xprison.luckyblocks.hold.bypass` | Ignores the carrying limits entirely |
+
+## Placeholders
+
+Requires PlaceholderAPI. All of these describe the block **closest to opening**, except the counts.
+
+| Placeholder | Gives |
+|---|---|
+| `%xprisonluckyblocks_held%` | How many lucky blocks are being carried |
+| `%xprisonluckyblocks_held_<rarity>%` | How many of one rarity |
+| `%xprisonluckyblocks_progress%` | Blocks mined toward the nearest one |
+| `%xprisonluckyblocks_required%` | Its requirement |
+| `%xprisonluckyblocks_remaining%` | Blocks still to go |
+| `%xprisonluckyblocks_percent%` | Progress as a whole percentage |
+| `%xprisonluckyblocks_bar%` | The progress bar |
+| `%xprisonluckyblocks_nearest_rarity%` | Its rarity display name |
+
+## Troubleshooting
+
+The addon checks its configuration at startup and after every reload, and says so in the console
+rather than refusing to boot. Watch for:
+
+- *"drop.roll-mode is set to X, which is not a mode"* - valid values are `SCALED`, `PER_EVENT`, `PER_BLOCK`.
+- *"Every rarity has a weight of 0"* - nothing can drop from mining.
+- *"Rarity X has an empty reward pool"* - opening one pays nothing.
+- *"Rarity X has a head-texture that cannot be built"* - the base64 value is wrong; the material is
+  used instead.
+- *"This version adds N setting(s) your luckyblocks.yml does not have"* - an update added keys. The
+  bundled defaults are used until you add them; nothing is broken.
