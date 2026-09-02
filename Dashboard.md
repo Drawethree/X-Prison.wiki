@@ -8,7 +8,7 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.7.1` or newer — on an older core the addon still loads with a startup warning, but **Config Health** and the per-player automation toggles report themselves as unavailable, because the APIs they read were added in that release |
+| **X-Prison** | `2026.3.7.0` or newer — on an older core the addon still loads with a startup warning, but **Config Health** and the per-player automation toggles report themselves as unavailable, because the APIs they read were added in that release |
 | **Java 17+** | Required |
 | **Paper / Spigot** | 1.13 – latest |
 

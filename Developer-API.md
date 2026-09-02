@@ -539,7 +539,7 @@ XPrisonPickaxeLevelsAPI levels = api.getPickaxeLevelsApi();
 // The pickaxe is already in the player's inventory - the rebuilt item is stored back for you.
 levels.setPickaxeLevel(player, heldPickaxe, 25);
 
-// You are still holding the pickaxe yourself - use the returned item. (2026.3.7.1+)
+// You are still holding the pickaxe yourself - use the returned item. (2026.3.7.0+)
 ItemStack pickaxe = new ItemStack(Material.DIAMOND_PICKAXE);
 pickaxe = levels.withPickaxeLevel(player, pickaxe, 25);
 player.getInventory().addItem(pickaxe);
@@ -549,7 +549,7 @@ player.getInventory().addItem(pickaxe);
 > where it writes the rebuilt stack back to. An item you are still assembling has no slot to write
 > to, and the call is silently lost — use `withPickaxeLevel` for those.
 >
-> Before **2026.3.7.1** `setPickaxeLevel` discarded the rebuilt item entirely, so it silently did
+> Before **2026.3.7.0** `setPickaxeLevel` discarded the rebuilt item entirely, so it silently did
 > nothing for every API caller. If you support older cores, guard the `withPickaxeLevel` call: it is
 > a `default` method that throws `UnsupportedOperationException` on them.
 
