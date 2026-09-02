@@ -69,6 +69,10 @@ api.getAutoMinerApi()     // Auto-miner time
 api.getBattlePassApi()    // Battle Pass tiers, XP and premium
 api.getQuestsApi()        // Quests progress and rerolls
 api.getDailyRewardsApi()  // Daily login streaks and claims
+
+// 2026.3.7.0 - optional, see "Diagnostics API" and "Player Preferences API" below
+api.getDiagnosticsApi()         // Config lint findings, startup warnings, permission catalog
+api.getPlayerPreferencesApi()   // Per-player on/off switches shown in /toggles
 ```
 
 **Battle Pass / Quests / Daily Rewards** each expose read and write access plus their own Bukkit events (e.g. `BattlePassXpGainEvent`, `BattlePassTierUpEvent`, `QuestCompleteEvent`, `QuestClaimEvent`, `PlayerDailyRewardClaimEvent`):
@@ -523,6 +527,75 @@ BigDecimal exact = autoSell.getSellPriceForBlockExact(mineBlock);
 
 ---
 
+## Diagnostics API
+
+*Added in 2026.3.7.0.* Read-only access to X-Prison's own self-checks — the data behind
+`/xprison lint`, `/xprison health` and `/xprison perms`. Nothing here mutates plugin state.
+
+```java
+XPrisonDiagnosticsAPI diagnostics = api.getDiagnosticsApi();
+
+// The configuration linter. MUST be called from the server main thread - it reads live
+// mine and module state. Empty list = a consistent configuration.
+List<ConfigFinding> findings = diagnostics.lintConfiguration();
+for (ConfigFinding finding : findings) {
+    finding.severity();   // FindingSeverity.ERROR or .WARNING
+    finding.source();     // the file or section it belongs to, e.g. "enchants.yml"
+    finding.message();    // human-readable, ready to show to a server owner
+    finding.isError();    // convenience for severity() == ERROR
+}
+
+// Warnings collected while the plugin enabled. Fixed once startup completes.
+List<String> warnings = diagnostics.getStartupWarnings();
+
+// Every permission node X-Prison checks, grouped by area and sorted by node.
+Map<String, List<PermissionEntry>> catalog = diagnostics.getPermissionCatalog();
+```
+
+`PermissionEntry` is `node()` / `description()` / `prefix()`. A `prefix()` node is only the stem of
+the real node — a per-mine or per-currency suffix is appended before the check — so it is never
+checked verbatim.
+
+The linter reports enchants fighting over the same GUI slot across all four enchant menus, enchants
+priced in a currency that does not exist, an empty `supported-pickaxes`, and mines whose block
+percentages do not total 100 % or that have no teleport point.
+
+---
+
+## Player Preferences API
+
+*Added in 2026.3.7.0.* The per-player on/off switches surfaced in `/toggles`. X-Prison ships three,
+and **any module or addon may store its own** under its own key — it then appears in `/toggles`
+automatically. Prefix your own key with your addon's name to avoid collisions.
+
+```java
+XPrisonPlayerPreferencesAPI prefs = api.getPlayerPreferencesApi();
+
+// Works for offline players - the value is read from, and written to, the database.
+boolean auto = prefs.isEnabled(uuid, XPrisonPlayerPreferencesAPI.AUTO_REBIRTH, true);
+prefs.set(uuid, XPrisonPlayerPreferencesAPI.AUTO_REBIRTH, false);
+
+// Only the keys this player has explicitly set.
+Map<String, Boolean> all = prefs.getPreferences(uuid);
+prefs.getPreferencesAsync(uuid).thenAccept(map -> { /* ... */ });
+```
+
+Constants: `AUTO_RANKUP`, `AUTO_PRESTIGE`, `AUTO_REBIRTH`.
+
+**A preference has three states, not two: on, off, and never set.** A player who has never opened
+`/toggles` has no stored value, which is why every read takes an explicit fallback rather than
+defaulting to `false` — pass the server-wide default for that feature.
+
+**A server switch still wins.** These preferences decide whether a feature applies to a player, not
+whether it exists. Auto-rebirth does nothing while `auto-rebirth` is `false` in `rebirths.yml`,
+whatever this returns.
+
+**Threading.** Reads for an *online* player are served from an in-memory cache and are safe anywhere.
+Reads for an *offline* player hit the database and block — use `getPreferencesAsync(UUID)`, or run
+them off the main thread yourself. Writes never block.
+
+---
+
 ## Events
 
 Listen to X-Prison events like any Bukkit event. All events are in the `dev.drawethree.xprison.api` package hierarchy.
@@ -674,6 +747,20 @@ loads instead of failing outright.
 ---
 
 ## Notes
+
+> **Both 2026.3.7.0 APIs are optional.** `getDiagnosticsApi()` and `getPlayerPreferencesApi()` are
+> `default` methods that throw `UnsupportedOperationException` on an older core, so an addon compiled
+> against 2026.3.7.0 still loads on an older one. If you support both, guard the call:
+>
+> ```java
+> try {
+>     var diagnostics = api.getDiagnosticsApi();
+>     // ... use it
+> } catch (UnsupportedOperationException e) {
+>     // running on a core older than 2026.3.7.0
+> }
+> ```
+
 
 - The API jar is `provided` scope — do not shade it into your plugin or addon.
 - Check the [X-PrisonAPI GitHub repository](https://github.com/Drawethree/X-PrisonAPI) for the most up-to-date interface definitions.

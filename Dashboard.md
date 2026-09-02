@@ -8,7 +8,7 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.1.9` or newer — on an older core the addon still loads with a startup warning, but applying a pickaxe skin silently does nothing |
+| **X-Prison** | `2026.3.7.0` or newer — on an older core the addon still loads with a startup warning, but **Config Health** and the per-player automation toggles report themselves as unavailable, because the APIs they read were added in that release |
 | **Java 17+** | Required |
 | **Paper / Spigot** | 1.13 – latest |
 
@@ -89,11 +89,11 @@ The dashboard uses a clean, dark-first "control panel" layout, with a light mode
 | Group | Pages |
 |---|---|
 | Overview | Dashboard |
-| Players | Players, Leaderboards, Gangs |
+| Players | Players, Leaderboards, Gangs, Progression |
 | Economy | Currencies, Global Multipliers, Sell Prices, Block Rewards |
-| Gameplay | Mines, Auto Miner, Pickaxe Creator, Give Bomb |
-| Engagement | Quests, Battle Pass, Daily Rewards |
-| Server | Settings, Modules, Addons, Staff Manager |
+| Gameplay | Mines, Auto Miner, Pickaxe Creator, Give Bomb, Bombs, Live Mining |
+| Engagement | Quests, Battle Pass, Daily Rewards, Milestones |
+| Server | Settings, Modules, Addons, Config Health, Logs, Staff Manager |
 | Danger | Audit Log, Danger Zone |
 
 Only the pages your account has permission to see are shown, and empty groups are hidden automatically. A page whose X-Prison module is disabled appears with a lock icon and a "Module disabled" tooltip.
@@ -135,6 +135,17 @@ The landing page shows a live overview of your server:
 - Rank and prestige prefix labels
 - Live green-pulse online indicator
 - Shows up to 20 players; auto-refreshes every 3 seconds and updates instantly on join/quit via SSE
+
+**Live Activity**
+
+A running feed of what is happening on the server right now — rank-ups, prestiges, rebirths, pickaxe
+level-ups, pickaxe quality upgrades, battle pass tiers, quest completions, and gangs being created or
+disbanded. Each entry links to the player it concerns and is timestamped as it arrives.
+
+The feed is driven entirely by [SSE](#real-time-events-sse), so entries appear the moment the event
+fires rather than on the next refresh. It holds the most recent 40 entries and can be cleared at any
+time. **Events are permission-filtered server-side**, so an account only ever sees activity for data
+it is allowed to read — a staff member without `GANGS_VIEW` never receives gang events at all.
 
 **Server Info**
 - Server name and version string
@@ -181,6 +192,22 @@ Full per-player management page, reached by clicking any player in the Players l
 | Gang | Gang name (clickable) and gang value, if the player is in a gang |
 
 Clicking **Edit** opens a modal with a dropdown of all configured ranks / prestiges / rebirths showing each ID and its display prefix — no need to look up numeric IDs. Selecting an option and saving applies the change immediately for both online and offline players. If unlimited prestiges are enabled, a free-text number field is shown instead of a dropdown.
+
+**Automation** *(same tab)*
+
+The player's own **Auto Rankup**, **Auto Prestige** and **Auto Rebirth** choices — the switches they
+set for themselves in `/toggles`. Unlike the pickaxe tab, these work **whether or not the player is
+online**: the values live in the `XPrison_PlayerPreferences` table, not on an item.
+
+Each switch shows the permission node that gates it in-game, so you can see at a glance why a player
+might not have the option. A feature that is turned **off server-wide** says so plainly instead of
+looking broken — the server switch in [`ranks.yml`](https://github.com/Drawethree/X-Prison/wiki/ranks.yml),
+[`prestiges.yml`](https://github.com/Drawethree/X-Prison/wiki/prestiges.yml) or
+[`rebirths.yml`](https://github.com/Drawethree/X-Prison/wiki/rebirths.yml) decides whether the feature
+*exists*, and this decides whether it *applies to that player*.
+
+> Requires X-Prison `2026.3.7.0` or newer. On an older core the card explains that instead of showing
+> switches that would not save.
 
 **Tab 2: Currencies**
 - One row per configured currency showing display name, prefix/suffix labels, and current formatted balance
@@ -449,7 +476,19 @@ Manage auto-sell block prices without editing `autosell.yml`.
 - Collapsible accordion sections per WorldGuard region — shows region ID, world, and required-permission badge
 - Each region has the same table and add-row controls as the global tab
 
-Both tabs include a **block picker** combobox with Minecraft item icons to select block IDs accurately. If ItemsAdder is installed, custom block IDs (`namespace:id`) are included in the picker.
+**Auto Smelt tab**
+
+The `auto-smelt` map from [`autosell.yml`](https://github.com/Drawethree/X-Prison/wiki/autosell.yml) —
+each row turns one mined block into its smelted form before it reaches the player's inventory, chosen
+with the same block picker. Toggling the feature off clears the loaded mappings without deleting the
+rows.
+
+> Since X-Prison `2026.3.2.5` this applies to **every** drop a miner collects, including blocks broken
+> by area enchants and by Bombs — not just hand-mined blocks. It never changes AutoSell earnings: sold
+> blocks are priced by block type and never become items, so only players who collect their drops are
+> affected.
+
+Both price tabs include a **block picker** combobox with Minecraft item icons to select block IDs accurately. If ItemsAdder is installed, custom block IDs (`namespace:id`) are included in the picker.
 
 ---
 
@@ -491,6 +530,22 @@ Manage X-Prison currencies live without editing `currencies.yml`.
 - Displays the currency name
 - Warning: "Currency balances in the database are not removed"
 - Requires typing the currency name to unlock the **Delete** button
+
+**Leaderboard settings**
+
+Below the table, the settings behind `/<currency> top` (added in X-Prison `2026.3.6.0`). They apply to
+**every** currency, including ones you have added yourself:
+
+| Setting | Description |
+|---|---|
+| Players per page | How many players one page of the leaderboard shows |
+| Max pages | How far back players can page — higher values mean heavier database queries |
+| Cache (seconds) | How long results are cached, so a busy server cannot hammer the database |
+| Unknown player name | Shown when a UUID on the leaderboard has never been seen on this server |
+| Format | The full message, line by line. A `{FOR_EACH_PLAYER}` line is repeated per entry |
+
+Placeholders: `%currency%`, `%currency_name%`, `%page%` anywhere, plus `%position%`, `%player%`,
+`%amount%` and `%amount_raw%` on a `{FOR_EACH_PLAYER}` line.
 
 Changes are applied live (in-memory registry updated immediately) and persisted to `currencies.yml`.
 
@@ -600,7 +655,8 @@ A player's active skin is shown on the **Pickaxe** tab of their profile, where y
 
 Reads X-Prison's own log directory, so you do not need SSH or a file manager to answer "what happened".
 
-- Pick any file: `latest.log`, `errors.log`, `debug.log`, or any rotated archive. Compressed `.gz` rolls are read transparently.
+- Pick any file: `latest.log`, `errors/errors.log`, `debug/debug.log`, or any rotated archive. Compressed `.gz` rolls are read transparently.
+- Files are grouped by the folder they live in. Since X-Prison `2026.3.6.2` the log directory is `latest.log` plus `archive/`, `errors/`, `debug/` and `dumps/`, and the picker labels each file accordingly.
 - Filter by level, search the text, and choose how many lines to tail (up to 2000).
 - Optional 5-second auto-refresh.
 - Download any file for attaching to a bug report.
@@ -631,13 +687,147 @@ Edit the most important `config.yml` options live without opening files or resta
 ---
 
 
-The page is split into three tabs:
+The page is split into five tabs:
 
 - **General** — the `config.yml` settings described above.
+- **Player Experience** — the parts of `config.yml` that shape what a player sees:
+  - **Progress bars** — the filled and empty colours used by every bar the plugin draws (ranks, prestige, pickaxe levels, the battle pass and the `%…_progress_bar%` placeholders). Raw MiniMessage, so hex and gradients work, with a live preview of the bar as you type.
+  - **Welcome back summary** — whether it is sent, how many seconds after joining, the header, and the three lines for an unclaimed daily reward, finished quests and remaining Auto Miner time.
+  - **Toggles menu** — the `/toggles` menu layout: title, rows, slots, command aliases, the on/off state text, and the item shown for each switch.
+  - **Feedback sounds** — the success, error, info and menu page-turn sounds.
+- **Menus & NPCs** — the *open a menu for another player* switch that makes NPC-driven menus work, and its four messages. This is what lets a Citizens NPC run `daily %player%` from console and have the menu open for whoever clicked it.
 - **Logging** — everything in [`logging.yml`](https://github.com/Drawethree/X-Prison/wiki/logging.yml): whether file logging is on, the directory and level, flush behaviour, rotation size and daily rolling, compression, retention by age and total size, and the separate `errors.log` and `debug.log` files.
 - **History** — [History](https://github.com/Drawethree/X-Prison/wiki/History) retention (max age, cleanup interval, clean on startup), the in-game view limit, and per-event toggles controlling which events are recorded at all.
 
 Saving Logging re-reads the config and reconfigures the log handler live. Saving History reloads the History module. Neither needs a restart.
+
+### Config Health
+
+*Requires X-Prison `2026.3.7.0` or newer.*
+
+Runs X-Prison's own configuration linter and shows what it finds — the same checks as
+`/xprison lint`, without anyone needing to be in-game to run it.
+
+**Findings**
+
+| Severity | Meaning |
+|---|---|
+| **Error** | The affected feature will not work as written |
+| **Warning** | Usable, but probably not what you meant |
+
+Findings are grouped by the file or section they belong to, and groups containing an error are listed
+first, so the things that are actually broken lead. The linter checks:
+
+- enchants fighting over the same GUI slot, across all four enchant menus
+- enchants priced in a currency that does not exist
+- an empty `supported-pickaxes` list
+- mines whose block percentages do not total 100 %, or that have no teleport point
+
+**Startup warnings**
+
+The warnings X-Prison collected while enabling — the same digest printed at the end of startup, kept
+so it can be read long after the console has scrolled past it. This list is fixed once startup
+completes and does not change until the next restart.
+
+**Modules**
+
+The enabled state of every module, so a "feature isn't working" report can be answered without
+leaving the page.
+
+> `DIAGNOSTICS_VIEW` is **not** granted to demo accounts. Lint findings and startup warnings can
+> contain file paths and configuration details.
+
+---
+
+### Progression
+
+Edit the rank, prestige and rebirth ladders directly — costs, prefixes, and the commands each rung
+runs. One tab per ladder.
+
+**Ladder entries**
+
+| Field | Notes |
+|---|---|
+| Id | A whole number; the ladder is ordered by it |
+| Prefix | MiniMessage, with a live preview of how it will render |
+| Cost | Ranks and prestiges only. Carried as text, so OP-scale numbers are not rounded |
+| Commands | Run from console when the player reaches this rung |
+
+**Rebirth requirements** are edited as a proper list: each one is a `rank`, `prestige` or `currency`
+requirement with its own value, and each can be switched **off without deleting it** — which is how
+`rebirths.yml` expresses a requirement you want to keep but not enforce yet.
+
+**Automation** *(per tab)*
+
+The per-player automation added in X-Prison `2026.3.6.2`:
+
+| Setting | What it does |
+|---|---|
+| Auto Rankup / Prestige / Rebirth | The **server switch** — whether the feature exists at all |
+| Check interval | How often, in seconds, online players are checked |
+| Toggle name | What the switch is called in the player's `/toggles` menu |
+| On by default | What a player who has never opened `/toggles` follows |
+
+The prestige tab also holds the **first-prestige confirmation** screen and the max-prestige hint that
+points players at `/rebirth`; the rebirth tab holds the **rebirth confirmation** screen. Both take
+MiniMessage lore with `%current%` / `%next%` (and `%cost%` for prestige).
+
+> Deleting a rung leaves its section heading in the file on purpose — X-Prison's config updater only
+> honours a deletion while the section it belongs to is still declared. Without that, the entry would
+> reappear on the next restart.
+
+---
+
+### Milestones
+
+Full editor for [`milestones.yml`](https://github.com/Drawethree/X-Prison/wiki/milestones.yml) — the
+titles, sounds, fireworks, broadcasts and commands that fire when a player crosses a threshold.
+
+**Per milestone**
+
+| Field | Notes |
+|---|---|
+| Id | Becomes the config key; letters, digits, `_` and `-` |
+| Type | `rank`, `prestige`, `rebirth`, `pickaxe-level`, `blocks` or `playtime` |
+| Triggers at | The value that fires it |
+| Exact only | Fire only when the player lands exactly on that value |
+| Title / Subtitle | On-screen title, MiniMessage, with a live preview |
+| Message | Sent to the player in chat |
+| Broadcast | Sent to everyone. Placeholders: `%player%`, `%value%` |
+| Sound / Firework | Optional feedback |
+| Commands | Run from console |
+
+A master switch silences every milestone without deleting any of them.
+
+> **`blocks` and `playtime` ignore "Exact only".** They are counters that climb in jumps rather than
+> one step at a time, so X-Prison fires them once when the threshold is crossed. The editor hides the
+> switch for those two types rather than letting you set something the server will quietly ignore.
+
+---
+
+### Bombs
+
+*Requires the `bombs` module.*
+
+Edit the bomb types themselves, not just hand them out.
+
+**Bomb Types tab** — per bomb: radius, fuse length, drop and explode sounds, and the item it appears
+as (material, MiniMessage name with a live preview, lore, and custom model data). Lore keeps blank
+lines, because those are deliberate spacing.
+
+**Settings & Messages tab** — the throw cooldown, which events set a bomb off, the `/bombs` command
+aliases, and every message the module sends, including `not_in_mine`.
+
+> ⚠ **Bombs only work inside a mine region.** Since X-Prison `2026.3.6.1` a bomb only detonates inside
+> a WorldGuard region flagged `mine-bombs: ALLOW`. Mines created after that release get the flag
+> automatically; on every region that already existed you must run
+> `/rg flag <region> mine-bombs allow` once, or the throw is refused and the player keeps the bomb.
+> The page carries this reminder too.
+
+Giving a bomb to a player is still on the separate [Give Bomb](#give-bomb) page and needs the
+`GIVE_BOMB` permission rather than `BOMBS_MANAGE`.
+
+---
 
 ### Modules
 
@@ -722,17 +912,25 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Economy | Currencies | View, create, edit, and delete currencies |
 | Economy | Block Rewards (view) | View block milestone rewards |
 | Economy | Block Rewards (manage) | Create, edit, and delete block milestone rewards |
+| Progression | Progression (view / manage) | View the rank, prestige and rebirth ladders; edit their entries, automation settings and confirmation screens |
+| Engagement | Milestones (view / manage) | View configured milestones; create, edit and delete them |
+| Gameplay | Bombs (view / manage) | View bomb definitions; edit bomb types, settings and messages |
 | Server Config | Settings | View and edit `config.yml`, `logging.yml` and `history.yml` values |
 | Server Config | Modules | View and toggle module enabled state |
 | Server Config | Addons | View, toggle, upload, and load addons |
 | Admin Tools | Audit Log | View the full dashboard action log |
 | Admin Tools | Logs | Read and download X-Prison's log files |
+| Admin Tools | Config Health | Run the configuration linter and read startup warnings and the permission catalog |
 | Admin Tools | Danger Zone | Send broadcasts and run season reset |
 | Admin Tools | Give Bomb | Give explosion bombs to online players |
 
-> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, Give Bomb, Pickaxe Quality, Pickaxe Skins, Pickaxe Levels and Mining Stats regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
+> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, Give Bomb, Pickaxe Quality, Pickaxe Skins, Pickaxe Levels, Mining Stats, Progression, Milestones and Bombs regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
 >
-> **Logs are the one exception: DEMO accounts cannot read them.** Log files contain real player names, UUIDs and file paths, which a demo account shown to a stranger must not expose.
+> **Logs and Config Health are the two exceptions: DEMO accounts cannot read either.** Log files, lint findings and startup warnings contain real player names, UUIDs and file paths, which a demo account shown to a stranger must not expose.
+
+> ⚠ **New permissions are never granted to existing accounts.** After updating the addon, a staff
+> account that had everything before will not see the new pages until you tick the new permissions
+> here. ADMIN accounts are unaffected.
 
 **Managing accounts**
 - You cannot edit or delete your own account from this page.
@@ -745,6 +943,17 @@ Create and manage additional dashboard accounts without sharing your superuser c
 The Staff Manager also lists **everyone currently signed in** across all accounts. Each session can be **revoked** with one click, forcing that browser to re-authenticate — useful if a device is lost or a staff member should be signed out immediately. Admins can revoke any session; each user can revoke their own other sessions. Your own current session is labelled and cannot revoke itself. Revocations are audit-logged (`SESSION_REVOKE`, `SESSION_REVOKE_OTHERS`, `SESSION_REVOKE_ADMIN`).
 
 > Sessions became individually revocable when login tokens were made stateful. As part of that upgrade, **all staff must log in once** after updating (pre-upgrade tokens are rejected).
+
+**In-game permission reference**
+
+At the bottom of the page, every permission node **X-Prison itself** checks, grouped by area, each
+with a plain-English description of what it gates. It is generated from the plugin's own constants,
+so it is always complete and correct for the version you are running — the same data as
+`/xprison perms`. Nodes marked with a trailing `.*` are prefixes completed at runtime (per mine, per
+currency, and so on) and are never checked verbatim.
+
+> These are **Minecraft permissions for your permissions plugin**, not dashboard account permissions.
+> The two lists are unrelated. Requires X-Prison `2026.3.7.0` and the `DIAGNOSTICS_VIEW` permission.
 
 ---
 
@@ -809,8 +1018,9 @@ Advanced server management actions.
 
 **Broadcast** *(requires `BROADCAST` permission)*
 - Message textarea (max 500 characters with live counter)
-- Live Minecraft colour-code preview (`&0`–`&f`, `&k`–`&r`)
-- **Send to all players** button — delivers the message to every online player; action is audit-logged
+- **Raw MiniMessage**, exactly as everywhere else in X-Prison's configuration — gradients, hex colours and formatting all work. Legacy `&` codes are still accepted.
+- Live preview that renders what you typed, so a gradient looks like a gradient before you send it
+- **Send to all players** button — delivers the message to every online player and the console; action is audit-logged
 
 **Reset All Quests** *(requires `QUESTS_MANAGE` permission)*
 
@@ -888,7 +1098,7 @@ The dashboard maintains a persistent connection to the server using **Server-Sen
 | Pickaxe quality upgrade | Home activity feed, player Pickaxe tab |
 | Battle Pass tier up | Home activity feed, Battle Pass page |
 | Quest complete | Home activity feed, Quests page |
-| Gang created / disbanded | Gangs page |
+| Gang created / disbanded | Home activity feed, Gangs page |
 
 Events are filtered by permission — an account only receives events for data it is allowed to see.
 

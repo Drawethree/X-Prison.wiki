@@ -2,6 +2,178 @@
 
 ---
 
+## Dashboard 1.5.0 — Catching up with eight core releases 🖥️ (2026-09-02)
+
+Requires **X-Prison 2026.3.7.0 or newer**.
+
+The panel had not moved since core `2026.3.1.9`. X-Prison shipped eight releases in the meantime, and
+one feature here had stopped working outright rather than merely falling behind.
+
+> **After updating, grant the new staff permissions to any account that should have them.** New
+> permissions are never added to existing accounts automatically — a staff account that had everything
+> before will not see the new pages until you tick them in **Staff Manager**. ADMIN accounts are
+> unaffected.
+
+### Fixed: the log viewer only showed one file
+
+`2026.3.6.2` reorganised `plugins/X-Prison/logs/` into `latest.log` plus `archive/`, `errors/`,
+`debug/` and `dumps/`. The panel only ever looked in the top level, so from that release onward it
+listed exactly one file. `errors.log` — the one you actually want when something has gone wrong — was
+unreachable, and so was every rolled archive.
+
+The viewer now understands the folder layout and labels each file with the folder it came from. It
+still tails and downloads gzipped rolls, and path traversal is refused exactly as strictly as before.
+
+### Fixed: broadcasts printed their own colour codes
+
+X-Prison has been MiniMessage-native for a while, but the panel was still sending broadcasts, admin
+messages and pickaxe display names as legacy `&` codes — so typing a gradient produced literal
+`<gradient:#f7b733:#fc4a1a>` text in chat.
+
+All three now go through the plugin's own text pipeline, so anything that works in a config file works
+here. The broadcast box previews it live, gradients and hex included, and still accepts `&` codes.
+
+### Fixed: the Pickaxe Creator could build a pickaxe the plugin ignores
+
+Since `2026.3.5.0`, `/createpickaxe` refuses any material not in `supported-pickaxes`, because
+enchants, levels, quality, skins, auto-sell and mining stats all key off that one list. The panel had
+no such check, so it would happily hand a player a fully enchanted golden pickaxe that silently did
+nothing. It now offers only supported materials and refuses anything else, naming what is allowed.
+
+### New: Config Health
+
+A new page showing what X-Prison's own configuration checks find — the same results as `/xprison lint`
+without needing to be in-game: enchants fighting over a GUI slot, enchants priced in a currency that
+does not exist, an empty `supported-pickaxes`, and mines whose percentages do not total 100 % or that
+have no teleport point. Findings are grouped by file with the genuinely broken ones first.
+
+The page also lists the warnings X-Prison collected while starting up — which otherwise scroll off the
+console and are gone — and the enabled state of every module.
+
+### New: Progression
+
+The rank, prestige and rebirth ladders were never editable from the panel at all. They are now, one
+tab each: costs, prefixes and the commands each rung runs, with a live preview of the prefix. Rebirth
+requirements are edited as a proper list, each one switchable on and off without deleting it.
+
+The same page holds the automation from `2026.3.6.2` — Auto Rankup, Auto Prestige and Auto Rebirth,
+their check intervals, what each is called in `/toggles`, and the default a player follows before ever
+opening that menu — plus the prestige and rebirth confirmation screens.
+
+### New: Milestones
+
+[`milestones.yml`](https://github.com/Drawethree/X-Prison/wiki/milestones.yml) arrived in `2026.3.6.0`
+and nothing surfaced it. There is now a full editor: title, subtitle, chat message, broadcast, sound,
+firework and commands, per milestone.
+
+All six trigger types are supported, including **blocks mined** and **playtime** from `2026.3.6.2`.
+Those two climb in jumps rather than one step at a time, so the plugin fires them once when the
+threshold is crossed — the editor says so and hides the "exact only" switch, rather than letting you
+set something the server will quietly ignore.
+
+### New: Bombs
+
+Bombs had only ever had a *give* button. You can now edit the bomb types themselves — radius, fuse,
+sounds, and the item each appears as with its lore and custom model data — plus the throw cooldown,
+what triggers a bomb, the command aliases and every message the module sends.
+
+The page carries a standing reminder that since `2026.3.6.1` a bomb only works inside a WorldGuard
+region flagged `mine-bombs: ALLOW`, and that regions created before that release need the flag adding
+by hand.
+
+### New: per-player automation toggles, and an in-game permission reference
+
+A player's own Auto Rankup / Auto Prestige / Auto Rebirth choices now appear on their profile and can
+be changed **whether or not they are online**. Each shows the permission that gates it, and a switch
+that is off server-wide says so plainly instead of looking broken.
+
+**Staff Manager** now lists every permission node X-Prison checks, grouped by area, each with a
+plain-English description — generated from the plugin itself, so it is always complete for the version
+you are running.
+
+### New: auto-smelt and currency leaderboard editors
+
+- **Sell Prices** gains an **Auto Smelt** tab. Since `2026.3.2.5` the smelt map applies to every drop
+  a miner collects, including blocks broken by area enchants and bombs, so it is worth having
+  somewhere to set it. It never affects AutoSell earnings, and the tab says so.
+- **Currencies** gains the `/<currency> top` leaderboard settings from `2026.3.6.0`: page size, how far
+  back players can page, the cache window and the full message format.
+
+### New: Settings tabs for everything `config.yml` grew
+
+- **Player Experience** — progress-bar colours with a live preview, the welcome-back summary and its
+  three lines, the `/toggles` menu layout, and the feedback sounds including the page-turn click.
+- **Menus & NPCs** — the *open a menu for another player* switch that makes NPC menus work, and its
+  four messages.
+
+### Also in this release
+
+- A **Live Activity** feed on the home page. The backend had been broadcasting rank-ups, prestiges,
+  rebirths, pickaxe level-ups, quality upgrades, battle-pass tiers, quest completions and gang changes
+  all along, and nothing was listening. They now appear as they happen, filtered by what your account
+  is allowed to see.
+- **Live Mining** was reachable only by typing its URL — it is in the sidebar now.
+- Deleting a rank, bomb or milestone from the panel leaves its section heading in place, which is what
+  X-Prison's config updater needs in order to honour the deletion. Without it, the entry came back on
+  the next restart.
+
+See [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) for the full page reference.
+
+---
+
+## X-Prison 2026.3.7.0 — The self-checks are readable from outside the game 🔌 (2026-09-02)
+
+An API release. Nothing changes for players, and no configuration is touched — this exists so the
+[Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) addon (and any addon you write) can
+read what X-Prison already knows about itself.
+
+### Three self-checks, no longer trapped in chat
+
+`/xprison lint`, `/xprison health` and `/xprison perms` each computed something useful and then printed
+it to chat, where nothing else could get at it. All three are now available to addons:
+
+- **The configuration linter** — enchants fighting over the same GUI slot, enchants priced in a
+  currency that does not exist, an empty `supported-pickaxes`, mines whose percentages do not total
+  100 % or that have no teleport point.
+- **The startup warning digest** — the warnings collected while the plugin enabled, kept so they can be
+  read long after the console has scrolled past them.
+- **The permission catalog** — every node X-Prison checks with a plain-English description, generated
+  from the plugin's own constants, so a node cannot be added without documenting itself.
+
+The Dashboard uses this for its new **Config Health** page, which shows the same findings
+`/xprison lint` does without anyone having to be in-game to run it.
+
+### Auto Rankup, Auto Prestige and Auto Rebirth can be changed for offline players
+
+The three per-player toggles introduced in `2026.3.6.2` were stored against the player object, so they
+could only be read or changed while that player was online. They now work by UUID as well, reading
+straight from `XPrison_PlayerPreferences` when the player is away.
+
+The in-game path is unchanged and no slower: the auto-rankup check still reads from memory on every
+tick it runs, exactly as before.
+
+### For addon developers
+
+Two additions to `X-PrisonAPI`, both optional:
+
+```java
+XPrisonAPI.getInstance().getDiagnosticsApi();        // lint findings, startup warnings, permissions
+XPrisonAPI.getInstance().getPlayerPreferencesApi();  // auto-rankup / auto-prestige / auto-rebirth
+```
+
+Both are `default` methods that throw `UnsupportedOperationException` on an older core, so an addon
+compiled against this version still loads on an older one — guard the call if you support both.
+`lintConfiguration()` must be called from the main thread; the preferences API documents which of its
+reads can touch the database.
+
+Any module or addon can store its own on/off switch in the same preferences table, and it appears in
+`/toggles` automatically.
+
+**No existing signature changed, so no addon needs recompiling.** See
+[Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API).
+
+---
+
 ## X-Prison 2026.3.6.2 — A readable logs folder, calmer area enchants, per-player automation ⚙️ (2026-09-01)
 
 Three changes worth a release. None of them need a config edit: drop the jar in and restart, and
