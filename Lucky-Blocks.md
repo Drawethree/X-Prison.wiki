@@ -1,9 +1,15 @@
 # Lucky Blocks
 
-**Lucky Blocks** is a premium addon. While mining, players have a chance to find a **lucky block**: a
-unique item that goes into their inventory and takes a further number of mined blocks to open. Every
-lucky block a player is carrying advances off the same mining, so carrying several is worth it. When
-one reaches its requirement it is consumed and pays out the rewards configured for its rarity.
+**Lucky Blocks** is a premium addon: collectible lucky blocks that drop as players mine and open into
+weighted rewards — every rarity, reward, message, title and sound is yours to configure, there is no
+database to maintain, drops cannot be inflated by enchant procs or lost to placement, it works the
+same on packet and normal mines plus ItemsAdder/Nexo/Oraxen, and the console tells you on every boot
+exactly how your numbers will play out.
+
+In detail: while mining, players have a chance to find a **lucky block** — a unique item that goes
+into their inventory and takes a further number of mined blocks to open. Every lucky block a player
+is carrying advances off the same mining, so carrying several is worth it. When one reaches its
+requirement it is consumed and pays out the rewards configured for its rarity.
 
 > Requires X-Prison `2026.3.6.0+`. Drop `X-Prison-LuckyBlocks-1.0.0.jar` into
 > `plugins/X-Prison/addons/` and restart.
