@@ -4,6 +4,26 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 
 ---
 
+## What changed in 1.6.0
+
+A presentation and correctness pass over the whole panel. No features were removed and nothing
+about accounts, permissions or settings changed.
+
+- **Number settings were being submitted as text** in 44 fields — logging sizes and intervals,
+  retention days, HUD ticks, bomb radius and delay, multiplier values, auto-rankup intervals.
+- **An expired session left the username, role and permissions in the browser** after clearing the
+  token. The whole session is dropped now, and the login page says the session expired.
+- **The audit log's "All actions" filter could not be selected.**
+- **The browser tab icon never loaded** — the request fell through to the app shell.
+- Pages that fail to load now say so and offer a retry, instead of sitting on a placeholder.
+- Each page names itself in the tab; a mistyped address gets a real not-found page; opening a page
+  your account cannot see explains why.
+- Light mode was fixed in the many places where status colours were dark-mode shades.
+- One set of components now draws every control, so spacing, focus rings and disabled states match
+  everywhere.
+
+---
+
 ## Requirements
 
 | Requirement | Notes |
@@ -36,8 +56,12 @@ The addon generates its own config file at `plugins/X-Prison/addons/Dashboard/co
 ```yaml
 port: 8085
 
-# Optional: override the public-facing hostname/IP used in the /xprison dashboard link.
-# Leave blank to fall back to the server's detected IP.
+# Network interface the panel listens on.
+#   ""          - every interface, reachable from anywhere that can route to this machine
+#   127.0.0.1   - this machine only; use with a reverse proxy in front for HTTPS
+#   10.0.0.5    - one specific interface, e.g. a private LAN address
+# The panel speaks plain HTTP. Leaving this empty on a public server exposes an admin login
+# to the internet unencrypted; put HTTPS in front of it, or bind it somewhere private.
 host: ""
 
 # Superuser account created on first start.
@@ -66,7 +90,7 @@ demo:
 | Option | Default | Description |
 |---|---|---|
 | `port` | `8085` | TCP port the HTTP server binds to |
-| `host` | _(auto)_ | Override the public hostname/IP shown in `/xprison dashboard`. Defaults to the server's detected IP |
+| `host` | `""` (all interfaces) | Network interface to bind. Set `127.0.0.1` to reach it only through a reverse proxy. Changing it needs a restart |
 | `superuser.username` | `admin` | Superuser login username |
 | `superuser.password` | `changeme` | Superuser login password (stored as bcrypt hash after first start) |
 | `jwt.secret` | _(auto)_ | Leave blank — a random secret is generated on first start |

@@ -2,6 +2,39 @@
 
 ---
 
+## Dashboard 1.6.0 — The panel, tidied 🎨 (2026-09-03)
+
+Requires **X-Prison 2026.3.7.0 or newer**. A presentation and correctness pass over the whole panel.
+No features were removed and nothing about accounts, permissions or settings changed.
+
+- **Number settings were being submitted as text** in 44 fields — logging sizes and intervals,
+  retention days, HUD ticks, bomb radius and delay, multiplier values, auto-rankup intervals. Fields
+  meant to be narrow were also ignoring their width.
+- **An expired session left your username, role and permissions in the browser** after clearing the
+  token. The session is dropped whole now, and the login page says it expired.
+- **The audit log's "All actions" filter could not be selected.**
+- **The browser tab icon never loaded** — the request fell through to the app shell.
+- Pages that fail to load say so and offer a retry instead of a placeholder that never resolves.
+- Pages name themselves in the tab; a mistyped address gets a real not-found page; opening a page
+  your account cannot see explains why rather than bouncing you.
+- A page that fails to render no longer blanks the panel.
+- Light mode was fixed in the many places where status colours were dark-mode shades. Warnings and
+  rank badges no longer share one yellow.
+- One set of components draws every control now, so spacing, focus rings and disabled states match.
+  The gang detail panel is a real drawer with focus handling and Escape.
+- Pages load faster after the first: only the sign-in and dashboard screens download up front.
+
+---
+
+## Dashboard 1.5.1 — Security hardening 🔒 (2026-09-02)
+
+A recommended update for anyone running the panel on a reachable address. A loud warning on
+insecure setups, demo mode off by default, reward commands restricted to admins, immediate sign-out
+on account changes, stronger login throttling, two-factor that cannot be turned off with a password
+alone, and a contained log viewer. See the addon's own changelog for the full list.
+
+---
+
 ## Dashboard 1.5.0 — Catching up with eight core releases 🖥️ (2026-09-02)
 
 Requires **X-Prison 2026.3.7.0 or newer**.
