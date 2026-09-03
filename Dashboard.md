@@ -9,18 +9,32 @@ The Dashboard addon is an optional premium add-on for X-Prison that provides a f
 A presentation and correctness pass over the whole panel. No features were removed and nothing
 about accounts, permissions or settings changed.
 
+- **Every toggle on Settings and Progression was missing.** 24 switches — the item migrator,
+  welcome-back, the menu options, file logging, history retention and the three automation
+  settings — were drawn by a component the panel could not build, so the row never appeared at
+  all. The settings themselves were fine; there was simply no way to reach them from the panel.
 - **Number settings were being submitted as text** in 44 fields — logging sizes and intervals,
   retention days, HUD ticks, bomb radius and delay, multiplier values, auto-rankup intervals.
 - **An expired session left the username, role and permissions in the browser** after clearing the
   token. The whole session is dropped now, and the login page says the session expired.
 - **The audit log's "All actions" filter could not be selected.**
 - **The browser tab icon never loaded** — the request fell through to the app shell.
+- **Every MiniMessage field previews what it will look like.** Around sixty of them: prefixes, item
+  names, lore, chat messages, HUD and summary lines, ladder and tier display names, and the
+  currency prefix and suffix, which preview together as the chip they form. Lists preview as the
+  stack of lines they become. The field keeps showing the raw tags — those are what you edit —
+  and fields holding console commands are deliberately not previewed.
+- **Give Bomb is a tab on the Bombs page**, not a second sidebar entry for the same feature. The
+  old address redirects.
+- **Demo mode fills in both credentials** on the login page, not just the username. They are only
+  sent while demo mode is on; `config.yml` warns that the demo password becomes public.
 - Pages that fail to load now say so and offer a retry, instead of sitting on a placeholder.
 - Each page names itself in the tab; a mistyped address gets a real not-found page; opening a page
-  your account cannot see explains why.
+  your account cannot see explains why; and a page that fails to render no longer blanks the panel.
 - Light mode was fixed in the many places where status colours were dark-mode shades.
 - One set of components now draws every control, so spacing, focus rings and disabled states match
-  everywhere.
+  everywhere. The gang detail panel is a real drawer, with focus handling and Escape.
+- Only the sign-in and dashboard screens download up front; every other page arrives when opened.
 
 ---
 
@@ -80,9 +94,11 @@ cors:
   # Use "*" only in development or behind an authenticated proxy.
   allowed-origins: "*"
 
+# Read-only account for letting people try the panel. While this is on, its username and
+# password are shown on the login page and filled in for the visitor - that is the point of it,
+# so do not reuse a password here that means anything anywhere else.
 demo:
-  # Enable a one-click read-only login for potential customers.
-  enabled: true
+  enabled: false
   username: demo
   password: demo
 ```
@@ -96,7 +112,7 @@ demo:
 | `jwt.secret` | _(auto)_ | Leave blank — a random secret is generated on first start |
 | `jwt.expiry-hours` | `24` | How long a login session remains valid |
 | `cors.allowed-origins` | `*` | Restrict CORS to a specific domain in production |
-| `demo.enabled` | `true` | Show the "Try Demo" button on the login screen |
+| `demo.enabled` | `false` | Offer the read-only demo account on the login screen. Its username and password are shown there while this is on |
 | `demo.username` | `demo` | Username of the auto-created demo account |
 | `demo.password` | `demo` | Password of the demo account (stored as bcrypt hash) |
 
@@ -115,7 +131,7 @@ The dashboard uses a clean, dark-first "control panel" layout, with a light mode
 | Overview | Dashboard |
 | Players | Players, Leaderboards, Gangs, Progression |
 | Economy | Currencies, Global Multipliers, Sell Prices, Block Rewards |
-| Gameplay | Mines, Auto Miner, Pickaxe Creator, Give Bomb, Bombs, Live Mining |
+| Gameplay | Mines, Auto Miner, Pickaxe Creator, Bombs, Live Mining |
 | Engagement | Quests, Battle Pass, Daily Rewards, Milestones |
 | Server | Settings, Modules, Addons, Config Health, Logs, Staff Manager |
 | Danger | Audit Log, Danger Zone |
@@ -476,25 +492,6 @@ Set server-wide earn multipliers per currency.
 
 ---
 
-### Give Bomb
-
-*(Requires the `bombs` module to be enabled)*
-
-Give explosion bombs directly to online players.
-
-**Give form**
-- Player search (online players only, debounced 300 ms)
-- Bomb type dropdown — populated from configured bomb types
-- Amount input (1–64)
-- **Give Bomb** button (disabled until all fields are filled)
-
-**Available Bomb Types list**
-- Bomb name and blast radius for each configured type
-
-Action is audit-logged.
-
----
-
 ### Sell Prices
 
 *(Requires the `autosell` module to be enabled)*
@@ -851,16 +848,23 @@ as (material, MiniMessage name with a live preview, lore, and custom model data)
 lines, because those are deliberate spacing.
 
 **Settings & Messages tab** — the throw cooldown, which events set a bomb off, the `/bombs` command
-aliases, and every message the module sends, including `not_in_mine`.
+aliases, and every message the module sends, including `not_in_mine`. Every message previews as it
+will read in chat.
+
+**Give tab** — hand a bomb to an online player: search the player, pick a bomb type, choose an
+amount of 1–64. The list here is what the module has actually loaded, which is not necessarily what
+the Bomb Types tab shows if a definition has been edited but not reloaded. The action is
+audit-logged.
+
+Giving and editing are separate permissions: the Give tab needs `GIVE_BOMB`, the other two need
+`BOMBS_VIEW`, and editing needs `BOMBS_MANAGE`. An account with only `GIVE_BOMB` opens the page
+straight onto Give and sees nothing else.
 
 > ⚠ **Bombs only work inside a mine region.** Since X-Prison `2026.3.6.1` a bomb only detonates inside
 > a WorldGuard region flagged `mine-bombs: ALLOW`. Mines created after that release get the flag
 > automatically; on every region that already existed you must run
 > `/rg flag <region> mine-bombs allow` once, or the throw is refused and the player keeps the bomb.
 > The page carries this reminder too.
-
-Giving a bomb to a player is still on the separate [Give Bomb](#give-bomb) page and needs the
-`GIVE_BOMB` permission rather than `BOMBS_MANAGE`.
 
 ---
 
@@ -957,9 +961,9 @@ Create and manage additional dashboard accounts without sharing your superuser c
 | Admin Tools | Logs | Read and download X-Prison's log files |
 | Admin Tools | Config Health | Run the configuration linter and read startup warnings and the permission catalog |
 | Admin Tools | Danger Zone | Send broadcasts and run season reset |
-| Admin Tools | Give Bomb | Give explosion bombs to online players |
+| Admin Tools | Give Bomb | Hand bombs to online players, from the Give tab on the Bombs page |
 
-> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, Give Bomb, Pickaxe Quality, Pickaxe Skins, Pickaxe Levels, Mining Stats, Progression, Milestones and Bombs regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
+> DEMO accounts always have read access to Players, Mines, Leaderboards, Auto Miner, Gangs, Global Multipliers, Sell Prices, Currencies, Settings, Modules, Addons, Block Rewards, Pickaxe Quality, Pickaxe Skins, Pickaxe Levels, Mining Stats, Progression, Milestones and Bombs regardless of which permissions are configured. Permissions are irrelevant for DEMO — the role itself is always read-only.
 >
 > **Logs and Config Health are the two exceptions: DEMO accounts cannot read either.** Log files, lint findings and startup warnings contain real player names, UUIDs and file paths, which a demo account shown to a stranger must not expose.
 
@@ -1099,7 +1103,7 @@ The superuser bootstrapped from `config.yml` always has the **ADMIN** role. Addi
 
 **Demo Login**
 
-When `demo.enabled: true` is set in `config.yml`, a **Try Demo** button appears on the login screen — no credentials required. Clicking it logs in as the demo account with read-only access. A "No login required · Read-only access" subtitle is shown under the button. Any write action from a demo session shows a toast: "You are in demo mode — data cannot be modified."
+When `demo.enabled: true` is set in `config.yml`, the login screen fills in the demo account's username and password, and a **Try Demo** button signs in with one click — a "No login required · Read-only access" subtitle sits under it. The credentials are only sent to the browser while demo mode is on. Any write action from a demo session shows a toast: "You are in demo mode — data cannot be modified." Demo is **off** by default; turning it on publishes those credentials, so do not reuse a password that means anything elsewhere.
 
 **Two-Factor Authentication (2FA)**
 
@@ -1186,7 +1190,7 @@ Yes. The HTTP server is managed by the addon lifecycle, not the plugin reload cy
 The Dashboard is a separate premium addon sold independently. It requires X-Prison `2026.2.2.4-BETA` or newer.
 
 **How do I show my customers the dashboard without risking data changes?**
-Set `demo.enabled: true` in the addon config (it is on by default). The login page will display a "Try Demo" button that grants instant read-only access with no credentials needed.
+Set `demo.enabled: true` in the addon config — it is **off** by default. The login page then fills in the demo credentials and offers a "Try Demo" button for one-click read-only access.
 
 **How do I enable two-factor authentication?**
 Open the **user menu** in the top bar (your account name) → **Security**, then click **Enable Two-Factor Authentication**. Confirm your password, scan the QR code with an authenticator app (Google Authenticator, Authy, 1Password, …), and enter the 6-digit code to activate it. Be sure to save the 10 recovery codes shown afterwards — they are displayed only once. 2FA is available to every account except DEMO accounts, and each user enrols their own device.

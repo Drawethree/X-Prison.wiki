@@ -7,6 +7,14 @@
 Requires **X-Prison 2026.3.7.0 or newer**. A presentation and correctness pass over the whole panel.
 No features were removed and nothing about accounts, permissions or settings changed.
 
+- **Every toggle on Settings and Progression was missing.** 24 switches were drawn by a component
+  the panel could not build, so the row never appeared. The settings were fine; there was no way to
+  reach them from the panel.
+- **Every MiniMessage field previews what it will look like** — around sixty of them, with lists
+  previewing as the stack of lines they become. Fields holding console commands are left alone.
+- **Give Bomb is a tab on the Bombs page** rather than a second sidebar entry; the old address
+  redirects.
+- **Demo mode fills in both credentials**, not just the username.
 - **Number settings were being submitted as text** in 44 fields — logging sizes and intervals,
   retention days, HUD ticks, bomb radius and delay, multiplier values, auto-rankup intervals. Fields
   meant to be narrow were also ignoring their width.
