@@ -135,7 +135,14 @@ the last unit, with no silent rounding on huge balances. This applies end to end
   raise `max-amount` in your existing `currencies.yml` to lift the old 1-quadrillion cap.
 - **`short-format: true`** renders large numbers compactly: `1.5k`, `3.2M`, `7.8B`, … up to `S`
   (10²⁴) and `D` (10³⁶), then switches to scientific notation (e.g. `1.23E45`) for anything larger —
-  it never errors on extreme values.
+  it never errors on extreme values. The abbreviated number obeys the same **`format:`** pattern as
+  the full number, so the decimal places you configure are the decimal places you get: `#` renders
+  5,503,000,000,000 as `6T`, `#.#` as `5.5T`, and `#,##0.###` as `5.503T`. If rounding pushes the
+  number up to a full thousand it carries to the next tier (999,600 with `#` renders as `1M`, never
+  `1000k`).
+- **`trim-zeros: true`** drops trailing decimal zeros and keeps the tier letter — `5.00k` becomes
+  `5k`, `5.50k` becomes `5.5k`. Set it to `false` to always show the decimals your `format:` asks
+  for.
 - **Admin `give` reports the amount actually credited**, so a `max-amount` cap can't be mistaken for
   a full give.
 - Existing balances are **migrated automatically** on first start after updating. Works on

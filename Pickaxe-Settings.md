@@ -11,7 +11,7 @@ A brand-new pickaxe starts from the defaults you choose in `enchants.yml` (`pick
 | Setting | What it does | Default |
 |---------|--------------|---------|
 | **Last Minute Summary** | Toggles the periodic "currencies earned from mining" summary (from the Mining Stats module) for this player | On |
-| **All Enchants Proc Message** | When on, a short message is shown every time *any* enchant on the pickaxe procs | Off |
+| **Enchant Proc Messages** | Master switch for every enchant proc message. Off silences them all, whatever the per-enchant toggles say | On |
 | **Virtual Block Breaking** | When on, area-enchant procs pay out **without visually breaking blocks** (reward-only) | Off |
 | **Enchant Animations** | When on, enchant animations play when an enchant is activated | On |
 | **Hide Maxed Enchants** | When on, enchants the player has finished are hidden from the pickaxe menu and the rest close up the gaps | Off |
@@ -24,8 +24,13 @@ A brand-new pickaxe starts from the defaults you choose in `enchants.yml` (`pick
 ### Last Minute Summary
 Controls whether the periodic mining summary (see the **Mining Stats** module) is shown to this player. Turning it off hides the summary for that pickaxe only; other players are unaffected.
 
-### All Enchants Proc Message
-A firehose message: when enabled, the player gets a short chat message (`messages.all_proc_message`, with `%enchant%`) on **every** proc of **any** enchant on their pickaxe. It is off by default because it is deliberately noisy — it is most useful for players who want to see exactly what is firing.
+### Enchant Proc Messages
+The master switch for enchant chat spam. It sits above the per-enchant **Enchant Notifications** sub-menu:
+
+- **On** (the default) — an enchant messages the player when it procs, provided its own entry in **Enchant Notifications** is enabled too. Both have to be on.
+- **Off** — **no** enchant messages the player, whatever **Enchant Notifications** says. The enchants keep procing and keep paying out; only the chat lines stop.
+
+That is the quick way for a player to mute mining chat in one click, instead of walking the notifications list enchant by enchant. It applies uniformly to every enchant that sends a proc message — bundled or add-on — because add-on AoE enchants resolve it through the same API check.
 
 ### Virtual Block Breaking
 When on, **area / AoE enchant** procs (Explosive, Layer, Nuke, Laser Beam, and every add-on AoE enchant such as the Animated Enchants packs, Drill and Cluster Bomb) pay the player their full reward **without clearing the blocks in the world**.
@@ -78,7 +83,7 @@ The node is **default-allow**: players may open the menu unless it is explicitly
 Everything lives in `enchants.yml`:
 
 - `enchant_menu.settings_item` — the button that opens the menu from the pickaxe menu (slot 5 by default; set `enabled: false` to remove it).
-- `pickaxe_settings` — the menu itself: title, size, decorations, the five toggle items (`summary_toggle`, `all_proc_toggle`, `virtual_break_toggle`, `animations_toggle`, `hide_maxed_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
+- `pickaxe_settings` — the menu itself: title, size, decorations, the five toggle items (`summary_toggle`, `proc_messages_toggle`, `virtual_break_toggle`, `animations_toggle`, `hide_maxed_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
 - `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore), and `toggle_all_item` (its own `enabled_state` / `disabled_state`, with `%enabled%` / `%disabled%` / `%total%`). If there are more notifying enchants than `slots`, the menu pages automatically — configure the navigation buttons with `previous_page` and `next_page` (both support `%page%` and `%total_pages%`). They only show up when there is more than one page.
 - `pickaxe_settings.default-states` — the starting state for a pickaxe the player has never touched:
 
@@ -86,7 +91,7 @@ Everything lives in `enchants.yml`:
 pickaxe_settings:
   default-states:
     summary: true
-    all-proc-message: false
+    proc-messages: true
     virtual-break: false
     enchant-notifications: true
     enchant-animations: true

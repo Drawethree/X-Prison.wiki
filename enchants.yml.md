@@ -46,8 +46,6 @@ messages:
   enchant_prestiged: '<gradient:#FFFF00:#FFD700:#FFA500><bold>PRESTIGE</bold></gradient> <dark_gray>»</dark_gray> <white>%enchant% <yellow>prestiged to <gold>Level %prestige%</gold>!</yellow> Multiplier: <green>+%multiplier%%</green>'
   enchant_toggled_on: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have <green><bold>ENABLED</bold></green> <reset>%enchant%</reset><white>.'
   enchant_toggled_off: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>You have <red><bold>DISABLED</bold></red> <reset>%enchant%</reset><white>.'
-  # Shown for every enchant proc while the "All Enchants Proc Message" pickaxe setting is ON. Placeholder: %enchant%.
-  all_proc_message: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <white>Your <yellow>%enchant%</yellow> <white>enchant procced!'
   enchants_admin_no_permission: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to use this command!'
   no_permission_enchantmenu: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the enchant menu!'
   no_permission_disenchant: '<gradient:#FFFF00:#FFD700:#FFA500><bold>ENCHANT</bold></gradient> <dark_gray>»</dark_gray> <red>You do not have permission to open the disenchant menu!'
@@ -527,7 +525,7 @@ pickaxe_settings:
   # Starting state for a pickaxe the player has never toggled. Once a player flips a setting, their choice is kept.
   default-states:
     summary: true
-    all-proc-message: false
+    proc-messages: true
     virtual-break: false
     enchant-notifications: true
     enchant-animations: true
@@ -554,27 +552,31 @@ pickaxe_settings:
         - '<italic:false><gray>The periodic mining summary is hidden.</gray>'
         - ' '
         - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
-  # If enabled, a message is displayed when ANY enchantment on your pickaxe procs.
-  all_proc_toggle:
+  # Master switch for every enchant proc message. Turn it OFF and no enchant will message you at all,
+  # whichever enchants are enabled in the "Enchant Notifications" menu below. The enchants keep working.
+  proc_messages_toggle:
     slot: 12
     enabled_state:
       material: COMPARATOR
       custom_model_data: 0
-      name: '<white>All Enchants Proc Message: <green><bold>ON</bold></green>'
+      name: '<white>Enchant Proc Messages: <green><bold>ON</bold></green>'
       lore:
         - ' '
-        - '<italic:false><gray>A message is displayed whenever any</gray>'
-        - '<italic:false><gray>enchantment on your pickaxe procs.</gray>'
+        - '<italic:false><gray>Your enchants tell you when they proc.</gray>'
+        - '<italic:false><gray>Choose which ones in</gray>'
+        - '<italic:false><gray>ENCHANT NOTIFICATIONS.</gray>'
         - ' '
         - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
     disabled_state:
       material: COMPARATOR
       custom_model_data: 0
-      name: '<white>All Enchants Proc Message: <red><bold>OFF</bold></red>'
+      name: '<white>Enchant Proc Messages: <red><bold>OFF</bold></red>'
       lore:
         - ' '
-        - '<italic:false><gray>No message is shown when your</gray>'
-        - '<italic:false><gray>enchantments proc.</gray>'
+        - '<italic:false><gray>Every enchant proc message is silenced,</gray>'
+        - '<italic:false><gray>including the ones still enabled in</gray>'
+        - '<italic:false><gray>ENCHANT NOTIFICATIONS.</gray>'
+        - '<italic:false><gray>Your enchants keep working.</gray>'
         - ' '
         - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
   # If enabled, area enchant procs give rewards without visually breaking blocks.
