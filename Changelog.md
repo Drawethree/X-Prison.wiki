@@ -185,6 +185,75 @@ See [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) for the f
 
 ---
 
+## X-Prison 2026.3.7.2 — A real mute button for enchant chat, and currency numbers that obey your format 🔇 (2026-09-05)
+
+Two customer-reported fixes. Drop the jar in and restart.
+
+### "Enchant Proc Messages" now silences every enchant
+
+Turning **All Enchants Proc Message** off in Pickaxe Settings did not stop Explosive, Laser, Charity
+and friends from messaging on every proc. The only cure was walking the Enchant Notifications list
+and switching each one off by hand.
+
+That was never a master switch. It only controlled one extra generic line — `Your %enchant% enchant
+procced!` — layered on top of whatever each enchant already said. Its own lore claimed "No message is
+shown when your enchantments proc", which was simply wrong.
+
+It now does what the name promises:
+
+- **Enchant Proc Messages: ON** (the new default) — an enchant messages you when it procs, as long as
+  its own entry in **Enchant Notifications** is enabled too.
+- **Enchant Proc Messages: OFF** — *nothing* messages you, whatever the Enchant Notifications list
+  says. Your enchants keep procing and keep paying out; only the chat lines stop.
+
+One click to mute mining chat, one click to bring it back, and the per-enchant list is still there
+for players who only want a few enchants to speak up. Add-on enchants are covered automatically —
+every AoE add-on resolves its proc message through the same API check, so nothing needs updating.
+
+**What changed in `enchants.yml`:**
+
+| Before | After |
+|---|---|
+| `pickaxe_settings.all_proc_toggle` | `pickaxe_settings.proc_messages_toggle` |
+| `pickaxe_settings.default-states.all-proc-message: false` | `pickaxe_settings.default-states.proc-messages: true` |
+| `messages.all_proc_message` | removed — the generic line is gone |
+
+The new keys are merged into your config on startup. The old `all_proc_toggle` section and the
+`all_proc_message` line are simply ignored from now on; delete them whenever you like. If you had
+restyled that toggle item, restyle `proc_messages_toggle` to match.
+
+Nobody goes silent on update: the new setting starts **on** for every pickaxe, including pickaxes
+whose owners had switched the old toggle off.
+
+### Currency short-format now respects your `format:` pattern
+
+A currency configured with `format: '#.#'` still rendered `5.503T` instead of `5.5T`, and
+`format: '#'` turned 1005 credits into `1.005k`. The short-format path was ignoring the pattern
+entirely and hard-coding three decimal places on the abbreviated number.
+
+The abbreviated number now goes through the same `format:` pattern as the full number, so the decimal
+places you asked for are the decimal places you get:
+
+| `format:` | 5,503,000,000,000 | 1,005 |
+|---|---|---|
+| `#` | `6T` | `1k` |
+| `#.#` | `5.5T` | `1k` |
+| `#.##` | `5.5T` | `1k` |
+| `#,##0.###` | `5.503T` | `1.005k` |
+
+Two related fixes came with it:
+
+- **`trim-zeros: true` finally works with `short-format: true`.** It only ever trimmed zeros at the
+  very end of the string, so a tier letter blocked it and `5.00k` stayed `5.00k`. It now trims the
+  decimals and keeps the suffix — `5.00k` becomes `5k`, `5.50k` becomes `5.5k`.
+- **No more `1000k`.** When rounding pushed the number up to a full thousand (999,600 with
+  `format: '#'`), you used to get `1000k`; it now carries to the next tier and shows `1M`.
+
+Nothing to configure — your existing `format:` values simply start being honoured. If you preferred
+the old look, set `format: '#,##0.###'` and `trim-zeros: false` on that currency.
+
+---
+
 ## X-Prison 2026.3.7.1 — Pickaxes work outside the mines, and X-Prison can be switched off per world 🌍 (2026-09-05)
 
 Two fixes for multi-world servers, and for anyone whose players could not break blocks away from the
