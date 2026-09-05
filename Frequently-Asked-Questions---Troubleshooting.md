@@ -69,6 +69,47 @@ No. X-Prison now parses config values leniently: an invalid or unsupported value
 
 ## Enchants & Mining
 
+**Q: Pickaxes cannot break ANY block outside my mines - even a plain vanilla diamond pickaxe. Disabling X-Prison fixes it.**
+
+Fixed in **2026.3.7.1**. Before that release, X-Prison treated every pickaxe of a material listed
+under `supported-pickaxes` in `config.yml` as a prison pickaxe, and cancelled the break whenever the
+block sat outside a WorldGuard region flagged `upc-enchants allow`. That caught brand-new vanilla
+pickaxes too, so survival, plot and build worlds became unmineable.
+
+From 2026.3.7.1 only a real X-Prison pickaxe (one that has been enchanted or has picked up its
+identity tag) is held back outside a flagged region. A vanilla pickaxe always breaks blocks.
+
+If you are on an older build, the workaround is a **real** region - `/rg define`, never `__global__`,
+which WorldGuard does not include in region lookups:
+
+```
+/rg define outside      (select the area with WorldEdit first)
+/rg flag outside upc-enchants allow
+```
+
+Be aware that this also lets enchants proc there.
+
+---
+
+**Q: I run a multi-world server. How do I stop X-Prison touching my survival / plot / hub world entirely?**
+
+Add the world to `disabled-worlds` in **`config.yml`** (since **2026.3.7.1**):
+
+```yaml
+disabled-worlds:
+  - survival
+  - plots
+```
+
+In those worlds X-Prison behaves as if it were not installed: vanilla pickaxes break blocks and drop
+normally, no enchant triggers, no blocks are credited, nothing is auto-sold, no pickaxe XP, no mining
+stats and no quest / battle pass / milestone progress. Names are case-insensitive.
+
+Do not confuse this with `disabled-worlds` in **`enchants.yml`**, which is narrower - it only switches
+*enchants* off while the rest of the plugin keeps counting blocks and paying out.
+
+---
+
 **Q: Blocks are not breaking when I mine with a pickaxe that has AoE enchants (Explosive, Nuke, Layer).**
 
 AoE enchants and other custom effects only trigger inside WorldGuard regions whose name starts with `mine`. Verify that:

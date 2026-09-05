@@ -185,6 +185,81 @@ See [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) for the f
 
 ---
 
+## X-Prison 2026.3.7.1 — Pickaxes work outside the mines, and X-Prison can be switched off per world 🌍 (2026-09-05)
+
+Two fixes for multi-world servers, and for anyone whose players could not break blocks away from the
+mines. Drop the jar in and restart — the new key ships empty, so nothing changes until you fill it in.
+
+### Vanilla pickaxes are no longer blocked
+
+X-Prison treated **every** diamond and netherite pickaxe as a prison pickaxe, and stopped the block
+break whenever it happened outside a WorldGuard region flagged `upc-enchants allow`. A brand-new
+vanilla pickaxe was caught by that too, so survival, plot and build areas became unmineable and the
+only cure was disabling the plugin.
+
+Now only a real X-Prison pickaxe — one that has been enchanted, or that carries its identity tag — is
+held back outside a flagged region. A plain pickaxe always breaks blocks, everywhere. Nothing changes
+inside your mines.
+
+If you tried to work around this with `/rg flag __global__ upc-enchants allow`, that was never going
+to work: WorldGuard does not include `__global__` when it looks up the regions at a location, so the
+flag was invisible to the plugin. Only a region made with `/rg define` was ever seen.
+
+Related, and previously hidden behind the above: **AutoSell** no longer cancels a break just because
+the block could not be turned into an item, and no longer collects blocks or replaces vanilla drops
+in worlds it has no business in.
+
+### New: `disabled-worlds` in `config.yml`
+
+List the worlds X-Prison should stay out of entirely:
+
+```yaml
+disabled-worlds:
+  - survival
+  - plots
+```
+
+In those worlds the plugin behaves as if it were not installed — vanilla pickaxes break and drop
+normally, no enchant triggers, no blocks are credited, nothing is auto-sold, no pickaxe XP, no mining
+stats, no quest / battle pass / milestone progress, and bombs stay inert. World names are
+case-insensitive.
+
+This is **empty by default**, so updating changes nothing until you fill it in.
+
+Do not confuse it with `disabled-worlds` in `enchants.yml`, which is narrower and unchanged: that one
+only switches enchants off while the rest of the plugin keeps counting blocks and paying out. Use the
+`config.yml` one for a survival or plot world; use the `enchants.yml` one when you still want mining
+to count but without enchants.
+
+> **Addons are not covered yet.** Installed addons can still react to mining in a world on this list.
+> That is coming in a follow-up.
+
+### Lucky Blocks in the core are now deprecated
+
+The `lucky-blocks` section of `blocks.yml` is deprecated and will be removed in a future release. The
+[Lucky Blocks addon](https://github.com/Drawethree/X-Prison/wiki/Lucky-Blocks) replaces it.
+
+Nothing breaks today. If you have lucky blocks configured they keep working exactly as before; the
+console prints one reminder on boot naming how many block types are still set up.
+
+- `blocks.yml` ships with `lucky-blocks: {}` on a **new** install. Existing configuration files are
+  untouched — the section is now treated as your data rather than ours, so an update never adds a
+  lucky block back or takes one away.
+- For addon developers: `XPrisonBlocksAPI#hasItemSuppressingLuckyBlocks()` and
+  `#isBlockItemSuppressed(Block)` are marked `@Deprecated`. They keep working for as long as the
+  feature does.
+
+**Read this before you plan a migration.** The addon is a *different mechanic*, not a rename. It drops
+a collectible item of a rolled rarity while a player mines, and that item opens after a further number
+of blocks are mined. It cannot make one block type pay out when broken, and it has no equivalent of
+`give-block: false` (the block being consumed instead of dropping or auto-selling). If your server
+depends on either of those, stay on `lucky-blocks` for now — the removal will not happen without a
+replacement being available first.
+
+The two shipped setup bundles still use lucky blocks and are unchanged.
+
+---
+
 ## X-Prison 2026.3.7.0 — The self-checks are readable from outside the game 🔌 (2026-09-02)
 
 An API release. Nothing changes for players, and no configuration is touched — this exists so the

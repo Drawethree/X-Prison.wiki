@@ -23,6 +23,7 @@ auto-sell is off), count toward mine resets, and the player is told how much the
   "refund": {
     "enabled": true,
     "guiSlot": 10,
+    "guiPage": 1,
     "percentage": 50.0
   },
   "prestige": {

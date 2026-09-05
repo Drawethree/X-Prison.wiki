@@ -103,6 +103,16 @@ modules:
 supported-pickaxes:
   - DIAMOND_PICKAXE
   - NETHERITE_PICKAXE
+# Worlds where X-Prison does nothing at all. In these worlds mining behaves exactly as
+# it does with the plugin uninstalled: vanilla pickaxes break blocks normally, no enchant
+# triggers, no blocks are credited, nothing is auto-sold or auto-collected, no pickaxe XP,
+# no mining stats, and no quest / battle pass / milestone progress.
+#
+# Use this for survival, plot, creative or hub worlds on a multi-world server. Names are
+# case-insensitive. Leave empty to keep X-Prison active everywhere.
+#
+# This is wider than 'disabled-worlds' in enchants.yml, which only switches enchants off.
+disabled-worlds: []
 # One menu collecting every personal on/off switch a player has, so they don't
 # have to remember a different command for each one. Modules and addons register
 # their own switches here, so anything you install shows up automatically.

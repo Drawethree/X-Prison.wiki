@@ -28,7 +28,9 @@ The Enchants module is the pickaxe upgrade system at the heart of X-Prison. Play
 
 **Aliases:** `/enchantmenu` → `/enchmenu`; `/disenchant` → `/de`, `/dise`, `/disenchantmenu`
 
-You can also open the enchant menu by right-clicking air or a block while holding a pickaxe (configurable via `open-menu-actions` in `enchants.yml`).
+You can also open the enchant menu by right-clicking air or a block while holding a pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`).
+
+To make that right-click open **your own menu** instead - a hub with the enchant menu as one button on it - set `open-enchant-menu-command` to that menu's command (for example `pickaxemenu`). It runs as the player, so their permissions apply, and the button that returns them to the enchant menu is simply `/enchantmenu`. Leaving it empty, which is the default, keeps the built-in menu. The command is dispatched the same way it would be if the player typed it, so it works both with plugins that register a real command and with menu plugins such as DeluxeMenus that open a menu straight from the chat event without registering one. `open-enchant-menu-action` still decides *when* the click fires; this key only decides *what* it does, so clearing one line restores stock behaviour.
 
 ---
 

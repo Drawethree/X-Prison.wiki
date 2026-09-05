@@ -48,6 +48,16 @@ Each tier reward shows one of four states, controlled by `gui.status` in `battle
 
 The progress-bar colours are configurable under `gui.progress` (`reached` / `current` / `locked`).
 
+**Per-page titles.** The window title is built once, when the inventory is created, so it cannot normally follow the page a player is on. Set `gui.title-per-page: true` and the menu re-opens on a page turn, which lets `gui.title` use `%first_tier%`, `%last_tier%`, `%page%` and `%pages%` alongside `%season%`:
+
+```yaml
+gui:
+  title: "<gradient:#ff512f:#dd2476><bold>Battle Pass</bold></gradient> <dark_gray>| <white>Tier %first_tier%-%last_tier%"
+  title-per-page: true
+```
+
+It defaults to `false`, which keeps the single fixed title and no re-open.
+
 ---
 
 ## Creating Unlimited Tiers

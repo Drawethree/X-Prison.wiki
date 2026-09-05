@@ -10,6 +10,18 @@ messages:
   # Sent when a Lucky Block triggers and the reward that fired has no 'messages' of its own.
   # Placeholders: %player%, %block%
   lucky_block_reward: '<gradient:#FFFF00:#FFD700:#FFA500><bold>LUCKY BLOCK</bold></gradient> <dark_gray>»</dark_gray> <white>You have mined a <yellow><bold>LUCKY BLOCK</bold></yellow> <white>and received a reward!'
+# ==============================================================================
+#  DEPRECATED - lucky-blocks will be removed in a future release.
+#
+#  Superseded by the X-Prison LuckyBlocks addon. It keeps working for now, and
+#  X-Prison prints a reminder on boot for as long as anything is configured here.
+#
+#  The addon is NOT a drop-in replacement - it is a different mechanic. Mining
+#  drops a collectible item of a rolled rarity, which opens after a further
+#  number of blocks are mined. It cannot key a reward off one block type, and it
+#  has no equivalent of 'give-block: false'. If you rely on either of those,
+#  leave this section alone and read the note before you upgrade.
+# ==============================================================================
 # LuckyBlocks - block types that hand out rewards when mined.
 #
 # A key is either a Bukkit material name (SPONGE, DIAMOND_BLOCK) or a custom block id:
@@ -54,15 +66,7 @@ messages:
 #           - '<gold><bold>JACKPOT! <white>A Legendary Key dropped out of that <gold>%block%<white>!'
 #         commands:
 #           - 'crate give %player% legendary 1'
-lucky-blocks:
-  SPONGE:
-    chance: 100.0
-    pick-one: false
-    give-block: true
-    rewards:
-      - chance: 100.0
-        commands:
-          - 'tokens give %player% 1000'
+lucky-blocks: {}
 # Interval in minutes for saving player data into database
 player_data_save_interval: 10
 # Cooldown in seconds to check other player's blocks (/blocks <player>)

@@ -22,6 +22,7 @@
   "refund": {
     "enabled": true,
     "guiSlot": 38,
+    "guiPage": 1,
     "percentage": 50.0
   },
   "gui": {

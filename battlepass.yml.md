@@ -384,6 +384,10 @@ tiers:
 
 gui:
   title: "<gradient:#ff512f:#dd2476><bold>Battle Pass</bold></gradient> <aqua>(Rewards)</aqua>"
+  # Re-open the menu on a page turn so the title can carry that page's real tier
+  # range with %first_tier% / %last_tier% / %page% / %pages%. The title is built
+  # once when the inventory is created, so without this it cannot follow the page.
+  title-per-page: false
   rows: 6
   filler: "BLACK_STAINED_GLASS_PANE"
   # The free track renders across these slots, the premium track across the

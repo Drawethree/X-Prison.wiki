@@ -21,6 +21,17 @@ The Blocks module tracks how many blocks every player has mined over their lifet
 Define block-count thresholds in `block-rewards.yml`. When a player crosses a threshold a list of commands is executed (e.g. `give tokens`, broadcast, etc.).
 
 ### Lucky Blocks
+
+> **Deprecated — will be removed in a future release.** Superseded by the
+> [Lucky Blocks addon](https://github.com/Drawethree/X-Prison/wiki/Lucky-Blocks). It keeps working,
+> and the section ships empty on a new install, so nothing changes for a server already using it
+> beyond a reminder in the console on every boot.
+>
+> The addon is **not a drop-in replacement** — it is a different mechanic. Mining drops a
+> collectible item of a rolled rarity that opens after a further number of blocks are mined. It
+> cannot key a reward off one block type, and it has no equivalent of `give-block: false`. If you
+> depend on either, keep using this section and watch the changelog before you upgrade.
+
 Mark specific block types as "lucky" in the `lucky-blocks` section of `blocks.yml`. When a player mines a block of that type, its rewards are rolled and the winning console commands run, with `%player%` and `%block%` replaced.
 
 The short form runs every command on every block mined:

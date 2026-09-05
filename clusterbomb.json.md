@@ -22,6 +22,7 @@ off), count toward mine resets, and the player is told how much they earned.
   "refund": {
     "enabled": true,
     "guiSlot": 52,
+    "guiPage": 1,
     "percentage": 50.0
   },
   "prestige": {

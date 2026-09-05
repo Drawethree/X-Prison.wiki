@@ -104,6 +104,7 @@ Place a JSON file in `plugins/X-Prison/enchants/myenchant.json` with at minimum:
   "refund": {
     "enabled": true,
     "guiSlot": 35,
+    "guiPage": 1,
     "percentage": 40.0
   },
   "gui": {

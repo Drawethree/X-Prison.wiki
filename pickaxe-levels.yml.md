@@ -58,6 +58,20 @@ progress-bar-delimiter: ":"
 progress-bar-length: 20
 # Display progress (level + exp) directly on player experience bar
 show-pickaxe-level-progress-on-exp-bar: true
+
+# Sound played to the player when their pickaxe gains a level.
+# Plays ONCE per level-up, not once per level: a single burst of exp can carry the
+# pickaxe up several levels at once, and the same sound repeated in one tick clips
+# into noise rather than reading as several level-ups. This matches the single
+# "pickaxe-level-up" chat message the player gets for the same event.
+#   sound   must be an org.bukkit.Sound constant (checked by tools/audit_setups.py)
+#   pitch   Bukkit clamps this to 0.5 - 2.0
+level-up:
+  sound:
+    enabled: false
+    sound: BLOCK_ANVIL_USE
+    volume: 1.0
+    pitch: 1.2
 messages:
   pickaxe-level-up: '<yellow><bold>PICKAXE <dark_gray>» <white>Your pickaxe just leveled up to <yellow>Level %level%'
   # Shown right after 'pickaxe-level-up' when a locked enchant is still ahead. Set to '' to hide it.

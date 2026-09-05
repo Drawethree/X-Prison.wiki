@@ -26,6 +26,7 @@ The rarity ids used in `commands` must match the keys under `rarities:` in `plug
   "refund": {
     "enabled": true,
     "guiSlot": 32,
+    "guiPage": 1,
     "percentage": 50.0
   },
   "gui": {

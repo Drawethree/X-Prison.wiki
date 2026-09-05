@@ -107,6 +107,7 @@
 * [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
 * [Pets](https://github.com/Drawethree/X-Prison/wiki/Pets)
 * [Crystals](https://github.com/Drawethree/X-Prison/wiki/Crystals)
+* [Attachments](https://github.com/Drawethree/X-Prison/wiki/Attachments)
 * [Lucky Blocks](https://github.com/Drawethree/X-Prison/wiki/Lucky-Blocks)
 * [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
 * [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)

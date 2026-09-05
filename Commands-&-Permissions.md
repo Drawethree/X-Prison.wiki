@@ -386,7 +386,7 @@ denied, so you can also sell them as a donor perk by denying them in the default
 | `xprison.prestiges.maxprestige` | — | Allow `/maxprestige` |
 | `xprison.mines.tp.<name>` | — | Teleport to a specific mine |
 | `xprison.multiplier.<rank>` | — | Passive rank-based earnings multiplier |
-| `xprison.enchants.bypass.worlds` | `false` | Use enchants in worlds listed under `disabled-worlds` |
+| `xprison.enchants.bypass.worlds` | `false` | Use enchants in worlds listed under `disabled-worlds` in `enchants.yml`. Does **not** bypass `disabled-worlds` in `config.yml`, which switches X-Prison off entirely |
 | `xprison.unsoulbind` | `false` | Use `/unsoulbind` (`/clearsoulbind`) to clear a pickaxe's soulbound owner |
 | `xprison.soulbind.bypass` | `false` | Bypass all soulbinding & pickaxe inventory-protection restrictions (staff) |
 

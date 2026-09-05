@@ -126,6 +126,20 @@ fly:
     - xprison.fly.keep
 # Action to open Enchanting menu while holding pickaxe. For multiple, separate them with ',' (LEFT_CLICK_BLOCK,RIGHT_CLICK_BLOCK,LEFT_CLICK_AIR,RIGHT_CLICK_AIR,PHYSICAL)
 open-enchant-menu-action: "RIGHT_CLICK_AIR,RIGHT_CLICK_BLOCK"
+# Command run INSTEAD of opening the built-in enchant menu, when the click above happens.
+# Empty (the default) = open X-Prison's own enchant GUI, exactly as before.
+#
+# Set this to a menu plugin's command to make the pickaxe open a hub of your own, with the
+# enchant menu as one button on it (that button is just /enchantmenu). The command runs AS
+# THE PLAYER, so their permissions apply, and a leading "/" is optional.
+#
+# `open-enchant-menu-action` above still decides WHEN this fires; this key only decides WHAT
+# happens. Clearing this one line restores the stock menu with no other edit - which is why
+# the action list must NOT be repurposed to disable the menu.
+#
+# If the command does not exist, right-clicking the pickaxe would do nothing at all, so the
+# first time that happens a warning naming this key is logged (once per boot, not per click).
+open-enchant-menu-command: ""
 # Enchant Menu Settings
 enchant_menu:
   title: '<gradient:#FFD700:#FFA500>Pickaxe Menu</gradient>'
@@ -212,7 +226,7 @@ enchant_menu:
       - ''
       - '<italic:false><yellow>✦ Upgrades</yellow>'
       - ' <italic:false><yellow>▎</yellow> <white>Price: </white><yellow>%cost%</yellow> <white>%currency%</white>'
-      - ' <italic:false><yellow>▎</yellow> <white>Press </white><yellow><bold>Q</bold></yellow> <white>to purchase as many levels of this</white>'
+      - ' <italic:false><yellow>▎</yellow> <white>Click to open the upgrade menu</white>'
       - ' <italic:false><yellow>▎</yellow> <white>enchantment as you can afford.</white>'
       - ''
       - '%prestige_info%'
@@ -261,7 +275,7 @@ enchant_menu:
   help_item:
     enabled: true
     material: BOOK
-    slot: 2
+    slot: 1
     custom_model_data: 0
     name: '<yellow><bold>HOW IT WORKS?</bold></yellow>'
     lore:
@@ -279,7 +293,7 @@ enchant_menu:
     enabled: true
     material: NETHER_STAR
     custom_model_data: 0
-    slot: 3
+    slot: 2
     name: '<gradient:#00E5FF:#00838F><bold>PICKAXE QUALITY</bold></gradient>'
     lore:
       - ' '
@@ -301,7 +315,7 @@ enchant_menu:
     enabled: true
     material: DIAMOND_PICKAXE
     custom_model_data: 0
-    slot: 7
+    slot: 0
     name: '<light_purple><bold>SKINS</bold></light_purple>'
     lore:
       - ' '
@@ -314,7 +328,7 @@ enchant_menu:
     enabled: true
     material: LIME_STAINED_GLASS_PANE
     custom_model_data: 0
-    slot: 8
+    slot: 7
     name: '<aqua><bold>PICKAXE SLOT</bold></aqua>'
     lore:
       - '<gray><italic>(( Choose which hotbar slot</italic></gray>'
@@ -791,6 +805,14 @@ disenchant_menu:
   lines: 6
   pickaxe_slot: 4
   pickaxe_enabled: true
+  # Hide refundable enchants the viewer has no levels in, and repack what is left
+  # from the first enchant slot. Off by default, which keeps the historic behaviour
+  # of listing every refundable enchant whether or not the player owns it.
+  # Turning it on does NOT strand anything: an enchant the server has since
+  # disabled still appears for anyone who bought levels of it, so those levels can
+  # always be refunded - it only stops a fresh player being shown a wall of
+  # enchants they have never touched.
+  hide-unowned: false
   # Slots that hold refundable enchant icons, and the order overflow fills them in.
   # Each enchant keeps the `refund.guiSlot` (and optional `refund.guiPage`) from its own file
   # under enchants/. Anything that collides, or sits outside this list, is moved to the next
@@ -857,13 +879,12 @@ disenchant_menu:
     custom_model_data: 0
     lore:
       - '<gray><italic>(( Here you can find how to</italic></gray>'
-      - '<gray><italic>(( Here you can find how to</italic></gray>'
       - '<gray><italic>disenchant enchantments ))</italic></gray>'
       - ''
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Left-Click </yellow><dark_gray>» </dark_gray><white>Disenchant 1 Level</white>'
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Right-Click </yellow><dark_gray>» </dark_gray><white>Disenchant 10 Levels</white>'
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Middle-Click </yellow><dark_gray>» </dark_gray><white>Disenchant 100 Levels</white>'
-      - '<italic:false><yellow><bold>* </bold></yellow><yellow>Press Q </yellow><dark_gray>» </dark_gray><white>Disenchant MAX</white>'
+      - ' <italic:false><yellow>▎</yellow> <yellow>Left-Click </yellow><dark_gray>» </dark_gray><white>Disenchant 1 Level</white>'
+      - ' <italic:false><yellow>▎</yellow> <yellow>Right-Click </yellow><dark_gray>» </dark_gray><white>Disenchant 10 Levels</white>'
+      - ' <italic:false><yellow>▎</yellow> <yellow>Middle-Click </yellow><dark_gray>» </dark_gray><white>Disenchant 100 Levels</white>'
+      - ' <italic:false><yellow>▎</yellow> <yellow>Press Q </yellow><dark_gray>» </dark_gray><white>Disenchant MAX</white>'
       - ' '
       - '<gray><italic>(( Click on the enchant to disenchant ))</italic></gray>'
   # Replaces %selected% in the currency-enchants-items below - usable in both `name` and `lore`.

@@ -22,7 +22,7 @@ all run at the same time.
 | | What it does |
 |---|---|
 | **This addon** | Mining drops a collectible item of a rolled rarity. It opens after a further number of mined blocks and pays its rarity's rewards. |
-| Core `lucky-blocks:` in [blocks.yml](https://github.com/Drawethree/X-Prison/wiki/blocks.yml) | Breaking one particular block type has a chance to pay out instantly. No item, no carrying, no progress. |
+| Core `lucky-blocks:` in [blocks.yml](https://github.com/Drawethree/X-Prison/wiki/blocks.yml) — **deprecated** | Breaking one particular block type has a chance to pay out instantly. No item, no carrying, no progress. Superseded by this addon and due for removal in a future release; it ships empty on a new install and still works where it is configured. It is the only one of the three that can key a reward off a block type or consume the block with `give-block: false`, so it is not something this addon can take over wholesale. |
 | The Lucky Block **enchant** addon | An enchant proc turns the block you broke into a sponge in the world. Breaking that sponge redeems a reward. |
 
 ## How it works

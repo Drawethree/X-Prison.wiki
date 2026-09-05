@@ -186,6 +186,8 @@ Set `pickaxe-next-unlock: ''` to disable the extra line.
 
 **XP bar** — set `show-pickaxe-level-progress-on-exp-bar: true` to use the vanilla XP bar as a visual indicator. This overrides normal XP display.
 
+**Level-up sound** — `level-up.sound` plays a sound to the player each time the pickaxe gains a level. Off by default. It fires **once per level-up event**, not once per level: a large exp burst can carry the pickaxe up several levels at once, and repeating the same sound within one tick clips into noise instead of reading as several level-ups. `sound` must be a valid `org.bukkit.Sound` constant — a misspelled one is silent, with no error — and Bukkit clamps `pitch` to 0.5–2.0.
+
 **Linking to enchants** — in any enchant's JSON file, set `"pickaxeLevelRequired": 3` to prevent players from purchasing that enchant until they reach level 3.
 
 **Tuning AFK progression** — lower `exp-sources.autominer` (e.g. `0.25`) if you don't want AFK automining to level pickaxes at full speed.
