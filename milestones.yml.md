@@ -21,6 +21,156 @@
 # ----------------------------------------------------------------------------
 enabled: true
 
+# ----------------------------------------------------------------------------
+#  The /milestones menu
+# ----------------------------------------------------------------------------
+#  Every value here is optional - delete any of them and the menu falls back to
+#  the default. Slots are inventory slots, 0-53.
+#
+#  A milestone item is ORANGE while claimed and RED while locked, so a player
+#  scanning a page sees where they stand before reading a line.
+# ----------------------------------------------------------------------------
+#  The /milestones menu
+# ----------------------------------------------------------------------------
+#  Everything here is optional - delete any value and the menu falls back to the
+#  default shown. Slots are inventory slots, 0-53.
+#
+#  Placeholders, in the track lines:
+#    %track% %description% %value% %level% %total% %progress_bar% %percent% %status%
+#  Placeholders, in the milestone lines:
+#    %level% %track% %requirement% %value% %progress_bar% %percent%
+#    %status% %status_suffix%    and %rewards%, which expands to one line per reward
+#
+#  Any icon takes a material, or a base64 head 'texture', plus optional
+#  custom-model-data for a resource pack.
+# ----------------------------------------------------------------------------
+gui:
+  title: '<blue><bold>MILESTONES</bold></blue>'
+  rows: 6
+  filler: GRAY_STAINED_GLASS_PANE
+  # Open on the page holding the milestone the player is working toward, rather
+  # than always on page one - a long ladder is tedious to click through.
+  open-on-next-unclaimed: true
+  aliases:
+    - milestones
+    - milestone
+    - ms
+  first-item-slot: 9
+  items-per-page: 36
+
+  claimed:
+    material: ORANGE_DYE
+    texture: ''
+    custom-model-data: 0
+  locked:
+    material: RED_DYE
+    texture: ''
+    custom-model-data: 0
+
+  progress-bar:
+    length: 20
+    symbol: '|'
+    format: '<gray>[%bar%<gray>] <green>(%percent%%)'
+    percent-format: '0.0'
+
+  format:
+    number: '#,##0'
+    # A zero leading unit is dropped, so 45 minutes reads as '45m'.
+    duration: '%days%d %hours%h %minutes%m'
+
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: '<yellow>Previous page'
+      lore: []
+    next-page:
+      slot: 53
+      material: ARROW
+      name: '<yellow>Next page'
+      lore: []
+    close:
+      enabled: true
+      slot: 49
+      material: BARRIER
+      name: '<red>Close'
+      lore: []
+
+  status:
+    viewing: '<green>(( Viewing this track ))'
+    click-to-view: '<gray>(( Click to view! ))'
+    claimed: '<green><bold>MILESTONE REDEEMED</bold></green>'
+    locked: '<dark_gray>(( You have not unlocked this yet ))'
+    claimed-suffix: '<green>(CLAIMED)'
+    locked-suffix: '<red>(LOCKED)'
+
+  track-name: '<blue><bold>Milestones</bold></blue> <dark_gray>|</dark_gray> <white>%track%'
+  track-lore:
+    - '<gray>Milestone Track'
+    - ''
+    - '<red><bold>Information:</bold></red>'
+    - '<white>%description%'
+    - ''
+    - '<red><bold>Statistics:</bold></red>'
+    - '<red>| <white>%track%: <aqua>%value%'
+    - '<red>| <white>Milestone: <aqua>%level%'
+    - '<red>| <white>Progress: %progress_bar%'
+    - ''
+    - '%status%'
+
+  milestone-name: '<light_purple><bold>Level %level%</bold></light_purple> %status_suffix%'
+  milestone-lore:
+    - '<gray>Milestone'
+    - ''
+    - '<red><bold>Information:</bold></red>'
+    - '<red>| <white>Milestone: <light_purple>%requirement%'
+    - '<red>| <white>Progress: %progress_bar%'
+    - ''
+    - '<red><bold>Rewards:</bold></red>'
+    - '%rewards%'
+    - ''
+    - '%status%'
+  reward-line: '<red>| <yellow>%reward%'
+
+  # One entry per track. 'permission' left empty means everyone sees the tab.
+  tracks:
+    prestige:
+      name: 'Prestige'
+      description: 'Prestige to unlock incredible rewards!'
+      slot: 1
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: ''
+        custom-model-data: 0
+    blocks:
+      name: 'Blocks'
+      description: 'Break blocks to earn your way up the ladder!'
+      slot: 3
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: ''
+        custom-model-data: 0
+    playtime:
+      name: 'Playtime'
+      description: 'Earn rewards by spending time on the server!'
+      slot: 5
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: ''
+        custom-model-data: 0
+    rebirth:
+      name: 'Rebirth'
+      description: 'Rebirth to claim the biggest rewards on the server!'
+      slot: 7
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: ''
+        custom-model-data: 0
+
 milestones:
 
   first-prestige:

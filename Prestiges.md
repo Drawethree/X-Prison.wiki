@@ -103,3 +103,30 @@ entry appears only while `auto-prestige` is on). A player who has never touched 
 - [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants)
 - [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 - [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
+
+---
+
+## Auto-prestige buys the whole jump at once
+
+Auto-prestige works out how many levels the player's balance covers and applies them in one step,
+rather than buying a level at a time. A ladder in the millions of prestiges — or far beyond —
+resolves instantly. `/prestige add` behaves the same way.
+
+Two things follow from that:
+
+- Milestone rewards under `rewards:` fire for the levels actually crossed.
+- `rewards-per-prestige` runs once per **level** by definition, so it is capped at 100 dispatches
+  per batch. A jump of a billion levels would otherwise queue a billion console commands.
+
+For a per-level payout that scales to any ladder, use `currency-per-prestige` instead — it pays
+`amount x levels` as a single grant:
+
+```yaml
+unlimited_prestiges:
+  currency-per-prestige:
+    enabled: true
+    currency: 'prestige_points'
+    amount: 0.0000000000015
+```
+
+`amount` may be fractional, so it can be tuned for ladders of any size.

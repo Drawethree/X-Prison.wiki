@@ -1,4 +1,4 @@
-﻿```yaml
+```yaml
 messages:
   no_permission: '<gradient:#FFD700:#FFAA00><bold>(!)</bold></gradient> <white>You do not have a permission to do that!'
   prestige_up: '<gradient:#FFD700:#FFAA00><bold>PRESTIGE</bold> <dark_gray>»</dark_gray></gradient> <white>Congratulations, you prestiged up to <white>%Prestige%'
@@ -86,10 +86,20 @@ unlimited_prestiges:
     # hand it over silently and leave the prestige message on its own.
     rewards:
       - 'money give %player% 1 -s'
+  # A flat currency payout per prestige level, paid in one go when auto-prestige
+  # buys a batch. Use this instead of 'rewards-per-prestige' on an OP ladder:
+  # commands run once per LEVEL, so a batch of a billion levels would queue a
+  # billion of them, while this is a single grant of amount x levels.
+  # 'amount' may be fractional - 0.0000000000015 is one point per ~667 billion
+  # prestiges.
+  currency-per-prestige:
+    enabled: false
+    currency: 'prestige_points'
+    amount: 0
   # Rewarding players on different prestiges
   rewards:
     10:
-      - 'tokens give %player% 10'
+      - 'tokens give %player% 10 -s'
 # Manual prestige settings
 Prestige:
   '0':
@@ -144,7 +154,7 @@ gui:
       lore:
         - '<gray>Prestige <white>#%id%'
         - '<gray>Cost: <gold>%cost% <gray>%currency%'
-        - '<red>🔒 Prestige to unlock.'
+        - '<red>✖ Prestige to unlock.'
   # Status view used when unlimited_prestiges is enabled.
   unlimited:
     current:

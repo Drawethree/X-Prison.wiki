@@ -7,7 +7,31 @@ X-Prison already fires an event every time a player ranks up, prestiges, rebirth
 pickaxe. Milestones simply listen for the ones you care about. Nothing is added to the mining hot
 path: the lookup only runs when one of those events actually happens.
 
-Everything lives in **`milestones.yml`**.
+Everything lives in **`milestones.yml`**. Milestones are a module, so they switch off like any
+other with `modules.milestones` in `config.yml`.
+
+---
+
+## The menu
+
+`/milestones` (also `/milestone`, `/ms`) opens a tab per track — prestige, blocks, playtime and
+rebirth — with that ladder laid out below it. Each tab shows the player's live value, how many
+milestones they have reached and a bar to the next one. Each milestone shows what it asks for, how
+far along they are, what it pays, and whether they have it.
+
+The whole menu is configurable — see [The `gui` block](#the-gui-block) below.
+
+---
+
+## A milestone pays out once
+
+Milestones fire when a threshold is **crossed**, and prestige resets to zero on every rebirth. Each
+track therefore remembers the highest value a player has ever reached, and a milestone only fires
+above that mark. A player climbing the prestige ladder for the second time does not collect it
+again.
+
+Blocks and playtime never go backwards, so nothing changes for them. Prestige and rebirth are the
+tracks this matters for.
 
 ---
 
@@ -41,6 +65,10 @@ milestones:
 | `sound` | Any Bukkit sound name, e.g. `ENTITY_PLAYER_LEVELUP`. Optional |
 | `firework` | `true` launches a firework where the player is standing |
 | `commands` | Commands run from console. Optional |
+| `description` | What the player has to do, in words, for the menu — e.g. `Reach prestige 1`. Optional; a sensible line is worked out if you leave it |
+| `rewards` | The reward lines the menu lists, e.g. `1.2M Tokens`. Display only — `commands` is what actually runs. Optional |
+| `material` | Overrides the claimed/locked icon for this one milestone. Optional |
+| `custom-model-data` | Model data for that override, for resource packs. Optional |
 
 ### Counters: `blocks` and `playtime`
 
@@ -138,9 +166,67 @@ That warning also shows up in the startup digest and in `/xprison health`.
 
 ---
 
+## The `gui` block
+
+Nothing about the menu is fixed in code. Both item names and both lore lists are templates you
+write, so you can reorder, recolour, translate or delete any line — or build something that looks
+nothing like the default.
+
+```yaml
+gui:
+  title: '<blue><bold>MILESTONES</bold></blue>'
+  rows: 6
+  open-on-next-unclaimed: true
+  aliases: [milestones, milestone, ms]
+  claimed:
+    material: ORANGE_DYE
+  locked:
+    material: RED_DYE
+  milestone-lore:
+    - '<red><bold>Information:</bold></red>'
+    - '<red>| <white>Milestone: <light_purple>%requirement%'
+    - '<red>| <white>Progress: %progress_bar%'
+    - ''
+    - '<red><bold>Rewards:</bold></red>'
+    - '%rewards%'
+    - ''
+    - '%status%'
+  tracks:
+    prestige:
+      name: 'Prestige'
+      description: 'Prestige to unlock incredible rewards!'
+      slot: 1
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: ''
+```
+
+**Placeholders.** In the track lines: `%track%`, `%description%`, `%value%`, `%level%`, `%total%`,
+`%progress_bar%`, `%percent%`, `%status%`. In the milestone lines: `%level%`, `%track%`,
+`%requirement%`, `%value%`, `%progress_bar%`, `%percent%`, `%status%`, `%status_suffix%`, and
+`%rewards%`, which expands to one line per reward using `reward-line`.
+
+**Icons.** Every icon — each track, the claimed and locked items, the page arrows and the close
+button — takes a `material`, an optional base64 head `texture`, and optional `custom-model-data`.
+
+**Also configurable:** the command `aliases`, a `permission` per track so a tab can be staff-only,
+`format.number` and `format.duration`, the progress bar length, symbol, wrapper and percent format,
+and every line under `status`.
+
+**Long ladders.** With `open-on-next-unclaimed: true` the menu opens on the page holding the
+milestone the player is working toward rather than page one. Set it to `false` to always start at
+the beginning.
+
+Every value falls back to its default, so an existing `milestones.yml` keeps working untouched and
+picks up the block on first start.
+
+---
+
 ## Turning it off
 
-Set `enabled: false` at the top of the file to switch the whole system off, or simply delete the
+Set `modules.milestones: false` in `config.yml`, or `enabled: false` at the top of this file, to
+switch the whole system off, or simply delete the
 entries you do not want. **Deleted entries stay deleted** — the config updater will not put them
 back on the next update.
 

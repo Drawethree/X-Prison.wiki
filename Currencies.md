@@ -43,6 +43,24 @@ Each currency gets its own root command, configured via `command-name` in `curre
 
 ---
 
+## Bound currencies
+
+Each currency takes a `transferable` flag:
+
+```yaml
+  prestige_points:
+    display-name: 'Prestige Points'
+    transferable: false
+```
+
+A **bound** currency cannot be paid to another player, and cannot be withdrawn into a physical note
+either — a note is a transfer by another route, so both doors are closed. Use it for anything that
+gates progression, so a ladder cannot simply be bought for someone by a richer friend.
+
+Defaults to `true`, so every currency stays transferable until you opt one out.
+
+---
+
 ## Leaderboards
 
 `/<currency> top` ranks players by balance, and works for every currency including any you add

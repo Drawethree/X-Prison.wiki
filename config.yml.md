@@ -29,20 +29,19 @@ feedback:
     click: UI_BUTTON_CLICK
 # How large numbers are abbreviated in short-format displays and parsed from command input
 # (e.g. /<currency> give <player> 10Q). One suffix per 10^3 tier, smallest first.
-# Case-sensitive - note q and Q are different tiers:
-#   k = 10^3, M = 10^6, B = 10^9, T = 10^12, q = 10^15, Q = 10^18,
-#   QT = 10^21, S = 10^24, SP = 10^27, O = 10^30, N = 10^33, D = 10^36
+# Case-sensitive. One suffix per tier:
+#   k = 10^3, M = 10^6, B = 10^9, T = 10^12, Q = 10^15, QT = 10^18,
+#   S = 10^21, ST = 10^24, O = 10^27, N = 10^30, D = 10^33
 number-format:
   suffixes:
     - k
     - M
     - B
     - T
-    - q
     - Q
     - QT
     - S
-    - SP
+    - ST
     - O
     - N
     - D
@@ -97,6 +96,7 @@ modules:
   battlepass: true
   quests: true
   dailyrewards: true
+  milestones: true
 # Pickaxe types X-Prison treats as prison pickaxes. Enchants, Pickaxe Levels,
 # Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats only
 # work on the materials listed here. Add or remove any pickaxe you like.

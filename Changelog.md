@@ -2,6 +2,33 @@
 
 ---
 
+## X-Prison 2026.3.8.0 — Milestones, with a menu 🏅 (2026-09-07)
+
+- **Milestones become a module with a menu.** `/milestones` opens a tab per track — prestige,
+  blocks, playtime and rebirth — showing the player's live value, the level they have reached, a bar
+  to the next one, and what each milestone asks for and pays. Switches off with
+  `modules.milestones`.
+- **A milestone now pays out once.** Milestones fire on crossing a threshold, and prestige resets on
+  every rebirth, so a player used to collect the whole prestige set again on each of the ten
+  rebirths. Each track now remembers the highest value ever reached and only pays above it.
+- **The menu is yours to shape.** Both item names and both lore lists are templates in
+  `milestones.yml` with placeholders, so any line can be reordered, recoloured, translated or
+  deleted. Every icon takes a material, a base64 head texture and custom model data — tracks,
+  claimed and locked items, page arrows and the close button. Command aliases, a permission per
+  track, number and duration formats, and the progress bar are all configurable too.
+- **Auto-prestige buys the whole jump at once.** It works out how many levels the balance covers and
+  applies them in one step instead of one level at a time, so a ladder in the millions resolves
+  instantly. `/prestige add` does the same. New `currency-per-prestige` option pays an amount per
+  level as a single grant.
+- **Currencies can be bound.** A `transferable: false` currency cannot be paid to another player or
+  withdrawn into a note. Defaults to `true`, so nothing changes until you opt one out.
+- **Upgrade note — number suffixes.** The ladder loses lowercase `q` and renames `SP` to `ST`,
+  reading `k M B T Q QT S ST O N D`. **`Q` now means 10^15 rather than 10^18.** Re-check any config
+  value written with a letter suffix above `T`. The bundled configs use none, so most servers are
+  unaffected.
+
+---
+
 ## Dashboard 1.6.0 — The panel, tidied 🎨 (2026-09-03)
 
 Requires **X-Prison 2026.3.7.0 or newer**. A presentation and correctness pass over the whole panel.

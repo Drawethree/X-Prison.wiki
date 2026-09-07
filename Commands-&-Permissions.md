@@ -324,6 +324,17 @@ Individual tiers may additionally require their own permission via the `permissi
 
 ---
 
+## Milestones
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/milestones` | `xprison.milestones` | Open the milestones menu. Aliases: `/milestone`, `/ms`, and anything you set under `gui.aliases` |
+
+A track can also carry its own `permission` in `milestones.yml`, which hides that tab from players
+who do not have it.
+
+---
+
 ## Player Settings
 
 | Command | Permission | Description |
