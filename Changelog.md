@@ -22,6 +22,24 @@
   level as a single grant.
 - **Currencies can be bound.** A `transferable: false` currency cannot be paid to another player or
   withdrawn into a note. Defaults to `true`, so nothing changes until you opt one out.
+- **Menus are no longer italic.** Minecraft styles a custom item name italic unless the text says
+  otherwise, which is the anvil-rename look rather than a designed menu. Every name and lore line in
+  every X-Prison menu now renders upright, unless a line asks for italics itself with `<i>`.
+- **The milestones menu ships looking finished.** A dark frame with blue accents, a textured head
+  per track, and a `gui.decorations` block like the other menus have. The `rank` and `pickaxe-level`
+  tabs come configured instead of falling back to a default icon and slot. An existing
+  `milestones.yml` keeps its own values — replace the `gui:` block to take the new look.
+- **Milestone tracks are an extension point.** Prestige, rebirth, rank, blocks, playtime and pickaxe
+  level are no longer the only tracks there can be: a plugin registers a `MilestoneTrack` and server
+  owners can write `type: <its key>` in `milestones.yml` straight away, with the same tab, bar and
+  once-only payout. Entries naming a track that has not registered yet wait for it instead of being
+  discarded, so load order does not matter.
+- **Milestone values are `BigDecimal`.** A track can measure a currency at OP scale. Existing
+  thresholds are unchanged and the stored high-water marks migrate themselves on first start.
+- **Milestones have a developer API** — `api.getMilestonesApi()`, split into a registry of what
+  exists and a view of where a player stands, plus a cancellable `PlayerMilestoneReachedEvent`
+  before every payout. See [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API).
+- **The `rank` track works properly.** Its milestones fired, but the menu showed no progress for it.
 - **Upgrade note — number suffixes.** The ladder loses lowercase `q` and renames `SP` to `ST`,
   reading `k M B T Q QT S ST O N D`. **`Q` now means 10^15 rather than 10^18.** Re-check any config
   value written with a letter suffix above `T`. The bundled configs use none, so most servers are

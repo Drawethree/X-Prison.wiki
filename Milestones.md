@@ -176,6 +176,17 @@ nothing like the default.
 gui:
   title: '<blue><bold>MILESTONES</bold></blue>'
   rows: 6
+  filler: BLACK_STAINED_GLASS_PANE
+  # Cosmetic frame drawn under everything else - delete an entry to drop that piece.
+  decorations:
+    tab-row:
+      material: BLUE_STAINED_GLASS_PANE
+      name: ' '
+      slots: [0, 4, 8]
+    bottom-row:
+      material: BLUE_STAINED_GLASS_PANE
+      name: ' '
+      slots: [46, 47, 48, 50, 51, 52]
   open-on-next-unclaimed: true
   aliases: [milestones, milestone, ms]
   claimed:
@@ -199,8 +210,12 @@ gui:
       permission: ''
       icon:
         material: PLAYER_HEAD
-        texture: ''
+        texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6...'
 ```
+
+All six tracks — `prestige`, `rebirth`, `rank`, `blocks`, `playtime`, `pickaxe-level` — ship
+configured with their own head texture and slot, and a track another plugin registers falls back to
+its own name, description and icon until you give it an entry here.
 
 **Placeholders.** In the track lines: `%track%`, `%description%`, `%value%`, `%level%`, `%total%`,
 `%progress_bar%`, `%percent%`, `%status%`. In the milestone lines: `%level%`, `%track%`,

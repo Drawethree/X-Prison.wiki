@@ -9,6 +9,8 @@
 #  type:      rank | prestige | rebirth | pickaxe-level | blocks | playtime
 #             blocks and playtime are counters that climb in jumps, so they fire
 #             once when the threshold is crossed and ignore 'exact'.
+#             Another plugin can register a track of its own, and its key
+#             works here exactly like the ones above.
 #  at:        the value that triggers it (rank id, prestige number, and so on)
 #  exact:     true  = fires only when the player lands exactly on 'at'
 #             false = fires every time they are at or past 'at'
@@ -47,7 +49,18 @@ enabled: true
 gui:
   title: '<blue><bold>MILESTONES</bold></blue>'
   rows: 6
-  filler: GRAY_STAINED_GLASS_PANE
+  filler: BLACK_STAINED_GLASS_PANE
+  # Cosmetic frame drawn under everything else. Each entry is a normal item at a
+  # single 'slot' or a list of 'slots' - delete an entry to drop that piece.
+  decorations:
+    tab-row:
+      material: BLUE_STAINED_GLASS_PANE
+      name: ' '
+      slots: [0, 4, 8]
+    bottom-row:
+      material: BLUE_STAINED_GLASS_PANE
+      name: ' '
+      slots: [46, 47, 48, 50, 51, 52]
   # Open on the page holding the milestone the player is working toward, rather
   # than always on page one - a long ladder is tedious to click through.
   open-on-next-unclaimed: true
@@ -141,36 +154,53 @@ gui:
       permission: ''
       icon:
         material: PLAYER_HEAD
+        texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjlmY2JlOTQ1NTRmYjc0NDQ2MzFmYjVjOTgzZDI1Njg4YmIyNjdhMzdlYWE5YjY5Y2JlNTU5MWE2ZTllZTVmYiJ9fX0='
+        custom-model-data: 0
+    rebirth:
+      name: 'Rebirth'
+      description: 'Rebirth to claim the biggest rewards on the server!'
+      slot: 2
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTczM2ZkNDUxNmZlNGIyMjE5NDI0NzE1MGQ2YzA0YTE1MTk1OGQ3YzI2N2Q5OGQ5NDIzZDM0MmJlNmE0MDUwYiJ9fX0='
+        custom-model-data: 0
+    rank:
+      name: 'Rank'
+      description: 'Rank up to climb this track!'
+      slot: 3
+      permission: ''
+      icon:
+        material: NAME_TAG
         texture: ''
         custom-model-data: 0
     blocks:
       name: 'Blocks'
       description: 'Break blocks to earn your way up the ladder!'
-      slot: 3
-      permission: ''
-      icon:
-        material: PLAYER_HEAD
-        texture: ''
-        custom-model-data: 0
-    playtime:
-      name: 'Playtime'
-      description: 'Earn rewards by spending time on the server!'
       slot: 5
       permission: ''
       icon:
         material: PLAYER_HEAD
-        texture: ''
+        texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzJlYzI2MmI1YzA4OTc0NjQwMGM1N2M2YjBiNGMzMzg1NTk5YjdiYjZkNGE5OGFiNGYwMWYyNmNiNmQ0Y2MzMyJ9fX0='
         custom-model-data: 0
-    rebirth:
-      name: 'Rebirth'
-      description: 'Rebirth to claim the biggest rewards on the server!'
+    playtime:
+      name: 'Playtime'
+      description: 'Earn rewards by spending time on the server!'
+      slot: 6
+      permission: ''
+      icon:
+        material: PLAYER_HEAD
+        texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjhlYmI3NGY2NjUzZGZmMTI1NDgxNTkzZjc5ZjU3MzJmMjU2NzI5Y2MxNjQyNmE3MzAwNGNmMzc2OTdhMGRmZCJ9fX0='
+        custom-model-data: 0
+    pickaxe-level:
+      name: 'Pickaxe'
+      description: 'Level your pickaxe to climb this track!'
       slot: 7
       permission: ''
       icon:
         material: PLAYER_HEAD
-        texture: ''
+        texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjZlYTIxMzU4Mzg0NjE1MzQzNzJmMmRhNmM4NjJkMjFjZDVmM2QyYzcxMTlmMmJiNjc0YmJkNDI3OTEifX19'
         custom-model-data: 0
-
 milestones:
 
   first-prestige:
