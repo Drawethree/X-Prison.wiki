@@ -1,4 +1,4 @@
-![XPrison Logo](https://i.imgur.com/ZHZiW0E.png)
+![XPrison Logo](https://i.imgur.com/NJjNZ8C.png)
 ### General
 * [Home](https://github.com/Drawethree/X-Prison/wiki)
 * [Features](https://github.com/Drawethree/X-Prison/wiki/Features)
