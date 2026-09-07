@@ -93,26 +93,30 @@ int streak = api.getDailyRewardsApi().getStreak(uuid);
 boolean claimed = api.getDailyRewardsApi().claim(uuid);
 ```
 
-**Milestones** (since 2026.3.8.0) exposes the configured ladders, a player's progress on each
-track and the high-water marks that stop a milestone paying out twice:
+**Milestones** (since 2026.3.8.0) splits into two halves: `getRegistry()` is what exists,
+`getProgress()` is where a player stands. Values are `BigDecimal`, so a track may measure an
+OP-scale currency without overflowing.
 
 ```java
 XPrisonMilestonesAPI milestones = api.getMilestonesApi();
 
 // Ladders
-List<MilestoneType> tracks = milestones.getTracks();
-List<Milestone> prestigeLadder = milestones.getMilestones(MilestoneType.PRESTIGE);
-Milestone rung = milestones.getMilestone("prestige-100");
+MilestoneRegistry registry = milestones.getRegistry();
+List<MilestoneTrack> tracks = registry.getConfiguredTracks();
+MilestoneTrack prestige = registry.getTrack("prestige");
+List<Milestone> ladder = registry.getMilestones(prestige);
+Milestone rung = registry.getMilestone("prestige-100");
 
 // A player's standing
-long blocks = milestones.getCurrentValue(player, MilestoneType.BLOCKS);
-int reached = milestones.getLevel(player, MilestoneType.BLOCKS);
-Milestone next = milestones.getNextMilestone(player, MilestoneType.BLOCKS);
+MilestoneProgress progress = milestones.getProgress();
+BigDecimal blocks = progress.getCurrentValue(player, registry.getTrack("blocks"));
+int reached = progress.getLevel(player, registry.getTrack("blocks"));
+Milestone next = progress.getNextMilestone(player, registry.getTrack("blocks"));
 
 // The high-water mark, offline-capable - this is what a rebirth does not reset
-long highest = milestones.getHighestProgress(uuid, MilestoneType.PRESTIGE);
-milestones.setHighestProgress(uuid, MilestoneType.PRESTIGE, 0);   // let the ladder be earned again
-milestones.resetPlayer(uuid);                                      // clear every track
+BigDecimal highest = progress.getHighestProgress(uuid, prestige);
+progress.setHighestProgress(uuid, prestige, 0);   // let the ladder be earned again
+progress.resetPlayer(uuid);                       // clear every track
 
 // Hand one out on demand - ignores whether it was reached or already paid
 milestones.awardMilestone(player, "playtime-1440");
@@ -121,6 +125,53 @@ milestones.reloadConfig();
 
 > `awardMilestone` does not touch recorded progress, so a milestone the player already earned is
 > paid a second time. `setHighestProgress` is the switch that decides what they may still earn.
+
+### Adding a milestone track
+
+A track is the extension point: implement `MilestoneTrack`, register it, and server owners can
+write `type: <your key>` in `milestones.yml` and build a ladder on it. X-Prison registers its own
+six (`prestige`, `rebirth`, `rank`, `blocks`, `playtime`, `pickaxe-level`) the same way.
+
+```java
+public final class GangLevelTrack implements MilestoneTrack {
+
+    @Override public @NotNull String getKey() { return "gang-level"; }
+    @Override public @NotNull String getDisplayName() { return "Gang Level"; }
+    @Override public @NotNull String getDescription() { return "Level your gang to climb this track!"; }
+
+    @Override
+    public @NotNull BigDecimal getValue(@NotNull Player player) {
+        return BigDecimal.valueOf(myGangApi.getLevel(player));   // cheap, main-thread, never blocks
+    }
+
+    // optional
+    @Override public boolean isAvailable() { return myPluginIsRunning(); }
+    @Override public @NotNull String format(@NotNull BigDecimal value) { return "Lv. " + value; }
+}
+
+api.getMilestonesApi().getRegistry().registerTrack(new GangLevelTrack());
+```
+
+Registration order does not matter: milestones naming a track that is not registered yet are held
+aside and adopted the moment it registers, so an addon that enables after the core still works.
+A track that is only registered is drawn in the menu but never pays out - X-Prison drives its own
+tracks and cannot know when yours moves. Report movement through `MilestoneProgress`:
+
+```java
+MilestoneProgress progress = api.getMilestonesApi().getProgress();
+
+// a counter that only climbs (blocks, playtime, a lifetime total)
+progress.reportCounter(player, track, previousValue, currentValue);
+
+// a value that can go back down (prestige, rebirth, rank)
+progress.reportValue(player, track, newValue);
+
+// a jump on such a value - every threshold between the two fires, plus non-exact repeats
+progress.reportChange(player, track, previousValue, currentValue);
+```
+
+Keys are unique and matched ignoring case; `registerTrack` returns `false` if the key is taken,
+and X-Prison's own tracks cannot be unregistered.
 
 **Dashboard integration** (requires Dashboard addon):
 ```java

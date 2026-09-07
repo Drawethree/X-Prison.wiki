@@ -55,7 +55,7 @@ milestones:
 
 | Option | Description |
 |--------|-------------|
-| `type` | Which moment to watch: `rank`, `prestige`, `rebirth`, `pickaxe-level`, `blocks` or `playtime` |
+| `type` | Which moment to watch: `rank`, `prestige`, `rebirth`, `pickaxe-level`, `blocks`, `playtime`, or the key of a track another plugin registered |
 | `at` | The value that triggers it — a rank id, a prestige number, a pickaxe level, a block count, a number of minutes played |
 | `exact` | `true` fires only when the player lands exactly on `at`. `false` fires whenever they are at or past it. **Ignored by `blocks` and `playtime`** — see below |
 | `title` | Big text on screen. Optional |
@@ -237,8 +237,16 @@ back on the next update.
 Since **2026.3.8.0** milestones have their own API, `api.getMilestonesApi()`, and fire a
 cancellable `PlayerMilestoneReachedEvent` before every payout. Ladders, a player's level on each
 track and the high-water marks that stop a milestone paying out twice are all readable and
-writable from other plugins - see
-[Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API).
+writable from other plugins.
+
+**Tracks are an extension point.** The six that ship - `prestige`, `rebirth`, `rank`, `blocks`,
+`playtime`, `pickaxe-level` - are registered the same way any plugin registers its own, so a
+`type:` this file has never heard of is perfectly valid as long as something registers it. Until
+then those entries sit idle rather than being thrown away, and they start working the moment the
+track appears. Values are `BigDecimal`, so a track may measure a currency at OP scale.
+
+See [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API) for the interfaces
+and a worked example.
 
 ---
 
