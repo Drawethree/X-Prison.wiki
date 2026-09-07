@@ -69,6 +69,7 @@ api.getAutoMinerApi()     // Auto-miner time
 api.getBattlePassApi()    // Battle Pass tiers, XP and premium
 api.getQuestsApi()        // Quests progress and rerolls
 api.getDailyRewardsApi()  // Daily login streaks and claims
+api.getMilestonesApi()    // Milestone ladders and per-track progress
 
 // 2026.3.7.0 - optional, see "Diagnostics API" and "Player Preferences API" below
 api.getDiagnosticsApi()         // Config lint findings, startup warnings, permission catalog
@@ -91,6 +92,35 @@ api.getQuestsApi().addProgress(uuid, "daily_mine_blocks", 100);
 int streak = api.getDailyRewardsApi().getStreak(uuid);
 boolean claimed = api.getDailyRewardsApi().claim(uuid);
 ```
+
+**Milestones** (since 2026.3.8.0) exposes the configured ladders, a player's progress on each
+track and the high-water marks that stop a milestone paying out twice:
+
+```java
+XPrisonMilestonesAPI milestones = api.getMilestonesApi();
+
+// Ladders
+List<MilestoneType> tracks = milestones.getTracks();
+List<Milestone> prestigeLadder = milestones.getMilestones(MilestoneType.PRESTIGE);
+Milestone rung = milestones.getMilestone("prestige-100");
+
+// A player's standing
+long blocks = milestones.getCurrentValue(player, MilestoneType.BLOCKS);
+int reached = milestones.getLevel(player, MilestoneType.BLOCKS);
+Milestone next = milestones.getNextMilestone(player, MilestoneType.BLOCKS);
+
+// The high-water mark, offline-capable - this is what a rebirth does not reset
+long highest = milestones.getHighestProgress(uuid, MilestoneType.PRESTIGE);
+milestones.setHighestProgress(uuid, MilestoneType.PRESTIGE, 0);   // let the ladder be earned again
+milestones.resetPlayer(uuid);                                      // clear every track
+
+// Hand one out on demand - ignores whether it was reached or already paid
+milestones.awardMilestone(player, "playtime-1440");
+milestones.reloadConfig();
+```
+
+> `awardMilestone` does not touch recorded progress, so a milestone the player already earned is
+> paid a second time. `setHighestProgress` is the switch that decides what they may still earn.
 
 **Dashboard integration** (requires Dashboard addon):
 ```java
@@ -728,6 +758,12 @@ These modules fire their events via Bukkit's `callEvent`.
 | `BattlePassSeasonResetEvent` | No | A new season starts. Exposes the old/new season ids. |
 | `QuestCompleteEvent` / `QuestClaimEvent` / `QuestAssignEvent` | No | A quest is completed / claimed / assigned. |
 | `PlayerDailyRewardClaimEvent` | No | A daily reward is claimed. Exposes `getStreak()` and `getCycleDay()`. |
+
+### Milestone Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `PlayerMilestoneReachedEvent` | Yes | A player is about to be paid out for a milestone. Exposes `getMilestone()` and `getValue()`. Cancelling suppresses the whole payout - title, message, broadcast, sound, firework and reward commands - but the player's progress is still recorded, so the milestone does not fire again. |
 
 ---
 

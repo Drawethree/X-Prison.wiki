@@ -232,9 +232,20 @@ back on the next update.
 
 ---
 
+## For developers
+
+Since **2026.3.8.0** milestones have their own API, `api.getMilestonesApi()`, and fire a
+cancellable `PlayerMilestoneReachedEvent` before every payout. Ladders, a player's level on each
+track and the high-water marks that stop a milestone paying out twice are all readable and
+writable from other plugins - see
+[Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API).
+
+---
+
 ## See also
 
 - [_milestones.yml_](https://github.com/Drawethree/X-Prison/wiki/milestones.yml) — the full default file
 - [Prestiges](https://github.com/Drawethree/X-Prison/wiki/Prestiges)
 - [Rebirths](https://github.com/Drawethree/X-Prison/wiki/Rebirths)
 - [Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels)
+- [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API) — the Milestones API and its event
