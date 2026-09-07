@@ -126,6 +126,23 @@ milestones.reloadConfig();
 > `awardMilestone` does not touch recorded progress, so a milestone the player already earned is
 > paid a second time. `setHighestProgress` is the switch that decides what they may still earn.
 
+A `Milestone` is the rung itself - `getId()`, `getTrack()`, `getThreshold()`, `isExact()` and the
+`getCommands()` that pay it. What the player sees is grouped beside it, so a consumer only walks
+into the half it needs:
+
+```java
+Milestone rung = registry.getMilestone("prestige-100");
+
+// the menu half
+MilestoneDisplay display = rung.getDisplay();
+display.getDescription(); display.getRewardLines(); display.getMaterial(); display.getCustomModelData();
+
+// the "you reached it" half
+MilestoneAnnouncement announcement = rung.getAnnouncement();
+announcement.getTitle(); announcement.getSubtitle(); announcement.getMessage();
+announcement.getBroadcast(); announcement.getSound(); announcement.isFirework();
+```
+
 ### Adding a milestone track
 
 A track is the extension point: implement `MilestoneTrack`, register it, and server owners can
