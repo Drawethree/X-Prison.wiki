@@ -41,6 +41,7 @@ Clicking an enchant in the main enchant menu opens that enchant's own **upgrade 
 - **Buy levels in bulk** — dedicated buttons for **+1, +5, +25, +50** and **MAX** (as many levels as they can afford). Each button shows the exact number of levels and the total price before purchasing.
 - **Toggle the enchant on or off, personally** — an **ENABLED / DISABLED** button lets each player switch an enchant off for themselves. A disabled enchant simply won't trigger while mining, and the choice is stored on the pickaxe (so it survives relogs and doesn't affect other players).
 - **Prestige** — for prestige-enabled enchants, the Prestige button appears here too.
+- **Closing it takes you back where you were** — see [Returning to the page you left](#returning-to-the-page-you-left).
 
 Everything on this screen — the title, size, info icon, each upgrade button (which you can add, remove or re-price), the toggle look, and the prestige/back buttons — is configurable. The upgrade amounts are **not hard-coded**: change the `amount` of any button (an integer, or `max`) to offer whatever tiers you like.
 
@@ -208,6 +209,28 @@ When two enchants want the same slot, the one with the **lower `id`** keeps it a
 Your addons do not need updating for any of this.
 
 > **Hide Maxed Enchants:** while a player has that [Pickaxe Setting](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) turned on, the pickaxe menu ignores `gui.slot` / `gui.page` and packs the remaining enchants into `enchant_slots` in enchant-id order, so hiding an enchant leaves no hole behind. Turning the setting off restores the exact layout you configured.
+
+### Returning to the page you left
+
+**Since 2026.3.8.2.** The page a player is on is remembered for as long as they stay inside the
+enchant menus. Page across to the enchants they are working on, open one, close it — and they land
+back on that page, on the same currency tab, with the same filter still applied. Before this they
+were returned to page one every time.
+
+This covers every screen reached from the enchant menu:
+
+| Screen | Returns to your page |
+|---|---|
+| An enchant's upgrade menu | On close, and on its back button |
+| Disenchant | On close |
+| Pickaxe Slot | On close |
+| Pickaxe Settings | On its back button |
+| Enchant Notifications | Back walks out through Pickaxe Settings and onto your page |
+| Pickaxe Skins, Pickaxe Quality | On close |
+
+Nothing to configure, and nothing changes for a setup that fits on a single page. `/disenchant`
+opens the disenchant menu on its own, with no enchant menu behind it, so that path still starts on
+page one.
 
 ## Filtering the enchant list
 

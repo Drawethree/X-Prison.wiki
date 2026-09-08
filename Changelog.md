@@ -2,6 +2,21 @@
 
 ---
 
+## X-Prison 2026.3.8.2 — The enchant menu remembers your page ↩️ (2026-09-08)
+
+- **Closing a menu returns you to the page you left.** Page across the enchant menu to the enchants
+  you are actually working on, open one, close it — and you land back on that page, on the same
+  currency tab, with the same filter still applied. Previously every close dropped you on page one,
+  which on a full enchant list meant clicking back across the menu after every single upgrade.
+- **Every screen behind the enchant menu does it.** An enchant's upgrade menu, Disenchant, Pickaxe
+  Slot, Pickaxe Settings, Enchant Notifications behind it, Pickaxe Skins and Pickaxe Quality all
+  hand you back your page — whether you close them or use their back button.
+- **Nothing to configure.** A setup whose enchants fit on one page behaves exactly as before, and
+  `/disenchant`, which opens the disenchant menu with no enchant menu behind it, still starts on
+  page one.
+
+---
+
 ## X-Prison 2026.3.8.1 — The store, in game 🛒 (2026-09-08)
 
 - **The whole Prison Store, browsable in game.** `/xprison store` — also `/xprison addons`,
