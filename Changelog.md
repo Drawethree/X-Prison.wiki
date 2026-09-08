@@ -2,6 +2,32 @@
 
 ---
 
+## X-Prison 2026.3.8.1 — The store, in game 🛒 (2026-09-08)
+
+- **The whole Prison Store, browsable in game.** `/xprison store` — also `/xprison addons`,
+  `/xprison shop`, `/xprison buy` — opens a catalogue of all 40 products we sell: plugins,
+  dashboards, addons, enchants, the season setup and every bundle, each with its price and a
+  one-line description. Tabs across the top filter by category, and the first tab lists the lot
+  across three pages.
+- **It knows what this server already has.** Anything installed is badged
+  **PURCHASED · INSTALLED** and glows in the grid; an addon that is loaded but switched off reads
+  **PURCHASED · DISABLED** instead. A *Your Collection* banner counts how many of the detectable
+  products you hold against how many exist, so the menu answers "what am I missing?" without any
+  cross-referencing. Detection covers both X-Prison addons and standalone plugins.
+- **Ordered around what you have not bought yet.** Products you do not own sort to the front of
+  every tab, and a toggle above the grid hides what you already own outright — so an owner with
+  27 of 28 sees the one gap rather than 27 green ticks.
+- **Bundles show what they save you.** Each bundle prints its price against the full price with the
+  percentage saved. A *Custom Bundle* entry points at the Discord for anything the standard bundles
+  do not cover.
+- **One click to the resource page.** Clicking any product closes the menu and drops a clickable
+  link straight into chat, so the BuiltByBit page is one click away in your browser.
+- **Server owners only.** The menu sits behind `xprison.admin` like the rest of `/xprison`, so
+  players never see it. It is also reachable from the main menu, behind the new
+  `xprison.mainmenu.store` permission.
+
+---
+
 ## X-Prison 2026.3.8.0 — Milestones, with a menu 🏅 (2026-09-07)
 
 - **Milestones become a module with a menu.** `/milestones` opens a tab per track — prestige,

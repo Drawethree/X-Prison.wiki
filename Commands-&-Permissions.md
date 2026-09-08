@@ -81,6 +81,7 @@ Set `open-for-others: false` to disable the feature entirely.
 |---------|-----------|-------------|
 | `/xprison reload [module\|all]` | `xprison.admin` | Reload the plugin or a specific module |
 | `/xprison help` | `xprison.admin` | Open the admin help GUI |
+| `/xprison store` | `xprison.admin` | Browse every X-Prison plugin, addon, enchant, dashboard, setup and bundle with prices, descriptions and clickable purchase links. Anything installed on the server is badged **PURCHASED &middot; INSTALLED**. Aliases: `addons`, `shop`, `buy` |
 | `/xprison setup` | `xprison.admin` | Open the in-game setup wizard (database, modules) |
 | `/xprison health-check` | `xprison.admin` | Print a colour-coded config health report, including any config warnings raised at startup. Aliases: `healthcheck`, `health`, `diagnostics` |
 | `/xprison logs` | `xprison.admin` | Show where X-Prison's [log file](https://github.com/Drawethree/X-Prison/wiki/Logging) is and how large it is. Alias: `log` |
@@ -422,4 +423,5 @@ denied, so you can also sell them as a donor perk by denying them in the default
 | `xprison.mainmenu.debug` | View debug info in the admin GUI |
 | `xprison.mainmenu.addons` | View addons in the admin GUI |
 | `xprison.mainmenu.history` | View history in the admin GUI |
+| `xprison.mainmenu.store` | Open the store catalogue from the admin GUI |
 | `xprison.mainmenu.reset` | View database reset option in the admin GUI |
