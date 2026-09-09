@@ -20,7 +20,17 @@
   opened straight from `/skins` the slot stays empty — the same way the Pickaxe Quality menu's back
   button already behaves. Set `enabled: false` to remove it.
 
-See [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) and
+- **`/xprison lint` stopped crying wolf about enchant slots.** The pickaxe menu draws one grid per
+  currency tab, so a Money enchant and a Gem enchant can share page 1 slot 19 and never meet. The
+  check now compares slots inside a single currency's menu, and skips enchants set to
+  `"enabled": false`, which are never drawn at all.
+- **A clash it does report is a warning, not an error**, and it says what really happens: the second
+  icon is pushed to the next free slot rather than hidden.
+- **A disabled currency logs one line instead of two**, and that line tells you what it means for
+  your server — anything priced in that currency will not work — instead of naming a Java exception.
+
+See [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants),
+[Currencies](https://github.com/Drawethree/X-Prison/wiki/Currencies) and
 [Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins) for the full reference.
 
 ---

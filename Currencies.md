@@ -61,6 +61,29 @@ Defaults to `true`, so every currency stays transferable until you opt one out.
 
 ---
 
+## Turning a currency off
+
+Set `enabled: false` on a currency in `currencies.yml` and it is not loaded at all: no command,
+no balances, no placeholders. The console says so once at startup:
+
+```
+[X-Prison] Currency gems is disabled - anything priced in it will not work.
+```
+
+That warning is the whole story, so take it literally. Anything still priced in the currency you
+switched off stops working — enchants with `"currency": "GEMS"` cannot be bought, and the same goes
+for any shop, crate or addon that pays out in it. Run `/xprison lint` after disabling one: it lists
+every enchant left pointing at a currency that is not registered, so you can repoint or disable them
+in the same pass.
+
+> Disable the matching tab too. The pickaxe menu's currency tabs come from
+> `enchant_menu.currency-enchants-items` in `enchants.yml`, which is a separate list — switching a
+> currency off in `currencies.yml` does not remove its tab. Set `enabled: false` on the matching tab
+> as well, and set `"enabled": false` on the enchants priced in it, so players are not left clicking
+> a tab that cannot sell them anything.
+
+---
+
 ## Leaderboards
 
 `/<currency> top` ranks players by balance, and works for every currency including any you add

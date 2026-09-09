@@ -204,6 +204,8 @@ Each enchant still chooses its own position with `gui.slot` in its JSON file, pl
 
 When two enchants want the same slot, the one with the **lower `id`** keeps it and the other moves. This is stable across restarts, so your layout will not shuffle on its own.
 
+**Slots are per currency.** The pickaxe menu draws one grid per currency tab, so a Money enchant and a Gem enchant can both sit on page 1 slot 19 and never meet. Only enchants priced in the *same* currency can ever contend for a slot, and `/xprison lint` judges them the same way — since 2026.3.8.4 it no longer reports a clash between two enchants that live in different tabs, and it ignores enchants with `"enabled": false`, which are never drawn at all. A clash it does report is a warning rather than an error, because the overflow above means the second icon moves rather than disappears.
+
 > **Upgrading from an earlier version:** if you use the EchoBooster, ClusterBomb or LuckyBlock addons, their icons used to sit on the bottom row beside the currency tabs (slots 51-53), which is outside the default grid. They now move into the main grid with everything else. To pin them back where they were, add those slots to `enchant_slots`, or give the enchant a `slot` inside the grid in the addon's own JSON file.
 
 Your addons do not need updating for any of this.
