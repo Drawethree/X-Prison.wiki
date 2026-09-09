@@ -53,6 +53,8 @@ The Ranks module provides classic prison rank progression. Players spend currenc
 | `%xprison_next_rank_cost%` | Cost of the next rank, formatted |
 | `%xprison_next_rank_cost_raw%` | Cost of the next rank, raw number |
 | `%xprison_next_rank_cost_formatted%` | Cost of the next rank, short format (1M, 1B…) |
+| `%xprison_next_rank_base_cost%` | Cost of the next rank before cost scaling |
+| `%xprison_rank_cost_multiplier%` | Rank cost multiplier from the player's prestige/rebirth |
 | `%xprison_rankup_progress%` | Progress toward next rank as a percentage |
 | `%xprison_rankup_progress_bar%` | Visual progress bar |
 
@@ -72,6 +74,58 @@ appears only while `auto-rank-up` is on). A player who has never touched it foll
 `xprison.ranks.autorankup` to hide it from a group.
 
 **Title animation** — a configurable title is shown on rankup. Customise the text, fade-in, stay, and fade-out times in `ranks.yml`.
+
+---
+
+## Rank Cost Scaling
+
+*Since 2026.3.8.3.* By default a rank costs the same every time a player climbs the ladder, so a
+player on their fifth rebirth pays exactly what a brand-new player pays. The `cost-scaling` section
+of `ranks.yml` multiplies every rank's `Cost` by a factor derived from the player's current prestige
+and rebirth, so each cycle costs more than the last.
+
+```yaml
+cost-scaling:
+  enabled: false
+  formula: '1 + (prestige * 0.02) + (rebirth * 0.5)'
+  max-multiplier: 1000.0
+```
+
+| Key | Meaning |
+|-----|---------|
+| `enabled` | Off by default. Existing servers see no change until it is switched on. |
+| `formula` | Expression producing the multiplier. Variables: `prestige`, `rebirth`. Leave blank to disable. |
+| `max-multiplier` | Hard ceiling on the resolved multiplier. |
+
+**Example formulas**
+
+| Formula | Effect |
+|---------|--------|
+| `1 + (prestige * 0.02) + (rebirth * 0.5)` | +2% per prestige, +50% per rebirth (linear) |
+| `1.05 ^ prestige` | Compounding 5% per prestige |
+| `1 + (rebirth * 2)` | Rebirth only — each rebirth triples, quadruples… the ladder |
+
+**How it behaves**
+
+- The multiplier is **never below 1.0**, so a rank can never cost less than the `Cost` written in
+  the config, even if the formula would return a smaller number.
+- The result is clamped to `max-multiplier`. This matters on an unlimited-prestige ladder: a
+  compounding formula would otherwise reach a price no player could ever pay.
+- The scaled cost is rounded to whole units.
+- Ranks with `Cost: 0` stay free.
+- If the Prestiges or Rebirths module is disabled, that variable is simply `0`.
+- A formula that fails to parse falls back to a multiplier of 1.0 rather than breaking rankups.
+
+**What it does not affect** — prestige costs and rebirth requirements are untouched. Those already
+scale on their own through `increase_cost` in [`prestiges.yml`](https://github.com/Drawethree/X-Prison/wiki/prestiges.yml)
+and each rebirth's own `requirements` block.
+
+The `next` and `locked` rank items in the `/ranks` menu, and the `not_enough_currency` message, all
+show the scaled price. `%base_cost%` and `%multiplier%` are available in both if you want to show
+players the original price alongside what they are paying.
+
+`/xprison simulate ranks` analyses the configured ladder rather than a specific player, so it
+reports base costs and prints a notice when cost scaling is active.
 
 ---
 

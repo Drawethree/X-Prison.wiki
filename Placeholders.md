@@ -57,6 +57,8 @@ A position nobody occupies yet returns the configured `unknown-player-name`.
 | `%xprison_next_rank_cost%` | Cost of the next rank (or next prestige if max rank), formatted (e.g. `1,000.00`) |
 | `%xprison_next_rank_cost_formatted%` | Cost of the next rank, abbreviated (e.g. `1.0k`) |
 | `%xprison_next_rank_cost_raw%` | Cost of the next rank, raw unformatted number |
+| `%xprison_next_rank_base_cost%` | Cost of the next rank before rank cost scaling |
+| `%xprison_rank_cost_multiplier%` | Rank cost multiplier from the player's prestige/rebirth (`1` when scaling is off) |
 
 ---
 

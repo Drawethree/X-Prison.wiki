@@ -43,11 +43,31 @@ Ranks:
       - lp user %player% perm set essentials.warps.A
 
 # ---------------------------------------------------------------------------
+# Rank cost scaling
+# ---------------------------------------------------------------------------
+# Multiplies every rank's 'Cost' above by a factor derived from the player's
+# current prestige and rebirth, so each cycle through the ladder costs more.
+# Prestige and rebirth costs are NOT affected - those scale on their own
+# (prestiges.yml 'increase_cost', and each rebirth's own requirements).
+cost-scaling:
+  enabled: false
+  # Variables: prestige, rebirth. The result is the multiplier applied to the cost.
+  # '1 + (prestige * 0.02) + (rebirth * 0.5)'  -> +2% per prestige, +50% per rebirth
+  # '1.05 ^ prestige'                          -> compounding 5% per prestige
+  # The multiplier never drops below 1.0, so a rank can never cost less than its
+  # 'Cost' above. Leave blank to disable.
+  formula: '1 + (prestige * 0.02) + (rebirth * 0.5)'
+  # Hard ceiling on the multiplier. Required: on an unlimited-prestige ladder a
+  # compounding formula would otherwise reach numbers no player can ever pay.
+  max-multiplier: 1000.0
+
+# ---------------------------------------------------------------------------
 # Ranks GUI (opened with /ranks). Fully configurable.
 # Each rank is drawn in one of the four state templates below depending on the
 # viewing player's progress: owned (already passed), current (their rank),
 # next (the rank they can buy - clicking it ranks up), locked (further away).
-# Placeholders for rank items: %id%, %prefix% / %rank%, %cost%, %currency%
+# Placeholders for rank items: %id%, %prefix% / %rank%, %cost%, %base_cost%,
+# %multiplier%, %currency%
 # ---------------------------------------------------------------------------
 gui:
   title: '<gradient:#FFD700:#FFA500><bold>RANKS</bold></gradient>'
@@ -86,7 +106,7 @@ gui:
       lore:
         - '<gray>Rank <white>#%id%'
         - '<gray>Cost: <gold>%cost% <gray>%currency%'
-        - '<red>🔒 Rank up to unlock.'
+        - '<red>✖ Rank up to unlock.'
   items:
     info:
       slot: 4
