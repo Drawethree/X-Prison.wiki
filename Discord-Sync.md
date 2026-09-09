@@ -17,13 +17,16 @@ The Discord Sync addon is an optional premium add-on for X-Prison that connects 
 9. [Account Linking](#account-linking)
 10. [Role Sync](#role-sync)
 11. [Discord Slash Commands](#discord-slash-commands)
-12. [Leaderboard Scheduler](#leaderboard-scheduler)
-13. [Server Health Monitor](#server-health-monitor)
-14. [Admin Commands](#admin-commands)
-15. [Delivery Queue](#delivery-queue)
-16. [Messages](#messages)
-17. [Debug Mode](#debug-mode)
-18. [Troubleshooting](#troubleshooting)
+12. [Config Diagnostics](#config-diagnostics)
+13. [Votes and Punishments](#votes-and-punishments)
+14. [Disabled Worlds](#disabled-worlds)
+15. [Leaderboard Scheduler](#leaderboard-scheduler)
+16. [Server Health Monitor](#server-health-monitor)
+17. [Admin Commands](#admin-commands)
+18. [Delivery Queue](#delivery-queue)
+19. [Messages](#messages)
+20. [Debug Mode](#debug-mode)
+21. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -118,6 +121,10 @@ webhooks:
   mines: "REPLACE_ME"
   multipliers: "REPLACE_ME"
   connections: "REPLACE_ME"
+  engagement: "REPLACE_ME"
+  votes: "REPLACE_ME"
+  # Staff-only. Point this at a channel your players cannot read.
+  moderation: "REPLACE_ME"
 
 leaderboard-channel-id: "REPLACE_ME"
 
@@ -301,8 +308,11 @@ In Discord: go to any text channel → **Edit Channel → Integrations → Webho
 
 | Webhook key | Used for |
 |---|---|
-| `progression` | Rank-up, prestige, rebirth, pickaxe level-up |
-| `gangs` | Gang create, disband, join, leave |
+| `progression` | Rank-up, prestige, rebirth, pickaxe level-up, pickaxe quality, milestones |
+| `gangs` | Gang create, disband, join, leave, ownership transfer |
+| `engagement` | Battle pass, quests, daily rewards |
+| `votes` | Votes from NuVotifier or VotingPlugin |
+| `moderation` | Punishments — put this where players cannot read it |
 | `mines` | Mine reset |
 | `multipliers` | Multiplier received, bomb explode |
 | `connections` | Player join, player leave |
@@ -325,7 +335,18 @@ Each event posts a customizable embed to its configured webhook channel.
 | `gang-leave` | Disabled | A player leaves a gang |
 | `mine-reset` | Disabled | A mine resets (high-frequency — disabled by default) |
 | `multiplier-received` | Enabled | A player receives a multiplier bomb |
+| `global-multiplier-set` | Enabled | A server-wide multiplier is set |
 | `bomb-explode` | Disabled | A bomb explodes (very high-frequency — disabled by default) |
+| `pickaxe-quality-upgrade` | Enabled | A player upgrades their pickaxe's quality tier |
+| `milestone-reached` | Enabled | A player reaches a milestone |
+| `gang-ownership-transfer` | Enabled | A gang changes leader |
+| `battlepass-tier-up` | Disabled | A player reaches a new battle pass tier |
+| `battlepass-season-reset` | Enabled | A new battle pass season starts |
+| `quest-complete` | Disabled | A player completes a quest |
+| `quest-claim` | Disabled | A player claims a quest reward |
+| `daily-reward-claim` | Disabled | A player claims their daily reward |
+| `vote` | Disabled | A player votes (needs NuVotifier or VotingPlugin) |
+| `punishment` | Disabled | A player is punished (needs AdvancedBan or EssentialsX) |
 | `player-join` | Enabled | A player joins the server |
 | `player-leave` | Enabled | A player leaves the server |
 
@@ -561,6 +582,7 @@ Guild-scoped slash commands are registered on bot startup (no propagation delay)
 | `/prison mine <name>` | Mine fill percentage and block counts |
 | `/prison gang <name>` | Gang owner, value, and member count |
 | `/prison server` | Online count, TPS, and mine count |
+| `/prison health` | X-Prison's own config findings and startup warnings, with TPS and memory |
 
 ### Access control
 
@@ -571,6 +593,62 @@ commands:
   required-role-id: "123456789012345678"   # leave empty to allow everyone
   cooldown-seconds: 5                       # per-user cooldown; 0 = disabled
 ```
+
+---
+
+## Config Diagnostics
+
+X-Prison lints every module's config as it loads and records what it complained about while
+starting. Both used to live in a console line you scrolled past on the way to "Done".
+
+The addon posts them to Discord when the bot connects, errors first, each naming the file it came
+from — and posts **nothing at all** when the config is clean, so silence keeps meaning "fine".
+`/prison health` asks for the same thing on demand.
+
+```yaml
+diagnostics:
+  enabled: true
+  post-on-startup: true
+  # Leave empty to reuse server-health.webhook.
+  webhook: ""
+  include-warnings: true
+  max-findings: 10
+```
+
+| Option | Description |
+|---|---|
+| `diagnostics.enabled` | Master switch for both the startup post and `/prison health` |
+| `diagnostics.post-on-startup` | Post once when the bot connects after a restart |
+| `diagnostics.webhook` | Channel to post to. Empty reuses `server-health.webhook` |
+| `diagnostics.include-warnings` | Errors are always reported; set `false` to leave warnings out |
+| `diagnostics.max-findings` | Cap, so a badly broken config cannot flood one embed |
+
+---
+
+## Votes and Punishments
+
+Both relays read an event from a plugin the addon does not ship with, so nothing is registered
+unless that plugin is actually installed — and both are **off by default**.
+
+| Relay | Works with |
+|---|---|
+| `vote` | NuVotifier, VotingPlugin |
+| `punishment` | AdvancedBan; EssentialsX mutes and jailings |
+
+LiteBans is not supported: it publishes its events through its own API rather than Bukkit's, which
+cannot be read without shipping its library.
+
+> Point `webhooks.moderation` at a staff channel. A punishment embed names the player, the staff
+> member and the reason.
+
+---
+
+## Disabled Worlds
+
+Every gameplay relay honours the core's `disabled-worlds` list in `plugins/X-Prison/config.yml`. If
+X-Prison is switched off in your hub, a rank-up earned there is not posted to Discord.
+
+Joins and quits are deliberately exempt — logging in inside a hub is still logging in.
 
 ---
 
