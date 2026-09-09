@@ -2,6 +2,44 @@
 
 ---
 
+## X-Prison 2026.3.8.3 — Rank prices that grow with prestige, and safer add-on shutdown 📈 (2026-09-09)
+
+- **Rank costs can now scale with prestige and rebirth.** Until now a rank cost the same every time
+  a player climbed the ladder, so someone on their fifth rebirth paid exactly what a brand-new
+  player paid and each cycle through A–Z felt shorter than the last. The new `cost-scaling` block
+  in `ranks.yml` multiplies every rank's `Cost` by a factor worked out from the player's current
+  prestige and rebirth.
+- **You write the curve.** The shipped example, `1 + (prestige * 0.02) + (rebirth * 0.5)`, adds 2%
+  per prestige and 50% per rebirth. Write `1.05 ^ prestige` instead and it compounds; use `rebirth`
+  alone and only rebirths move the price. Variables available are `prestige` and `rebirth`.
+- **It ships switched off.** Nothing changes on your server until you set `enabled: true`, so
+  updating cannot disturb a balanced economy.
+- **Guard rails so a formula cannot break your ladder.** A rank can never cost *less* than the
+  price in your config, `max-multiplier` caps how far the price can climb — which matters on an
+  unlimited-prestige ladder, where a compounding formula would otherwise pass anything a player
+  could pay — ranks priced at `0` stay free, and a typo in the formula falls back to normal pricing
+  instead of breaking `/rankup`.
+- **Prestige and rebirth prices are untouched.** Those already scale on their own through
+  `increase_cost` in `prestiges.yml` and each rebirth's own requirements, so they are deliberately
+  left out of this.
+- **Players can see why the price went up.** The `/ranks` menu and the "not enough currency" message
+  show the scaled price, and both accept `%base_cost%` and `%multiplier%` if you would rather show
+  the original price beside what the player actually pays. Two new placeholders come with it:
+  `%xprison_next_rank_base_cost%` and `%xprison_rank_cost_multiplier%`.
+- **Add-ons no longer lose data when the server stops.** X-Prison closed its database connection
+  *before* telling add-ons to shut down — and add-ons save their work at exactly that moment, so the
+  save had nowhere to go. The visible cost was Player Vaults: **any vault a player had open when the
+  server stopped lost whatever was in that window**, with a single console line as the only trace.
+  Crystals was exposed the same way. Add-ons now shut down while the database is still open.
+- **A misbehaving add-on can no longer break the ones after it.** When an add-on shut down, anything
+  it was listening for stayed registered even though its code had been unloaded — producing a wall
+  of errors that looked like they came from X-Prison, and double-reactions across a disable/enable
+  cycle. X-Prison now releases an add-on's listeners itself.
+
+See [Ranks](https://github.com/Drawethree/X-Prison/wiki/Ranks) for the full cost scaling reference.
+
+---
+
 ## X-Prison 2026.3.8.2 — The enchant menu remembers your page ↩️ (2026-09-08)
 
 - **Closing a menu returns you to the page you left.** Page across the enchant menu to the enchants
