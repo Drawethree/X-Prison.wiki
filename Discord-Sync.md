@@ -269,11 +269,11 @@ server-health:
 | `commands.cooldown-seconds` | Seconds between `/prison` uses per Discord user. `0` disables the cooldown |
 | `webhooks.*` | Webhook URLs created in Discord channel settings. Each key is a name referenced by events |
 | `leaderboard-channel-id` | Numeric channel ID where leaderboard embeds are posted |
-| `primary-currency` | Internal currency name used for the balance field in rank-up embeds |
+| `primary-currency` | Currency behind `{balance}` and `{currency_name}` in the rank-up embed |
 | `events.<key>.enabled` | Whether this event posts a Discord notification |
 | `events.<key>.webhook` | Which webhook key to post to |
 | `events.rank-up.min-rank-id` | Only post if the player's new rank ID ≥ this value. `0` = every rank |
-| `events.<key>.dm-linked-player` | DM the player on Discord if their account is linked (progression events only) |
+| `events.<key>.dm-linked-player` | DM the player on Discord if their account is linked. Only `rank-up`, `prestige` and `rebirth` carry it. A DM that Discord refuses — the player has DMs off, or shares no server with the bot — is skipped quietly |
 | `chat-sync.enabled` | Enable bidirectional chat sync between Minecraft and a Discord channel |
 | `chat-sync.channel-id` | Numeric ID of the Discord channel used for chat sync |
 | `chat-sync.required-role-id` | Discord role ID required to relay messages to Minecraft. Leave empty to allow everyone |
@@ -411,6 +411,7 @@ All `{placeholder}` tokens are replaced when the embed is built. Rank and presti
 |---|---|
 | `{player}`, `{player_uuid}` | All events with a player |
 | `{old_rank}`, `{new_rank}`, `{rank_id}` | `rank-up` |
+| `{balance}`, `{currency_name}` | `rank-up` — the player's balance in `primary-currency` |
 | `{old_prestige}`, `{new_prestige}`, `{prestige_id}` | `prestige` |
 | `{old_rebirth}`, `{new_rebirth}`, `{rebirth_id}` | `rebirth` |
 | `{old_level}`, `{new_level}` | `pickaxe-level-up` |
