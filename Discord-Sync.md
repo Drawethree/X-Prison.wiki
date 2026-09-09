@@ -31,7 +31,7 @@ The Discord Sync addon is an optional premium add-on for X-Prison that connects 
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.2.4` or newer |
+| **X-Prison** | `2026.3.8.3` or newer |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest |
 | **Discord Bot Application** | A bot token from the [Discord Developer Portal](https://discord.com/developers/applications) |
@@ -45,14 +45,31 @@ The Discord Sync addon is an optional premium add-on for X-Prison that connects 
 2. Place the JAR inside `plugins/X-Prison/addons/`.
 3. Restart the server (do not use `/reload`).
 4. The addon starts in **setup mode** and prints a step-by-step guide to console — no crash, no bot connection yet. Follow the guide, then continue below.
-5. Edit `plugins/X-Prison/addons/X-Prison-Discord/discord-config.yml` (see [Configuration](#configuration) below).
+5. Edit `plugins/X-Prison/addons/Discord/discord.yml` (see [Configuration](#configuration) below).
 6. Run `/xpdiscord reload` — the bot connects and all features become active.
 
 > The `/xpdiscord` admin command is always available even in setup mode, so you can reload without restarting.
 
 ### Upgrading from an older version
 
-When a new addon version adds config options, they are **automatically merged** into your existing `config.yml` on startup. Your own values are never overwritten. The console will log how many new options were added — review and customise them as needed.
+New options added by an addon update take effect immediately using their default value — nothing needs to be added to your file, and your file is **never rewritten**, so your comments, ordering and formatting stay exactly as you left them. The console lists how many new options are running on their defaults; add the ones you want to change to `discord.yml`.
+
+### Upgrading from 1.x to 2.0.0
+
+2.0.0 renames the addon to **Discord** and renames its files. All of it happens by itself on the first boot, before a single setting is read:
+
+| Was | Is now |
+|---|---|
+| `addons/X-Prison Discord Sync/` | `addons/Discord/` |
+| `config.yml` | `discord.yml` |
+| `messages.yml` | `discord-messages.yml` |
+| `&a` colour codes, `{brace}` placeholders in messages | MiniMessage tags, `%percent%` placeholders |
+
+Your settings, webhooks, role mappings and account links are all kept. Your original message file is copied to `discord-messages.yml.v1.bak` before it is converted — that is the one file the addon rewrites, and Bukkit's YAML writer does not keep comments. A record of what ran is left in `.migrations`.
+
+If anything in the move fails, the addon **refuses to start and deletes nothing**, naming the file it stopped on. Fix it or move the folder by hand, then restart — never let a half-moved folder boot, or you will be reconfiguring from scratch with the old folder still holding your links.
+
+> Chat-sync formats live in your own `discord.yml`, so both `{player}` and `%player%` keep working there. You never have to touch them.
 
 ---
 
@@ -70,7 +87,7 @@ When a new addon version adds config options, they are **automatically merged** 
 
 ## Configuration
 
-The addon generates its config at `plugins/X-Prison/addons/X-Prison-Discord/discord-config.yml`. New keys added in updates are merged in automatically — you only need to set values for options you want to customise.
+The addon generates its config at `plugins/X-Prison/addons/Discord/discord.yml`. Anything you leave out uses the shipped default, so a short file is a valid file.
 
 ```yaml
 # Enable verbose debug logging — set to true only when troubleshooting
@@ -79,6 +96,9 @@ debug: false
 bot:
   token: "REPLACE_ME"
   guild-id: "REPLACE_ME"
+  # How long to wait for Discord before warning that it has not answered. The bot keeps
+  # retrying in the background either way; this only controls the console warning.
+  connect-timeout-seconds: 60
 
 commands:
   # In-game player command name (e.g. /discord link). Changes require a server restart.
@@ -161,10 +181,10 @@ chat-sync:
   channel-id: "REPLACE_ME"
   # Discord role ID required to have messages relayed to Minecraft. Leave empty to allow everyone.
   required-role-id: ""
-  # Placeholders: {player}, {message}. Supports PlaceholderAPI if installed.
-  mc-to-discord-format: "[{player}] {message}"
-  # MiniMessage format. Placeholders: {username}, {message}.
-  discord-to-mc-format: "<aqua>[Discord]</aqua> <white>{username}</white><gray>: {message}</gray>"
+  # Placeholders: %player%, %message%. Supports PlaceholderAPI if installed.
+  mc-to-discord-format: "[%player%] %message%"
+  # MiniMessage format. Placeholders: %username%, %message%.
+  discord-to-mc-format: "<aqua>[Discord]</aqua> <white>%username%</white><gray>: %message%</gray>"
 
 leaderboards:
   enabled: true
@@ -233,6 +253,7 @@ server-health:
 | `debug` | Set `true` to enable verbose debug output. Use only when troubleshooting — output is very noisy |
 | `bot.token` | Your Discord bot token from the Developer Portal |
 | `bot.guild-id` | The numeric ID of your Discord server |
+| `bot.connect-timeout-seconds` | How long to wait before the console says Discord has not answered. The bot keeps retrying regardless (default: `60`, minimum `10`) |
 | `commands.player-command` | In-game command name for the player linking command (default: `discord`). Restart required to take effect |
 | `commands.player-command-aliases` | Additional aliases for the player command (e.g. `[disc, dc]`) |
 | `commands.admin-command` | In-game admin command name (default: `xpdiscord`). Restart required to take effect |
@@ -304,6 +325,7 @@ Each event posts a customizable embed to its configured webhook channel.
 | `gang-leave` | Disabled | A player leaves a gang |
 | `mine-reset` | Disabled | A mine resets (high-frequency — disabled by default) |
 | `multiplier-received` | Enabled | A player receives a multiplier bomb |
+| `bomb-explode` | Disabled | A bomb explodes (very high-frequency — disabled by default) |
 | `player-join` | Enabled | A player joins the server |
 | `player-leave` | Enabled | A player leaves the server |
 
@@ -311,7 +333,7 @@ Each event posts a customizable embed to its configured webhook channel.
 
 ## Embed Customization
 
-Each event type has its own YAML template file in `plugins/X-Prison/addons/X-Prison-Discord/embeds/`. Files are extracted from the JAR on first run and can be edited freely. Run `/xpdiscord reload` to apply changes without restarting.
+Each event type has its own YAML template file in `plugins/X-Prison/addons/Discord/embeds/`. Files are extracted from the JAR on first run and can be edited freely. Run `/xpdiscord reload` to apply changes without restarting.
 
 ### Template format
 
@@ -404,20 +426,22 @@ Bidirectional chat bridge between Minecraft and a Discord text channel.
 
 ### MC → Discord
 
-Every Minecraft chat message is forwarded to the configured channel using `mc-to-discord-format`. Available placeholders: `{player}`, `{message}`. Supports PlaceholderAPI if installed.
+Every Minecraft chat message is forwarded to the configured channel using `mc-to-discord-format`. Available placeholders: `%player%`, `%message%` (the 1.x `{player}` spelling still works). Supports PlaceholderAPI if installed.
+
+Players cannot ping your Discord server through this: `@everyone`, `@here` and every user, role and channel mention are neutralised, and Discord markdown in what a player types is escaped. Your own formatting in the format string is left alone.
 
 ```yaml
-mc-to-discord-format: "[{player}] {message}"
+mc-to-discord-format: "[%player%] %message%"
 # With PlaceholderAPI:
-mc-to-discord-format: "[%xprison_rank_prefix%{player}] {message}"
+mc-to-discord-format: "[%xprison_rank_prefix%%player%] %message%"
 ```
 
 ### Discord → MC
 
-Every message sent in the configured Discord channel (by non-bot users) is broadcast in-game using `discord-to-mc-format` in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format. Available placeholders: `{username}` (Discord display name), `{message}`.
+Every message sent in the configured Discord channel (by non-bot users) is broadcast in-game using `discord-to-mc-format` in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format. Available placeholders: `%username%` (Discord display name), `%message%` (the 1.x `{username}` spelling still works).
 
 ```yaml
-discord-to-mc-format: "<aqua>[Discord]</aqua> <white>{username}</white><gray>: {message}</gray>"
+discord-to-mc-format: "<aqua>[Discord]</aqua> <white>%username%</white><gray>: %message%</gray>"
 ```
 
 User-supplied content is automatically sanitized — Discord users cannot inject MiniMessage tags into in-game chat.
@@ -620,11 +644,13 @@ All admin commands require the `xprison.admin` permission. The default command n
 
 | Command | Description |
 |---|---|
-| `/xpdiscord reload` | Reload `discord-config.yml`, `messages.yml`, and all embed templates — no bot restart |
+| `/xpdiscord reload` | Reload `discord.yml`, `discord-messages.yml`, and all embed templates — no bot restart |
 | `/xpdiscord status` | Show bot connection state, webhook queue depth, and linked account count |
 | `/xpdiscord leaderboard` | Post all leaderboard embeds immediately |
 | `/xpdiscord link <player> <discord-id>` | Force-link a player to a Discord account (bypasses the code flow) |
 | `/xpdiscord unlink <player>` | Remove a player's linked Discord account |
+
+**What a reload cannot apply.** The gateway connection is opened once, with the intents it needs decided at that moment, so three settings need a full server restart and the console tells you when you have changed one: `bot.token`, `bot.guild-id`, and turning `chat-sync.enabled` on or off. Command names and aliases are registered at startup and need a restart too. Everything else — webhooks, role mappings, intervals, thresholds, cooldowns, the required role, every message and every embed — takes effect on `/xpdiscord reload`.
 
 ---
 
@@ -636,33 +662,49 @@ All webhook sends go through an internal queue (capacity: 500) on a single backg
 
 ## Messages
 
-Every message the addon sends to players — including `/discord` command responses, error messages, and all admin command output — is fully customisable in `plugins/X-Prison/addons/X-Prison-Discord/messages.yml`. Run `/xpdiscord reload` after editing; no server restart needed.
+Every message the addon sends to players — including `/discord` command responses, error messages, and all admin command output — is fully customisable in `plugins/X-Prison/addons/Discord/discord-messages.yml`. Run `/xpdiscord reload` after editing; no server restart needed.
 
-The file supports `&` colour codes (legacy format) throughout. The `{command}` placeholder in help and status messages is automatically replaced with the configured command name.
+Messages are written in [MiniMessage](https://docs.advntr.dev/minimessage/format.html), the same syntax the rest of X-Prison uses: `<green>`, `<#55ffaa>`, `<bold>`. Placeholders are `%percent%`, and `%prefix%` is the `prefix` line at the top of the file.
+
+Three things worth knowing:
+
+- **Every key is a whole line.** Nothing is added to it by the addon, so what you write is what the player sees.
+- **`%prefix%` goes where you want it** — including nowhere. The indented status and usage lines ship without it on purpose.
+- **A blank value sends nothing at all.** That is how you silence one message without touching anything else.
+
+To write a literal `<` — in a usage line, say — escape it as `\<`.
 
 ```yaml
-prefix: "&8[&bDiscord&8]&r "
+prefix: "<dark_gray>[<aqua>Discord<dark_gray>]<reset> "
 
 link:
-  already-linked: "&eAlready linked to &b{discord_name}&e."
-  code-generated: "&aGo to Discord and run &b/link {code}&a. &7(Expires in {expiry})"
+  already-linked: "%prefix%<yellow>Already linked to <aqua>%discord_name%<yellow>."
+  code-generated: "%prefix%<green>Go to Discord and run <aqua>/link %code%<green>. <gray>(Expires in %expiry%)"
 
 unlink:
-  success: "&aDiscord account unlinked."
-  not-linked: "&cYou have no linked Discord account."
+  success: "%prefix%<green>Discord account unlinked."
+  not-linked: "%prefix%<red>You have no linked Discord account."
 
 status:
-  linked: "&aLinked to &b{discord_name} &asince &7{date}&a."
-  not-linked: "&7Not linked. Run &b/{command} link &7to connect."
+  linked: "%prefix%<green>Linked to <aqua>%discord_name% <green>since <gray>%date%<green>."
+  not-linked: "%prefix%<gray>Not linked. Run <aqua>/%command% link <gray>to connect."
 
-disabled: "&cDiscord sync is currently disabled."
+admin:
+  status-bot-online: "  <gray>Bot: <green>ONLINE"
+  status-bot-offline: "  <gray>Bot: <red>OFFLINE"
+
+disabled: "%prefix%<red>Discord sync is currently disabled."
 ```
+
+`link.not-found` and `link.expired` are the two the **bot** replies with in Discord, not in game — Discord renders no formatting, so tags are stripped from those before they are sent.
+
+Upgrading from 1.x converts your file for you; see [Upgrading from 1.x to 2.0.0](#upgrading-from-1x-to-200).
 
 ---
 
 ## Debug Mode
 
-Set `debug: true` in `discord-config.yml` and run `/xpdiscord reload` to enable verbose logging. No restart needed — the flag is read live.
+Set `debug: true` in `discord.yml` and run `/xpdiscord reload` to enable verbose logging. No restart needed — the flag is read live.
 
 Debug output includes:
 - Each webhook delivery attempt, retry, and success
@@ -728,4 +770,4 @@ Debug output includes:
 - Set `leaderboards.persistent-messages: true` (the default). The scheduler will edit its last message from then on. You can manually delete old messages in Discord before enabling persistent mode to keep the channel tidy.
 
 **Getting more detail on any issue**
-- Set `debug: true` in `discord-config.yml` and run `/xpdiscord reload`. Debug output logs every decision the addon makes, which usually pinpoints the problem quickly. Remember to set it back to `false` afterwards.
+- Set `debug: true` in `discord.yml` and run `/xpdiscord reload`. Debug output logs every decision the addon makes, which usually pinpoints the problem quickly. Remember to set it back to `false` afterwards.
