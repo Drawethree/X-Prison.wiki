@@ -39,6 +39,35 @@ reopens the menu it was opened from; opened with `/skins` it simply closes.
 
 ---
 
+## Returning to the pickaxe menu
+
+**Since 2026.3.4.1** the skins menu reopens whichever menu it was opened from when a player closes
+it, picks a skin, or resets one — so opening skins from the Pickaxe Menu no longer dumps the player
+back into the world.
+
+**Since 2026.3.8.4** there is a visible button for it, at slot **27**:
+
+```yaml
+skins-gui:
+  items:
+    back-item:
+      enabled: true
+      slot: 27
+      name: '<red><bold>Go Back'
+      material: ARROW
+      custom_model_data: 0
+      lore:
+        - ' '
+        - '<gray>Return to the pickaxe menu.'
+```
+
+The button is only drawn when there is somewhere to go back to. Opened from the Pickaxe Menu it
+returns there; opened straight from `/skins` the slot stays empty, the same way the
+[Pickaxe Quality](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Quality) menu's back button
+behaves. Set `enabled: false` to remove it and rely on closing the menu instead.
+
+---
+
 ## Configuration Tips
 
 **Defining skins** — each skin entry in `pickaxe-skins.yml` needs a name, display info, and an optional `multipliers` block:

@@ -2,6 +2,29 @@
 
 ---
 
+## X-Prison 2026.3.8.4 — Maxed enchants glow, and a way out of the skins menu ✨ (2026-09-09)
+
+- **A finished enchant's icon now carries the enchanted glint.** No more reading `100 / 100` on
+  thirty icons to work out what is left to buy — the done ones shine, the rest do not.
+- **It is careful about prestige.** An enchant at max level with a prestige *ready to claim* does
+  **not** glow, because there is still something to click. Max level with no prestige, or max level
+  at max prestige, both glow.
+- **On by default, with a switch per menu.** `enchant_menu.item.glow_when_maxed`,
+  `disenchant_menu.item.glow_when_maxed` and `enchant_upgrade_menu.enchant_display.glow_when_maxed`
+  all default to `true`. Set any of them to `false` to keep those icons plain.
+- **The glint is cosmetic only.** No vanilla enchantment is added to anything a player can take out
+  of the menu, and nothing about pricing, refunds or prestige changed.
+- **Pickaxe Skins has a visible "Go Back" button**, at slot `27`. The menu already returned you to
+  the Pickaxe Menu when you closed it; now there is a button that says so.
+- **It only appears when there is somewhere to go.** Opened from the Pickaxe Menu it returns there;
+  opened straight from `/skins` the slot stays empty — the same way the Pickaxe Quality menu's back
+  button already behaves. Set `enabled: false` to remove it.
+
+See [Enchants](https://github.com/Drawethree/X-Prison/wiki/Enchants) and
+[Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins) for the full reference.
+
+---
+
 ## X-Prison 2026.3.8.3 — Rank prices that grow with prestige, and safer add-on shutdown 📈 (2026-09-09)
 
 - **Rank costs can now scale with prestige and rebirth.** Until now a rank cost the same every time

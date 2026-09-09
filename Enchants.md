@@ -260,6 +260,42 @@ setting stack — with both on, a player sees only unfinished enchants matching 
 > The default slot is **8**. If you have moved things around, make sure nothing else claims that
 > slot; `/xprison lint` reports GUI slot collisions for you.
 
+## Maxed enchants glow
+
+**Since 2026.3.8.4.** A finished enchant's icon carries the enchanted glint, so a player can see at a
+glance what is left to buy without reading `%current_level% / %max_level%` on every icon.
+
+"Finished" is deliberately careful about prestige:
+
+| Enchant state | Glows? |
+|---------------|--------|
+| Below max level | No |
+| Max level, does not prestige | **Yes** |
+| Max level and max prestige | **Yes** |
+| Max level with a prestige ready to claim | No — there is still something to click |
+
+It is on by default in all three menus that draw enchant icons, and each has its own switch:
+
+```yaml
+enchant_menu:
+  item:
+    glow_when_maxed: true
+
+disenchant_menu:
+  item:
+    glow_when_maxed: true
+
+enchant_upgrade_menu:
+  enchant_display:
+    glow_when_maxed: true
+```
+
+The glint is purely cosmetic — no vanilla enchantment is added to anything the player can take out
+of the menu, and the enchantment text stays hidden on the tooltip. It pairs naturally with
+[Hide Maxed Enchants](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) and the
+**Not maxed** filter above: use those to remove finished enchants from the list, or the glow to keep
+them on screen but obviously done.
+
 ## Marking the selected currency category
 
 **Since 2026.3.3.1.** The Tokens / Gems / Money buttons support a **`%selected%`** placeholder in their `name` and `lore`, so players can see at a glance which category they are looking at. It renders one of two configurable texts:

@@ -90,4 +90,16 @@ skins-gui:
         - '<gray>and return to the plain pickaxe look.'
         - ' '
         - '<red>Click to reset'
+    # Returns to the menu the skins GUI was opened from - the Pickaxe Menu.
+    # Only drawn when the skins GUI was opened from another menu; opening it
+    # straight from /skins leaves the slot empty.
+    back-item:
+      enabled: true
+      slot: 27
+      name: '<red><bold>Go Back'
+      material: ARROW
+      custom_model_data: 0
+      lore:
+        - ' '
+        - '<gray>Return to the pickaxe menu.'
 ```

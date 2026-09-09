@@ -85,6 +85,10 @@ inventory-protection:
   prevent-ground-despawn: true
 # Should use unbreakable permission to handle unbreakable pickaxes?
 use-unbreakable-permission: false
+# Stamp every pickaxe with the vanilla unbreakable flag, so it never loses durability
+# and the flag stays hidden in the tooltip. With this on there is no reason to sell an
+# Unbreaking enchant.
+pickaxes-unbreakable: true
 # Require players to hold 'xprison.enchants.use.<enchant>' for an enchant to trigger while mining.
 #  false (default): every enchant works unless that permission is explicitly set to false (negative gate).
 #  true: an enchant only works if the player explicitly has its use permission (positive grant).
@@ -210,6 +214,11 @@ enchant_menu:
   # %prestige_info% and %activations% (how many times this enchant has procced on this pickaxe).
   # These work the same way in disenchant_menu.item.lore and in the enchant_upgrade_menu lores.
   item:
+    # Give an enchant icon the enchanted glint once it is fully maxed - at max level,
+    # and at max prestige for enchants that prestige. An enchant sitting at max level
+    # with a prestige ready to claim does NOT glow, so the prestige stays obvious.
+    # Set to false to keep every icon plain.
+    glow_when_maxed: true
     lore:
       - '<italic:false><white>%status%</white>'
       - ' '
@@ -377,6 +386,9 @@ enchant_upgrade_menu:
   empty_slots: GRAY_STAINED_GLASS_PANE
   # Non-clickable info icon. Uses the enchant's own icon and the main-menu placeholders.
   enchant_display:
+    # Glint on the enchant icon once this enchant is fully maxed.
+    # Same rule as enchant_menu.item.glow_when_maxed.
+    glow_when_maxed: true
     enabled: true
     slot: 4
     lore:
@@ -675,6 +687,8 @@ pickaxe_settings:
 
 # "Enchant Notifications" menu. Lists only the enchants that send a proc message; each can be
 # silenced per-pickaxe here. The enchant still procs - only its message is turned off.
+# The "Enchant Proc Messages" pickaxe setting overrides everything here: while it is OFF, no enchant
+# messages you regardless of what is enabled in this menu.
 enchant_notifications:
   title: '<gradient:#FF55FF:#AA00AA>Enchant Notifications</gradient>'
   lines: 6
@@ -856,6 +870,11 @@ disenchant_menu:
     SHIFT_RIGHT: 100
     DROP: max
   item:
+    # Give an enchant icon the enchanted glint once it is fully maxed - at max level,
+    # and at max prestige for enchants that prestige. An enchant sitting at max level
+    # with a prestige ready to claim does NOT glow, so the prestige stays obvious.
+    # Set to false to keep every icon plain.
+    glow_when_maxed: true
     lore:
       - '<italic:false><white>%status%</white>'
       - ' '
