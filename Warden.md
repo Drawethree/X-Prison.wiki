@@ -216,12 +216,12 @@ Requires PlaceholderAPI.
 
 | Placeholder | Value |
 |---|---|
-| `%xwarden_automation_score%` | `0` – `100`, or `0` when not measured |
-| `%xwarden_flags_total%` | flags ever raised against the player |
-| `%xwarden_flags_<module>%` | flags from one module |
-| `%xwarden_vl_<module>%` | current violation level for one module |
-| `%xwarden_watched%` | `true` / `false` |
-| `%xwarden_preset%` | the active preset |
+| `%warden_automation_score%` | `0` – `100`, or `0` when not measured |
+| `%warden_flags_total%` | flags ever raised against the player |
+| `%warden_flags_<module>%` | flags from one module |
+| `%warden_vl_<module>%` | current violation level for one module |
+| `%warden_watched%` | `true` / `false` |
+| `%warden_preset%` | the active preset |
 
 ---
 
@@ -241,10 +241,10 @@ The block-break path is the hottest code in X-Prison, and Warden is built not to
 
 ## For developers
 
-`XWardenAPI` lets your own plugin report into the same pipeline and read back what Warden knows. Compile against Warden at `provided` scope and guard for its absence:
+`WardenAPI` lets your own plugin report into the same pipeline and read back what Warden knows. Compile against Warden at `provided` scope and guard for its absence:
 
 ```java
-XWardenAPI.find().ifPresent(warden -> warden.report(
+WardenAPI.find().ifPresent(warden -> warden.report(
         player.getUniqueId(), "economy", "mygame:impossible-win", 80,
         Map.of("Wagered", "1000", "Returned", "9999999")));
 ```
