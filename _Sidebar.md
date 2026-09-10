@@ -110,6 +110,7 @@
 * [Attachments](https://github.com/Drawethree/X-Prison/wiki/Attachments)
 * [Player Vaults](https://github.com/Drawethree/X-Prison/wiki/Player-Vaults)
 * [Lucky Blocks](https://github.com/Drawethree/X-Prison/wiki/Lucky-Blocks)
+* [Warden](https://github.com/Drawethree/X-Prison/wiki/Warden)
 * [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
 * [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)
 * [PlayerPoints Hook](https://github.com/Drawethree/X-Prison/wiki/PlayerPoints-Hook)
