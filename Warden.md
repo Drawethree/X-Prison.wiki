@@ -1,8 +1,12 @@
-# Warden Addon
+# Warden
 
-The Warden addon is an optional premium add-on for X-Prison: **anti-abuse purpose-built for prison servers**. It protects the three things that actually kill a prison economy — automated mining, economy exploits and duping — and gives staff enough evidence to judge each finding in under thirty seconds.
+Warden is a premium **standalone plugin** — anti-abuse purpose-built for prison servers. It protects the three things that actually kill a prison economy — automated mining, economy exploits and duping — and gives staff enough evidence to judge each finding in under thirty seconds.
+
+It runs on **any** server with no required dependencies. Install it alongside X-Prison and it hooks straight into the core, gaining economy auditing that nothing else on the platform can offer.
 
 It is deliberately conservative. **Every statistical check ships on `ALERT` and nothing punishes anybody until you decide it should.**
+
+> **Previously an addon.** Warden used to install into `plugins/X-Prison/addons/`. It is now an ordinary plugin. If you are upgrading, delete the old `X-Prison-Warden-*.jar` from the addons folder before starting, or both will load. Your `/xwarden` command and `xprison.warden.*` permissions keep working as aliases.
 
 ---
 
@@ -10,29 +14,50 @@ It is deliberately conservative. **Every statistical check ships on `ALERT` and 
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.8.4` or newer |
+| **Paper** | `1.21.8` — H2 is fetched through Paper's `libraries:` block |
 | **Java 17+** | Required |
-| **Paper / Spigot** | 1.21.8 |
-| **Currencies module** | Required for the economy module; the rest work without it |
-| **PlaceholderAPI** | Optional — only needed for the placeholders below |
+| **X-Prison** | *Optional* — unlocks the full economy module |
+| **Vault** | *Optional* — economy data on a server without X-Prison |
+| **PlaceholderAPI** | *Optional* — only for the placeholders below |
 
-Warden uses **X-Prison's existing database** (H2, SQLite or MySQL, whichever you configured in `config.yml`). There is no second connection to set up.
+**No required dependencies.** Storage is Warden's own H2 file by default, MySQL if you prefer, or **X-Prison's own database** when the core is installed — one database to back up instead of two.
+
+---
+
+## What you get, and where
+
+Warden prints which of these are active in your console at startup, so you never have to guess.
+
+| | Standalone | With Vault | With X-Prison |
+|---|:--:|:--:|:--:|
+| Mining automation detection | ● | ● | ● |
+| Duplicate item proof | ● | ● | ● |
+| Linked account reports | ● | ● | ● |
+| Transaction ledger, rollback | | ● | ● |
+| Balance velocity, lifetime spike | | ● | ● |
+| Income per block | | ● | ● |
+| Circular payment detection | | | ● |
+| Multiplier auditing | | | ● |
+| Economy invariant guard | | | ● |
+| Sell price sanity check | | | ● |
+
+> The gaps are not missing features. **Vault publishes no events**, so nothing can be refused before it lands, no payout can be measured while it is being multiplied, and nothing records who paid whom. Warden declares what it can observe and switches off the rest rather than reporting on inference.
 
 ---
 
 ## Installation
 
-1. Download `X-Prison-Warden-*.jar` from your purchase platform.
-2. Place the JAR inside `plugins/X-Prison/addons/`.
+1. Download `Warden-*.jar` from your purchase platform.
+2. Place the JAR inside `plugins/` — **not** `plugins/X-Prison/addons/`.
 3. Restart the server (do **not** use `/reload`).
-4. Defaults are created in `plugins/X-Prison/addons/Warden/`.
-5. Edit to taste, then run `/xwarden reload`.
+4. Defaults are created in `plugins/Warden/`.
+5. Edit to taste, then run `/warden reload`.
 
 | File | What it is |
 |---|---|
-| `warden.yml` | modules, thresholds, actions, ledger, webhook |
+| `warden.yml` | modules, thresholds, actions, storage, webhook |
 | `warden-gui.yml` | the staff menus |
-| `warden-messages.yml` | every line staff or players see |
+| `warden-messages.yml` | every line staff or players see, including the guidance text |
 | `network-salt.txt` | the salt used to hash connection addresses — never leaves your server |
 
 ---
@@ -62,9 +87,19 @@ Multiplier chain for Steve (tokens)
 
 > The skins, quality and multipliers stages share an event priority inside the core, so they are measured **together** and cannot be told apart from outside. Warden says so rather than pretending to a precision the platform does not offer.
 
-This is the busiest event in the plugin, so the full audit is **sampled** — one payout in `audit.sample-rate` (default 200). `/xwarden audit` and `/xwarden watch` always measure in full.
+This is the busiest event in the plugin, so the full audit is **sampled** — one payout in `audit.sample-rate` (default 200). `/warden audit` and `/warden watch` always measure in full.
 
-**The ledger.** One row per real transaction — `/pay`, shop, withdraw, admin give, gambling, refunds. Mining income never becomes a row of its own: it accumulates in memory and lands as **one summary per player per minute**, because a row per payout does not survive two hundred miners.
+**The ledger.** One row per real transaction — `/pay`, shop, withdraw, admin give, gambling, refunds.
+
+Mining income never becomes a row of its own. At two hundred miners a row per payout window would be roughly **half a million rows a day**, nearly all of them read once by an anomaly check five minutes later and never again. So it is kept in three tiers:
+
+| Tier | Where | Holds |
+|---|---|---|
+| Minute resolution | **memory only** | the last `memory-window-minutes` (default 90) — what the anomaly checks read, and what makes a recent rollback exact to the payout |
+| Hourly summaries | disk | one row per player per currency per hour, written when the hour closes |
+| Running totals | disk | one row per player per currency, updated in place — bounded by player count, not uptime |
+
+Set `persist-hourly-income: false` to keep mining income in memory only. Detection is unaffected; a rollback then cannot reach back past the last restart.
 
 **Anomaly checks**, all measured against the rest of your server over the same window rather than a fixed number, so nothing goes stale the moment somebody prestiges:
 
@@ -75,17 +110,17 @@ This is the busiest event in the plugin, so the full audit is **sampled** — on
 | `circular-payment` | A→B→A loops — laundering or alt consolidation | friends trading, or a gang pooling money |
 | `lifetime-spike` | a gain larger than the player's entire prior history | any new player, and everybody in week one |
 
-**Rollback.** `/xwarden rollback <player> <duration>` prints exactly what it would change and changes **nothing**. `--apply` commits it. It reverses balances only — it does not undo items bought, enchants purchased or ranks gained, and mining income is stored as summary buckets so the window is accurate to the bucket boundary rather than to the individual payout.
+**Rollback.** `/warden rollback <player> <duration>` prints exactly what it would change and changes **nothing**. `--apply` commits it. It reverses balances only — it does not undo items bought, enchants purchased or ranks gained. Mining income inside the memory window is exact to the payout; beyond it, accurate to the hour.
 
 ### Integrity
 
-Every prison pickaxe already carries a unique identity. Warden watches for **the same identity existing in two places at once** — which has no innocent explanation, and arrives with both locations attached. It is the only check in the addon that is proof rather than statistics.
+Every prison pickaxe already carries a unique identity. Warden watches for **the same identity existing in two places at once** — which has no innocent explanation, and arrives with both locations attached. It is the only check in the plugin that is proof rather than statistics.
 
 It also tracks how many of each fingerprinted item exist, so a duplicate whose method was never caught still shows up as a count nothing accounts for; and it raises the priority of a finding that lines up with a deliberate TPS drop, because dupe attempts often ride induced lag.
 
-`/xwarden scan` sweeps every inventory, ender chest and registered container on demand.
+`/warden scan` sweeps every inventory, ender chest and registered container on demand.
 
-> **Blind spot worth knowing:** an addon that stores items but has not registered a `ContainerSource` is invisible to the scanner. Currency notes and bombs carry no unique identity in X-Prison today, so duplicates of those cannot be detected at all.
+> **Blind spot worth knowing:** a plugin that stores items but has not registered a `ContainerSource` is invisible to the scanner. Currency notes and bombs carry no unique identity in X-Prison today, so duplicates of those cannot be detected at all.
 
 ### Automation
 
@@ -141,7 +176,7 @@ A single flag adds `confidence / 100` to the violation level. A check with `vl-t
 | `balanced` | the default — conservative, and never punishes on its own |
 | `strict` | tighter thresholds, once balanced has been quiet on your own server |
 
-Switch with `/xwarden preset <name>`. Anything you set in `warden.yml` overrides the preset.
+Switch with `/warden preset <name>`. Anything you set in `warden.yml` overrides the preset.
 
 ---
 
@@ -149,29 +184,29 @@ Switch with `/xwarden preset <name>`. Anything you set in `warden.yml` overrides
 
 | Command | Permission | What it does |
 |---|---|---|
-| `/xwarden` | `xprison.warden.admin` | the hub menu |
-| `/xwarden flags [module]` | `xprison.warden.admin` | everything flagged, worst first |
-| `/xwarden report <player>` | `xprison.warden.admin` | one screen: score, money, items, links, ledger |
-| `/xwarden watch <player>` | `xprison.warden.watch` | audit every payout of theirs in full |
-| `/xwarden audit <player>` | `xprison.warden.audit` | where their last payout came from, stage by stage |
-| `/xwarden scan` | `xprison.warden.scan` | sweep every inventory for duplicates now |
-| `/xwarden rollback <player> <time> [--apply]` | `xprison.warden.rollback` | balance reversal, dry-run by default |
-| `/xwarden links [player]` | `xprison.warden.links` | accounts that look related |
-| `/xwarden vl <player> [reset]` | `xprison.warden.admin` | violation levels |
-| `/xwarden preset <name>` | `xprison.warden.admin` | switch preset and reload |
-| `/xwarden reload` | `xprison.warden.admin` | reload the configuration |
-| `/xwarden verify <code>` | *(none)* | answer a verification prompt |
+| `/warden` | `warden.admin` | the hub menu |
+| `/warden flags [module]` | `warden.admin` | everything flagged, worst first |
+| `/warden report <player>` | `warden.admin` | one screen: score, money, items, links, ledger |
+| `/warden watch <player>` | `warden.watch` | audit every payout of theirs in full |
+| `/warden audit <player>` | `warden.audit` | where their last payout came from, stage by stage |
+| `/warden scan` | `warden.scan` | sweep every inventory for duplicates now |
+| `/warden rollback <player> <time> [--apply]` | `warden.rollback` | balance reversal, dry-run by default |
+| `/warden links [player]` | `warden.links` | accounts that look related |
+| `/warden vl <player> [reset]` | `warden.admin` | violation levels |
+| `/warden preset <name>` | `warden.admin` | switch preset and reload |
+| `/warden reload` | `warden.admin` | reload the configuration |
+| `/warden verify <code>` | *(none)* | answer a verification prompt |
 
 ### Permissions
 
 | Node | Grants |
 |---|---|
-| `xprison.warden.admin` | every staff command and menu |
-| `xprison.warden.alerts` | receive flag alerts in chat |
-| `xprison.warden.bypass` | exempt from **every** check |
-| `xprison.warden.bypass.<module>` | exempt from one module |
+| `warden.admin` | every staff command and menu |
+| `warden.alerts` | receive flag alerts in chat |
+| `warden.bypass` | exempt from **every** check |
+| `warden.bypass.<module>` | exempt from one module |
 
-> Give `xprison.warden.bypass` to your staff and build accounts. A bypassed player is never reported.
+> Give `warden.bypass` to your staff and build accounts. A bypassed player is never reported.
 
 ---
 
@@ -206,7 +241,7 @@ The block-break path is the hottest code in X-Prison, and Warden is built not to
 
 ## For developers
 
-`XWardenAPI` lets your own addon report into the same pipeline and read back what Warden knows. Compile against X-Warden at `provided` scope and guard for its absence:
+`XWardenAPI` lets your own plugin report into the same pipeline and read back what Warden knows. Compile against Warden at `provided` scope and guard for its absence:
 
 ```java
 XWardenAPI.find().ifPresent(warden -> warden.report(
@@ -214,7 +249,7 @@ XWardenAPI.find().ifPresent(warden -> warden.report(
         Map.of("Wagered", "1000", "Returned", "9999999")));
 ```
 
-If your addon stores items on a player's behalf, register a `ContainerSource` — without one, an item hidden in your storage can never be reported as a duplicate:
+If your plugin stores items on a player's behalf, register a `ContainerSource` — without one, an item hidden in your storage can never be reported as a duplicate:
 
 ```java
 warden.registerContainerSource(new ContainerSource() {
