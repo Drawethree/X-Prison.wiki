@@ -12,6 +12,21 @@ X-Prison is a feature-rich, highly configurable prison plugin for Paper/Spigot s
 
 We also offer **a lot more for prison servers** — addons, setups and premium extras — at our [**Prison Store**](https://builtbybit.com/store/prison-store.392/), with **amazing bundle discounts**!
 
+#### Bundles — save 34–50%
+
+| Bundle | What is inside | Price | Full price | You save |
+|---|---|---|---|---|
+| [**OP Prison Setup \| Launch**](https://builtbybit.com/resources/bundle/%F0%9F%9B%A0%EF%B8%8F-op-prison-setup-launch.4606/) | Setup + Core + Mines. Upgrade anytime. | **$49.47** | ~~$74.97~~ | 34% |
+| [**OP Prison Setup \| Complete Season**](https://builtbybit.com/resources/bundle/%F0%9F%9B%A0%EF%B8%8F-op-prison-setup-complete-season.4700/) | Setup + Core + Mines + every addon it needs. | **$113.00** | ~~$225.76~~ | 50% |
+| [**Enchant Pack**](https://builtbybit.com/resources/bundle/%E2%9C%A8-enchant-pack-%E2%9C%A8.3973/) | All 12 enchant addons, one price. | **$39.48** | ~~$65.88~~ | 40% |
+| [**Addon Pack**](https://builtbybit.com/resources/bundle/%F0%9F%A7%A9-addon-pack-%F0%9F%A7%A9.3977/) | All 12 addons & web dashboards, one price. | **$74.88** | ~~$124.88~~ | 40% |
+| [**Casual Prison Bundle**](https://builtbybit.com/resources/bundle/%E2%9B%8F%EF%B8%8F-casual-prison-bundle%E2%9B%8F%EF%B8%8F.4169/) | 17 plugins to launch a top-tier Casual Prison. | **$100.03** | ~~$166.83~~ | 40% |
+| [**OP Prison Bundle**](https://builtbybit.com/resources/bundle/%F0%9F%92%B0-op-prison-bundle-%F0%9F%92%B0.4167/) | All 31 plugins, OP configs & lifetime support. | **$156.89** | ~~$261.69~~ | 40% |
+| [**Developer Prison Bundle**](https://builtbybit.com/resources/bundle/%F0%9F%91%91-developer-prison-bundle-%F0%9F%91%91.3975/) | All plugins + full source code access. | **$218.92** | ~~$364.92~~ | 40% |
+| [**Developer Max Prison Bundle**](https://builtbybit.com/resources/bundle/%F0%9F%91%91-developer-max-prison-bundle-%F0%9F%91%91.3983/) | All plugins + Web UIs + full source code. | **$267.50** | ~~$534.88~~ | 50% |
+
+Need something the bundles do not cover? Open a ticket on [Discord](https://discord.gg/ZeSkmEC6mG) and we will build a custom bundle around your setup. The same catalogue is browsable in game with `/xprison store`, which also shows which products your server already has installed.
+
 > **What's New** — [Enchant Upgrade Menu](https://github.com/Drawethree/X-Prison/wiki/Enchants): clicking an enchant now opens its own screen to buy **+1 / +5 / +25 / +50 / MAX** levels and to **toggle the enchant on or off** just for you. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---

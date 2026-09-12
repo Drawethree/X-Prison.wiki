@@ -2,6 +2,20 @@
 
 ---
 
+## X-Prison 2026.3.8.5 — The in-game store lists the new bundles 🛒 (2026-09-12)
+
+- **The Bundles tab of `/xprison store` matches the Prison Store again** after this week's
+  rebundling. It now lists the eight bundles on sale, with current prices and discounts:
+  **OP Prison Setup | Launch** ($49.47, 34% off), **OP Prison Setup | Complete Season** ($113.00,
+  50% off), **Enchant Pack** ($39.48), **Addon Pack** ($74.88), **Casual Prison Bundle** ($100.03),
+  **OP Prison Bundle** ($156.89), **Developer Prison Bundle** ($218.92) and **Developer Max Prison
+  Bundle** ($267.50).
+- The retired Starter, Essential, Complete, Ultimate and Complete OP Prison Server bundles are gone
+  from the menu. Nothing else in the store changed. The full list, with links, is on the
+  [Home page](https://github.com/Drawethree/X-Prison/wiki#bundles--save-3450).
+
+---
+
 ## X-Prison 2026.3.8.4 — Maxed enchants glow, and a way out of the skins menu ✨ (2026-09-09)
 
 - **A finished enchant's icon now carries the enchanted glint.** No more reading `100 / 100` on
