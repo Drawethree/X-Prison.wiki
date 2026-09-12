@@ -380,6 +380,9 @@ denied, so you can also sell them as a donor perk by denying them in the default
 ## Permissions Reference
 
 ### Administration
+
+All of these default to `op`.
+
 | Permission | Description |
 |-----------|-------------|
 | `xprison.admin` | Full plugin administration |
@@ -402,38 +405,45 @@ denied, so you can also sell them as a donor perk by denying them in the default
 | `xprison.menu.other` | Open a module menu on another player's screen (the console always has it) |
 
 ### Player Features
+
+**Since 2026.3.8.5** every node below is registered with Bukkit together with its default, so a
+fresh server needs no LuckPerms setup at all: `everyone` nodes work for every player until you deny
+them, `op` nodes are operators only until you grant them, and `nobody` nodes are sold perks that are
+never granted implicitly. `/xprison perms` prints the same label next to each node. Older builds
+declared no defaults, which meant *every* node was operator-only until granted by hand.
+
 | Permission | Default | Description |
 |-----------|---------|-------------|
-| `xprison.enchantmenu` | `true` | Open the enchant GUI (right-click and `/enchantmenu`) |
-| `xprison.disenchant` | `true` | Open the disenchant/refund GUI (`/disenchant`) |
-| `xprison.sellall` | `true` | Use `/sellall` to sell inventory |
-| `xprison.autominer.info` | `true` | Use `/autominer` to check remaining time |
-| `xprison.pickaxeskins` | `true` | Open the pickaxe skins GUI |
-| `xprison.pickaxequality` | `true` | Open the Pickaxe Quality menu and buy tiers |
-| `xprison.milestones` | `true` | Open the milestones menu (`/milestones`) |
-| `xprison.enchants.settings` | allowed unless denied | Open the per-pickaxe [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) menu from the enchant menu |
-| `xprison.enchants.toggle` | allowed unless denied | Use the ENABLED / DISABLED button in an enchant's upgrade menu |
-| `xprison.enchants.pickaxeslot` | allowed unless denied | Use the Pickaxe Slot button to pick the hotbar slot the pickaxe is bound to |
-| `xprison.ranks.autorankup` | allowed unless denied | Show the Auto Rankup switch in `/toggles` |
-| `xprison.prestiges.autoprestige` | allowed unless denied | Show the Auto Prestige switch in `/toggles` |
-| `xprison.rebirth.autorebirth` | allowed unless denied | Show the Auto Rebirth switch in `/toggles` |
-| `xprison.pickaxe.unbreakable` | `false` | The pickaxe never loses durability, whatever its Unbreaking level |
-| `xprison.blocks.other` | `true` | Run `/blocks <player>` to view another player's count |
-| `xprison.mines.list` | `true` | Run `/mines list` to view the mine list (read-only) |
-| `xprison.gangs.chat` | `true` | Toggle and use gang chat (`/gang chat`) |
-| `xprison.dailyrewards.use` | `true` | Open the daily rewards menu (`/daily`) |
-| `xprison.currency.top` | `true` | View a currency's richest-players leaderboard (`/<currency> top`) |
-| `xprison.autosell.toggle` | — | Allow toggling auto-sell on/off |
-| `xprison.gangs.create` | — | Allow creating a gang |
-| `xprison.battlepass.premium` | — | Treats the player as Battle Pass premium (configurable key) |
-| `xprison.quests.reroll` | — | Allow rerolling quests, via `/quests reroll` or the reroll button in the quests menu |
-| `xprison.ranks.maxrankup` | — | Allow `/maxrankup` |
-| `xprison.prestiges.maxprestige` | — | Allow `/maxprestige` |
-| `xprison.mines.tp.<name>` | — | Teleport to a specific mine |
-| `xprison.multiplier.<rank>` | — | Passive rank-based earnings multiplier |
-| `xprison.enchants.bypass.worlds` | `false` | Use enchants in worlds listed under `disabled-worlds` in `enchants.yml`. Does **not** bypass `disabled-worlds` in `config.yml`, which switches X-Prison off entirely |
-| `xprison.unsoulbind` | `false` | Use `/unsoulbind` (`/clearsoulbind`) to clear a pickaxe's soulbound owner |
-| `xprison.soulbind.bypass` | `false` | Bypass all soulbinding & pickaxe inventory-protection restrictions (staff) |
+| `xprison.enchantmenu` | `everyone` | Open the enchant GUI (right-click and `/enchantmenu`) |
+| `xprison.disenchant` | `everyone` | Open the disenchant/refund GUI (`/disenchant`) |
+| `xprison.sellall` | `everyone` | Use `/sellall` to sell inventory |
+| `xprison.autominer.info` | `everyone` | Use `/autominer` to check remaining time |
+| `xprison.pickaxeskins` | `everyone` | Open the pickaxe skins GUI |
+| `xprison.pickaxequality` | `everyone` | Open the Pickaxe Quality menu and buy tiers |
+| `xprison.milestones` | `everyone` | Open the milestones menu (`/milestones`) |
+| `xprison.enchants.settings` | `everyone` | Open the per-pickaxe [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) menu from the enchant menu |
+| `xprison.enchants.toggle` | `everyone` | Use the ENABLED / DISABLED button in an enchant's upgrade menu |
+| `xprison.enchants.pickaxeslot` | `everyone` | Use the Pickaxe Slot button to pick the hotbar slot the pickaxe is bound to |
+| `xprison.ranks.autorankup` | `everyone` | Show the Auto Rankup switch in `/toggles` |
+| `xprison.prestiges.autoprestige` | `everyone` | Show the Auto Prestige switch in `/toggles` |
+| `xprison.rebirth.autorebirth` | `everyone` | Show the Auto Rebirth switch in `/toggles` |
+| `xprison.pickaxe.unbreakable` | `nobody` | The pickaxe never loses durability, whatever its Unbreaking level |
+| `xprison.blocks.other` | `everyone` | Run `/blocks <player>` to view another player's count |
+| `xprison.mines.list` | `everyone` | Run `/mines list` to view the mine list (read-only) |
+| `xprison.gangs.chat` | `everyone` | Toggle and use gang chat (`/gang chat`) |
+| `xprison.dailyrewards.use` | `everyone` | Open the daily rewards menu (`/daily`) |
+| `xprison.currency.top` | `everyone` | View a currency's richest-players leaderboard (`/<currency> top`) |
+| `xprison.autosell.toggle` | `everyone` | Allow toggling auto-sell on/off |
+| `xprison.gangs.create` | `everyone` | Allow creating a gang |
+| `xprison.battlepass.premium` | `nobody` | Treats the player as Battle Pass premium (configurable key) |
+| `xprison.quests.reroll` | `everyone` | Allow rerolling quests, via `/quests reroll` or the reroll button in the quests menu |
+| `xprison.ranks.maxrankup` | `everyone` | Allow `/maxrankup` |
+| `xprison.prestiges.maxprestige` | `everyone` | Allow `/maxprestige` |
+| `xprison.mines.tp.<name>` | `per mine` | Teleport to a specific mine |
+| `xprison.multiplier.<rank>` | `per rank` | Passive rank-based earnings multiplier |
+| `xprison.enchants.bypass.worlds` | `op` | Use enchants in worlds listed under `disabled-worlds` in `enchants.yml`. Does **not** bypass `disabled-worlds` in `config.yml`, which switches X-Prison off entirely |
+| `xprison.unsoulbind` | `op` | Use `/unsoulbind` (`/clearsoulbind`) to clear a pickaxe's soulbound owner |
+| `xprison.soulbind.bypass` | `op` | Bypass all soulbinding & pickaxe inventory-protection restrictions (staff) |
 
 ### Enchant Use Permissions (Optional)
 | Permission | Description |
@@ -443,12 +453,12 @@ denied, so you can also sell them as a donor perk by denying them in the default
 ### Per-Command Currency Permissions
 | Permission | Description |
 |-----------|-------------|
-| `xprison.currency.command.balance` | `/<currency> balance [player]` - look up a balance by name (`/<currency>` alone needs nothing) |
-| `xprison.currency.command.give` | Give currency |
-| `xprison.currency.command.remove` | Remove currency |
-| `xprison.currency.command.set` | Set currency balance |
-| `xprison.currency.command.pay` | Pay currency to other players |
-| `xprison.currency.command.withdraw` | Withdraw currency as physical item |
+| `xprison.currency.command.balance` | `/<currency> balance [player]` - look up a balance by name (`/<currency>` alone needs nothing). Default: `everyone` |
+| `xprison.currency.command.give` | Give currency. Default: `op` |
+| `xprison.currency.command.remove` | Remove currency. Default: `op` |
+| `xprison.currency.command.set` | Set currency balance. Default: `op` |
+| `xprison.currency.command.pay` | Pay currency to other players. Default: `everyone` |
+| `xprison.currency.command.withdraw` | Withdraw currency as physical item. Default: `everyone` |
 
 `xprison.currency.admin` covers every subcommand. `/<currency> top` is open to everyone but can be
 taken away by denying `xprison.currency.top`.
@@ -456,8 +466,8 @@ taken away by denying `xprison.currency.top`.
 ### Per-Command Rebirth Permissions
 | Permission | Description |
 |-----------|-------------|
-| `xprison.rebirth.command.set` | `/rebirth set <player> <level>` |
-| `xprison.rebirth.command.reset` | `/rebirth reset <player>` |
+| `xprison.rebirth.command.set` | `/rebirth set <player> <level>`. Default: `op` |
+| `xprison.rebirth.command.reset` | `/rebirth reset <player>`. Default: `op` |
 
 `xprison.rebirth.admin` covers both.
 
