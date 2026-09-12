@@ -247,7 +247,7 @@ enchant_menu:
     - ' <italic:false><yellow>▎</yellow> <white>Progress: </white><yellow>%prestige_progress% / %prestige_required%</yellow>'
     - ' <italic:false><yellow>▎</yellow> <white>Bonus: </white><yellow>+%prestige_multiplier%%</yellow>'
   prestige_ready_lore:
-    - ' <italic:false><green>✔ Shift+Left Click to Prestige!</green>'
+    - ' <italic:false><green>✔ Click to open and Prestige!</green>'
   # Replaces %selected% in the currency-enchants-items below - usable in both `name` and `lore`.
   # The category you are currently viewing gets `selected`, every other category gets `unselected`.
   # Leave a value empty to drop the %selected% line from that state's tooltip entirely.
