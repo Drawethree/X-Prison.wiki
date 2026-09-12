@@ -88,7 +88,7 @@ Set `open-for-others: false` to disable the feature entirely.
 | `/xprison logs dump` | `xprison.admin` | Package the logs and a credentials-redacted `config.yml` into a zip for a bug report |
 | `/xprison lint` | `xprison.admin` | Check your configuration for problems before your players find them. Aliases: `check-config`, `checkconfig` |
 | `/xprison player <name>` | `xprison.admin` | One card of everything X-Prison knows about a player. Works offline. Aliases: `playerinfo`, `lookup` |
-| `/xprison perms [player]` | `xprison.admin` | List every permission node with what it gates; add a player to see which they hold. Alias: `permissions` |
+| `/xprison perms [group] [player] [page]` | `xprison.admin` | List every permission node with what it gates, 12 per page. Arguments go in any order: a group name (`enchants`, `ranks`, `all`, ... - tab-completed) narrows it to one module, a player name marks which nodes they hold, a number picks the page. Alias: `permissions` |
 | `/xprison sim <ranks\|prestige> <income per hour>` | `xprison.admin` | Estimate the hours to each rank or prestige. Alias: `simulate` |
 | `/xprison dashboard` | `xprison.admin` | Print the URL of the [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) addon (clickable on Paper). Alias: `dash` |
 | `/xprison broadcast <message>` | `xprison.admin` | Send a MiniMessage-formatted announcement to every online player. Use this instead of the server's `/broadcast` in reward command lists — EssentialsX escapes MiniMessage tags, so gradients would print as raw text. Alias: `bc` |
