@@ -719,7 +719,10 @@ List<String> warnings = diagnostics.getStartupWarnings();
 Map<String, List<PermissionEntry>> catalog = diagnostics.getPermissionCatalog();
 ```
 
-`PermissionEntry` is `node()` / `description()` / `prefix()`. A `prefix()` node is only the stem of
+`PermissionEntry` is `node()` / `description()` / `prefix()` / `defaultValue()`. `defaultValue()`
+(X-PrisonAPI 1.10, core 2026.3.8.5) is the Bukkit `PermissionDefault` X-Prison registers the node
+with at startup - `TRUE` for every player, `OP` for operators only, `FALSE` for a sold perk - so the
+catalog answers "who holds this out of the box" as well as "what does it gate". A `prefix()` node is only the stem of
 the real node — a per-mine or per-currency suffix is appended before the check — so it is never
 checked verbatim.
 

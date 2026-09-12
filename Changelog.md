@@ -2,6 +2,14 @@
 
 ---
 
+## Dashboard 1.6.3 — Permission defaults in the catalog 🖥️ (2026-09-12)
+
+- `GET /api/diagnostics/permissions` now carries `"default"` on every node (`TRUE` / `OP` /
+  `FALSE`), the value X-Prison 2026.3.8.5 registers it with. Absent on an older core. Built against
+  X-PrisonAPI 1.10-SNAPSHOT, which adds `PermissionEntry#defaultValue()`.
+
+---
+
 ## Dashboard 1.6.2 — The player index no longer depends on the Ranks module 🖥️ (2026-09-12)
 
 - **Fixed** the startup warning `Player index backfill failed: ... getRanksApi() is null` on servers
