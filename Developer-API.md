@@ -869,7 +869,7 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
-| `BombThrowEvent` | Yes | A player throws a bomb, before its explosion timer starts. Exposes `getPlayer()`, `getBomb()` and `getLocation()`. |
+| `BombThrowEvent` | Yes | A player throws a bomb, before it is taken from the inventory and before its fuse starts. `getLocation()` is the resolved impact point the bomb will land on and explode at; cancelling leaves the bomb in the inventory and starts no cooldown. Exposes `getPlayer()` and `getBomb()`. |
 | `BombExplodeEvent` | Yes | A bomb explodes. Listeners approve affected blocks via `addAffectedBlocks(...)`. |
 | `BombGiveEvent` | Yes | A player is given bomb item(s). Exposes `getPlayer()`, `getBomb()` and `getAmount()`. |
 

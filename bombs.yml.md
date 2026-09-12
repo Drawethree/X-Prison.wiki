@@ -1,6 +1,15 @@
 ```yaml
 # Cooldown in seconds between throwing another bomb
 bomb-throw-cooldown: 3
+# How far (in blocks) a bomb flies when you right-click the air or drop it. Right-clicking a block lands it on that block.
+throw-distance: 5
+# Visuals of a thrown bomb
+animation:
+  # Fly the TNT from the player's hand to the impact point.
+  # false = the TNT appears at the impact point and just blinks there until it explodes.
+  flight: true
+  # Server-wide cap on bombs flying at the same moment. Bombs thrown above the cap skip the flight and still explode normally.
+  max-concurrent-flights: 30
 # Events that will cause the bomb to explode
 # PlayerInteractEvent -> Will cause the bomb to explode on right click air / block
 # PlayerDropItemEvent -> Will cause the bomb to explode when it is dropped by player

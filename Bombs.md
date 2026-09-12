@@ -10,7 +10,9 @@ The Bombs module adds throwable explosive items that clear large areas of a mine
 |---------|---------|
 | Storage | Config (no DB) |
 | Throw trigger | Right-click (configurable) |
-| Explosion delay | Configurable per type (default: 3 s) |
+| Impact point | The block you click, or up to `throw-distance` blocks ahead when clicking the air (packet/virtual mines supported) |
+| Explosion delay | Configurable per type, counted from landing (default: 3 s) |
+| Flight animation | Cosmetic TNT flies from the hand to the impact point; toggle + concurrency cap in `bombs.yml` |
 | On explode | Sells if player's AutoSell is on, else blocks go to inventory (never lost) |
 | Custom model data | Yes — resource-pack compatible |
 | Throw cooldown | Configurable (default: 3 s) |
@@ -52,6 +54,32 @@ All values are configurable in `bombs.yml`.
 
 ---
 
+## How a throw works
+
+The impact point is decided the moment the player right-clicks - there is no physics involved, which is what makes bombs work on packet ("virtual") mines where the server has no real blocks:
+
+1. **Right-click a block** - the bomb lands on that block, on the side the player is looking at. Virtual mine blocks count as solid.
+2. **Right-click the air** (or drop the bomb, if `PlayerDropItemEvent` is a trigger) - the bomb flies up to `throw-distance` blocks ahead, stops in front of the first block in its way and drops onto the surface below.
+3. A TNT flies from the player's hand to the impact point, sits there blinking for `explosion_delay` seconds, then explodes with the explosion burst and the configured `explode_sound`. `explosion_delay: 0` explodes it the moment it lands.
+
+The TNT is purely cosmetic. Killing it, a chunk unload or another plugin cancelling its spawn changes nothing - the explosion always happens at the resolved impact point. Cancelling `BombThrowEvent` leaves the bomb in the inventory and starts no cooldown.
+
+**Performance** - every flying bomb costs one entity teleport per tick, and all active bombs share a single scheduler task. Two keys bound that cost:
+
+```yaml
+# Visuals of a thrown bomb
+animation:
+  # Fly the TNT from the player's hand to the impact point.
+  # false = the TNT appears at the impact point and just blinks there until it explodes.
+  flight: true
+  # Server-wide cap on bombs flying at the same moment. Bombs thrown above the cap skip the flight and still explode normally.
+  max-concurrent-flights: 30
+```
+
+The explosion itself (scanning and removing the blocks) is the expensive part and is unaffected by these keys.
+
+---
+
 ## Configuration Tips
 
 **Adding bomb types** — each entry in `bombs.yml` defines a bomb type with:
@@ -69,6 +97,8 @@ bombs:
     explosion-delay: 3
     custom-model-data: 0
 ```
+
+**Throw distance** - `throw-distance` (blocks, default `5`) is how far a bomb travels when the player right-clicks the air or drops it. It is ignored when a block is clicked - the bomb lands on that block.
 
 **Bombs only work inside mines** — a bomb can only be thrown inside a WorldGuard region that has the `mine-bombs` flag set to `ALLOW`, exactly like the `upc-enchants` flag used by area enchants. Anywhere else the throw is cancelled, the bomb stays in the player's inventory, and they are shown the `not_in_mine` message.
 
