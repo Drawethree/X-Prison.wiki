@@ -70,6 +70,18 @@ api.getBattlePassApi()    // Battle Pass tiers, XP and premium
 api.getQuestsApi()        // Quests progress and rerolls
 api.getDailyRewardsApi()  // Daily login streaks and claims
 api.getMilestonesApi()    // Milestone ladders and per-track progress
+api.getPickaxeLevelsApi() // Pickaxe level and XP
+api.getPickaxeQualityApi()// Pickaxe quality tiers
+api.getPickaxeSkinsApi()  // Skins on a pickaxe
+api.getMiningStatsApi()   // Per-player mining rates (blocks/sec, income/min)
+api.getHistoryApi()       // The player history log
+api.getVirtualBlocksApi() // Packet (virtual) mine blocks
+api.getTextApi()          // MiniMessage rendering that also works on Spigot
+
+api.getPluginVersion()    // e.g. "2026.3.8.5"
+api.getModules()          // every module and whether it is enabled
+api.getLoadedAddons()     // what AddonManager loaded from plugins/X-Prison/addons
+api.getDashboardUrl()     // null unless the Dashboard addon is running
 
 // 2026.3.7.0 - optional, see "Diagnostics API" and "Player Preferences API" below
 api.getDiagnosticsApi()         // Config lint findings, startup warnings, permission catalog
@@ -299,29 +311,44 @@ X-Prison-Priority: 60
 
 ## Registering a Custom Enchant
 
-Custom enchants must extend `XPrisonEnchantment` and are driven by JSON config files (placed in `plugins/X-Prison/enchants/`), just like built-in enchants.
+Custom enchants extend `XPrisonEnchantmentBase` (or one of its subclasses) and are driven by a
+JSON file, exactly like the built-in enchants. The base class reads every shared field - `id`,
+`rawName`, `name`, `maxLevel`, `initialCost`, `increaseCostBy`, `currency`, `prestige`, `refund`,
+`gui` - and hands you the parsed `JsonObject` for anything of your own.
 
 ```java
 @Override
 public void onEnable(XPrisonAddonContext context) {
-    MyCustomEnchant enchant = new MyCustomEnchant();
+    File file = new File(context.getDataFolder(), "myenchant.json");
+    // copy your bundled default if it is missing, then merge new keys into an existing one
+    EnchantJsonUpdater.update(file, getClass().getResourceAsStream("/myenchant.json"));
+
+    enchant = new MyCustomEnchant(file);
+    enchant.load();
     context.getAPI().getEnchantsApi().registerEnchant(enchant);
 }
 
 @Override
 public void onDisable() {
-    // unregister if needed
+    enchant.unload();
+    context.getAPI().getEnchantsApi().unregisterEnchant(enchant);
 }
 ```
 
-Your enchant class overrides these methods:
+What your class implements depends on what the enchant does:
 
-| Method | Called when |
-|--------|-------------|
-| `onEquip(Player, ItemStack, int)` | Player picks up or equips the pickaxe |
-| `onUnequip(Player, ItemStack, int)` | Player removes or drops the pickaxe |
-| `onBlockBreak(BlockBreakEvent, int)` | A block is broken in a mine with this enchant active |
-| `reload()` | The plugin is reloaded — re-read your config values here |
+| Base / interface | Gives you |
+|------------------|-----------|
+| `XPrisonEnchantmentBase` | The JSON plumbing. Override `loadCustomProperties(JsonObject)` for your own fields, `getAuthor()`, and `unload()`. |
+| `BlockBreakEnchant` | `onBlockBreak(BlockBreakEvent, int level)` - called for every block a pickaxe with this enchant breaks in a mine. |
+| `ChanceBasedEnchant` | `getChanceToTrigger(int level)` - X-Prison rolls the chance and fires `XPrisonEnchantPreTriggerEvent` for you. |
+| `EquipabbleEnchantment` | `onEquip` / `onUnequip(Player, ItemStack, int level)` - for passive effects such as potion effects or flight. |
+| `RequiresPickaxeLevel` | `getRequiredPickaxeLevel()` - the enchant is locked in the menu below that pickaxe level. |
+| `CommandRewardEnchantBase` | A ready-made chance enchant that runs weighted console commands (what the Key Finder family uses). |
+| `AreaBreakEnchant` | A ready-made multi-block enchant - see below. |
+
+A full walkthrough, including the JSON file, is on
+[Creating Custom Enchants](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants).
 
 ### Area (multi-block) enchants
 
@@ -466,6 +493,10 @@ List<Rank> allRanks = ranks.getAllRanks();
 Rank max = ranks.getMaxRank();
 Rank defaultRank = ranks.getDefaultRank();
 Rank byId = ranks.getRankById(id);
+
+// Rank cost scaling (2026.3.8.3) - what this player actually pays
+BigDecimal price = ranks.getRankCostFor(player, next);   // rank.getCostExact() x multiplier
+BigDecimal factor = ranks.getRankCostMultiplier(player); // BigDecimal.ONE when scaling is off
 ```
 
 ---
@@ -542,6 +573,13 @@ currency.deleteCurrency(name);
 XPrisonCurrency c = currency.getCurrency(name);
 List<XPrisonCurrency> all = currency.getAllCurrencies();
 ```
+
+---
+
+**Bound currencies (2026.3.8.0).** `XPrisonCurrency#isTransferable()` is `false` for a currency
+configured with `transferable: false`. The `pay` and `withdraw` commands refuse such a currency;
+the API itself does not enforce the flag - `tryTransferBalance` still moves the funds - so an addon
+that trades currency between players should check it first.
 
 ---
 
@@ -746,9 +784,28 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
-| `XPrisonRankupEvent` | Yes | Player ranks up |
-| `XPrisonPrestigeEvent` | Yes | Player prestiges |
-| `XPrisonRebirthEvent` | Yes | Player rebirths |
+| `PlayerRankUpEvent` | Yes | A player ranks up. Exposes `getOldRank()` and `getNewRank()` (mutable). Package `api.ranks.events`. |
+| `PlayerPrestigeEvent` | Yes | A player's prestige changes. Exposes `getOldPrestige()` and `getNewPrestige()` (mutable). Package `api.prestiges.events`. |
+| `PlayerRebirthEvent` | Yes | A player rebirths. Exposes `getOldRebirth()` and `getNewRebirth()` (mutable). Package `api.rebirth.events`. |
+| `PlayerMilestoneReachedEvent` | Yes | See [Milestone Events](#milestone-events). |
+
+### Pickaxe Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `PlayerPickaxeExpGainEvent` | Yes | A pickaxe is about to gain XP. Exposes `getPickaxe()`, `getSource()` (`PickaxeExpSource`) and `getAmount()` (mutable; `<= 0` suppresses the gain). |
+| `PlayerPickaxeLevelUpEvent` | No | A pickaxe reached a new level. |
+| `PlayerPickaxeQualityUpgradeEvent` | Yes | A player buys the next quality tier. |
+| `PlayerPickaxeSkinChangeEvent` | Yes | A skin is about to be applied or removed. Exposes `getOldSkin()` and `getNewSkin()` (either may be `null`). Cancelling keeps the current skin. |
+
+### Auto-Miner Events
+
+| Event | Cancellable | Description |
+|-------|-------------|-------------|
+| `PlayerAutomineEvent` | Yes | One auto-mine tick for a player standing in the region. Exposes `getTimeLeft()` in seconds. |
+| `PlayerAutoMinerRegionEnterEvent` / `PlayerAutoMinerRegionLeaveEvent` | No | A player walks into / out of an AutoMiner region. Exposes `getRegion()`. |
+| `PlayerAutoMinerTimeModifyEvent` | No | A player's AutoMiner time changes. Exposes `getTimeUnit()` and `getDuration()` (negative when time is removed). |
+| `PlayerAutoMinerTierUpgradeEvent` | Yes | A player upgrades their AutoMiner tier, after the cost is charged. Exposes `getFromTier()` and `getToTier()`. |
 
 ### Block Events
 

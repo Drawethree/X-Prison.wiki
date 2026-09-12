@@ -8,7 +8,7 @@
   "amountToGive": "level",
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 1000,
-  "chance": 0.0000001,
+  "chance": 1e-07,
   "initialCost": 250,
   "pickaxeLevelRequired": 1,
   "currency": "GEMS",
@@ -30,6 +30,7 @@
     "material": "ENDER_EYE",
     "customModelData": 0,
     "slot": 24,
+    "page": 1,
     "description": [
       "<gray>Increases your chance to discover</gray>",
       "<gray>prestige levels while mining.</gray>"

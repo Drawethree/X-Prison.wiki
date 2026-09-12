@@ -30,6 +30,7 @@
     "material": "EMERALD",
     "customModelData": 0,
     "slot": 34,
+    "page": 1,
     "description": [
       "<gray>Increases your chance to discover rare gems</gray>",
       "<gray>while mining.</gray>"

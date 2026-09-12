@@ -150,7 +150,7 @@ gui:
         - ' '
         - '<gray>Requirements:'
         - '%requirements%'
-        - '<red>🔒 Rebirth to unlock.'
+        - '<red>✖ Rebirth to unlock.'
   items:
     info:
       slot: 4

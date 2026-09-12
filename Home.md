@@ -27,7 +27,7 @@ We also offer **a lot more for prison servers** — addons, setups and premium e
 
 Need something the bundles do not cover? Open a ticket on [Discord](https://discord.gg/ZeSkmEC6mG) and we will build a custom bundle around your setup. The same catalogue is browsable in game with `/xprison store`, which also shows which products your server already has installed.
 
-> **What's New** — [Enchant Upgrade Menu](https://github.com/Drawethree/X-Prison/wiki/Enchants): clicking an enchant now opens its own screen to buy **+1 / +5 / +25 / +50 / MAX** levels and to **toggle the enchant on or off** just for you. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New in 2026.3.8** — [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones) are a module with a browsable menu and pay out once per player; [rank prices can scale](https://github.com/Drawethree/X-Prison/wiki/Ranks#rank-cost-scaling) with prestige and rebirth; [currencies can be bound](https://github.com/Drawethree/X-Prison/wiki/Currencies#bound-currencies) to the player who earned them; maxed enchants glow and every enchant menu remembers your page. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 
@@ -65,6 +65,7 @@ Need something the bundles do not cover? Open a ticket on [Discord](https://disc
 * [Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels)
 * [Pickaxe Skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins)
 * [Pickaxe Quality](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Quality)
+* [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings)
 * [Gangs](https://github.com/Drawethree/X-Prison/wiki/Gangs)
 * [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers)
 * [Blocks](https://github.com/Drawethree/X-Prison/wiki/Blocks)
@@ -75,6 +76,8 @@ Need something the bundles do not cover? Open a ticket on [Discord](https://disc
 * [Battle Pass](https://github.com/Drawethree/X-Prison/wiki/Battle-Pass)
 * [Quests](https://github.com/Drawethree/X-Prison/wiki/Quests)
 * [Daily Rewards](https://github.com/Drawethree/X-Prison/wiki/Daily-Rewards)
+* [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones)
+* [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging)
 
 ### Default Files
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
@@ -99,6 +102,8 @@ Need something the bundles do not cover? Open a ticket on [Discord](https://disc
 * [_battlepass.yml_](https://github.com/Drawethree/X-Prison/wiki/battlepass.yml)
 * [_quests.yml_](https://github.com/Drawethree/X-Prison/wiki/quests.yml)
 * [_dailyrewards.yml_](https://github.com/Drawethree/X-Prison/wiki/dailyrewards.yml)
+* [_milestones.yml_](https://github.com/Drawethree/X-Prison/wiki/milestones.yml)
+* [_logging.yml_](https://github.com/Drawethree/X-Prison/wiki/logging.yml)
 
 ### Default Enchant Configs
 
@@ -148,9 +153,16 @@ Need something the bundles do not cover? Open a ticket on [Discord](https://disc
 * [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)
 * [Discord Sync](https://github.com/Drawethree/X-Prison/wiki/Discord-Sync)
 * [Coinflip](https://github.com/Drawethree/X-Prison/wiki/Coinflip)
+* [Casino](https://github.com/Drawethree/X-Prison/wiki/Casino)
 * [Shop](https://github.com/Drawethree/X-Prison/wiki/Shop)
+* [Black Market](https://github.com/Drawethree/X-Prison/wiki/Black-Market)
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
 * [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
+* [Pets](https://github.com/Drawethree/X-Prison/wiki/Pets)
+* [Crystals](https://github.com/Drawethree/X-Prison/wiki/Crystals)
+* [Attachments](https://github.com/Drawethree/X-Prison/wiki/Attachments)
+* [Player Vaults](https://github.com/Drawethree/X-Prison/wiki/Player-Vaults)
+* [Lucky Blocks](https://github.com/Drawethree/X-Prison/wiki/Lucky-Blocks)
 * [X-Warden](https://github.com/Drawethree/X-Prison/wiki/X-Warden)
 * [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)
 * [ExcellentEconomy Hook](https://github.com/Drawethree/X-Prison/wiki/ExcellentEconomy-Hook)

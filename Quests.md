@@ -27,7 +27,8 @@ Quests are tracked automatically by listening to what players already do across 
 
 ```
 /quests          Open the quests menu (alias: /missions)
-/quests reroll   Reroll your daily quests (permission: xprison.quests.reroll)
+/quests reroll [daily|weekly]   Reroll your daily quests (permission: xprison.quests.reroll);
+                                `weekly` only when reroll.allow-weekly is on
 ```
 
 ---
@@ -240,6 +241,8 @@ Sound names are standard Bukkit/[XSound](https://github.com/CryptoMorin/XSeries/
 | `%xprison_quests_active%` | Number of active quests |
 | `%xprison_quests_completed%` | Number of completed quests |
 | `%xprison_quests_unclaimed%` | Completed quests not yet claimed |
+| `%xprison_quests_daily_reset%` | Time until the daily rotation |
+| `%xprison_quests_weekly_reset%` | Time until the weekly rotation |
 
 ---
 

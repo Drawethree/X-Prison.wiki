@@ -9,13 +9,15 @@ X-Prison is a fully modular prison plugin for Paper and Spigot servers. Every fe
 The core of X-Prison is a custom pickaxe enchantment system with **25+ built-in enchants** organized into categories: passive (always-on buffs), currency rewards, area-of-effect mining, key/item drops, and multipliers. Players upgrade enchants through an in-game GUI, spending configurable currencies.
 
 - Enchant levels, costs, and chances are fully configurable per enchant via JSON files
-- Left-click buys 1 level, right-click buys 10, middle-click buys 100, Q buys the maximum you can afford
+- Clicking an enchant opens its **upgrade menu**: buy +1 / +5 / +25 / +50 / MAX levels (the buttons are yours to re-price), toggle the enchant on or off for yourself, and prestige it
+- The enchant, disenchant and admin menus are **paginated**, so a currency can have any number of enchants; every menu returns you to the page you left
+- Finished enchants **glow**, and players can hide them from the menu altogether
 - Enchants can be refunded for a configurable percentage of their cost
 - Each enchant tracks activation history for the **Enchant Prestige System**
 
 ### Enchant Prestige System
 
-Once an enchant is maxed out and has accumulated enough activations, players can prestige it (Shift+Left Click in the enchant menu). Prestiging resets the enchant level to 0 and permanently increases its reward multiplier. Each enchant has independently configurable prestige settings: maximum prestige tier, required activations formula (supports math expressions), and multiplier per tier.
+Once an enchant is maxed out and has accumulated enough activations, players can prestige it from the Prestige button in its upgrade menu. Prestiging resets the enchant level to 0 and permanently increases its reward multiplier. Each enchant has independently configurable prestige settings: maximum prestige tier, required activations formula (supports math expressions), and multiplier per tier.
 
 ### Enchant Permission Gating
 
@@ -23,7 +25,7 @@ Individual enchants can be restricted to specific LuckPerms groups or players us
 
 ### Pickaxe Levels
 
-Pickaxes gain experience (blocks broken) and level up over time, unlocking higher-tier enchants. Level thresholds, required blocks, and rewards are configured in `pickaxe-levels.yml`.
+Pickaxes gain XP as they mine (per-block values and a source multiplier per module) and level up over time, unlocking higher-tier enchants. Level thresholds - hand-written or generated from a formula - and rewards are configured in `pickaxe-levels.yml`. Every level-up names the next enchant the player is mining towards.
 
 ### Pickaxe Skins
 
@@ -32,6 +34,10 @@ Players can apply cosmetic skins to their pickaxe that provide passive stat bonu
 ### Pickaxe Quality
 
 A permanent, buyable tier stored on the pickaxe itself. Every pickaxe starts at Tier 0 with no bonus; each tier a player buys permanently multiplies what that pickaxe earns while mining — currency, pickaxe experience and Battle Pass XP, each switchable independently. Tiers are generated from a cost/multiplier formula or defined by hand in `pickaxe-quality.yml`, priced in any configured currency, and bought through a config-driven menu reachable from the pickaxe menu or `/pickaxequality`. Quality stacks multiplicatively with Pickaxe Skins and the Multipliers module.
+
+### Pickaxe Settings
+
+A per-pickaxe settings menu, stored on the tool itself: the periodic mining summary, a master mute for enchant proc messages plus a per-enchant notification list, virtual (reward-only) block breaking for area enchants, enchant animations, and hiding maxed enchants from the menu. See [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings).
 
 ### Config Auto-Update
 
@@ -63,7 +69,11 @@ A three-tier progression system:
 | Prestiges | `/prestige`, `/maxprestige` | Reset rank progress for a permanent prestige bonus |
 | Rebirths | `/rebirth` | Reset prestige progress for a rebirth tier bonus |
 
-Each tier has configurable cost requirements (supports large numbers and decimal values), rewards, and broadcast messages. Leaderboards are available for prestiges.
+Each tier has configurable cost requirements (supports large numbers and decimal values), rewards, and broadcast messages. Leaderboards are available for prestiges. Rank prices can [scale with the player's prestige and rebirth](https://github.com/Drawethree/X-Prison/wiki/Ranks#rank-cost-scaling), unlimited prestige ladders are bought in one batch, and each of Auto Rankup / Auto Prestige / Auto Rebirth can be switched off per player in `/toggles`.
+
+### Milestones
+
+Ladders of one-time rewards across prestige, rebirth, rank, blocks mined, playtime and pickaxe level - and any track an addon registers. `/milestones` shows a tab per track with live progress; each milestone pays out **once**, even after a rebirth resets the value it was measuring. See [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones).
 
 ---
 
@@ -93,8 +103,11 @@ Create any number of custom currencies (tokens, gems, crystals, etc.). Each curr
 - Admin give/remove/set commands
 - Player-to-player pay command
 - Physical item withdrawal (configurable)
+- A richest-players leaderboard (`/<currency> top`)
 - PlaceholderAPI placeholders
 - Multiplier support (player and global)
+- `BigDecimal` storage, so OP-scale economies (10^24 and beyond) never overflow, with short-format display that follows the currency's own `format`
+- Currencies can be **bound** to the player who earned them - no paying, no withdrawing - for anything that gates progression
 
 Default currencies included: **Tokens**, **Gems**, and **Money** (via Vault).
 
@@ -171,6 +184,18 @@ An in-game GUI showing a player's progression history: ranks, prestiges, rebirth
 
 ---
 
+## Player Settings
+
+`/toggles` is one menu holding every personal on/off switch - auto-sell, the mining summary, auto rankup / prestige / rebirth and anything an addon registers. Choices are stored in the database and work while the player is offline.
+
+## Per-World Scope
+
+`disabled-worlds` in `config.yml` switches X-Prison off in a world entirely: vanilla pickaxes break and drop normally, nothing procs, counts or sells. Outside those worlds a plain vanilla pickaxe always works; only a real X-Prison pickaxe is held to the `upc-enchants` region flag.
+
+## Administration
+
+`/xprison lint` checks the configuration for problems before players find them, `/xprison health` prints a status report, `/xprison perms` lists every permission node with what it gates, `/xprison player <name>` shows one card of everything X-Prison knows about a player, `/xprison sim` estimates the hours to each rank or prestige, and `/xprison logs` points at the plugin's own [log folder](https://github.com/Drawethree/X-Prison/wiki/Logging). `/xprison store` browses the whole Prison Store in game and marks what the server already runs.
+
 ## Nicknames
 
 A lightweight persistence layer that stores a display nickname for each player, used by other modules and addons (such as the [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard)) to show a human-readable name instead of a raw UUID. It has no player-facing commands of its own — nicknames are set and read through the API.
@@ -183,7 +208,11 @@ A lightweight persistence layer that stores a display nickname for each player, 
 |--------|---------|
 | **PlaceholderAPI** | Expose all plugin data to scoreboards, chat, etc. |
 | **LuckPerms** | Rank permissions and multiplier permission nodes |
+| **Vault** / **ExcellentEconomy** / **PlayerPoints** | Back a currency with an external economy - see the hook pages |
 | **ItemsAdder** | Custom blocks in mines & auto-sell, and custom items as menu icons across every module (Ranks, Prestiges, Rebirths, Gangs, AutoMiner, Enchants, Pickaxe Skins) |
+| **Nexo** / **Oraxen** | Custom blocks in mines & auto-sell via the `nexo:` / `oraxen:` prefixes |
+| **DecentHolograms** | Mine holograms (timer, blocks left, blocks mined) |
+| **Multiverse-Core** | Loaded before X-Prison so mines in other worlds resolve on startup |
 | **UltraBackpacks** | Replaces the built-in auto-sell system when present |
 
 ---
@@ -216,6 +245,7 @@ modules:
   autominer: true
   pickaxe_levels: true
   pickaxe_skins: true
+  pickaxe_quality: true
   gangs: true
   mines: true
   bombs: true
@@ -224,4 +254,5 @@ modules:
   battlepass: true
   quests: true
   dailyrewards: true
+  milestones: true
 ```

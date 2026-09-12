@@ -37,6 +37,7 @@
     "material": "TRIPWIRE_HOOK",
     "customModelData": 0,
     "slot": 20,
+    "page": 1,
     "description": [
       "<gray>Increases your chance to find</gray>",
       "<gray>crate keys while mining.</gray>"

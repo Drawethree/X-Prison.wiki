@@ -27,6 +27,7 @@
     "material": "LEATHER_BOOTS",
     "customModelData": 0,
     "slot": 24,
+    "page": 1,
     "description": [
       "<gray>Grants the ability to jump higher</gray>",
       "<gray>while holding your pickaxe.</gray>"

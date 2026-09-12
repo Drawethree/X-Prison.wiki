@@ -27,6 +27,7 @@
     "material": "FEATHER",
     "customModelData": 0,
     "slot": 28,
+    "page": 1,
     "description": [
       "<gray>Grants the ability to </gray><red>fly </red><gray>while holding</gray>",
       "<gray>your pickaxe.</gray>"

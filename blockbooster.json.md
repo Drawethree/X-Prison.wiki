@@ -7,7 +7,7 @@
   "enabled": true,
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 1000,
-  "chance": 0.00002,
+  "chance": 2e-05,
   "currency": "GEMS",
   "initialCost": 12500,
   "pickaxeLevelRequired": 1,
@@ -28,6 +28,7 @@
     "material": "ENCHANTING_TABLE",
     "customModelData": 0,
     "slot": 21,
+    "page": 1,
     "description": [
       "<gray>Chance to activate a </gray><light_purple>x2 Block Boost </light_purple><gray>for</gray>",
       "<gray>5 minutes while mining.</gray>"

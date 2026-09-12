@@ -27,6 +27,7 @@
     "material": "PRISMARINE_CRYSTALS",
     "customModelData": 0,
     "slot": 20,
+    "page": 1,
     "description": [
       "<gray>Prevents your pickaxe from losing durability</gray>",
       "<gray>while mining.</gray>"

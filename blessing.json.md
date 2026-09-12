@@ -30,6 +30,7 @@
     "material": "CAMPFIRE",
     "customModelData": 0,
     "slot": 31,
+    "page": 1,
     "description": [
       "<gray>Grants a chance to reward all online players</gray>",
       "<gray>with</gray> <yellow>tokens</yellow> <gray>each time you mine.</gray>"

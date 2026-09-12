@@ -29,6 +29,7 @@
     "name": "<yellow>Token Finder</yellow>",
     "material": "SUNFLOWER",
     "slot": 32,
+    "page": 1,
     "description": [
       "<gray>Boosts the amount of tokens</gray>",
       "<gray>you earn while mining.</gray>"

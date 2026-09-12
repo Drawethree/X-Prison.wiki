@@ -27,6 +27,7 @@
     "material": "PRISMARINE_SHARD",
     "customModelData": 0,
     "slot": 19,
+    "page": 1,
     "description": [
       "<gray>Increases your mining speed, letting you</gray>",
       "<gray>break blocks </gray><green>instantly </green><gray>as it levels up.</gray>"

@@ -9,6 +9,7 @@
   "cooldown": 1,
   "maxLevel": 1000,
   "chance": 0.001,
+  "maxBlocks": 0,
   "currency": "GEMS",
   "initialCost": 5000,
   "pickaxeLevelRequired": 1,
@@ -37,6 +38,7 @@
     "material": "TNT",
     "customModelData": 0,
     "slot": 19,
+    "page": 1,
     "description": [
       "<gray>Gives a chance to </gray><green>cause explosions</green>",
       "<gray>that destroy nearby blocks while mining.</gray>"

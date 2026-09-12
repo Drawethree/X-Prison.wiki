@@ -29,6 +29,7 @@
     "name": "<dark_green>Gem Merchant</dark_green>",
     "material": "EMERALD_BLOCK",
     "slot": 38,
+    "page": 1,
     "description": [
       "<gray>Multiplies the amount of gems gained</gray>",
       "<gray>by <green>Gem Finder</green> based on level.</gray>",

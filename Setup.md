@@ -7,15 +7,15 @@
 | Requirement | Notes |
 |-------------|-------|
 | **Java 17+** | Required |
-| **Paper or Spigot** | 1.13 – latest. Paper required for MiniMessage / Adventure formatting. |
+| **Paper or Spigot** | 1.13 – latest. Every config string is MiniMessage; on Paper/Folia it renders natively, on Spigot it is downsampled to classic colour codes (gradients and hex keep working, only hover and click text cannot show). |
 | **WorldEdit** | Required by WorldGuard |
 | **WorldGuard** | Required for mines and auto-sell regions |
-| **Vault** | Required for economy integration |
+| **Vault** | Optional - only needed if a currency should live in a Vault economy (see [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook)) |
 | **helper library** | Lightweight runtime library — download below |
 
 Download the **helper** library from the [lucko CI server](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar). It is just a library and has no commands or configuration of its own.
 
-You also need a **Vault economy provider** (e.g. EssentialsX, CMI) for money-based features to work.
+Out of the box every currency, money included, is stored by X-Prison itself. Only hook a currency up to Vault, ExcellentEconomy or PlayerPoints if another plugin must see the same balance.
 
 ---
 
@@ -31,7 +31,7 @@ You also need a **Vault economy provider** (e.g. EssentialsX, CMI) for money-bas
 6. Click **Finish** in the wizard. A checklist of next steps will appear in chat.
 7. Restart the server after changing the database type so the new connection is picked up.
 
-> **Tip:** You can run `/xprison health-check` at any time to get a quick status report — database connection, pickaxe config, module states, and more.
+> **Tip:** `/xprison health-check` gives a quick status report — database connection, pickaxe config, module states, and more — and `/xprison lint` checks the configuration itself for mistakes (enchants sharing a slot, a currency that does not exist, mine percentages that do not add up).
 
 ---
 
@@ -58,7 +58,7 @@ Select two corner blocks of your mine region, then:
 /mines settp <name>     → set the teleport destination for this mine
 ```
 
-Each mine automatically gets a WorldGuard region. Enchant effects (Explosive, Nuke, Layer, etc.) only trigger inside WorldGuard regions whose name starts with `mine`.
+Each mine automatically gets a WorldGuard region with the `upc-enchants` and `mine-bombs` flags set to `ALLOW`. Enchants only trigger - and X-Prison pickaxes only break blocks - inside a region carrying `upc-enchants: ALLOW`; a plain vanilla pickaxe works everywhere. To keep X-Prison out of a world entirely (survival, plots), list it under `disabled-worlds` in `config.yml`.
 
 ### 3. Set sell prices
 

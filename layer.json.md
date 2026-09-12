@@ -6,6 +6,7 @@
   "name": "<blue>Layer</blue>",
   "enabled": true,
   "chance": 0.0002,
+  "maxBlocks": 0,
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 1000,
   "initialCost": 500,
@@ -33,6 +34,7 @@
     "material": "HOPPER",
     "customModelData": 0,
     "slot": 22,
+    "page": 1,
     "description": [
       "<gray>Breaks an entire layer of blocks</gray>",
       "<gray>at once while mining.</gray>"

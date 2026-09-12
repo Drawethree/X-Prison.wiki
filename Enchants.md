@@ -20,13 +20,15 @@ The Enchants module is the pickaxe upgrade system at the heart of X-Prison. Play
 ## Commands
 
 ```
-/enchantmenu                          Open the enchant upgrade GUI
-/disenchant                           Open the disenchant (sell back) GUI
-/createpickaxe <player> <JSON>        Admin: create a pickaxe from a JSON definition
-/givefirstjoinpickaxe <player>        Admin: give a player their first-join pickaxe
+/enchantmenu [player]                 Open the enchant menu (for yourself, or on another player's screen)
+/disenchant [player]                  Open the disenchant (sell back) menu
+/unsoulbind                           Clear the soulbound owner of the pickaxe you are holding
+/createpickaxe <type>                 Admin: open the pickaxe builder for a supported pickaxe type
+/givefirstjoinpickaxe [player]        Admin: give the configured first-join pickaxe
 ```
 
-**Aliases:** `/enchantmenu` → `/enchmenu`; `/disenchant` → `/de`, `/dise`, `/disenchantmenu`
+**Aliases:** `/enchantmenu` → `/enchmenu`; `/disenchant` → `/de`, `/dise`, `/disenchantmenu`, `/dismenu`;
+`/unsoulbind` → `/clearsoulbind`; `/createpickaxe` → `/cpickaxe`, `/createpick`
 
 You can also open the enchant menu by right-clicking air or a block while holding a pickaxe (configurable via `open-enchant-menu-action` in `enchants.yml`).
 
@@ -163,12 +165,17 @@ exactly as it always has.
 
 | Permission | Description |
 |-----------|-------------|
-| `xprison.enchants.admin` | Admin enchant commands |
-| `xprison.enchantmenu` | Open the enchant menu |
+| `xprison.enchants.admin` | `/createpickaxe` and `/givefirstjoinpickaxe` |
+| `xprison.enchantmenu` | Open the enchant menu (command and right-click) |
 | `xprison.disenchant` | Open the disenchant menu |
-| `xprison.enchants.use.<enchant_name>` | Use a specific enchant (all granted by default) |
+| `xprison.enchants.use.<rawName>` | Use a specific enchant. Only an explicit **deny** has an effect - unset means allowed |
+| `xprison.enchants.toggle` | The ENABLED / DISABLED button in an enchant's upgrade menu (allowed unless denied) |
+| `xprison.enchants.pickaxeslot` | The Pickaxe Slot button (allowed unless denied) |
+| `xprison.enchants.settings` | The [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) button (allowed unless denied) |
 | `xprison.pickaxe.unbreakable` | Keep pickaxe unbreakable regardless of Unbreaking level |
-| `xprison.enchants.bypass.worlds` | Use enchants in worlds where they are disabled |
+| `xprison.enchants.bypass.worlds` | Use enchants in the worlds listed under `disabled-worlds` in `enchants.yml` |
+| `xprison.unsoulbind` | `/unsoulbind` |
+| `xprison.soulbind.bypass` | Use a pickaxe soulbound to somebody else (staff) |
 
 ---
 
@@ -181,6 +188,10 @@ exactly as it always has.
 | `%xprison_pickaxe_value%` | Everything spent on the held pickaxe's enchants, grouped per currency (`✪1.24M Tokens, ✧45.3k Gems`) |
 | `%xprison_pickaxe_value_[currency]%` | Only that currency's share, formatted |
 | `%xprison_pickaxe_value_[currency]_raw%` | Only that currency's share, as plain digits |
+| `%xprison_enchant_level_[rawName]%` | The held pickaxe's level of that enchant (`0` if absent) |
+| `%xprison_enchant_max_[rawName]%` | That enchant's `maxLevel` (`∞` if unlimited) |
+| `%xprison_enchant_prestige_[rawName]%` | The enchant's prestige on the held pickaxe |
+| `%xprison_enchant_activations_[rawName]%` | How many times it has procced on the held pickaxe |
 
 ---
 
@@ -324,11 +335,11 @@ The disenchant menu has its own `disenchant_menu.currency-status`, and both admi
 
 **Creating custom enchants** — copy `custom-enchant.json` or `custom-currency-enchant.json` from the enchants folder, rename it, and reload. See [Creating Custom Enchants](https://github.com/Drawethree/X-Prison/wiki/Creating-Custom-Enchants).
 
-**Enchant prestige** — when a player prestiges an enchant it resets to level 1 and permanently gains a multiplier (e.g. `+5%` per prestige). Configure `prestige.multiplier` in each enchant's JSON file. Requires the player to have enough server prestiges (`min-server-prestige`).
+**Enchant prestige** — once an enchant is at `maxLevel` and has procced enough times, the player can prestige it from its upgrade menu: it drops back to level 0 and permanently gains `prestige.multiplierPerPrestige` (`0.1` = +10% per prestige). The activations needed are `prestige.requiredActivationsFormula` (`prestige` is the tier being bought, so `2000 * pow(10, prestige)` grows each time), capped at `prestige.maxPrestige`. It is per enchant and per pickaxe - the player's server prestige plays no part.
 
-**Max level** — set `max-level` in the enchant JSON. Set to `-1` for unlimited levels.
+**Max level** — set `maxLevel` in the enchant JSON. Set to `-1` for unlimited levels.
 
-**Pickaxe level gate** — set `required-pickaxe-level` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot` (plus an optional `gui.page` — see [Menu Pages](#menu-pages)), so you can arrange them however you like.
+**Pickaxe level gate** — set `pickaxeLevelRequired` in the enchant JSON so players cannot purchase the enchant until their pickaxe reaches that level. Enchants a player has not unlocked yet can be hidden behind a configurable **`??? Locked Enchant`** placeholder item (`enchant_menu.locked_item`) instead of revealing their name and stats — set `enabled: false` there to always show the real enchant. In the shipped setups the enchant slots are laid out **left-to-right by required pickaxe level** (early enchants first, higher-gated ones last); each enchant's position is simply its `gui.slot` (plus an optional `gui.page` — see [Menu Pages](#menu-pages)), so you can arrange them however you like.
 
 **Enchant icon lore** — every enchant icon's lore comes from `enchant_menu.item.lore` (and `disenchant_menu.item.lore` / the `enchant_upgrade_menu` lores, which accept the same placeholders):
 
@@ -360,6 +371,10 @@ pickaxe-value:
   separator: "<gray>, </gray>"          # between two currencies
   empty: "<gray>0</gray>"               # when the held item has no enchants
 ```
+
+**Worlds without enchants** — list worlds under `disabled-worlds` in `enchants.yml` and no enchant triggers there while mining still counts and pays out as normal; `xprison.enchants.bypass.worlds` lifts it for staff. To switch X-Prison off in a world entirely, use `disabled-worlds` in `config.yml` instead.
+
+**Proc messages** — each player has a master **Enchant Proc Messages** switch and a per-enchant **Enchant Notifications** list in their [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings). Both are stored on the pickaxe; the defaults are `pickaxe_settings.default-states` in `enchants.yml`.
 
 **Choose pickaxe slot** — the enchant menu includes a **Pickaxe Slot** button (`enchant_menu.pickaxe_slot_item`) that opens a *Choose Pickaxe Slot* screen. Players pick which of the 9 hotbar slots their pickaxe lives in; the choice is saved on the pickaxe itself and the pickaxe is automatically moved back to that slot on join, respawn, and pickup so it never drifts around the hotbar. The whole screen — title, size, slot layout, and the selected / available / back / pickaxe-preview items — is configurable under the `pickaxe_slot_menu` section of `enchants.yml`.
 

@@ -29,6 +29,7 @@
     "material": "BOOK",
     "customModelData": 0,
     "slot": 35,
+    "page": 1,
     "description": [
       "<gray>Automatically sells all mined items</gray>",
       "<gray>directly to the shop as you mine.</gray>"

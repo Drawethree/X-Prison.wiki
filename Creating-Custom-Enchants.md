@@ -29,64 +29,98 @@ See the [custom-enchant.json](https://github.com/Drawethree/X-Prison/wiki/custom
 
 ## Option 2: Java Addon Enchants
 
-For enchants that need custom logic (e.g. teleporting the player, applying potion effects, playing sounds), create a separate plugin that hooks into X-Prison via the API.
+For enchants that need custom logic (teleporting the player, potion effects, particles, anything
+the templates cannot express), write a small Java class and ship it as an **X-Prison addon** - a
+jar dropped into `plugins/X-Prison/addons/`. A regular Bukkit plugin that depends on X-Prison works
+the same way; the only difference is where the file goes and how it is enabled.
 
 ### Requirements
 
 - Java 17+
-- X-PrisonAPI on your compile classpath (see [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API))
+- `X-PrisonAPI` on your compile classpath, `provided` scope (see [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API))
 - Basic Spigot/Paper plugin development knowledge
 
 ### 1. Create your enchant class
 
+Every enchant extends `XPrisonEnchantmentBase`. It is constructed from its JSON file, and the base
+class parses all the shared fields (`id`, `rawName`, `name`, `maxLevel`, `initialCost`,
+`increaseCostBy`, `currency`, `prestige`, `refund`, `gui`). You add the interfaces that describe
+what the enchant does and read your own fields in `loadCustomProperties`:
+
 ```java
-import dev.drawethree.xprison.api.enchants.model.XPrisonEnchantment;
-import org.bukkit.entity.Player;
+import com.google.gson.JsonObject;
+import dev.drawethree.xprison.api.enchants.model.BlockBreakEnchant;
+import dev.drawethree.xprison.api.enchants.model.ChanceBasedEnchant;
+import dev.drawethree.xprison.api.enchants.model.RequiresPickaxeLevel;
+import dev.drawethree.xprison.api.enchants.model.XPrisonEnchantmentBase;
+import dev.drawethree.xprison.api.utils.JsonUtils;
 import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.inventory.ItemStack;
 
-public class MyEnchant extends XPrisonEnchantment {
+import java.io.File;
 
-    // id must match the "id" field in your JSON config file
-    public MyEnchant() {
-        super(/* module instance */ XPrison.getInstance().getEnchants(), /* id */ 500);
+public final class MyEnchant extends XPrisonEnchantmentBase
+        implements BlockBreakEnchant, ChanceBasedEnchant, RequiresPickaxeLevel {
+
+    private double chance;
+    private int requiredPickaxeLevel;
+
+    public MyEnchant(File configFile) {
+        super(configFile);
     }
 
     @Override
-    public void onEquip(Player player, ItemStack pickaxe, int level) {
-        // Called when the player equips the pickaxe
+    protected void loadCustomProperties(JsonObject config) {
+        this.chance = JsonUtils.getOptionalDouble(config, "chance", 0.01);
+        this.requiredPickaxeLevel = JsonUtils.getOptionalInt(config, "pickaxeLevelRequired", 1);
     }
 
     @Override
-    public void onUnequip(Player player, ItemStack pickaxe, int level) {
-        // Called when the player removes the pickaxe
+    public double getChanceToTrigger(int level) {
+        return this.chance * level;
+    }
+
+    @Override
+    public int getRequiredPickaxeLevel() {
+        return this.requiredPickaxeLevel;
     }
 
     @Override
     public void onBlockBreak(BlockBreakEvent event, int level) {
-        // Called when the player breaks a block in a mine
-        // Add your enchant logic here
-    }
-
-    @Override
-    public void reload() {
-        // Re-read any values from your config here
+        // X-Prison has already rolled getChanceToTrigger(level) for you - this is a proc
+        event.getPlayer().sendMessage("My Enchant procced at level " + level + "!");
     }
 
     @Override
     public String getAuthor() {
         return "YourName";
     }
+
+    @Override
+    public void unload() {
+        // release anything you created in loadCustomProperties
+    }
 }
 ```
 
+| Implement | When |
+|-----------|------|
+| `BlockBreakEnchant` | The enchant reacts to blocks being mined. `onBlockBreak` runs for every block a pickaxe carrying it breaks inside an enchant-enabled region. |
+| `ChanceBasedEnchant` | The enchant should proc only sometimes. Return the chance for a level; X-Prison rolls it, fires `XPrisonEnchantPreTriggerEvent`, and only then calls `onBlockBreak`. |
+| `EquipabbleEnchantment` | The enchant is passive - potion effects, flight, speed. `onEquip` / `onUnequip(Player, ItemStack, int level)` fire when the pickaxe is picked up or put away. |
+| `RequiresPickaxeLevel` | The enchant should be locked in the menu until the pickaxe reaches a level. |
+
+Two subclasses save most of the work for the common shapes: `CommandRewardEnchantBase` is a
+chance enchant that runs weighted console commands from the JSON (the Key Finder family), and
+`AreaBreakEnchant` breaks many blocks at once - see [Area Enchants](#area-enchants-areabreakenchant)
+below.
+
 ### 2. Create the JSON config file
 
-Place a JSON file in `plugins/X-Prison/enchants/myenchant.json` with at minimum:
+Ship a default JSON inside your jar and copy it to your addon's data folder on first start. At
+minimum it needs the shared fields; anything else is yours to read in `loadCustomProperties`:
 
 ```json
 {
-  "class": "com.yourplugin.MyEnchant",
   "id": 500,
   "rawName": "myenchant",
   "name": "<aqua>My Enchant</aqua>",
@@ -95,6 +129,8 @@ Place a JSON file in `plugins/X-Prison/enchants/myenchant.json` with at minimum:
   "maxLevel": 100,
   "initialCost": 1000,
   "currency": "TOKENS",
+  "chance": 0.01,
+  "pickaxeLevelRequired": 1,
   "prestige": {
     "enabled": false,
     "maxPrestige": 5,
@@ -120,37 +156,70 @@ Place a JSON file in `plugins/X-Prison/enchants/myenchant.json` with at minimum:
 }
 ```
 
-The `id` in the JSON must match the id passed to the `super()` constructor in your Java class.
+`id` must be unique across every enchant on the server, bundled and add-on alike. The built-in
+enchants use ids up to 30 (the two templates ship as 998 and 999) and the official addon enchants
+sit between 100 and 1199, so pick something above 2000 for your own.
 
-### 3. Register and unregister
+### 3. Load, register and unregister
 
-In your plugin's `onEnable` and `onDisable`:
+As an addon, implement `XPrisonAddon`. Copy the default JSON if it is missing, let
+`EnchantJsonUpdater` merge any keys a newer build of your addon adds, then construct, `load()` and
+register:
 
 ```java
-private MyEnchant enchant;
+import dev.drawethree.xprison.api.XPrisonAPI;
+import dev.drawethree.xprison.api.addons.XPrisonAddon;
+import dev.drawethree.xprison.api.addons.XPrisonAddonContext;
+import dev.drawethree.xprison.api.utils.EnchantJsonUpdater;
 
-@Override
-public void onEnable() {
-    enchant = new MyEnchant();
-    XPrison.getInstance().getAPI().getEnchantsApi().registerEnchant(enchant);
-}
+public final class MyAddon implements XPrisonAddon {
 
-@Override
-public void onDisable() {
-    XPrison.getInstance().getAPI().getEnchantsApi().unregisterEnchant(enchant);
+    private XPrisonAPI api;
+    private MyEnchant enchant;
+
+    @Override
+    public void onEnable(XPrisonAddonContext context) {
+        this.api = context.getAPI();
+
+        File file = new File(context.getDataFolder(), "myenchant.json");
+        copyDefaultIfMissing(file, "/myenchant.json");
+        EnchantJsonUpdater.update(file, MyAddon.class.getResourceAsStream("/myenchant.json"));
+
+        this.enchant = new MyEnchant(file);
+        this.enchant.load();
+        this.api.getEnchantsApi().registerEnchant(this.enchant);
+    }
+
+    @Override
+    public void onDisable() {
+        if (this.enchant != null) {
+            this.enchant.unload();
+            this.api.getEnchantsApi().unregisterEnchant(this.enchant);
+        }
+    }
 }
 ```
 
-### 4. Declare the dependency
+`copyDefaultIfMissing` is a plain resource copy (`Files.copy(getResourceAsStream(...), file)`
+when the file does not exist). The same three calls - construct, `load()`, `registerEnchant` - work
+from a normal plugin's `onEnable`, with `XPrisonAPI.getInstance()` in place of the context.
 
-In your `plugin.yml`:
+### 4. Declare the addon
 
-```yaml
-depend: [X-Prison]
+Addons are identified by manifest keys in the jar, not by a `plugin.yml`:
+
 ```
+X-Prison-Addon-Class: com.example.MyAddon
+X-Prison-Addon-Name: MyEnchant
+X-Prison-Addon-Version: 1.0.0
+X-Prison-Addon-Author: YourName
+```
+
+Drop the jar into `plugins/X-Prison/addons/` and restart. The full manifest, load order and the
+`XPrisonAddonContext` API are on the [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API#building-an-addon-xprisonaddoncontext)
+page. A regular plugin instead declares `depend: [X-Prison]` in its `plugin.yml`.
 
 ---
-
 ## JSON Config Field Reference
 
 | Field | Type | Description |

@@ -26,7 +26,7 @@ levels:
     display_name: '&8[&e&l%player%''s &f&lPickaxe&8]'
     # Commands executed when reaching this level
     rewards:
-      - tokens give %player% 10000000
+      - tokens give %player% 10000000 -s
 # Optional formula-generated level curve. When 'formula' is set, levels 1..max-level are generated
 # from it (cumulative exp, variable: level) and the entries in 'levels' above only override
 # display_name / rewards / exp_required for those specific levels.

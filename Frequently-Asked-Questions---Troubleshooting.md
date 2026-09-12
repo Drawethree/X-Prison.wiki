@@ -17,18 +17,19 @@ currently supported.
 |-----------|----------------|
 | WorldEdit | [EngineHub](https://enginehub.org/worldedit/) |
 | WorldGuard | [EngineHub](https://enginehub.org/worldguard/) |
-| Vault | [SpigotMC](https://www.spigotmc.org/resources/vault.34315/) |
 | helper | [lucko CI](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar) |
 
-You also need a **Vault economy provider** such as EssentialsX or CMI, otherwise money-related features will not work.
+X-Prison stores every currency itself, money included, so no economy plugin is required. Install
+**Vault** (plus a provider such as EssentialsX or CMI) only if you want a currency shared with other
+plugins through the [Vault Economy Hook](https://github.com/Drawethree/X-Prison/wiki/Vault-Economy-Hook).
 
 ---
 
 **Q: The plugin shows red in the plugins list and fails to load.**
 
 Check the console for errors. The most common causes are:
-1. A missing or outdated dependency — ensure all four dependencies above are present and up-to-date.
-2. No Vault economy provider — install EssentialsX or another economy plugin.
+1. A missing or outdated dependency — ensure WorldEdit, WorldGuard and helper are present and up-to-date.
+2. An unknown `database_type` in `config.yml` — only `h2`, `sqlite` and `mysql` are accepted.
 3. Java version below 17 — check your server's Java version with `java -version`.
 
 ---

@@ -27,6 +27,7 @@
     "material": "POTION",
     "customModelData": 0,
     "slot": 25,
+    "page": 1,
     "description": [
       "<gray>Grants the ability to see clearly</gray>",
       "<gray>in the darkest caves while mining.</gray>"

@@ -8,6 +8,7 @@
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 1000,
   "chance": 0.0002,
+  "maxBlocks": 0,
   "initialCost": 10000,
   "pickaxeLevelRequired": 1,
   "currency": "GEMS",
@@ -32,6 +33,7 @@
     "material": "REDSTONE",
     "customModelData": 0,
     "slot": 23,
+    "page": 1,
     "description": [
       "<gray>Shoots a powerful laser in the direction</gray>",
       "<gray>you're mining, breaking blocks instantly.</gray>",

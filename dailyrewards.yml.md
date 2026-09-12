@@ -77,7 +77,7 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 10000"
+        - "money give %player% 10000 -s"
       messages:
         - "<green>+ $10,000"
       sound: ENTITY_PLAYER_LEVELUP
@@ -91,7 +91,7 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 100"
+        - "tokens give %player% 100 -s"
       messages:
         - "<aqua>+ 100 Tokens"
   3:
@@ -104,7 +104,7 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 25000"
+        - "money give %player% 25000 -s"
       messages:
         - "<green>+ $25,000"
   4:
@@ -117,7 +117,7 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 250"
+        - "tokens give %player% 250 -s"
       messages:
         - "<aqua>+ 250 Tokens"
   5:
@@ -130,7 +130,7 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 75000"
+        - "money give %player% 75000 -s"
       messages:
         - "<green>+ $75,000"
   6:
@@ -143,7 +143,7 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "gems give %player% 10"
+        - "gems give %player% 10 -s"
       messages:
         - "<green>+ 10 Gems"
   7:
@@ -156,8 +156,8 @@ cycle:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 1000"
-        - "gems give %player% 20"
+        - "tokens give %player% 1000 -s"
+        - "gems give %player% 20 -s"
       messages:
         - "<aqua><bold>+ 1,000 Tokens <gray>& <green>20 Gems"
       sound: UI_TOAST_CHALLENGE_COMPLETE
@@ -170,22 +170,22 @@ milestones:
   7:
     rewards:
       commands:
-        - "gems give %player% 50"
+        - "gems give %player% 50 -s"
       messages:
         - "<gold><bold>7-day streak bonus: <green>+ 50 Gems!"
       sound: UI_TOAST_CHALLENGE_COMPLETE
   14:
     rewards:
       commands:
-        - "gems give %player% 125"
+        - "gems give %player% 125 -s"
       messages:
         - "<gold><bold>14-day streak bonus: <green>+ 125 Gems!"
       sound: UI_TOAST_CHALLENGE_COMPLETE
   30:
     rewards:
       commands:
-        - "gems give %player% 300"
-        - "tokens give %player% 10000"
+        - "gems give %player% 300 -s"
+        - "tokens give %player% 10000 -s"
       messages:
         - "<gold><bold>30-day streak bonus: <green>+ 300 Gems <gray>& <aqua>10,000 Tokens!"
       sound: UI_TOAST_CHALLENGE_COMPLETE

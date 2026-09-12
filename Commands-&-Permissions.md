@@ -90,6 +90,7 @@ Set `open-for-others: false` to disable the feature entirely.
 | `/xprison player <name>` | `xprison.admin` | One card of everything X-Prison knows about a player. Works offline. Aliases: `playerinfo`, `lookup` |
 | `/xprison perms [player]` | `xprison.admin` | List every permission node with what it gates; add a player to see which they hold. Alias: `permissions` |
 | `/xprison sim <ranks\|prestige> <income per hour>` | `xprison.admin` | Estimate the hours to each rank or prestige. Alias: `simulate` |
+| `/xprison dashboard` | `xprison.admin` | Print the URL of the [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) addon (clickable on Paper). Alias: `dash` |
 | `/xprison broadcast <message>` | `xprison.admin` | Send a MiniMessage-formatted announcement to every online player. Use this instead of the server's `/broadcast` in reward command lists — EssentialsX escapes MiniMessage tags, so gradients would print as raw text. Alias: `bc` |
 
 The main command also accepts `/prison` by default. Aliases are configurable via `main-command-aliases` in `config.yml`.
@@ -102,7 +103,8 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/<currency> [player]` | — | Show your balance or another player's |
+| `/<currency>` | — | Show your own balance |
+| `/<currency> balance [player]` | `xprison.currency.command.balance` or `xprison.currency.admin` | Show your balance or another player's (works for offline players) |
 | `/<currency> give <player\|@online\|@all> <amount> [-s]` | `xprison.currency.command.give` or `xprison.currency.admin` | Give currency to one player, everyone online, or every player who has ever joined. `@all` asks for a typed confirmation first. Add `-s` to give it **silently**, without telling the receiving player — use it when a reward command already announces itself, so the player does not get two messages |
 | `/<currency> remove <player> <amount>` | `xprison.currency.command.remove` or `xprison.currency.admin` | Remove currency from a player |
 | `/<currency> set <player> <amount>` | `xprison.currency.command.set` or `xprison.currency.admin` | Set a player's exact balance |
@@ -156,7 +158,7 @@ Each currency registers its own command using the currency's name (e.g. `/tokens
 |---------|---------|-----------|-------------|
 | `/enchantmenu` | `/enchmenu` | `xprison.enchantmenu` | Open the enchant GUI for your held pickaxe |
 | `/disenchant` | `/dismenu`, `/de` | `xprison.disenchant` | Open the disenchant/refund GUI |
-| `/createpickaxe [type]` | `/cpickaxe` | `xprison.enchants.admin` | Create a pickaxe with custom enchants |
+| `/createpickaxe <type>` | `/cpickaxe`, `/createpick` | `xprison.enchants.admin` | Open the admin pickaxe builder for one of the `supported-pickaxes` (e.g. `diamond_pickaxe`, `netherite_pickaxe`) |
 | `/givefirstjoinpickaxe [player]` | — | `xprison.enchants.admin` | Give the configured starter pickaxe |
 | `/unsoulbind` | `/clearsoulbind` | `xprison.unsoulbind` | Clear the soulbound owner of your held pickaxe so it can be re-bound or traded |
 
@@ -202,9 +204,11 @@ The enchant menu can also be opened by right-clicking with your pickaxe (configu
 | `/gang chat` | `xprison.gangs.chat` | Toggle gang-only chat mode |
 | `/gang value add <gang> <amount>` | `xprison.gangs.admin` | Add value to a gang |
 | `/gang value remove <gang> <amount>` | `xprison.gangs.admin` | Remove value from a gang |
-| `/gang admin add <player> <gang>` | `xprison.gangs.admin` | Force-add a player to a gang |
-| `/gang admin remove <player>` | `xprison.gangs.admin` | Force-remove a player from a gang |
+| `/gang admin join <player> <gang>` | `xprison.gangs.admin` | Force-add a player to a gang. Alias: `add` |
+| `/gang admin kick <player>` | `xprison.gangs.admin` | Force-remove a player from whatever gang they are in |
+| `/gang admin rename <gang> <new_name>` | `xprison.gangs.admin` | Rename any gang |
 | `/gang admin disband <gang>` | `xprison.gangs.admin` | Force-disband a gang |
+| `/gang open <player>` | `xprison.menu.other` | Open the gang panel for another player (see the NPC section above) |
 
 ---
 
@@ -268,13 +272,23 @@ The `/blockstop` command alias is configurable via `blockstop-command-aliases` i
 
 ---
 
+## Pickaxe Levels
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/pickaxelevel set <player> <level>` | `xprison.pickaxelevels.admin` | Set the level of the pickaxe the player is holding or carrying; XP is aligned to the new level. Alias: `/pxlevel` |
+
+Levels are otherwise earned by mining - there are no player commands.
+
+---
+
 ## Pickaxe Skins
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/pickaxeskins` | `xprison.pickaxeskins` | Open the pickaxe skins GUI (hold a pickaxe) |
 
-The command alias is configurable via `pickaxeskins-command-aliases` in `config.yml`.
+The aliases (`/skins`, `/pickskin`, `/skin` by default) are configurable via `main-command-aliases` in `pickaxe-skins.yml`.
 
 ---
 
@@ -293,7 +307,7 @@ Individual tiers may additionally require their own permission via the `permissi
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/history` | — | Open your progression history GUI |
+| `/history <player>` | `xprison.history` | Open a player's progression history GUI (the name is required, even for your own) |
 
 ---
 
@@ -305,6 +319,12 @@ Individual tiers may additionally require their own permission via the `permissi
 | `/bp addxp <player> <amount>` | `xprison.battlepass.admin` | Give Battle Pass XP to a player |
 | `/bp setpremium <player> <true\|false>` | `xprison.battlepass.admin` | Grant or revoke premium for a player |
 | `/bp newseason <id>` | `xprison.battlepass.admin` | Start a fresh season (archives current progress) |
+| `/bp booster global <multiplier> <amount> <unit>` | `xprison.battlepass.admin` | Start a server-wide Battle Pass XP booster (e.g. `2 1 HOURS`) |
+| `/bp booster give <player> <multiplier> <amount> <unit>` | `xprison.battlepass.admin` | Give one player a personal XP booster |
+| `/bp booster clear <global\|player>` | `xprison.battlepass.admin` | End the global booster, or a player's personal one |
+
+Boosters multiply every XP gain (global × personal, capped by `boosters.max-multiplier` in
+`battlepass.yml`). They live in memory and end on restart.
 
 ---
 
@@ -313,7 +333,7 @@ Individual tiers may additionally require their own permission via the `permissi
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/quests` | — | Open the quests menu. Alias: `/missions` |
-| `/quests reroll` | `xprison.quests.reroll` | Reroll your daily quests |
+| `/quests reroll [daily\|weekly]` | `xprison.quests.reroll` | Reroll your daily quests. `weekly` is accepted only when `reroll.allow-weekly` is on in `quests.yml` |
 
 ---
 
@@ -375,7 +395,11 @@ denied, so you can also sell them as a donor perk by denying them in the default
 | `xprison.multipliers.admin` | Set global and player multipliers |
 | `xprison.autosell.admin` | Manage sell prices and regions |
 | `xprison.bombs.admin` | Give bombs to players |
-| `xprison.battlepass.admin` | Manage Battle Pass XP, premium and seasons |
+| `xprison.battlepass.admin` | Manage Battle Pass XP, premium, seasons and boosters |
+| `xprison.pickaxelevels.admin` | Use `/pickaxelevel set` |
+| `xprison.pickaxequality.admin` | Use `/pickaxequality set` |
+| `xprison.history` | Open any player's history with `/history <player>` |
+| `xprison.menu.other` | Open a module menu on another player's screen (the console always has it) |
 
 ### Player Features
 | Permission | Default | Description |
@@ -385,6 +409,15 @@ denied, so you can also sell them as a donor perk by denying them in the default
 | `xprison.sellall` | `true` | Use `/sellall` to sell inventory |
 | `xprison.autominer.info` | `true` | Use `/autominer` to check remaining time |
 | `xprison.pickaxeskins` | `true` | Open the pickaxe skins GUI |
+| `xprison.pickaxequality` | `true` | Open the Pickaxe Quality menu and buy tiers |
+| `xprison.milestones` | `true` | Open the milestones menu (`/milestones`) |
+| `xprison.enchants.settings` | allowed unless denied | Open the per-pickaxe [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) menu from the enchant menu |
+| `xprison.enchants.toggle` | allowed unless denied | Use the ENABLED / DISABLED button in an enchant's upgrade menu |
+| `xprison.enchants.pickaxeslot` | allowed unless denied | Use the Pickaxe Slot button to pick the hotbar slot the pickaxe is bound to |
+| `xprison.ranks.autorankup` | allowed unless denied | Show the Auto Rankup switch in `/toggles` |
+| `xprison.prestiges.autoprestige` | allowed unless denied | Show the Auto Prestige switch in `/toggles` |
+| `xprison.rebirth.autorebirth` | allowed unless denied | Show the Auto Rebirth switch in `/toggles` |
+| `xprison.pickaxe.unbreakable` | `false` | The pickaxe never loses durability, whatever its Unbreaking level |
 | `xprison.blocks.other` | `true` | Run `/blocks <player>` to view another player's count |
 | `xprison.mines.list` | `true` | Run `/mines list` to view the mine list (read-only) |
 | `xprison.gangs.chat` | `true` | Toggle and use gang chat (`/gang chat`) |
@@ -410,11 +443,23 @@ denied, so you can also sell them as a donor perk by denying them in the default
 ### Per-Command Currency Permissions
 | Permission | Description |
 |-----------|-------------|
+| `xprison.currency.command.balance` | `/<currency> balance [player]` - look up a balance by name (`/<currency>` alone needs nothing) |
 | `xprison.currency.command.give` | Give currency |
 | `xprison.currency.command.remove` | Remove currency |
 | `xprison.currency.command.set` | Set currency balance |
 | `xprison.currency.command.pay` | Pay currency to other players |
 | `xprison.currency.command.withdraw` | Withdraw currency as physical item |
+
+`xprison.currency.admin` covers every subcommand. `/<currency> top` is open to everyone but can be
+taken away by denying `xprison.currency.top`.
+
+### Per-Command Rebirth Permissions
+| Permission | Description |
+|-----------|-------------|
+| `xprison.rebirth.command.set` | `/rebirth set <player> <level>` |
+| `xprison.rebirth.command.reset` | `/rebirth reset <player>` |
+
+`xprison.rebirth.admin` covers both.
 
 ### Admin Menu Visibility
 | Permission | Description |

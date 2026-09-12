@@ -27,6 +27,7 @@
     "material": "SUGAR",
     "customModelData": 0,
     "slot": 23,
+    "page": 1,
     "description": [
       "<gray>Grants increased movement speed</gray>",
       "<gray>while holding your pickaxe.</gray>"

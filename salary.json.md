@@ -30,6 +30,7 @@
     "material": "PAPER",
     "customModelData": 0,
     "slot": 30,
+    "page": 1,
     "description": [
       "<gray>Increases the amount of money</gray>",
       "<gray>you earn while mining.</gray>"

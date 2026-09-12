@@ -31,6 +31,7 @@
     "material": "SLIME_BALL",
     "customModelData": 0,
     "slot": 29,
+    "page": 1,
     "description": [
       "<gray>Chance to reward all online players</gray>",
       "<gray>with </gray><red>money </red><gray>as you mine.</gray>"

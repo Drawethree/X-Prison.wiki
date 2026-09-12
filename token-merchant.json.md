@@ -29,6 +29,7 @@
     "name": "<gold>Token Merchant</gold>",
     "material": "GOLD_INGOT",
     "slot": 37,
+    "page": 1,
     "description": [
       "<gray>Multiplies the amount of tokens gained</gray>",
       "<gray>by <yellow>Token Finder</yellow> based on level.</gray>",

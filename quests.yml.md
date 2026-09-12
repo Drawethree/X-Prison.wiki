@@ -165,7 +165,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 25000"
+        - "money give %player% 25000 -s"
       messages:
         - "<green>+ $25,000 <gray>(goal scaled x%multiplier% for your rank)"
       sound: ENTITY_PLAYER_LEVELUP
@@ -189,7 +189,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 250"
+        - "tokens give %player% 250 -s"
       messages:
         - "<aqua>+ 250 Tokens"
   daily_rankup:
@@ -211,7 +211,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 300"
+        - "tokens give %player% 300 -s"
       messages:
         - "<aqua>+ 300 Tokens"
   daily_use_bombs:
@@ -233,7 +233,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 50000"
+        - "money give %player% 50000 -s"
       messages:
         - "<green>+ $50,000"
   daily_trigger_enchants:
@@ -255,7 +255,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 200"
+        - "tokens give %player% 200 -s"
       messages:
         - "<aqua>+ 200 Tokens"
   weekly_mine_blocks:
@@ -277,7 +277,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 1000000"
+        - "money give %player% 1000000 -s"
       messages:
         - "<green><bold>+ $1,000,000"
       sound: UI_TOAST_CHALLENGE_COMPLETE
@@ -300,7 +300,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "gems give %player% 100"
+        - "gems give %player% 100 -s"
       messages:
         - "<green>+ 100 Gems"
       sound: UI_TOAST_CHALLENGE_COMPLETE
@@ -324,7 +324,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 5000"
+        - "tokens give %player% 5000 -s"
       messages:
         - "<aqua>+ 5,000 Tokens"
   permanent_join_gang:
@@ -346,7 +346,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 100000"
+        - "money give %player% 100000 -s"
       messages:
         - "<green>+ $100,000"
   permanent_first_rebirth:
@@ -368,7 +368,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "gems give %player% 50"
+        - "gems give %player% 50 -s"
       messages:
         - "<green>+ 50 Gems"
       sound: UI_TOAST_CHALLENGE_COMPLETE
@@ -395,7 +395,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 50000"
+        - "money give %player% 50000 -s"
       messages:
         - "<green>+ $50,000"
   daily_mine_emerald:
@@ -418,7 +418,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "tokens give %player% 500"
+        - "tokens give %player% 500 -s"
       messages:
         - "<aqua>+ 500 Tokens"
   permanent_playtime:
@@ -440,7 +440,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "money give %player% 250000"
+        - "money give %player% 250000 -s"
       messages:
         - "<green>+ $250,000"
   permanent_reach_balance:
@@ -463,7 +463,7 @@ quests:
         - "%status%"
     rewards:
       commands:
-        - "gems give %player% 25"
+        - "gems give %player% 25 -s"
       messages:
         - "<green>+ 25 Gems"
 

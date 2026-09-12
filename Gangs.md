@@ -35,14 +35,16 @@ All gang commands are under `/gang`:
 /gang top                               View the gang value leaderboard
 /gang value add <gang> <amount>         Admin: add value to a gang
 /gang value remove <gang> <amount>      Admin: remove value from a gang
-/gang admin join <player>               Admin: force-join a player to a gang
+/gang admin join <player> <gang>        Admin: force-join a player to a gang (alias: add)
+/gang admin kick <player>               Admin: remove a player from whatever gang they are in
 /gang admin disband <gang>              Admin: forcibly disband a gang
-/gang admin kick <gang> <player>        Admin: kick a player from any gang
 /gang admin rename <gang> <new_name>    Admin: rename any gang
+/gang open <player>                     Open the gang panel for another player (xprison.menu.other)
 /gang help                              Show the help menu
 ```
 
-Running `/gang` with no arguments opens the **gang panel** GUI.
+Running `/gang` with no arguments opens the **gang panel** GUI. The aliases (`/gang`, `/gangs`) are
+configurable via `gangs-command-aliases` in `gangs.yml`.
 
 ---
 

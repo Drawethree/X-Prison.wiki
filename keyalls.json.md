@@ -35,6 +35,7 @@
     "material": "REDSTONE",
     "customModelData": 0,
     "slot": 25,
+    "page": 1,
     "description": [
       "<gray>Grants a chance to distribute</gray>",
       "<gray>crate keys to all online players while mining.</gray>"

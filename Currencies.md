@@ -17,7 +17,7 @@ The Currencies module is the economic backbone of X-Prison. It manages one or mo
 
 ## Commands
 
-Each currency gets its own root command, configured via `command-name` in `currencies.yml` (defaults: `/money`, `/tokens`, `/gems`).
+Each currency gets its own root command named after its key in `currencies.yml` (defaults: `/money`, `/tokens`, `/gems`). `/<currency>` on its own shows your balance.
 
 ```
 /<currency> balance [player]
@@ -32,7 +32,7 @@ Each currency gets its own root command, configured via `command-name` in `curre
 
 | Subcommand | Description |
 |-----------|-------------|
-| `balance [player]` | View your (or another player's) balance |
+| `balance [player]` | View another player's balance (offline players included). Needs `xprison.currency.command.balance`; your own balance is `/<currency>` with no permission |
 | `give <player\|@online\|@all> <amount> [-s]` | Admin: add currency to one player, everyone online, or every player who has ever joined. `-s` gives it silently, without telling the receiving player |
 | `pay <player> <amount>` | Transfer currency to another online player |
 | `remove <player> <amount>` | Admin: remove currency from a player |
@@ -57,7 +57,9 @@ A **bound** currency cannot be paid to another player, and cannot be withdrawn i
 either — a note is a transfer by another route, so both doors are closed. Use it for anything that
 gates progression, so a ladder cannot simply be bought for someone by a richer friend.
 
-Defaults to `true`, so every currency stays transferable until you opt one out.
+Defaults to `true` when the key is missing, so an existing `currencies.yml` changes nothing on
+update. The **shipped** file binds `money` and `gems` and leaves `tokens` transferable - the bundled
+economy uses tokens as the trade currency and the other two as progression.
 
 ---
 
@@ -139,6 +141,7 @@ after downtime, when you want to compensate everyone without writing a loop.
 | `xprison.currency.command.remove` | Use the remove subcommand |
 | `xprison.currency.command.set` | Use the set subcommand |
 | `xprison.currency.command.withdraw` | Use the withdraw subcommand |
+| `xprison.currency.top` | `/<currency> top` - open to everyone unless explicitly denied |
 
 ---
 
@@ -158,11 +161,13 @@ Replace `<name>` with the internal currency name (e.g. `money`, `tokens`, `gems`
 
 ## Configuration Tips
 
-**Adding a currency** — add a new entry under `currencies:` in `currencies.yml`. Set a unique `name`, a `display-name`, and the `command-name` players will use.
+**Adding a currency** — add a new entry under `currencies:` in `currencies.yml`. The key is the currency's name, its command and what enchants and ranks refer to it by; give it a `display-name` and the rest can be copied from `tokens`.
 
-**Physical items** — configure the item material, display name, and value under `withdraw-item`. Players right-click the item to redeem it for balance.
+**Starting balance and cap** — `starting-amount` is what a new player begins with; `max-amount` is the ceiling (`"1E48"` in the shipped file, which is effectively unlimited).
 
-**Starting balance** — set `default-balance` to give new players an initial amount of that currency.
+**Number format** — `format` is a `DecimalFormat` pattern for the full number (`#,##0.##`). With `short-format: true` large amounts are abbreviated (`1.5M`, `2.3B`) using the suffix ladder from `number-format.suffixes` in `config.yml`, and the abbreviated mantissa follows the same `format` pattern - `'#'` gives `6T`, `'#.#'` gives `5.5T`. `trim-zeros: true` drops trailing decimal zeros in both forms (`5.00k` becomes `5k`). `prefix` and `suffix` wrap the result (`$1.5M`, `1.5M ✪`).
+
+**Physical items** — `physical-item` is the note a player gets from `/<currency> withdraw`: material, custom model data, name and lore, with `%amount%` available. Right-clicking it redeems the balance. Bound currencies (`transferable: false`) cannot be withdrawn.
 
 ---
 

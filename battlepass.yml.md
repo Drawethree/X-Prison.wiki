@@ -115,7 +115,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 5000"
+          - "money give %player% 5000 -s"
         messages:
           - "<green>+ $5,000"
         sound: ENTITY_PLAYER_LEVELUP
@@ -129,7 +129,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 250"
+          - "tokens give %player% 250 -s"
         messages:
           - "<aqua>+ 250 Tokens"
         sound: ENTITY_PLAYER_LEVELUP
@@ -144,7 +144,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 10000"
+          - "money give %player% 10000 -s"
         messages:
           - "<green>+ $10,000"
     premium:
@@ -157,7 +157,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 500"
+          - "tokens give %player% 500 -s"
         messages:
           - "<aqua>+ 500 Tokens"
   3:
@@ -171,7 +171,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 25000"
+          - "money give %player% 25000 -s"
         messages:
           - "<green>+ $25,000"
     premium:
@@ -184,7 +184,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "gems give %player% 10"
+          - "gems give %player% 10 -s"
         messages:
           - "<green>+ 10 Gems"
   4:
@@ -198,7 +198,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 750"
+          - "tokens give %player% 750 -s"
         messages:
           - "<aqua>+ 750 Tokens"
     premium:
@@ -211,7 +211,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 1000"
+          - "tokens give %player% 1000 -s"
         messages:
           - "<aqua>+ 1,000 Tokens"
   5:
@@ -225,7 +225,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 100000"
+          - "money give %player% 100000 -s"
         messages:
           - "<green>+ $100,000"
         sound: ENTITY_PLAYER_LEVELUP
@@ -239,7 +239,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "gems give %player% 25"
+          - "gems give %player% 25 -s"
         messages:
           - "<green>+ 25 Gems"
         sound: ENTITY_PLAYER_LEVELUP
@@ -254,7 +254,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 1500"
+          - "tokens give %player% 1500 -s"
         messages:
           - "<aqua>+ 1,500 Tokens"
     premium:
@@ -267,7 +267,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "gems give %player% 40"
+          - "gems give %player% 40 -s"
         messages:
           - "<green>+ 40 Gems"
   7:
@@ -281,7 +281,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 250000"
+          - "money give %player% 250000 -s"
         messages:
           - "<green>+ $250,000"
     premium:
@@ -294,7 +294,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 2500"
+          - "tokens give %player% 2500 -s"
         messages:
           - "<aqua>+ 2,500 Tokens"
   8:
@@ -308,7 +308,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 3000"
+          - "tokens give %player% 3000 -s"
         messages:
           - "<aqua>+ 3,000 Tokens"
     premium:
@@ -321,7 +321,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "gems give %player% 75"
+          - "gems give %player% 75 -s"
         messages:
           - "<green>+ 75 Gems"
   9:
@@ -335,7 +335,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 500000"
+          - "money give %player% 500000 -s"
         messages:
           - "<green>+ $500,000"
     premium:
@@ -348,7 +348,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "tokens give %player% 5000"
+          - "tokens give %player% 5000 -s"
         messages:
           - "<aqua>+ 5,000 Tokens"
   10:
@@ -362,7 +362,7 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "money give %player% 1000000"
+          - "money give %player% 1000000 -s"
         messages:
           - "<green><bold>+ $1,000,000"
         sound: UI_TOAST_CHALLENGE_COMPLETE
@@ -376,8 +376,8 @@ tiers:
           - "%status%"
       rewards:
         commands:
-          - "gems give %player% 200"
-          - "tokens give %player% 10000"
+          - "gems give %player% 200 -s"
+          - "tokens give %player% 10000 -s"
         messages:
           - "<green><bold>+ 200 Gems <gray>& <aqua><bold>10,000 Tokens"
         sound: UI_TOAST_CHALLENGE_COMPLETE

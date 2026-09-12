@@ -30,6 +30,7 @@
     "material": "DIAMOND",
     "customModelData": 0,
     "slot": 21,
+    "page": 1,
     "description": [
       "<gray>Increases the number of blocks you receive</gray>",
       "<gray>from each mined block.</gray>"

@@ -36,7 +36,7 @@ The History module keeps a persistent log of significant events for each player 
 ## Commands
 
 ```
-/history [player]     Open the history GUI (own or another player's)
+/history <player>     Open a player's history GUI (the name is required - use your own to see yours)
 ```
 
 ---
@@ -45,7 +45,7 @@ The History module keeps a persistent log of significant events for each player 
 
 | Permission | Description |
 |-----------|-------------|
-| `xprison.history` | Open the history GUI |
+| `xprison.history` | Use `/history` - it is a staff lookup, so the node is not granted by default |
 | `xprison.mainmenu.history` | Access history from the main menu |
 
 ---

@@ -9,7 +9,7 @@
   "enabled": true,
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 1000,
-  "chance": 0.000025,
+  "chance": 2.5e-05,
   "initialCost": 1000,
   "pickaxeLevelRequired": 1,
   "currency": "GEMS",
@@ -43,15 +43,21 @@
   },
   "commands": [
     {
-      "commands": ["money give %player% 1000"],
+      "commands": [
+        "money give %player% 1000"
+      ],
       "chance": 33
     },
     {
-      "commands": ["tokens give %player% 1000"],
+      "commands": [
+        "tokens give %player% 1000"
+      ],
       "chance": 33
     },
     {
-      "commands": ["gems give %player% 1000"],
+      "commands": [
+        "gems give %player% 1000"
+      ],
       "chance": 33
     }
   ]

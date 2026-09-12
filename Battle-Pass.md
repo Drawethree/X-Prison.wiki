@@ -25,7 +25,33 @@ The Battle Pass module adds a **seasonal progression track** on top of the rest 
 /bp addxp <player> <amount>          Admin: give Battle Pass XP
 /bp setpremium <player> <true|false> Admin: grant/revoke premium for a player
 /bp newseason <id>                   Admin: start a fresh season with a new id
+/bp booster global <multiplier> <amount> <unit>          Admin: server-wide XP booster
+/bp booster give <player> <multiplier> <amount> <unit>   Admin: personal XP booster
+/bp booster clear <global|player>                        Admin: end a booster
 ```
+
+`/bp open [player]` opens the menu for somebody else (see
+[Opening Menus for Other Players](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions#opening-menus-for-other-players-npc-support)).
+
+---
+
+## XP Boosters
+
+A booster multiplies every Battle Pass XP gain a player makes, whatever its source. There are two
+kinds and they stack:
+
+| Booster | Set with | Applies to |
+|---------|----------|------------|
+| **Global** | `/bp booster global 2 1 HOURS` | Everyone online |
+| **Personal** | `/bp booster give Steve 1.5 30 MINUTES` | One player |
+
+The effective multiplier is *global × personal*, capped by `boosters.max-multiplier` in
+`battlepass.yml` (`5.0` by default). Time units are `SECONDS`, `MINUTES`, `HOURS`, `DAYS`. The
+player is told with the `booster-set` / `booster-given` messages, and the info icon of the menu
+shows the active booster (`%booster%`).
+
+Boosters are held **in memory** - they end when the server restarts. `/bp booster clear global`
+ends the global one early, `/bp booster clear <player>` a personal one.
 
 ---
 
@@ -141,6 +167,8 @@ The active season is defined under `season:` in `battlepass.yml` (`id`, `display
 | `%xprison_battlepass_xp_next%` | XP remaining until the next tier |
 | `%xprison_battlepass_premium%` | `Yes` / `No` |
 | `%xprison_battlepass_season%` | Current season display name |
+| `%xprison_battlepass_booster%` | Effective XP booster (global × personal) |
+| `%xprison_battlepass_booster_time%` | Time left on the booster, empty when none is running |
 
 ---
 

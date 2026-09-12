@@ -8,6 +8,7 @@
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 1000,
   "chance": 0.0002,
+  "maxBlocks": 0,
   "initialCost": 2500,
   "pickaxeLevelRequired": 1,
   "removeBlocks": true,
@@ -33,6 +34,7 @@
     "material": "TNT",
     "customModelData": 0,
     "slot": 29,
+    "page": 1,
     "description": [
       "<gray>Unleashes a massive explosion,</gray>",
       "<gray>breaking your entire mine instantly.</gray>"

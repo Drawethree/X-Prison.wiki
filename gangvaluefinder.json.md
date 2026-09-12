@@ -29,6 +29,7 @@
     "material": "GOLD_INGOT",
     "customModelData": 0,
     "slot": 28,
+    "page": 1,
     "description": [
       "<gray>Grants a chance to uncover <yellow>Gang Value</yellow></gray>",
       "<gray>while mining blocks.</gray>"

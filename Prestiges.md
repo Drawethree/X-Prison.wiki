@@ -11,9 +11,9 @@ The Prestiges module adds a second progression layer on top of ranks. When a pla
 | Storage | Database |
 | Rank reset on prestige | Configurable (default: true) |
 | Auto prestige | Optional |
-| Max prestige | Configurable (default unlimited) |
-| Cost scaling | Exponential: base cost × 1.25 per level |
-| Leaderboard | Top 10 players by prestige level |
+| Max prestige | Manual list, or unlimited mode with a `max_prestige` ceiling |
+| Cost scaling | Manual mode: each prestige has its own `Cost`. Unlimited mode: `prestige_cost` × `increase_cost_by` per level (1.25 by default) |
+| Leaderboard | Top 10 players by prestige level (`top_players_amount`) |
 
 ---
 
@@ -24,11 +24,12 @@ The Prestiges module adds a second progression layer on top of ranks. When a pla
 /maxprestige                        Prestige to highest affordable level
 /prestiges                          Open the Prestiges menu (browse & prestige)
 /prestigetop                        View the prestige leaderboard
-/setprestige <player> <prestige_id> Admin: set a player's prestige level
-/resetprestige <player>             Admin: reset a player's prestige to 0
+/prestigeadmin add <player> <n>     Admin: add prestige levels (batched, so any n resolves instantly)
+/prestigeadmin set <player> <n>     Admin: set a player's prestige level
+/prestigeadmin remove <player> <n>  Admin: remove prestige levels
 ```
 
-**Aliases:** `/maxprestige` → `/maxp`, `/mp`; `/prestiges` → `/prestigemenu`, `/prestigegui`
+**Aliases:** `/maxprestige` → `/maxp`, `/mp`; `/prestiges` → `/prestigemenu`, `/prestigegui`; `/prestigeadmin` → `/prestigea`
 
 ---
 
@@ -78,9 +79,11 @@ The cost check runs before the prompt, and nothing is deducted until the player 
 
 ## Configuration Tips
 
-**Base cost** — set `base-cost` in `prestiges.yml`. Each subsequent prestige costs `base_cost × 1.25^level`, so costs grow quickly at high levels.
+**Two modes.** With `unlimited_prestiges.enabled: false` (the default) every prestige is written out by hand under `Prestige:` - an id, a `Prefix`, a `Cost` and an optional `CMD` list, exactly like ranks. Players stop at the last entry.
 
-**Unlimited prestiges** — set `unlimited-prestiges: true` to allow players to keep prestiging forever. Disable it and set `max-prestige` to cap progression.
+**Unlimited prestiges** — set `unlimited_prestiges.enabled: true` and the ladder is generated instead: the first prestige costs `prestige_cost`, each one after it multiplies by `increase_cost.increase_cost_by` (1.25 by default, or switch `increase_cost.enabled` off for a flat price), `prefix` is a template with `%prestige%`, and `max_prestige` is the ceiling. `rewards` pays out at specific levels, `rewards-per-prestige` at every level, and `currency-per-prestige` a flat amount per level - see below.
+
+**Currency** — `currency` picks what prestiges are paid in (`money` by default); any currency from `currencies.yml` works.
 
 **Auto prestige** — set `auto-prestige: true` (with `auto-prestige-interval` in seconds) to prestige eligible players automatically. Each pass takes a player who is at max rank and holding enough currency straight to their **highest affordable prestige** (like `/maxprestige`), not just one prestige per interval.
 
@@ -90,8 +93,6 @@ entry appears only while `auto-prestige` is on). A player who has never touched 
 `xprison.prestiges.autoprestige` to hide it from a group.
 
 **Per-prestige rewards** — define `commands` under each prestige entry to run console commands when a player reaches that level (e.g. give items, broadcast messages).
-
-**Enchant prestige link** — prestige level determines how many times each pickaxe enchant can be prestiged. Configure the relationship in `enchants.yml`.
 
 ---
 
@@ -110,7 +111,7 @@ entry appears only while `auto-prestige` is on). A player who has never touched 
 
 Auto-prestige works out how many levels the player's balance covers and applies them in one step,
 rather than buying a level at a time. A ladder in the millions of prestiges — or far beyond —
-resolves instantly. `/prestige add` behaves the same way.
+resolves instantly. `/prestigeadmin add` behaves the same way.
 
 Two things follow from that:
 

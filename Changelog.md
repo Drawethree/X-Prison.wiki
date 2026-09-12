@@ -356,6 +356,23 @@ See [Dashboard](https://github.com/Drawethree/X-Prison/wiki/Dashboard) for the f
 
 ---
 
+## X-Prison 2026.3.7.3 — Readable console lines for coloured enchant names 🖥️ (2026-09-07)
+
+Startup no longer dumps a wall of colour codes into the console when enchant packs register.
+
+- Reported by a customer running the Animated Enchants packs: every enchant registered at startup
+  printed something like `§aRegistered enchant §x§f§f§8§0§0§0M§x§f§f§8§7§0§0e…` instead of the
+  enchant's name. Gradient names carry one hex colour per letter, in a *chat* encoding that many
+  consoles, log files and hosting panels print raw.
+- **Register / unregister lines now log the plain name** — `Registered enchant Meteor Strike created
+  by Drawethree` — so the line reads correctly everywhere, `latest.log` and panel consoles included.
+- **Any remaining hex colour in a console line is written as the closest standard colour code**, so
+  no module or add-on can reintroduce the noise.
+- Nothing in-game changes: item names, menus, chat and holograms keep their full gradients. Only what
+  the console prints is affected.
+
+---
+
 ## X-Prison 2026.3.7.2 — A real mute button for enchant chat, and currency numbers that obey your format 🔇 (2026-09-05)
 
 Two customer-reported fixes. Drop the jar in and restart.

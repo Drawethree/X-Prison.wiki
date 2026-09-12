@@ -100,6 +100,8 @@ A position nobody occupies yet returns the configured `unknown-player-name`.
 |-------------|-------------|
 | `%xprison_pickaxe_level%` | Current pickaxe level (numeric) of the held pickaxe |
 | `%xprison_pickaxe_progress%` | Progress bar for the pickaxe level of the currently held pickaxe |
+| `%xprison_pickaxe_exp%` | Current XP stored on the held pickaxe |
+| `%xprison_pickaxe_exp_required%` | XP the next level requires (`∞` at the last level) |
 
 ---
 
@@ -152,7 +154,7 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%xprison_gang_name%` | Name of the player's gang |
+| `%xprison_gang_name%` | Name of the player's gang (`%xprison_gang%` is an alias) |
 | `%xprison_gang_value%` | Total value of the player's gang |
 | `%xprison_gang_has_gang%` | `Yes` if the player is in a gang, `No` otherwise |
 | `%xprison_gang_is_leader%` | `Yes` if the player is the gang leader, `No` otherwise |
@@ -182,6 +184,8 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 | `%xprison_battlepass_xp_next%` | XP remaining until the next tier |
 | `%xprison_battlepass_premium%` | `Yes` if the player has premium, `No` otherwise |
 | `%xprison_battlepass_season%` | Current season display name |
+| `%xprison_battlepass_booster%` | The player's effective XP booster (global × personal), e.g. `2` or `1.5` |
+| `%xprison_battlepass_booster_time%` | Time left on whichever booster ends last, empty when none is running |
 
 ---
 
@@ -192,6 +196,8 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 | `%xprison_quests_active%` | Number of quests currently active for the player |
 | `%xprison_quests_completed%` | Number of active quests the player has completed |
 | `%xprison_quests_unclaimed%` | Number of completed quests not yet claimed |
+| `%xprison_quests_daily_reset%` | Time until the daily quests rotate (e.g. `5h 12m 3s`) |
+| `%xprison_quests_weekly_reset%` | Time until the weekly quests rotate |
 
 ---
 

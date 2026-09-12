@@ -27,6 +27,7 @@
     "material": "GHAST_TEAR",
     "customModelData": 0,
     "slot": 22,
+    "page": 1,
     "description": [
       "<gray>Increases your pickaxe swing speed,</gray>",
       "<gray>letting you mine faster.</gray>"
