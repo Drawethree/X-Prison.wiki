@@ -2,6 +2,14 @@
 
 ---
 
+## Dashboard 1.6.2 — The player index no longer depends on the Ranks module 🖥️ (2026-09-12)
+
+- **Fixed** the startup warning `Player index backfill failed: ... getRanksApi() is null` on servers
+  with Ranks disabled. The player index is now seeded from whichever of Ranks, Prestiges and
+  Rebirths are enabled, combined; with all three off it says so once and moves on.
+
+---
+
 ## X-Prison 2026.3.8.5 — The in-game store lists the new bundles 🛒 (2026-09-12)
 
 - **The Bundles tab of `/xprison store` matches the Prison Store again** after this week's
