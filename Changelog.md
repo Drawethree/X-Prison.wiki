@@ -2,7 +2,7 @@
 
 ---
 
-## X-Prison 2026.3.9.0 — Four new enchants ⛏️ (2026-09-13)
+## X-Prison 2026.3.9.0 — 7 new enchants ⛏️ (2026-09-13)
 
 - **Second Hand** and **Sixth Hand** (GEMS) — a chance to *virtually* mine 1 and 6 extra blocks.
   The blocks are priced, sold and paid exactly like real ones (auto-sell, Fortune and sell
