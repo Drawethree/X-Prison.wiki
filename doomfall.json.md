@@ -5,7 +5,7 @@
   "rawName": "doomfall",
   "name": "<red>Doomfall</red>",
   "enabled": true,
-  "chance": 0.0000032,
+  "chance": 0.00032,
   "strikes": 8,
   "radius": 4,
   "spread": 12,
@@ -31,19 +31,20 @@
   },
   "refund": {
     "enabled": true,
-    "guiSlot": 35,
+    "guiSlot": 42,
     "guiPage": 1,
     "percentage": 35.0
   },
   "gui": {
     "name": "<red>Doomfall</red>",
-    "material": "TNT",
+    "material": "FIRE_CHARGE",
     "customModelData": 0,
-    "slot": 35,
+    "slot": 42,
     "page": 1,
     "description": [
-      "<gray>Summon the power of the prophet</gray>",
-      "<gray>and rain TNT down onto your mine.</gray>"
+      "<gray>Summons the power of the prophet</gray>",
+      "<gray>and rains <red>TNT</red> <gray>down onto your mine.</gray>",
+      "<dark_gray>8 strikes, each blasting a sphere.</dark_gray>"
     ]
   }
 }

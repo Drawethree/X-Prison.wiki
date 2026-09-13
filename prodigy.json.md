@@ -5,7 +5,7 @@
   "rawName": "prodigy",
   "name": "<gold>Prodigy</gold>",
   "enabled": true,
-  "chance": 2.4e-06,
+  "chance": 0.00011,
   "amountToGive": "level * 50 * pickaxeLevel",
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 2500,
@@ -21,7 +21,7 @@
   },
   "refund": {
     "enabled": true,
-    "guiSlot": 37,
+    "guiSlot": 43,
     "guiPage": 1,
     "percentage": 35.0
   },
@@ -29,12 +29,12 @@
     "name": "<gold>Prodigy</gold>",
     "material": "DIAMOND",
     "customModelData": 0,
-    "slot": 37,
+    "slot": 43,
     "page": 1,
     "description": [
       "<gray>A money payout that scales with</gray>",
-      "<gray>your pickaxe level, growing all</gray>",
-      "<gray>the way to your server's max.</gray>"
+      "<gray>your <aqua>pickaxe level</aqua><gray>, growing all</gray>",
+      "<gray>the way to your server's maximum.</gray>"
     ]
   }
 }

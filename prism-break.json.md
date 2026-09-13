@@ -5,7 +5,7 @@
   "rawName": "prismbreak",
   "name": "<light_purple>Prism Break</light_purple>",
   "enabled": true,
-  "chance": 0.0000032,
+  "chance": 0.00032,
   "radius": 3,
   "explosionType": "SPHERE",
   "sounds": true,
@@ -32,7 +32,7 @@
   },
   "refund": {
     "enabled": true,
-    "guiSlot": 36,
+    "guiSlot": 41,
     "guiPage": 1,
     "percentage": 35.0
   },
@@ -40,11 +40,12 @@
     "name": "<light_purple>Prism Break</light_purple>",
     "material": "AMETHYST_CLUSTER",
     "customModelData": 0,
-    "slot": 36,
+    "slot": 41,
     "page": 1,
     "description": [
       "<gray>Summons crystals that shatter</gray>",
-      "<gray>explosively. Grants <yellow>Tokens</yellow> <gray>&</gray> <green>Gems</green><gray>.</gray>"
+      "<gray>explosively, granting bonus</gray>",
+      "<yellow>Tokens</yellow> <gray>and</gray> <green>Gems</green><gray>.</gray>"
     ]
   }
 }

@@ -5,7 +5,7 @@
   "rawName": "secondhand",
   "name": "<light_purple>Second Hand</light_purple>",
   "enabled": true,
-  "chance": 0.00004,
+  "chance": 0.004,
   "blocks": 1,
   "maxBlocks": 0,
   "increaseCostBy": "baseCost * pow(1.05, level)",
@@ -26,20 +26,20 @@
   },
   "refund": {
     "enabled": true,
-    "guiSlot": 30,
+    "guiSlot": 38,
     "guiPage": 1,
     "percentage": 35.0
   },
   "gui": {
     "name": "<light_purple>Second Hand</light_purple>",
-    "material": "HOPPER",
+    "material": "PISTON",
     "customModelData": 0,
-    "slot": 30,
+    "slot": 38,
     "page": 1,
     "description": [
-      "<gray>Has a chance to mine a virtual block,</gray>",
-      "<gray>proccing your enchants again.</gray>",
-      "<gray>The block is paid out but left standing.</gray>"
+      "<gray>Chance to mine a <white>virtual block</white><gray>,</gray>",
+      "<gray>then procs your enchants again.</gray>",
+      "<dark_gray>The block is paid out but left standing.</dark_gray>"
     ]
   }
 }

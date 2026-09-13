@@ -20,6 +20,14 @@
   custom enchants.
 - **Prodigy** (GEMS) — money payout scaling with the player's **pickaxe level**, via the new
   `pickaxeLevel` / `maxPickaxeLevel` formula variables, so it adapts to whatever ladder a server runs.
+- **All seven sit at the end of the Gem tab (slots 38-44)**, clear of every bundled enchant addon
+  (Voucher, Robot, Pet and Bomb Finder). The menu relocates clashes automatically, but which one
+  moves depends on load order - keeping them distinct makes the layout identical on every server.
+- **Thrown and falling TNT are no longer server entities.** Doomfall and the Bombs module now send
+  client-side TNT through PacketEvents or ProtocolLib when either is installed, falling back to
+  particles when neither is. Nothing spawns, ticks or is tracked; thrown bombs stay visible to
+  everyone within 96 blocks. Enchant effects are also sent only to the player whose enchant fired,
+  instead of being rendered for every player in range.
 - **Re-procs never chain.** The three re-proc enchants are skipped inside the second pass, so one
   block break costs at most two enchant passes however many a player stacks.
 - **Token Merchant and Gem Merchant now do what their menus always claimed.** Both are scoped to

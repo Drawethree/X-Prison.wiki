@@ -5,7 +5,7 @@
   "rawName": "doublestrike",
   "name": "<red>Double Strike</red>",
   "enabled": true,
-  "chance": 0.000032,
+  "chance": 0.0032,
   "increaseCostBy": "baseCost * pow(1.05, level)",
   "maxLevel": 2500,
   "initialCost": 20000,
@@ -19,7 +19,7 @@
   },
   "refund": {
     "enabled": true,
-    "guiSlot": 32,
+    "guiSlot": 40,
     "guiPage": 1,
     "percentage": 35.0
   },
@@ -27,11 +27,12 @@
     "name": "<red>Double Strike</red>",
     "material": "WIND_CHARGE",
     "customModelData": 0,
-    "slot": 32,
+    "slot": 40,
     "page": 1,
     "description": [
-      "<gray>Has a chance to proc your</gray>",
-      "<gray>enchants a second time.</gray>"
+      "<gray>Chance to proc <white>every enchant</white></gray>",
+      "<gray>on your pickaxe a second time.</gray>",
+      "<dark_gray>Area enchants included.</dark_gray>"
     ]
   }
 }

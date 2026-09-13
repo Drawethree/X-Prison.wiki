@@ -5,7 +5,7 @@
   "rawName": "sixthhand",
   "name": "<dark_purple>Sixth Hand</dark_purple>",
   "enabled": true,
-  "chance": 2e-05,
+  "chance": 0.002,
   "blocks": 6,
   "maxBlocks": 0,
   "increaseCostBy": "baseCost * pow(1.05, level)",
@@ -26,7 +26,7 @@
   },
   "refund": {
     "enabled": true,
-    "guiSlot": 31,
+    "guiSlot": 39,
     "guiPage": 1,
     "percentage": 35.0
   },
@@ -34,12 +34,12 @@
     "name": "<dark_purple>Sixth Hand</dark_purple>",
     "material": "CAULDRON",
     "customModelData": 0,
-    "slot": 31,
+    "slot": 39,
     "page": 1,
     "description": [
-      "<gray>Has a chance to virtually mine</gray>",
-      "<gray><dark_purple>6</dark_purple> blocks at once, proccing</gray>",
-      "<gray>your enchants again.</gray>"
+      "<gray>Chance to virtually mine <white>6 blocks</white></gray>",
+      "<gray>at once, then procs your enchants again.</gray>",
+      "<dark_gray>The blocks are paid out but left standing.</dark_gray>"
     ]
   }
 }

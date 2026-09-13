@@ -226,6 +226,30 @@ and `tokenfinder`), which is what their menu descriptions have always promised.
 
 ---
 
+## The 2026.3.9.0 enchants at a glance
+
+All seven cost **Gems** and sit together at the end of the Gem tab, clear of every bundled addon.
+
+| Enchant | Slot | Chance at max | Effect |
+|---------|------|---------------|--------|
+| Second Hand | 38 | 10% | Virtually mines 1 block, then procs your enchants again |
+| Sixth Hand | 39 | 5% | Virtually mines 6 blocks, then procs your enchants again |
+| Double Strike | 40 | 8% | Procs every enchant on the pickaxe a second time |
+| Prism Break | 41 | 0.8% | Shatters a radius and grants bonus Tokens + Gems |
+| Doomfall | 42 | 0.8% | Rains TNT onto the mine, 8 strikes each blasting a sphere |
+| Prodigy | 43 | 0.275% | Money payout scaling with pickaxe level |
+| Super Token Miner | 44 | 100% | Multiplies Token Finder's tokens, 1001x at level 100 |
+
+Casual bundle numbers differ (lower max levels and costs) but reach the same percentages at max.
+
+> **Slots and addons.** Every X-Prison enchant addon - Voucher Finder, Robot Finder, Pet Finder,
+> Bomb Finder, Drill, Cluster Bomb, Echo Booster, Lucky Block, Vanguard, Ascendant - also ships on
+> the Gem tab. The menu automatically relocates anything that collides, so nothing is ever hidden,
+> but *which* enchant moves depends on plugin load order. Keeping slots distinct is what makes the
+> layout identical on every server.
+
+---
+
 ## Re-proc Enchants
 
 **Second Hand**, **Sixth Hand** and **Double Strike** can run a pickaxe's enchants a *second time*
