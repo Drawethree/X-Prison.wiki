@@ -18,7 +18,7 @@ It is a standalone plugin (not an X-Prison addon jar) and requires **X-Prison 20
 | Wearing | Boosts and XP need the full set worn (both configurable) - mixed sets earn nothing |
 | Soulbound | Pieces cannot be dropped, stored, traded or taken out of the armor slots (all three rules configurable), and survive death |
 | Skins | Look override per piece + armor-XP multiplier + optional extra boosts, unlocked by permission |
-| Menus | `/armors` (set, pieces, boosts), tier catalog, skin picker - fully configurable in `gui.yml` |
+| Menus | `/armors` tier catalog (maxed / current / locked, stats as multipliers) and `/armors skins` picker - fully configurable in `gui.yml` |
 | Feedback | Level-up / tier-up / max-level messages, titles, sounds, action bar, broadcasts, particles |
 | Storage | The items themselves (no database) |
 
@@ -29,7 +29,7 @@ It is a standalone plugin (not an X-Prison addon jar) and requires **X-Prison 20
 1. A player joins and receives a Common Lv 1 set, auto-equipped (`first-join`).
 2. Mining earns armor XP; the action bar shows the progress bar. XP is banked in memory and written to the pieces every 5 seconds, on level-up, on inventory changes and on logout - there are no item writes on the mining hot path.
 3. Every level-up plays the configured effect and raises the boosts a little. Finishing the last level of a tier plays the tier-up effect (with an optional broadcast) and the four pieces become the next tier's armor.
-4. `/armors` shows the set, its pieces, progress and the exact multipliers currently active.
+4. `/armors` shows every tier as its chestplate: maxed tiers, the current one (glowing, with level, boost increase per level and next-level XP) and the locked ones, plus the **Armor Skins** button.
 
 The boosts stack multiplicatively with X-Prison's own multipliers (rank, global, personal) and with other addons.
 
@@ -68,10 +68,10 @@ bonuses:
   require-full-set: true     # false = each worn piece grants 25 % of the set value
   currency-causes: [MINING, MINING_OTHERS]
   pickaxe-xp-sources: [MANUAL, AREA_ENCHANTS, AUTOMINER]
-boost-line-format:           # how boosts render in lore and menus
-  currency: "<yellow>%icon% %currency%: <green>+%value%%"
-  pickaxe-xp: "<aqua>⛏ Pickaxe XP: <green>+%value%%"
-  enchant-proc: "<light_purple>✦ Enchant proc: <green>+%value%%"
+boost-line-format:           # how boosts render in item lore; %multiplier% = 1.32x, %value% = percent
+  currency: "<gold>| <white>%currency% Boost: <gold>%multiplier%"
+  pickaxe-xp: "<gold>| <white>Pickaxe XP Boost: <gold>%multiplier%"
+  enchant-proc: "<gold>| <white>Enchant Proc Boost: <gold>%multiplier%"
 currency-icons: { money: "$", tokens: "⛃", gems: "💠" }
 lore-texts:                  # piece names/descriptions, skin line, soulbound line, MAXED text
 tiers:
@@ -89,8 +89,8 @@ tiers:
       glow: false
       unbreakable: true
       enchants: { PROTECTION: 1 }
-      name: "%tier_name% <white>%piece_name% <dark_gray>[<white>Lv %level%<dark_gray>]"
-      lore: [ ... ]          # see placeholders below
+      name: "%tier_name% <gold>Armor"
+      lore: [ ... ]          # Stats block: level, boosts, next-level XP - see placeholders below
       helmet: { material: LEATHER_HELMET, color: "#8C7B6B", custom-model-data: 0 }   # per-piece overrides, all optional
 ```
 
@@ -109,6 +109,8 @@ skins:
       permission: "xprisonarmor.mythical"
       priority: 40
       xp-multiplier: 1.25    # +25 % armor XP
+      color: "#9B00FF"       # shown as "Color:" in the skins menu (defaults to the chestplate colour)
+      description: [ "<gray>Netherite forged for the elite - the biggest", "<gray>permanent boost to all <white>major currencies<gray>." ]
       boosts: { currency: { money: 50, tokens: 50, gems: 50 } }   # optional extra percent on top of the tier
       icon: { material: NETHERITE_CHESTPLATE }
       pieces:                # look override; leather colour, material, custom-model-data, name, lore
@@ -139,7 +141,7 @@ Effect placeholders: `%tier_name%` `%level%` `%max_level%` `%next_tier%` `%previ
 
 ### `gui.yml` - menus
 
-Three menus: `main` (summary, the four live pieces, active boosts, buttons), `tiers` (paginated catalog with `✔ Completed` / `► Current` / `🔒 Locked` status and Lv 1 -> max boost ranges) and `skins` (paginated picker with `Selected` / `Click to apply` / `🔒 Locked`). Every item takes `slot`, `material`, `name`, `lore`, `glow`, `custom_model_data`; menus take `title`, `rows`, `filler` and optional `decorations`.
+Two menus. `main` (`/armors`) places every tier as its rendered chestplate into `tier-slots` and picks the lore by status - `tier-item.lore-completed` ("Maxed Out Armor" + stats at max level), `lore-current` (level, stats, `%boost_step%` per level, next-level XP) and `lore-locked`; `boost-format` renders each stat as a multiplier (`%multiplier%` = `1.32x`) or percent (`%value%`). `buttons.skins` (a smithing template by default) opens `skins`, `buttons.claim` only appears when pieces are missing. `skins` (`/armors skins`) lists every skin as its chestplate with `Color`, `%description%`, `Boosts` and a `status-line` (`(( This skin is equipped ))` ...), plus `info`, `none` (default look) and `back`. Every item takes `slot`, `material`, `name`, `lore`, `glow`, `custom_model_data`; menus take `title`, `rows`, `filler` and optional `decorations`.
 
 ### `messages.yml`
 
