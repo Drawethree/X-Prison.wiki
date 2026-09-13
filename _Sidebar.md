@@ -106,7 +106,7 @@
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
 * [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
 * [Pets](https://github.com/Drawethree/X-Prison/wiki/Pets)
-* [Armors](https://github.com/Drawethree/X-Prison/wiki/Armors)
+* [Armors](https://github.com/Drawethree/X-Prison-Armors/wiki)
 * [Crystals](https://github.com/Drawethree/X-Prison/wiki/Crystals)
 * [Attachments](https://github.com/Drawethree/X-Prison/wiki/Attachments)
 * [Player Vaults](https://github.com/Drawethree/X-Prison/wiki/Player-Vaults)

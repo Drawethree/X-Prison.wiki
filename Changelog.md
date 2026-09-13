@@ -2,6 +2,73 @@
 
 ---
 
+## X-Prison Armors 2.0.0 — Armor that levels up by mining 🛡️ (2026-09-13)
+
+- **XPrisonArmors is no longer a permission multiplier — it is a progression.** Every player wears
+  one set that earns armor XP for every raw block they break and climbs a configurable ladder:
+  seven bundled tiers × ten levels from **Common** (grey leather) to **Insanity** (netherite),
+  ~5,000,000 blocks to fully upgrade, boosts to money, tokens, gems, pickaxe XP and enchant proc
+  chance that **grow every level** up to 3× at the top. Maxing a tier converts the whole set in place.
+- **Soulbound by default** and locked into the armor slots; kept on death; `/armors claim` returns
+  lost pieces of the player's own set. Mixed sets earn nothing.
+- **Skins** replace the old permission tiers — look overrides, an armor-XP multiplier, optional extra
+  boosts — and the four bundled skins keep the 1.x permission nodes.
+- New `/armors` tier catalog and `/armors skins` picker, level-up / tier-up / max-level effects,
+  `%xprisonarmors_*%` placeholders, a developer API, and a clean upgrade path from 1.x (old configs
+  kept as `*.v1.yml`, old items converted). Requires X-Prison **2026.3.8.7+**.
+- Full documentation moved to the [X-Prison Armors wiki](https://github.com/Drawethree/X-Prison-Armors/wiki);
+  the resource is [on BuiltByBit](https://builtbybit.com/resources/x-armors-armor-progression-system.84696/).
+
+---
+
+## Events 1.0.3 — Armor Training 🛡️ (2026-09-13)
+
+- **New bundled event: Armor Training** — 2× armor XP for XPrisonArmors 2.0+ for 30 minutes, with
+  bossbar, titles and broadcasts, in the scheduler pool like every other event.
+- **New effect type `PROGRESSION_XP_MULTIPLIER`** — scales the XP of any companion-plugin progression
+  that fires X-Prison's `PlayerProgressionXpGainEvent` (`progressions: [xprisonarmors:armor]`
+  targets one, empty targets all). Needs X-Prison 2026.3.8.7+; inactive on older cores.
+- **Upgrades now receive new bundled events.** Each default event file is offered exactly once
+  (`events/.offered-defaults`), so `armor-training.yml` appears after updating while events you
+  deleted stay deleted.
+
+---
+
+## X-Prison 2026.3.8.7 — API 1.10 progression event, X-Armors in the store 🔌 (2026-09-13)
+
+- **X-PrisonAPI 1.10 gains `PlayerProgressionXpGainEvent`**: a generic, cancellable XP-gain event
+  with a namespaced progression key. XPrisonArmors 2.0 fires it for its armor progression and the
+  Events addon's Armor Training scales it — neither plugin needs to know about the other. No core
+  behaviour changes; this release ships the new API class.
+- The Plugins tab of `/xprison store` now describes **X-Armors — Armor Progression** as what it is
+  and links to its new resource page.
+
+---
+
+## X-Prison 2026.3.8.6 — Bombs fly where you aim, packet mines included 💣 (2026-09-13)
+
+- **Bombs no longer fall through packet mines.** A thrown bomb used to be a real item with real
+  physics; on a packet ("virtual") mine the server has no blocks under it, so it fell through the
+  floor and detonated below the mine. The impact point is now decided the moment the player
+  right-clicks: the block they clicked (virtual blocks count as solid), or — for an air click or a
+  drop — up to `throw-distance` blocks ahead and down onto the surface.
+- **The player still sees a TNT fly** from their hand to the impact point, sit there blinking for
+  `explosion_delay` seconds (now counted from landing; `0` explodes on landing) and go off with the
+  explosion burst and sound. The TNT is purely cosmetic: killing it, a chunk unload or a plugin
+  cancelling its spawn changes nothing.
+- New `bombs.yml` keys (mirrored into both setup bundles): `throw-distance: 5`,
+  `animation.flight` (turn the flight off — the TNT then appears at the impact point) and
+  `animation.max-concurrent-flights: 30` (a server-wide cap; bombs above it skip the flight and
+  still explode). The flight costs one entity teleport per flying bomb per tick and all bombs share
+  a single scheduler task.
+- **Fixed:** cancelling `BombThrowEvent` destroyed the bomb; a refused throw (`not_in_mine`) still
+  put the player on cooldown; two bombs landing together merged and one vanished; in-flight bombs
+  were lost when the module was disabled (they are refunded now).
+- For addon developers: `BombThrowEvent#getLocation()` is now the impact point, and
+  `Bomb#getExplosionDelay()` is documented as seconds.
+
+---
+
 ## Dashboard 1.6.3 — Permission defaults in the catalog 🖥️ (2026-09-12)
 
 - `GET /api/diagnostics/permissions` now carries `"default"` on every node (`TRUE` / `OP` /
