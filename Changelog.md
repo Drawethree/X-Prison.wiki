@@ -2,6 +2,28 @@
 
 ---
 
+## X-Prison 2026.3.9.0 — Four new enchants ⛏️ (2026-09-13)
+
+- **Second Hand** and **Sixth Hand** (GEMS) — a chance to *virtually* mine 1 and 6 extra blocks.
+  The blocks are priced, sold and paid exactly like real ones (auto-sell, Fortune and sell
+  multipliers all apply) but nothing is destroyed, so they never advance a mine's reset. Both then
+  run your enchants a second time on the same break.
+- **Double Strike** (GEMS) — the pure version: no extra blocks, just a chance to proc every enchant
+  on the pickaxe a second time, Explosive / Nuke / Layer / Laser Beam and every finder included.
+- **Super Token Miner** (GEMS) — multiplies the tokens **Token Finder** pays out, reaching **1001x**
+  at level 100.
+- **Re-procs never chain.** The three re-proc enchants are skipped inside the second pass, so one
+  block break costs at most two enchant passes however many a player stacks.
+- **Token Merchant and Gem Merchant now do what their menus always claimed.** Both are scoped to
+  their named finder via the new `sourceEnchant` key instead of multiplying every token or gem
+  received while mining. *This changes payouts on existing servers* — delete the `"sourceEnchant"`
+  line from the enchant's `.json` to restore the old behaviour.
+- **Currency multipliers are exact again.** The merchant enchants multiplied through `double`,
+  which rounds above ~9 quadrillion; the multiplication is now `BigDecimal` end to end.
+- All four enchants ship in both setup bundles.
+
+---
+
 ## X-Prison Armors 2.0.1 — Raw blocks only 🛡️ (2026-09-13)
 
 - **Armor XP now counts only the blocks a player breaks with their own pickaxe swings.** Area-enchant

@@ -11,6 +11,7 @@
   "currency": "TOKENS",
   "multiplierExpression": "1 + (level * 0.1)",
   "targetCurrency": "TOKENS",
+  "sourceEnchant": "tokenfinder",
   "pickaxeLevelRequired": 1,
   "initialCost": 25,
   "prestige": {

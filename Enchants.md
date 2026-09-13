@@ -117,6 +117,8 @@ The two combine: an enchant that is **both maxed and toggled off** keeps its MAX
 | Nuke | Clears the entire mine. Set `removeBlocks: false` in `nuke.json` to make it **reward-only** — it then pays for the mine without destroying it, which is cheaper but means the payout costs the mine nothing. |
 | Layer / Jackhammer | Breaks an entire horizontal layer |
 | Laser Beam | Breaks a straight line of blocks |
+| Second Hand | Chance to **virtually** mine 1 extra block — you are paid for it, but it is left standing — then procs your enchants a second time |
+| Sixth Hand | The same, for 6 blocks at once |
 
 Since **2026.3.0.4** all area enchants — the four above *and* every add-on area enchant (Drill,
 Cluster Bomb, the Animated Enchants packs, …) — run through one shared engine, so the settings
@@ -158,6 +160,51 @@ exactly as it always has.
 | Token Merchant | Multiplies token rewards |
 | Gem Merchant | Multiplies gem rewards |
 | Block Booster | Temporarily doubles blocks-broken stat |
+| Super Token Miner | Multiplies **Token Finder's** tokens only, reaching 1001x at level 100 |
+
+#### Scoping a multiplier to one enchant — `sourceEnchant`
+
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `sourceEnchant` | string | *(empty)* | `rawName` of the only enchant whose payout this multiplier applies to. Empty or missing means **every** source of that currency during a break is multiplied. |
+
+Token Merchant, Gem Merchant and Super Token Miner ship with this set (`tokenfinder`, `gemfinder`
+and `tokenfinder`), which is what their menu descriptions have always promised.
+
+> **Changed in 2026.3.9.0.** Before this release the merchants multiplied *everything* of that
+> currency a player received while mining — Salary, Key Finder, Charity, lucky-block payouts and
+> addon rewards included — despite their descriptions naming a single enchant. To get the old
+> behaviour back, delete the `"sourceEnchant"` line from the enchant's `.json`.
+
+---
+
+## Re-proc Enchants
+
+**Second Hand**, **Sixth Hand** and **Double Strike** can run a pickaxe's enchants a *second time*
+on the same block break. Double Strike does only that; the two hands also pay for the virtual
+blocks they mine.
+
+The second pass rolls **every** block-break enchant on the pickaxe again — area enchants included —
+each against its own chance.
+
+**Re-procs never chain.** Second Hand, Sixth Hand and Double Strike are skipped inside the second
+pass, so one block break can never cost more than two enchant passes no matter how many of them a
+player stacks. Two of them proccing on the same break still produce exactly one extra pass.
+
+A hand enchant's blocks are **reward-only**: they are priced, sold and paid exactly like real
+blocks — auto-sell, Fortune and sell multipliers all apply — but nothing is destroyed and the
+mine's reset counter never advances, so a virtual block cannot empty a mine.
+
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `blocks` | int | `1` | How many virtual blocks one proc mines. Values below `1` are clamped to `1`. |
+
+The blocks are picked nearest-first around the block that was broken, skipping air and anything
+outside the enchant region. `removeBlocks` and `eventStrategy` are **forced** to `false` / `NONE`
+for these enchants and cannot be configured otherwise.
+
+Double Strike has no prestige tier: prestige scales an enchant's payout, and Double Strike has no
+payout of its own to scale.
 
 ---
 
