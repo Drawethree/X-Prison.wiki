@@ -100,6 +100,7 @@ The two combine: an enchant that is **both maxed and toggled off** keeps its MAX
 | Blessing | Token reward broadcast to nearby players |
 | Gang Value Finder | Contributes value to player's gang |
 | Prestige Finder | Drops currency scaled to prestige level |
+| Prodigy | Money payout that scales with the player's **pickaxe level** |
 
 ### Key & Item Rewards
 | Enchant | Effect |
@@ -119,6 +120,8 @@ The two combine: an enchant that is **both maxed and toggled off** keeps its MAX
 | Laser Beam | Breaks a straight line of blocks |
 | Second Hand | Chance to **virtually** mine 1 extra block — you are paid for it, but it is left standing — then procs your enchants a second time |
 | Sixth Hand | The same, for 6 blocks at once |
+| Doomfall | Rains TNT onto the mine — several strikes per proc, each destroying a sphere where it lands |
+| Prism Break | Crystals shatter a radius of blocks and grant a bonus Tokens + Gems payout on top |
 
 Since **2026.3.0.4** all area enchants — the four above *and* every add-on area enchant (Drill,
 Cluster Bomb, the Animated Enchants packs, …) — run through one shared engine, so the settings
@@ -153,6 +156,51 @@ exactly as it always has.
 > **Reward-only enchants are always silent.** With `removeBlocks: false` the strategy is forced to
 > `NONE` and the break does **not** count toward a mine's reset percentage — nothing was destroyed,
 > so reporting it as broken would reset a mine that is still full.
+
+#### Bonus currency rewards — `bonusRewards`
+
+Any enchant that supports it can pay extra currencies on top of whatever the blocks are worth.
+Prism Break is the bundled example. Each key is a currency name, each value a formula in `level`
+(the enchant level):
+
+```json
+"bonusRewards": {
+  "TOKENS": "level * 400",
+  "GEMS": "level * 4"
+}
+```
+
+Currencies that are missing or disabled on your server are skipped silently, so a bundle that
+mentions a currency you do not run still works. Prestige scales these rewards like any other payout.
+
+#### Pickaxe-level payouts — `pickaxeLevel`
+
+Prodigy's `amountToGive` formula gets two variables beyond the usual `level`:
+
+| Variable | Meaning |
+|----------|---------|
+| `pickaxeLevel` | The player's current pickaxe level |
+| `maxPickaxeLevel` | The highest level configured on **your** server |
+
+That second one is what lets a payout scale across whatever ladder you actually run rather than a
+hard-coded ceiling — `"level * (pickaxeLevel / maxPickaxeLevel) * 1000"` behaves identically on a
+300-level server and a 5000-level one. With the Pickaxe Levels module disabled both fall back to
+`1`, so the enchant keeps paying its smallest amount instead of silently paying nothing.
+
+#### Doomfall's strike settings
+
+| Key | Type | Default | What it does |
+|-----|------|---------|--------------|
+| `strikes` | int | `8` | TNT dropped per proc. Capped at 64. |
+| `radius` | int | `4` | Blocks destroyed around each impact. Capped at 16. |
+| `spread` | int | `12` | How far from the broken block the strikes scatter. |
+| `fallHeight` | int | `20` | How far above the impact the TNT spawns. |
+| `fallTicks` | int | `14` | How long the fall takes. |
+
+The caps are hard limits, not suggestions: `strikes × radius` decides how many blocks one proc
+scans, so they are what stops a careless config from stalling a tick. The TNT is cosmetic — it is
+never a real explosion, damages nothing, and is removed on impact. With the pickaxe's **Enchant
+Animations** setting off, the break resolves instantly and no TNT is spawned at all.
 
 ### Multiplier Enchants
 | Enchant | Effect |

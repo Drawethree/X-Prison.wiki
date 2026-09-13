@@ -12,6 +12,14 @@
   on the pickaxe a second time, Explosive / Nuke / Layer / Laser Beam and every finder included.
 - **Super Token Miner** (GEMS) — multiplies the tokens **Token Finder** pays out, reaching **1001x**
   at level 100.
+- **Doomfall** (GEMS) — rains TNT onto the mine, 8 strikes per proc each destroying a sphere where it
+  lands, with the TNT visibly falling first. Strike count, radius, scatter and fall speed configurable
+  behind hard caps.
+- **Prism Break** (GEMS) — crystals shatter a radius of blocks and grant a bonus **Tokens + Gems**
+  payout on top. First enchant to pay two currencies; the new `bonusRewards` block is reusable by
+  custom enchants.
+- **Prodigy** (GEMS) — money payout scaling with the player's **pickaxe level**, via the new
+  `pickaxeLevel` / `maxPickaxeLevel` formula variables, so it adapts to whatever ladder a server runs.
 - **Re-procs never chain.** The three re-proc enchants are skipped inside the second pass, so one
   block break costs at most two enchant passes however many a player stacks.
 - **Token Merchant and Gem Merchant now do what their menus always claimed.** Both are scoped to

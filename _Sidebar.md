@@ -87,11 +87,14 @@
 * [_laserbeam.json_](https://github.com/Drawethree/X-Prison/wiki/laserbeam.json)
 * [_second-hand.json_](https://github.com/Drawethree/X-Prison/wiki/second-hand.json)
 * [_sixth-hand.json_](https://github.com/Drawethree/X-Prison/wiki/sixth-hand.json)
+* [_doomfall.json_](https://github.com/Drawethree/X-Prison/wiki/doomfall.json)
+* [_prism-break.json_](https://github.com/Drawethree/X-Prison/wiki/prism-break.json)
 ### Enchant Configs — Multipliers
 * [_gem-merchant.json_](https://github.com/Drawethree/X-Prison/wiki/gem-merchant.json)
 * [_token-merchant.json_](https://github.com/Drawethree/X-Prison/wiki/token-merchant.json)
 * [_super-token-miner.json_](https://github.com/Drawethree/X-Prison/wiki/super-token-miner.json)
 * [_double-strike.json_](https://github.com/Drawethree/X-Prison/wiki/double-strike.json)
+* [_prodigy.json_](https://github.com/Drawethree/X-Prison/wiki/prodigy.json)
 * [_blockbooster.json_](https://github.com/Drawethree/X-Prison/wiki/blockbooster.json)
 ### Enchant Configs — Templates
 * [_custom-enchant.json_](https://github.com/Drawethree/X-Prison/wiki/custom-enchant.json)
