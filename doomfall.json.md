@@ -18,7 +18,7 @@
   "initialCost": 40000,
   "countBlocksBroken": false,
   "removeBlocks": true,
-  "eventStrategy": "AGGREGATE",
+  "useEvents": true,
   "currency": "GEMS",
   "currencyToGive": "money",
   "message": "<gradient:#FF5555:#AA0000><bold>ENCHANT </bold></gradient><dark_gray>» </dark_gray><gray>Your <red><bold>Doomfall </bold></red><gray>rained TNT for <green><bold>%amount% %currency%</bold></green><gray>.</gray>",

@@ -23,9 +23,15 @@
 - **All seven sit at the end of the Gem tab (slots 38-44)**, clear of every bundled enchant addon
   (Voucher, Robot, Pet and Bomb Finder). The menu relocates clashes automatically, but which one
   moves depends on load order - keeping them distinct makes the layout identical on every server.
+- **Doomfall and Prism Break now advance mine resets.** Both shipped firing only X-Prison's own
+  aggregate break event, which external mine plugins cannot see, so the blocks they destroyed never
+  counted toward a mine's reset percentage. They now fire per-block events like every other area
+  enchant.
 - **Thrown and falling TNT are no longer server entities.** Doomfall and the Bombs module now send
   client-side TNT through PacketEvents or ProtocolLib when either is installed, falling back to
-  particles when neither is. Nothing spawns, ticks or is tracked; thrown bombs stay visible to
+  particles when neither is. A packet library that cannot send what X-Prison needs is detected when
+  it is selected rather than mid-flight, and anything that still fails degrades to particle TNT
+  instead of interrupting the effect. Nothing spawns, ticks or is tracked; thrown bombs stay visible to
   everyone within 96 blocks. Enchant effects are also sent only to the player whose enchant fired,
   instead of being rendered for every player in range.
 - **Re-procs never chain.** The three re-proc enchants are skipped inside the second pass, so one

@@ -15,7 +15,7 @@
   "initialCost": 30000,
   "countBlocksBroken": false,
   "removeBlocks": true,
-  "eventStrategy": "AGGREGATE",
+  "useEvents": true,
   "currency": "GEMS",
   "currencyToGive": "money",
   "bonusRewards": {
