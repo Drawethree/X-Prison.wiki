@@ -73,7 +73,8 @@ boost-line-format:           # how boosts render in item lore; %multiplier% = 1.
   pickaxe-xp: "<gold>| <white>Pickaxe XP Boost: <gold>%multiplier%"
   enchant-proc: "<gold>| <white>Enchant Proc Boost: <gold>%multiplier%"
 currency-icons: { money: "$", tokens: "⛃", gems: "💠" }
-lore-texts:                  # piece names/descriptions, skin line, soulbound line, MAXED text
+lore-texts:                  # piece names/descriptions, skin line, soulbound line, MAXED text,
+                             # multiplier-format ("%.2fx") and percent-format ("%.1f%%")
 tiers:
   common:
     display-name: "<gradient:#bdbdbd:#8c8c8c><bold>Common</bold></gradient>"
@@ -141,11 +142,11 @@ Effect placeholders: `%tier_name%` `%level%` `%max_level%` `%next_tier%` `%previ
 
 ### `gui.yml` - menus
 
-Two menus. `main` (`/armors`) places every tier as its rendered chestplate into `tier-slots` and picks the lore by status - `tier-item.lore-completed` ("Maxed Out Armor" + stats at max level), `lore-current` (level, stats, `%boost_step%` per level, next-level XP) and `lore-locked`; `boost-format` renders each stat as a multiplier (`%multiplier%` = `1.32x`) or percent (`%value%`). `buttons.skins` (a smithing template by default) opens `skins`, `buttons.claim` only appears when pieces are missing. `skins` (`/armors skins`) lists every skin as its chestplate with `Color`, `%description%`, `Boosts` and a `status-line` (`(( This skin is equipped ))` ...), plus `info`, `none` (default look) and `back`. Every item takes `slot`, `material`, `name`, `lore`, `glow`, `custom_model_data`; menus take `title`, `rows`, `filler` and optional `decorations`.
+Two menus. `main` (`/armors`) places every tier as its rendered chestplate into `tier-slots` and picks the lore by status - `tier-item.lore-completed` ("Maxed Out Armor" + stats at max level), `lore-current` (level, stats, `%boost_step%` per level, next-level XP), `lore-locked` and `lore-unowned` (the first tier while a player owns no set); `boost-format` renders each stat as a multiplier (`%multiplier%` = `1.32x`) or percent (`%value%`). `buttons.skins` (a smithing template by default) opens `skins`, `buttons.claim` only appears when pieces are missing. `skins` (`/armors skins`) lists every skin as its chestplate with `Color`, `%description%`, `Boosts` and a `status-line` (`(( This skin is equipped ))` ...), plus `info`, `none` (default look) and `back`. Every item takes `slot`, `material`, `name`, `lore`, `glow`, `custom_model_data`; menus take `title`, `rows`, `filler` and optional `decorations`.
 
 ### `messages.yml`
 
-Every message the plugin sends, with a shared `prefix` inserted through `%prefix%`.
+Every message the plugin sends, with a shared `prefix` inserted through `%prefix%`. A message may be one line or a list of lines (the `help` / `admin-help` screens are lists).
 
 ---
 
