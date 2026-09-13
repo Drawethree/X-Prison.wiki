@@ -27,7 +27,7 @@ It is a standalone plugin (not an X-Prison addon jar) and requires **X-Prison 20
 ## How it plays
 
 1. A player joins and receives a Common Lv 1 set, auto-equipped (`first-join`).
-2. Mining earns armor XP; the action bar shows the progress bar. XP is banked in memory and written to the pieces every 5 seconds, on level-up, on inventory changes and on logout - there are no item writes on the mining hot path.
+2. Mining earns armor XP (an optional action-bar progress bar can be enabled in `armors.yml`). XP is banked in memory and written to the pieces every 5 seconds, on level-up, on inventory changes and on logout - there are no item writes on the mining hot path.
 3. Every level-up plays the configured effect and raises the boosts a little. Finishing the last level of a tier plays the tier-up effect (with an optional broadcast) and the four pieces become the next tier's armor.
 4. `/armors` shows every tier as its chestplate: maxed tiers, the current one (glowing, with level, boost increase per level and next-level XP) and the locked ones, plus the **Armor Skins** button.
 
@@ -62,7 +62,7 @@ xp:
   per-block: 1.0             # armor XP per raw block (decimals allowed)
   require-full-set: true     # XP only while all four pieces are worn
   flush-interval-ticks: 100  # banked XP is written to the items every 5 s
-  actionbar: { enabled: true, throttle-ticks: 20, format: "<gray>%tier_name% <white>Lv %level% <dark_gray>| %xp_bar% <dark_gray>| <yellow>%xp_percent%" }
+  actionbar: { enabled: false, throttle-ticks: 20, format: "<gray>%tier_name% <white>Lv %level% <dark_gray>| %xp_bar% <dark_gray>| <yellow>%xp_percent%" }
   bar: { length: 20, filled: "<green>|", empty: "<dark_gray>|" }
 bonuses:
   require-full-set: true     # false = each worn piece grants 25 % of the set value
@@ -135,7 +135,7 @@ The four bundled skins (`common`, `rare`, `legendary`, `mythical`) mirror the XP
 | `soulbound.keep-on-death` | `true` | Pieces are kept on death and restored on respawn |
 | `legacy.convert-old-items` / `tier-to-skin` | `true` | 1.x armor items become a Common Lv 1 set wearing the mapped skin (needs NBTAPI) |
 | `sounds.*` | | Menu open/click, success, error, skin applied |
-| `effects.level-up` / `tier-up` / `max-level` | | `message`, `title`, `sound`, `actionbar`, `broadcast`, `particles` - each with its own `enabled` |
+| `effects.level-up` / `tier-up` / `max-level` | | `message`, `title`, `sound`, `actionbar`, `broadcast`, `particles` - each with its own `enabled`; titles and the mining action bar ship disabled |
 
 Effect placeholders: `%tier_name%` `%level%` `%max_level%` `%next_tier%` `%previous_tier%` `%previous_level%` `%levels_gained%` `%player%` `%xp_bar%` `%xp_percent%` `%boost_lines%`. When bombs or area enchants jump several levels at once only one effect plays.
 
