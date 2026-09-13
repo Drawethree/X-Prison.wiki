@@ -15,7 +15,7 @@ It is a standalone plugin (not an X-Prison addon jar) and requires **X-Prison 20
 | Feature | Details |
 |---------|---------|
 | Progression | One set per player; tier + level + XP live on the four pieces and always move together |
-| Armor XP | Every raw block X-Prison counts (manual, enchant and bomb blocks) x `xp.per-block` x skin multiplier x Events |
+| Armor XP | Every block the player breaks with their own pickaxe swing (`xp.source: MANUAL`; `ALL` counts enchant and bomb blocks too) x `xp.per-block` x skin multiplier x Events |
 | Ladder | Unlimited tiers and levels; bundled **7 tiers x 10 levels**, ~5,000,000 blocks to max |
 | Boosts | Currency (any X-Prison currency), pickaxe XP, enchant proc chance - configured per tier, interpolated **per level** |
 | Bundled max | Insanity Lv 10 = **+200 %** (3.0x) on everything |
@@ -53,7 +53,7 @@ The boosts stack multiplicatively with X-Prison's own multipliers (rank, global,
 | Mythic | diamond | +120 % -> +160 % | 1,103,894 | 1.65M |
 | Insanity | netherite | +165 % -> **+200 %** | 3,311,679 | **4.97M** |
 
-`tools/ladder.py` in the plugin repository prints this table for any `armors.yml`. The setup bundles keep this ladder; the OP Prison bundle uses `per-block: 0.1` because area enchants break blocks by the million.
+`tools/ladder.py` in the plugin repository prints this table for any `armors.yml`. Both setup bundles keep this ladder at `per-block: 1.0` because only manual swings count; if you switch to `xp.source: ALL` on an OP server, lower `per-block` (area enchants break blocks by the million).
 
 ---
 
@@ -63,6 +63,7 @@ The boosts stack multiplicatively with X-Prison's own multipliers (rank, global,
 
 ```yaml
 xp:
+  source: MANUAL             # MANUAL = only the player's own pickaxe swings; ALL = every block X-Prison counts
   per-block: 1.0             # armor XP per raw block (decimals allowed)
   require-full-set: true     # XP only while all four pieces are worn
   flush-interval-ticks: 100  # banked XP is written to the items every 5 s
@@ -142,7 +143,7 @@ The four bundled skins (`common`, `rare`, `legendary`, `mythical`) mirror the XP
 | `sounds.*` | | Menu open/click, success, error, skin applied |
 | `effects.level-up` / `tier-up` / `max-level` | | `message`, `title`, `sound`, `actionbar`, `broadcast`, `particles` - each with its own `enabled`; titles and the mining action bar ship disabled |
 
-Effect placeholders: `%tier_name%` `%level%` `%max_level%` `%next_tier%` `%previous_tier%` `%previous_level%` `%levels_gained%` `%player%` `%xp_bar%` `%xp_percent%` `%boost_lines%`. When bombs or area enchants jump several levels at once only one effect plays.
+Effect placeholders: `%tier_name%` `%level%` `%max_level%` `%next_tier%` `%previous_tier%` `%previous_level%` `%levels_gained%` `%player%` `%xp_bar%` `%xp_percent%` `%boost_lines%`. When one gain jumps several levels at once only one effect plays.
 
 ### `gui.yml` - menus
 
