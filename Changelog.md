@@ -42,7 +42,7 @@
   line from the enchant's `.json` to restore the old behaviour.
 - **Currency multipliers are exact again.** The merchant enchants multiplied through `double`,
   which rounds above ~9 quadrillion; the multiplication is now `BigDecimal` end to end.
-- All four enchants ship in both setup bundles.
+- All 7 enchants ship in both setup bundles.
 
 ---
 
