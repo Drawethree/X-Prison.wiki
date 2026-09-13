@@ -159,6 +159,7 @@ Need something the bundles do not cover? Open a ticket on [Discord](https://disc
 * [Events](https://github.com/Drawethree/X-Prison/wiki/Events)
 * [Momentum](https://github.com/Drawethree/X-Prison/wiki/Momentum)
 * [Pets](https://github.com/Drawethree/X-Prison/wiki/Pets)
+* [Armors](https://github.com/Drawethree/X-Prison/wiki/Armors)
 * [Crystals](https://github.com/Drawethree/X-Prison/wiki/Crystals)
 * [Attachments](https://github.com/Drawethree/X-Prison/wiki/Attachments)
 * [Player Vaults](https://github.com/Drawethree/X-Prison/wiki/Player-Vaults)

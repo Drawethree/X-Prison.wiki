@@ -53,6 +53,7 @@ Multiple events run independently and concurrently — each keeps its own bossba
 | `enchant-frenzy` | +20% proc chance for **all enchants** | 15 min |
 | `xp-boost` | 2× **Battle Pass XP** (all sources) | 30 min |
 | `pickaxe-frenzy` | 2× **Pickaxe XP** (all sources) — needs X-Prison 2026.2.9.0+ | 30 min |
+| `armor-training` | 2× **Armor XP** for XPrisonArmors 2.0+ — needs X-Prison 2026.3.8.7+ | 30 min |
 
 All of these are just example config files — edit, delete, or add your own freely.
 
@@ -68,6 +69,7 @@ Each event has an `effects:` list. An event may combine several effects (e.g. 2�
 | `XP_MULTIPLIER` | Multiplies Battle Pass XP gains | `multiplier`, `sources` |
 | `ENCHANT_PROC_MULTIPLIER` | Multiplies enchant trigger chances | `multiplier`, `enchants` |
 | `PICKAXE_EXP_MULTIPLIER` | Multiplies Pickaxe XP gains (X-Prison 2026.2.9.0+) | `multiplier`, `sources` |
+| `PROGRESSION_XP_MULTIPLIER` | Multiplies the XP of companion-plugin progressions such as XPrisonArmors (X-Prison 2026.3.8.7+) | `multiplier`, `progressions` |
 
 See [Effect Reference](#effect-reference) below for the full option list of each.
 
@@ -291,6 +293,24 @@ Multiplies [Pickaxe XP](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Leve
 | `sources` | Restrict to specific pickaxe XP sources. Empty = **all**. Built-in: `MANUAL`, `AREA_ENCHANTS`, `AUTOMINER`, `API` (addons may register their own) |
 
 > The boost applies after the core's own `exp-sources` multipliers and per-block XP values, and stacks with other addons boosting the same gain (e.g. the Pickaxe Pet or Momentum's `boost-pickaxe-exp`).
+
+### `PROGRESSION_XP_MULTIPLIER`
+
+Multiplies the experience of progressions owned by companion plugins — the "Armor Training" effect for [XPrisonArmors](https://github.com/Drawethree/X-Prison/wiki/Armors) 2.0+. Any plugin that fires X-Prison's `PlayerProgressionXpGainEvent` can be targeted by its namespaced key. Requires X-Prison **2026.3.8.7+**; on older cores the effect is inactive (a notice is logged on startup).
+
+```yaml
+- type: PROGRESSION_XP_MULTIPLIER
+  multiplier: 2.0
+  progressions:                      # empty = every progression
+    - xprisonarmors:armor
+```
+
+| Option | Description |
+|---|---|
+| `multiplier` | The multiplier applied to the XP gain |
+| `progressions` | Restrict to specific progression keys (case-insensitive). Empty = **all**. XPrisonArmors uses `xprisonarmors:armor` |
+
+> Armor XP is scaled after the skin's own multiplier, so an Armor Training event stacks with skins.
 
 ---
 

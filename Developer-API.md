@@ -797,6 +797,7 @@ Listen to X-Prison events like any Bukkit event. All events are in the `dev.draw
 | Event | Cancellable | Description |
 |-------|-------------|-------------|
 | `PlayerPickaxeExpGainEvent` | Yes | A pickaxe is about to gain XP. Exposes `getPickaxe()`, `getSource()` (`PickaxeExpSource`) and `getAmount()` (mutable; `<= 0` suppresses the gain). |
+| `PlayerProgressionXpGainEvent` | Yes | A companion plugin's progression is about to award XP (API 1.10). Exposes `getProgression()` (namespaced key, e.g. `xprisonarmors:armor`) and `getAmount()` (mutable; `<= 0` suppresses the gain). Lives in `api.shared.events`. |
 | `PlayerPickaxeLevelUpEvent` | No | A pickaxe reached a new level. |
 | `PlayerPickaxeQualityUpgradeEvent` | Yes | A player buys the next quality tier. |
 | `PlayerPickaxeSkinChangeEvent` | Yes | A skin is about to be applied or removed. Exposes `getOldSkin()` and `getNewSkin()` (either may be `null`). Cancelling keeps the current skin. |
