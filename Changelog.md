@@ -46,34 +46,6 @@
 
 ---
 
-## X-Prison Armors 2.0.1 — Raw blocks only 🛡️ (2026-09-13)
-
-- **Armor XP now counts only the blocks a player breaks with their own pickaxe swings.** Area-enchant
-  blocks (Explosive, Laser, Drill, packet-mine enchants …) and bombs no longer feed the set, so the ladder
-  rewards real mining time on OP and casual servers alike. New `armors.yml` key `xp.source` — `MANUAL`
-  (default) or `ALL` for the 2.0.0 behaviour. Both setup bundles ship `MANUAL` at `per-block: 1.0`.
-
----
-
-## X-Prison Armors 2.0.0 — Armor that levels up by mining 🛡️ (2026-09-13)
-
-- **XPrisonArmors is no longer a permission multiplier — it is a progression.** Every player wears
-  one set that earns armor XP for every raw block they mine and climbs a configurable ladder:
-  seven bundled tiers × ten levels from **Common** (grey leather) to **Insanity** (netherite),
-  ~5,000,000 blocks to fully upgrade, boosts to money, tokens, gems, pickaxe XP and enchant proc
-  chance that **grow every level** up to 3× at the top. Maxing a tier converts the whole set in place.
-- **Soulbound by default** and locked into the armor slots; kept on death; `/armors claim` returns
-  lost pieces of the player's own set. Mixed sets earn nothing.
-- **Skins** replace the old permission tiers — look overrides, an armor-XP multiplier, optional extra
-  boosts — and the four bundled skins keep the 1.x permission nodes.
-- New `/armors` tier catalog and `/armors skins` picker, level-up / tier-up / max-level effects,
-  `%xprisonarmors_*%` placeholders, a developer API, and a clean upgrade path from 1.x (old configs
-  kept as `*.v1.yml`, old items converted). Requires X-Prison **2026.3.8.7+**.
-- Full documentation moved to the [X-Prison Armors wiki](https://github.com/Drawethree/X-Prison-Armors/wiki);
-  the resource is [on BuiltByBit](https://builtbybit.com/resources/x-armors-armor-progression-system.84696/).
-
----
-
 ## Events 1.0.3 — Armor Training 🛡️ (2026-09-13)
 
 - **New bundled event: Armor Training** — 2× armor XP for XPrisonArmors 2.0+ for 30 minutes, with
