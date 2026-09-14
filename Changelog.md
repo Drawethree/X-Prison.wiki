@@ -43,6 +43,10 @@
 - **Currency multipliers are exact again.** The merchant enchants multiplied through `double`,
   which rounds above ~9 quadrillion; the multiplication is now `BigDecimal` end to end.
 - All 7 enchants ship in both setup bundles.
+- **Fixed: console errors on every click inside an X-PrivateMines menu.** With Crystals or
+  Attachments installed, each click in a `/pmine` menu printed a `ClassCastException` about
+  `open-gui` — both plugins tracked "which menu is open" under the same key on the player. The keys
+  are namespaced now; pair with **X-PrivateMines 2026.4.0.1**, the fix is on both sides.
 
 ---
 
