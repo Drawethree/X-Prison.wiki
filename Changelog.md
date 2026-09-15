@@ -2,6 +2,28 @@
 
 ---
 
+## X-Prison 2026.3.10.0 — `/xprison reload` reloads addons ✨ (2026-09-15)
+
+- **Added: `/xprison reload` now reloads addons too.** It used to reload only the core modules,
+  leaving every addon on its old config until you ran its own reload command or restarted. It now
+  reloads all enabled addons right after the modules, and the console summary gained an
+  `Addons : x/y reloaded` line so a broken addon config is reported like a broken module.
+- **`/xprison reload <Addon>`** reloads a single addon by name (`/xprison reload Pets`), with tab
+  completion. Module names keep working as before.
+- **Addons Manager:** shift-click an addon to reload it.
+- **Fixed:** modules with a space in their name (`Auto Miner`, `Auto Sell`, `Mining Stats`,
+  `Pickaxe Levels/Quality/Skins`) could never be reloaded individually. `/xprison reload AutoMiner`
+  and `/xprison reload Auto Miner` both work now.
+- Enchant addons (Drill, ClusterBomb, Vanguard, …) were already covered — the enchants module
+  re-reads every registered enchant's JSON — so nothing changes for them.
+- Addons opt in through the new `XPrisonAddon#onReload()` hook (**API 1.10**); older addon builds
+  still load and are simply skipped. Update to: Pets 1.3.1, Shop 1.0.2, Black Market 1.1.1,
+  Events 1.0.4, Momentum 1.2.1, Coinflip 1.0.1, Lucky Blocks 1.0.1, Discord Sync 2.0.1,
+  Casino 1.0.1, Player Vaults 1.0.1, Crystals 1.0.1.
+- Developers: `XPrisonAPI#reloadAddon(String)` exposes the same reload programmatically.
+
+---
+
 ## X-Prison 2026.3.9.2 — Gang placeholders & menu titles 🔧 (2026-09-15)
 
 - **Fixed: `%xprison_gang_name%` showed MiniMessage tags.** `%xprison_gang_name%` and

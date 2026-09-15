@@ -64,7 +64,11 @@ No. X-Prison now parses config values leniently: an invalid or unsupported value
 
 **Q: The `/xprison reload` console output looks different now.**
 
-`/xprison reload` prints a single concise summary (e.g. `15/15 modules reloaded` and how long it took) instead of many per-module lines. Each module reloads in isolation, so if one has a bad config it's reported by name while the rest still reload. Set `debug-mode: true` in `config.yml` to bring back the full per-module detail.
+`/xprison reload` prints a single concise summary (e.g. `15/15 modules reloaded`, `11/11 addons reloaded` and how long it took) instead of many per-module lines. Each module reloads in isolation, so if one has a bad config it's reported by name while the rest still reload. Set `debug-mode: true` in `config.yml` to bring back the full per-module detail.
+
+**Q: Does `/xprison reload` reload my addons too?**
+
+Since **2026.3.10.0**, yes. Every enabled addon is reloaded right after the core modules, `/xprison reload <Addon>` reloads a single addon, and shift-clicking an addon in the Addons Manager (`/xprison` → Addons Manager) does the same. Addons opt in through the `XPrisonAddon#onReload()` hook, so update to the addon versions listed in the 2026.3.10.0 changelog entry — older addon builds still load fine but are skipped by the reload. Enchant addons need no update: the enchants module already re-reads every registered enchant's JSON.
 
 ---
 

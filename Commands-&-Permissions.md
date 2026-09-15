@@ -79,7 +79,7 @@ Set `open-for-others: false` to disable the feature entirely.
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/xprison reload [module\|all]` | `xprison.admin` | Reload the plugin or a specific module |
+| `/xprison reload [module\|addon\|all]` | `xprison.admin` | Reload the plugin, or a specific module or addon. `all` (default) reloads every module and then every enabled addon |
 | `/xprison help` | `xprison.admin` | Open the admin help GUI |
 | `/xprison store` | `xprison.admin` | Browse every X-Prison plugin, addon, enchant, dashboard, setup and bundle with prices, descriptions and clickable purchase links. Anything installed on the server is badged **PURCHASED &middot; INSTALLED**. Aliases: `addons`, `shop`, `buy` |
 | `/xprison setup` | `xprison.admin` | Open the in-game setup wizard (database, modules) |

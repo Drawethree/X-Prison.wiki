@@ -114,8 +114,9 @@ Rank-based multipliers use permission nodes: `xprison.multiplier.<rank_name>`. A
 ## Reloading the Plugin
 
 ```
-/xprison reload             → reload all modules
+/xprison reload             → reload all modules, then all enabled addons
 /xprison reload <module>    → reload a specific module (e.g. enchants, mines, ranks)
+/xprison reload <addon>     → reload a specific addon (e.g. Pets, Casino, BlackMarket)
 ```
 
 Do not use Bukkit's `/reload` — it can cause database connection leaks.

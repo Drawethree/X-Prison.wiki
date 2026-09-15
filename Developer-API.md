@@ -218,6 +218,7 @@ api.disableModule(String configKey)
 api.getLoadedAddons()                          // List<XPrisonAddon>
 api.enableAddon(String name)
 api.disableAddon(String name)
+api.reloadAddon(String name)                   // runs the addon's onReload() hook; false if unknown, disabled or it threw (API 1.10)
 api.loadAddonFromFile(File jar)                // runtime load without restart
 ```
 
@@ -276,10 +277,20 @@ public class MyAddon implements XPrisonAddon {
     public void onDisable() {
         context.getLogger().info("MyAddon disabled.");
     }
+
+    @Override
+    public void onReload() {
+        // Called by /xprison reload, /xprison reload MyAddon, the Addons Manager GUI
+        // and XPrisonAPI#reloadAddon. Re-read your config here; the addon stays enabled,
+        // so listeners, commands and runtime state survive. Core modules are reloaded first.
+        myConfig.load();
+    }
 }
 ```
 
 > **Tip:** Use `context.getDataFolder()` for your own config files. Do not read or write to X-Prison's own data folder.
+
+> `onReload()` is a `default` no-op (API 1.10+), so addons that never override it keep loading on every X-Prison version. Throw from it to have the reload summary report your addon as failed.
 
 ---
 
