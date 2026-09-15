@@ -154,7 +154,7 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%xprison_gang_name%` | Name of the player's gang (`%xprison_gang%` is an alias) |
+| `%xprison_gang_name%` | Name of the player's gang, formatted by `placeholders.gang-in-gang` / `gang-without` in `gangs.yml` and returned as legacy colour codes (`%xprison_gang%` is an alias) |
 | `%xprison_gang_value%` | Total value of the player's gang |
 | `%xprison_gang_has_gang%` | `Yes` if the player is in a gang, `No` otherwise |
 | `%xprison_gang_is_leader%` | `Yes` if the player is the gang leader, `No` otherwise |

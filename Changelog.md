@@ -2,6 +2,23 @@
 
 ---
 
+## X-Prison 2026.3.9.2 — Gang placeholders & menu titles 🔧 (2026-09-15)
+
+- **Fixed: `%xprison_gang_name%` showed MiniMessage tags.** `%xprison_gang_name%` and
+  `%xprison_gang%` handed the raw `gangs.yml` placeholder text (`<yellow>%gang%`) to PlaceholderAPI,
+  so scoreboards, tab lists and DeluxeMenus items printed `<yellow>Gang` instead of a coloured name.
+  Both now render to legacy colour codes the way `%xprison_rank%` and `%xprison_prestige%` always
+  have. The same fix covers `%xprison_prefix%`, `%xprison_battlepass_season%`,
+  `%xprison_pickaxe_quality_name%` and the per-currency `display_name` / `prefix` / `suffix`
+  placeholders.
+- **Fixed: gang menus showed their titles as literal text.** The `/gang` panel, Manage Members,
+  Manage Invites and the disband confirmation displayed a MiniMessage title such as
+  `<gradient:#ff0000:#ff5555><bold>GANG PANEL</bold></gradient>` verbatim. They now render titles
+  like every other X-Prison menu.
+- Nothing else changes — drop-in over 2026.3.9.1.
+
+---
+
 ## X-Prison 2026.3.9.1 — X-PrivateMines menu fix 🔧 (2026-09-14)
 
 - **Fixed: console errors on every click inside an X-PrivateMines menu.** With Crystals or
