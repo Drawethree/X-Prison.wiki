@@ -2,6 +2,23 @@
 
 ---
 
+## X-Prison 2026.3.10.2 — Skin status lines 🔒 (2026-09-16)
+
+- **Added: skins in `/skins` now show whether they are locked, unlocked or equipped**, the way the
+  enchant menu shows *Locked / Unlocked Enchant*. New `skins-gui.skin-item` template in
+  `pickaxe-skins.yml` with `name`, `lore` and a `status` block (`locked` / `unlocked` /
+  `equipped`).
+- The item stays the player's pickaxe with the skin's custom model data and full description, so
+  players always see what a locked skin offers.
+- Placeholders `%skin%`, `%skin_id%`, `%status%` (works in `name` too); a lore line containing
+  `%description%` expands to the skin's description lines.
+- The config updater adds the section to existing configs, keeping the previous look plus the
+  status line; both setup bundles ship it.
+- Fixed: a skin entry without a `permission` key no longer errors on click — it is unlocked for
+  everyone.
+
+---
+
 ## X-Prison 2026.3.10.1 — Skins boost procs & XP ⛏️ (2026-09-16)
 
 - **Added: Pickaxe Skins can now boost enchant procs, pickaxe XP and Battle Pass XP.** Three new

@@ -68,6 +68,38 @@ behaves. Set `enabled: false` to remove it and rely on closing the menu instead.
 
 ---
 
+## Skin status: locked, unlocked, equipped
+
+**Since 2026.3.10.2** every skin item in the menu carries a status line, the way the enchant menu
+shows *Locked / Unlocked Enchant*. The item stays the player's pickaxe with the skin's
+`custom-model-data` and full description, so players always see what a skin offers:
+
+```yaml
+skins-gui:
+  skin-item:
+    name: '%skin%'
+    lore:
+      - '%description%'
+      - ' '
+      - '%status%'
+    status:
+      locked: '<red><bold>LOCKED</bold> <gray>You have not unlocked this skin.'
+      unlocked: '<green><bold>UNLOCKED</bold> <gray>Click to equip!'
+      equipped: '<gold><bold>EQUIPPED</bold> <gray>This skin is active.'
+```
+
+- `%status%` resolves per viewing player: **locked** = missing the skin's `permission`,
+  **unlocked** = has it, **equipped** = applied to the pickaxe the menu was opened with. An
+  equipped skin shows *equipped* even if the permission has since expired.
+- `%status%` also works in `name` - e.g. `name: '%skin% %status%'` with short status strings such
+  as `<red>🔒` / `<green>✔` / `<gold>★`.
+- Other placeholders: `%skin%` (display name), `%skin_id%`. A lore line containing `%description%`
+  is replaced by the skin's description lines.
+- Clicking a locked skin plays the error sound and sends `messages.no-permission`. A skin entry
+  with no `permission` key is unlocked for everyone.
+
+---
+
 ## Boosts
 
 **Since 2026.3.10.1** a skin can carry three boosts besides its currency multipliers. Every key is
