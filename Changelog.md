@@ -6,11 +6,12 @@
 
 - **Added: skins in `/skins` now show whether they are locked, unlocked or equipped**, the way the
   enchant menu shows *Locked / Unlocked Enchant*. New `skins-gui.skin-item` template in
-  `pickaxe-skins.yml` with `name`, `lore` and a `status` block (`locked` / `unlocked` /
-  `equipped`).
+  `pickaxe-skins.yml` with `name`, `lore`, a `status` block (full line for the lore) and a
+  `status-tag` block (short tag shown in the item name), each with `locked` / `unlocked` /
+  `equipped`.
 - The item stays the player's pickaxe with the skin's custom model data and full description, so
   players always see what a locked skin offers.
-- Placeholders `%skin%`, `%skin_id%`, `%status%` (works in `name` too); a lore line containing
+- Placeholders `%skin%`, `%skin_id%`, `%status%`, `%status_tag%`; a lore line containing
   `%description%` expands to the skin's description lines.
 - The config updater adds the section to existing configs, keeping the previous look plus the
   status line; both setup bundles ship it.

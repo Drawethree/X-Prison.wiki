@@ -77,7 +77,7 @@ shows *Locked / Unlocked Enchant*. The item stays the player's pickaxe with the 
 ```yaml
 skins-gui:
   skin-item:
-    name: '%skin%'
+    name: '%skin% %status_tag%'
     lore:
       - '%description%'
       - ' '
@@ -86,13 +86,18 @@ skins-gui:
       locked: '<red><bold>LOCKED</bold> <gray>You have not unlocked this skin.'
       unlocked: '<green><bold>UNLOCKED</bold> <gray>Click to equip!'
       equipped: '<gold><bold>EQUIPPED</bold> <gray>This skin is active.'
+    status-tag:
+      locked: '<dark_gray>[<red>Locked<dark_gray>]'
+      unlocked: '<dark_gray>[<green>Unlocked<dark_gray>]'
+      equipped: '<dark_gray>[<gold>Equipped<dark_gray>]'
 ```
 
-- `%status%` resolves per viewing player: **locked** = missing the skin's `permission`,
+- The state resolves per viewing player: **locked** = missing the skin's `permission`,
   **unlocked** = has it, **equipped** = applied to the pickaxe the menu was opened with. An
   equipped skin shows *equipped* even if the permission has since expired.
-- `%status%` also works in `name` - e.g. `name: '%skin% %status%'` with short status strings such
-  as `<red>🔒` / `<green>✔` / `<gold>★`.
+- `%status%` is the full line (`status` block) meant for the lore; `%status_tag%` is the short tag
+  (`status-tag` block) meant for the name. Both work anywhere in `name` and `lore` - drop
+  `%status_tag%` from `name` if you only want the lore line.
 - Other placeholders: `%skin%` (display name), `%skin_id%`. A lore line containing `%description%`
   is replaced by the skin's description lines.
 - Clicking a locked skin plays the error sound and sends `messages.no-permission`. A skin entry

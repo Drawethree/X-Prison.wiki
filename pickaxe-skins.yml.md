@@ -123,15 +123,16 @@ skins-gui:
         - '<gray>Return to the pickaxe menu.'
   # Template for every skin drawn in the menu. The item is always the player's pickaxe with the
   # skin's custom-model-data, so players see the skin they'd get.
-  # Placeholders: %skin% (skin name), %skin_id%, %status% (one of the status lines below).
+  # Placeholders: %skin% (skin name), %skin_id%, %status% (a status line below),
+  # %status_tag% (a short status tag below - meant for the name).
   # A lore line containing %description% is replaced by the skin's own description lines.
   skin-item:
-    name: '%skin%'
+    name: '%skin% %status_tag%'
     lore:
       - '%description%'
       - ' '
       - '%status%'
-    # What %status% shows for the viewing player:
+    # The viewing player's state, used by %status% and %status_tag%:
     # locked   - missing the skin's permission (clicking sends messages.no-permission)
     # unlocked - has the permission, skin not applied to the held pickaxe
     # equipped - currently applied to the held pickaxe
@@ -139,4 +140,8 @@ skins-gui:
       locked: '<red><bold>LOCKED</bold> <gray>You have not unlocked this skin.'
       unlocked: '<green><bold>UNLOCKED</bold> <gray>Click to equip!'
       equipped: '<gold><bold>EQUIPPED</bold> <gray>This skin is active.'
+    status-tag:
+      locked: '<dark_gray>[<red>Locked<dark_gray>]'
+      unlocked: '<dark_gray>[<green>Unlocked<dark_gray>]'
+      equipped: '<dark_gray>[<gold>Equipped<dark_gray>]'
 ```
