@@ -15,6 +15,9 @@
 - `battlepass-xp-multiplier` scales Battle Pass XP from mining, like Pickaxe Quality tiers do.
 - All three stack multiplicatively with Pickaxe Quality and the Multipliers module. A missing key
   or `1.0` means no boost, so existing configs keep working unchanged.
+- Heads-up: a skin that still uses the shipped id `plasma` gets the three new keys filled in from
+  the defaults (`1.1` / `1.25` / `1.1`) by the config updater on first start — set them to `1.0`
+  if you don't want it boosted. Skins with any other id are left untouched.
 - The shipped `plasma` skin and both setup bundles define the new keys with matching lore.
 - Skin currency multipliers now apply in exact decimal math on OP-scale payouts.
 - Developers (**API 1.10**): `PickaxeSkin#getEnchantProcMultiplier()`, `#getPickaxeExpMultiplier()`,
