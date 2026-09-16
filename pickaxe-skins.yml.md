@@ -28,7 +28,12 @@ sounds:
 # - name: Display name (supports color codes)
 # - description: Lore shown in the GUI
 # - custom-model-data: Required value to match resource pack
-# - multipliers: Boosts to in-game currencies
+# - multipliers: Boosts to in-game currencies while mining (1.5 = +50%)
+# - enchant-proc-multiplier: Boosts the proc chance of every chance-based enchant
+#   on the pickaxe (1.1 = +10% proc chance, capped at 100%). Omit or 1.0 = no boost.
+# - pickaxe-exp-multiplier: Boosts pickaxe experience earned from mining. Omit or 1.0 = no boost.
+# - battlepass-xp-multiplier: Boosts Battle Pass XP earned from mining. Omit or 1.0 = no boost.
+# All of these stack multiplicatively with Pickaxe Quality and the Multipliers module.
 # - permission: Required permission to unlock the skin
 skins:
   plasma:
@@ -40,11 +45,18 @@ skins:
       - '<gold>Money <white>1.8x'
       - '<gold>Tokens <white>2.2x'
       - '<gold>Gems <white>1.5x'
+      - ' '
+      - '<gold>Enchant Procs <white>1.1x'
+      - '<gold>Pickaxe XP <white>1.25x'
+      - '<gold>Battle Pass XP <white>1.1x'
     custom-model-data: 110
     multipliers:
       money: 1.8
       tokens: 2.2
       gems: 1.5
+    enchant-proc-multiplier: 1.1
+    pickaxe-exp-multiplier: 1.25
+    battlepass-xp-multiplier: 1.1
     permission: pickaxeskins.skin.plasma
   #corrupted:
     #name: '<gradient:#555555:#222222><bold>Corrupted Soul</bold></gradient>'
@@ -55,11 +67,18 @@ skins:
       #- '<gold>Money <white>2.1x'
       #- '<gold>Tokens <white>2.6x'
       #- '<gold>Gems <white>1.9x'
+      #- ' '
+      #- '<gold>Enchant Procs <white>1.15x'
+      #- '<gold>Pickaxe XP <white>1.5x'
+      #- '<gold>Battle Pass XP <white>1.15x'
     #custom-model-data: 111
     #multipliers:
       #money: 2.1
       #tokens: 2.6
       #gems: 1.9
+    #enchant-proc-multiplier: 1.15
+    #pickaxe-exp-multiplier: 1.5
+    #battlepass-xp-multiplier: 1.15
     #permission: pickaxeskins.skin.corrupted
 # GUI configuration for the pickaxe skins menu
 skins-gui:

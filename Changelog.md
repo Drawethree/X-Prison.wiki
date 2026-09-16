@@ -2,6 +2,26 @@
 
 ---
 
+## X-Prison 2026.3.11.0 — Skins boost procs & XP ⛏️ (2026-09-16)
+
+- **Added: Pickaxe Skins can now boost enchant procs, pickaxe XP and Battle Pass XP.** Three new
+  optional keys sit next to `multipliers` in every skin entry of `pickaxe-skins.yml`:
+  `enchant-proc-multiplier`, `pickaxe-exp-multiplier` and `battlepass-xp-multiplier`.
+- `enchant-proc-multiplier` scales the proc chance of every chance-based enchant on the pickaxe —
+  block-break enchants and the reward-multiplier enchants rolled on payouts (Token Merchant,
+  Second Hand, …), addon enchants included. Capped at 100%.
+- `pickaxe-exp-multiplier` scales pickaxe XP from every mining source (manual, area enchants,
+  Auto Miner, addon sources); API and `/pickaxelevel` admin grants are never scaled.
+- `battlepass-xp-multiplier` scales Battle Pass XP from mining, like Pickaxe Quality tiers do.
+- All three stack multiplicatively with Pickaxe Quality and the Multipliers module. A missing key
+  or `1.0` means no boost, so existing configs keep working unchanged.
+- The shipped `plasma` skin and both setup bundles define the new keys with matching lore.
+- Skin currency multipliers now apply in exact decimal math on OP-scale payouts.
+- Developers (**API 1.10**): `PickaxeSkin#getEnchantProcMultiplier()`, `#getPickaxeExpMultiplier()`,
+  `#getBattlePassXpMultiplier()`.
+
+---
+
 ## X-Prison 2026.3.10.0 — `/xprison reload` reloads addons ✨ (2026-09-15)
 
 - **Added: `/xprison reload` now reloads addons too.** It used to reload only the core modules,

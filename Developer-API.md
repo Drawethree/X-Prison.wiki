@@ -413,6 +413,15 @@ double tokenBonus = quality.getCurrencyMultiplier(pickaxe, "tokens");
 // PlayerPickaxeQualityUpgradeEvent is cancellable and its cost is mutable, so an addon can
 // block an upgrade or discount it before the player is charged.
 
+// A skin's boosts (API 1.10). Each is 1.0 when the skin does not define it. The core already
+// applies them - read them for lore/placeholders, do not multiply again.
+api.getPickaxeSkinsApi().getPickaxeSkin(pickaxe).ifPresent(skin -> {
+    double tokens = skin.getMultiplier("tokens");        // 0.0 when not defined
+    double procs  = skin.getEnchantProcMultiplier();     // scales every chance-based enchant's chance
+    double exp    = skin.getPickaxeExpMultiplier();      // mining pickaxe XP (never API grants)
+    double bpXp   = skin.getBattlePassXpMultiplier();    // Battle Pass XP from mining
+});
+
 // Currencies can be capped, so credit and report what was ACTUALLY added — otherwise a
 // "you earned %amount%" message overstates the payout whenever the cap clamps it.
 BigDecimal credited = api.getCurrencyApi()

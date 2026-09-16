@@ -1,6 +1,6 @@
 # Pickaxe Skins
 
-The Pickaxe Skins module lets players apply cosmetic skins to their pickaxes. Each skin can optionally carry passive currency multipliers (money, tokens, gems), making them both cosmetic and progression upgrades. Skins are permission-gated and use custom model data for resource-pack textures.
+The Pickaxe Skins module lets players apply cosmetic skins to their pickaxes. Each skin can optionally carry passive boosts — currency multipliers (money, tokens, gems), an enchant proc chance multiplier, a pickaxe XP multiplier and a Battle Pass XP multiplier — making them both cosmetic and progression upgrades. Skins are permission-gated and use custom model data for resource-pack textures.
 
 ---
 
@@ -10,7 +10,7 @@ The Pickaxe Skins module lets players apply cosmetic skins to their pickaxes. Ea
 |---------|---------|
 | Storage | Database |
 | Cosmetic | Yes — custom model data for resource-pack textures |
-| Stat boosts | Optional per-skin currency multipliers |
+| Stat boosts | Optional per-skin currency, enchant proc, pickaxe XP and Battle Pass XP multipliers |
 | GUI | 4-row inventory menu |
 | Default skin | Players can reset to the default (no skin) |
 
@@ -68,9 +68,30 @@ behaves. Set `enabled: false` to remove it and rely on closing the menu instead.
 
 ---
 
+## Boosts
+
+**Since 2026.3.11.0** a skin can carry three boosts besides its currency multipliers. Every key is
+optional; a missing key or `1.0` means no boost, and `0` or a negative value is treated as no boost
+rather than silencing anything.
+
+| Key | What it scales | Applies to |
+|---|---|---|
+| `multipliers.<currency>` | Currency earned while mining | Payouts with cause `MINING` (own pickaxe only) |
+| `enchant-proc-multiplier` | Proc chance of every chance-based enchant on the pickaxe | Block-break enchants (Explosive, Laser, Key Finder, Salary, …) **and** the reward-multiplier enchants rolled on payouts (Token Merchant, Gem Merchant, Second Hand, …). Addon enchants included. The boosted chance is capped at 100%; enchants that always trigger are unaffected. |
+| `pickaxe-exp-multiplier` | Pickaxe XP ([Pickaxe Levels](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Levels)) | Every mining source — manual swings, area enchants, Auto Miner and addon-registered sources. XP granted through the API or `/pickaxelevel` admin commands is never scaled. |
+| `battlepass-xp-multiplier` | Battle Pass XP | Mining XP only (`XpSource.MINING`), the same as Pickaxe Quality tiers. |
+
+`enchant-proc-multiplier: 1.1` turns a 5% Key Finder into 5.5%; `2.0` doubles every proc chance.
+The enchant menu keeps showing the enchant's base chance.
+
+All boosts stack multiplicatively with [Pickaxe Quality](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Quality)
+tiers and the [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipliers) module.
+
+---
+
 ## Configuration Tips
 
-**Defining skins** — each skin entry in `pickaxe-skins.yml` needs a name, display info, and an optional `multipliers` block:
+**Defining skins** — each skin entry in `pickaxe-skins.yml` needs a name, display info, and any of the optional boosts:
 
 ```yaml
 skins:
@@ -80,13 +101,23 @@ skins:
       - "<gold>Money <white>1.8x"
       - "<gold>Tokens <white>2.2x"
       - "<gold>Gems <white>1.5x"
+      - " "
+      - "<gold>Enchant Procs <white>1.1x"
+      - "<gold>Pickaxe XP <white>1.25x"
+      - "<gold>Battle Pass XP <white>1.1x"
     custom-model-data: 110
     multipliers:
       money: 1.8
       tokens: 2.2
       gems: 1.5
+    enchant-proc-multiplier: 1.1
+    pickaxe-exp-multiplier: 1.25
+    battlepass-xp-multiplier: 1.1
     permission: "pickaxeskins.skin.plasma"
 ```
+
+The description is plain lore — there is no placeholder that expands the numbers, so keep the lines in
+sync with the values by hand.
 
 **Removing a skin** — delete its block from `skins` and restart. From **2026.3.2.6** onwards a deleted
 skin stays deleted; older versions wrote the shipped `plasma` skin back into your file on every
@@ -101,7 +132,7 @@ Skin** in the menu. The skin's multipliers stop applying as soon as it is gone f
 
 **Custom model data** — set `custom-model-data` to the model ID defined in your resource pack. Set to `0` for no custom texture.
 
-**Multiplier stacking** — skin multipliers stack multiplicatively with the Multipliers module (rank, global, player). A skin with `tokens: 2.2` on top of a 1.5× token global multiplier results in `2.2 × 1.5 = 3.3×` effective tokens.
+**Multiplier stacking** — skin multipliers stack multiplicatively with the Multipliers module (rank, global, player) and Pickaxe Quality. A skin with `tokens: 2.2` on top of a 1.5× token global multiplier results in `2.2 × 1.5 = 3.3×` effective tokens. The same goes for the proc / pickaxe XP / Battle Pass XP boosts against a Quality tier that boosts the same thing.
 
 **GUI layout** — configure `gui-rows`, item slots, and filler material in `pickaxe-skins.yml`. The default layout uses slots `[12,13,14,21,22,23]` in a 4-row GUI.
 
