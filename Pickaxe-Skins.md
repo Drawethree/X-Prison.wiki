@@ -70,7 +70,7 @@ behaves. Set `enabled: false` to remove it and rely on closing the menu instead.
 
 ## Boosts
 
-**Since 2026.3.11.0** a skin can carry three boosts besides its currency multipliers. Every key is
+**Since 2026.3.10.1** a skin can carry three boosts besides its currency multipliers. Every key is
 optional; a missing key or `1.0` means no boost, and `0` or a negative value is treated as no boost
 rather than silencing anything.
 

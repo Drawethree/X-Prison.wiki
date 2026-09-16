@@ -2,7 +2,7 @@
 
 ---
 
-## X-Prison 2026.3.11.0 — Skins boost procs & XP ⛏️ (2026-09-16)
+## X-Prison 2026.3.10.1 — Skins boost procs & XP ⛏️ (2026-09-16)
 
 - **Added: Pickaxe Skins can now boost enchant procs, pickaxe XP and Battle Pass XP.** Three new
   optional keys sit next to `multipliers` in every skin entry of `pickaxe-skins.yml`:
