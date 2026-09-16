@@ -2,7 +2,7 @@
 
 ---
 
-## X-Prison 2026.3.11.0 — One clock for the whole plugin 🕒 (2026-09-17)
+## X-Prison 2026.3.10.2 — Global time settings & skin status lines 🕒 (2026-09-16)
 
 - **Added: `time:` section in `config.yml`** — one global `timezone`, `date-format`,
   `duration-units` (short countdown labels) and `unit-names` (full unit names) for the whole
@@ -22,11 +22,6 @@
 - **Fixed:** the gang invites menu showed invite times on a 12-hour clock with no AM/PM marker, and
   `00:00:00` for every invite loaded after a restart. Both fixed.
 - **API 1.10:** new `XPrisonAPI#getTimeApi()` — see [Developer API](Developer-API#time-api-110).
-
----
-
-## X-Prison 2026.3.10.2 — Skin status lines 🔒 (2026-09-16)
-
 - **Added: skins in `/skins` now show whether they are locked, unlocked or equipped**, the way the
   enchant menu shows *Locked / Unlocked Enchant*. New `skins-gui.skin-item` template in
   `pickaxe-skins.yml` with `name`, `lore`, a `status` block (full line for the lore) and a

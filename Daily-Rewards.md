@@ -33,7 +33,7 @@ The Daily Rewards module gives players a reason to log in **every day**. Each da
 - Claiming again the **next** day increases the streak and advances to the next cycle day.
 - The cycle **loops**: after the last day it returns to day 1 (the streak keeps counting up).
 - **Missing a day** resets the streak back to 1 on the next claim.
-- A "day" is defined by `reset-hour` in the time zone set by `time.timezone` in [config.yml](config.yml) (claims before the reset hour count toward the previous day). The old per-module `timezone` key was removed in 2026.3.11.0.
+- A "day" is defined by `reset-hour` in the time zone set by `time.timezone` in [config.yml](config.yml) (claims before the reset hour count toward the previous day). The old per-module `timezone` key was removed in 2026.3.10.2.
 
 ---
 
