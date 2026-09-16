@@ -222,7 +222,7 @@ input:
 
 ```yaml
 limits:
-  daily-net-loss-cap: 0      # stop a player once they are this far down today; 0 = no cap
+  daily-net-loss-cap: 0      # stop a player once they are this far down today (midnight in time.timezone from config.yml); 0 = no cap
   bypass-permission: "xprison.casino.bypass.limits"
 ```
 

@@ -712,6 +712,8 @@ Edit the most important `config.yml` options live without opening files or resta
 | Plugin Prefix | The `[X-PRISON]` prefix string (MiniMessage format; also available as `%xprison_prefix%` via PlaceholderAPI) |
 | Player Data Save Interval | How often (minutes) all online player data is auto-saved as a safety checkpoint; set to `0` to disable |
 
+**Time & dates** (1.7.0, X-Prison 2026.3.10.2+) — the core's `time:` section: the time zone every reset, season date, menu date and log file runs on; the date format for menus; the short countdown labels (`d/h/m/s` + separator) and the full unit names (`Seconds`, `Minutes`, …). The zone is validated in the browser and shows the current time in that zone; labels preview as you type. Daily Rewards and Quests no longer carry a zone of their own - their reset hours use this one.
+
 **Supported Pickaxes** — the list of material names (e.g. `DIAMOND_PICKAXE`) that X-Prison enchants can be applied to. Add or remove entries with the dynamic list editor.
 
 **Main Command Aliases** — additional aliases for the `/xprison` command (e.g. `prison`, `xp`). Takes effect after a server restart.

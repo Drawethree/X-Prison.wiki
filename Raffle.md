@@ -13,8 +13,9 @@ the pool is destroyed.
 ## How it works
 
 1. A round opens and is announced to everyone. Its length is decided by the local time it starts at
-   (`schedule.bands`): out of the box **1h from 15:00, 2h from 19:00 and 3h from 23:00**
-   (`America/New_York`). Bands wrap around midnight, so the last band applies until the first.
+   (`schedule.bands`): out of the box **1h from 15:00, 2h from 19:00 and 3h from 23:00**, read in
+   the time zone set by `time.timezone` in X-Prison's [config.yml](config.yml). Bands wrap around
+   midnight, so the last band applies until the first.
 2. Players buy tickets from `/raffle` or with `/raffle buy <amount>`. Every ticket is one entry.
 3. Reminders are broadcast at the configured marks before the draw (`10m`, `5m`, `1m`).
 4. When every ticket is sold, entries close ("Sold out") but the draw still happens on schedule.
@@ -65,7 +66,7 @@ tickets:
 limits:
   max-per-person: 500
   count-alts-by-ip: true
-  confirm-from: 50
+  confirm-from: 100
 ```
 
 - `price`, `capacity` and `winner-share-percent` are copied into a round when it opens, so a reload
@@ -80,7 +81,6 @@ limits:
 
 ```yaml
 schedule:
-  timezone: America/New_York
   break-between-rounds: 5m
   fallback-duration: 1h
   bands:

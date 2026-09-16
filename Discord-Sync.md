@@ -280,7 +280,7 @@ server-health:
 | `chat-sync.mc-to-discord-format` | Format for messages sent from Minecraft to Discord |
 | `chat-sync.discord-to-mc-format` | MiniMessage format for messages sent from Discord to Minecraft |
 | `leaderboards.schedule` | `HOURLY`, `DAILY`, or `WEEKLY` |
-| `leaderboards.post-time` | `HH:mm` (24-hour, server local time) — when the daily/weekly post fires |
+| `leaderboards.post-time` | `HH:mm` (24-hour, in the `time.timezone` from X-Prison's [config.yml](config.yml); 2.0.2+) — when the daily/weekly post fires |
 | `leaderboards.top` | How many entries per leaderboard |
 | `leaderboards.boards` | Which leaderboards to post: `RANK`, `PRESTIGE`, `REBIRTH`, `GANGS` |
 | `leaderboards.currencies` | Internal currency names to include as leaderboard boards |

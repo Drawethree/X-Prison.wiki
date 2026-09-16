@@ -46,7 +46,6 @@ countdown to the next opening.
 ```yaml
 schedule:
   mode: SCHEDULED
-  timezone: ''                      # empty = server default
   scheduled:
     open-at: [ '12:00', '18:00', '22:00' ]   # fixed daily times (HH:mm)
     every: 6h                                # used only when open-at is empty
@@ -312,6 +311,10 @@ In `ALWAYS_OPEN` mode the `rotation` announcement is the one that fires on each 
 ## Notes
 
 - All strings are **MiniMessage**; legacy `&` codes also work.
+- Since 1.2.0 the `open-at` clock times use the time zone set by `time.timezone` in X-Prison's
+  [config.yml](config.yml), and every countdown uses the unit labels under `time.duration-units`
+  there. Only `time-format.unknown` (shown when there is no countdown at all) stays in
+  `blackmarket.yml`; the old `schedule.timezone` and `time-format` label keys are ignored.
 - Prices are handled with exact decimal arithmetic, so OP-scale values stay precise.
 - The market never charges a player who cannot fit the items — inventory space is checked first.
 - State is single-server. Running several servers off one folder is not supported.
