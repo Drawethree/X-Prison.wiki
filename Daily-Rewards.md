@@ -12,7 +12,7 @@ The Daily Rewards module gives players a reason to log in **every day**. Each da
 | Cycle | **Unlimited** number of days |
 | Streaks | Tracks current & longest streak, resets if a day is missed |
 | Milestones | Bonus rewards at any streak values you choose |
-| Day boundary | Configurable timezone & reset hour |
+| Day boundary | `reset-hour`, evaluated in the global `time.timezone` from `config.yml` |
 | Battle Pass XP | Configurable per claim |
 | Join prompt | Players are notified on join when a reward is ready |
 
@@ -33,7 +33,7 @@ The Daily Rewards module gives players a reason to log in **every day**. Each da
 - Claiming again the **next** day increases the streak and advances to the next cycle day.
 - The cycle **loops**: after the last day it returns to day 1 (the streak keeps counting up).
 - **Missing a day** resets the streak back to 1 on the next claim.
-- A "day" is defined by the configurable `timezone` and `reset-hour` (claims before the reset hour count toward the previous day).
+- A "day" is defined by `reset-hour` in the time zone set by `time.timezone` in [config.yml](config.yml) (claims before the reset hour count toward the previous day). The old per-module `timezone` key was removed in 2026.3.11.0.
 
 ---
 
@@ -42,8 +42,7 @@ The Daily Rewards module gives players a reason to log in **every day**. Each da
 There is **no cap** on the cycle length or the number of milestones.
 
 ```yaml
-timezone: ""        # empty = server timezone, or e.g. "Europe/Bratislava"
-reset-hour: 0       # hour a new claim becomes available
+reset-hour: 0       # hour a new claim becomes available (time zone: time.timezone in config.yml)
 pass-xp: 100        # Battle Pass XP granted per claim
 
 cycle:

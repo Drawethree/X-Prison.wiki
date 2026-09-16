@@ -22,9 +22,8 @@ weekly:
   count: 2
 
 rotation:
-  # Empty = server's system timezone. Otherwise an IANA id, e.g. "Europe/Bratislava".
-  timezone: ""
-  # Hour (0-23) at which daily quests reset.
+  # Hour (0-23) at which daily quests reset. All reset times are evaluated in the time zone
+  # set by time.timezone in config.yml.
   daily-reset-hour: 0
   # Day and hour at which weekly quests reset.
   weekly-reset-day: MONDAY

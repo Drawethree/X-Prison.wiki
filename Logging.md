@@ -74,7 +74,9 @@ java.lang.ClassNotFoundException: dev.drawethree.xprison.enchants.declarative.De
 [2026-07-27 16:56:21.895] [INFO ] [Server thread       ] [Addon:AnimatedEnchants2] Animated Enchants 2 enabled — registered 4/4 enchants.
 ```
 
-Each line carries the time, the level, the thread it came from, and its source. The source is `Core`
+Each line carries the time, the level, the thread it came from, and its source. Timestamps - and the
+daily rollover, the archive file names and `/xprison logs dump` names - follow `time.timezone` in
+[config.yml](config.yml), so a server hosted abroad can keep its logs in the owner's local time. The source is `Core`
 for X-Prison itself and `Addon:<Name>` for an add-on — **add-on output lands in the same file**, so
 when a customer reports "enchants are broken" you can see the core and the add-on side by side.
 

@@ -77,6 +77,7 @@ api.getMiningStatsApi()   // Per-player mining rates (blocks/sec, income/min)
 api.getHistoryApi()       // The player history log
 api.getVirtualBlocksApi() // Packet (virtual) mine blocks
 api.getTextApi()          // MiniMessage rendering that also works on Spigot
+api.getTimeApi()          // 1.10 - the server's time zone, date format and duration labels
 
 api.getPluginVersion()    // e.g. "2026.3.8.5"
 api.getModules()          // every module and whether it is enabled
@@ -482,6 +483,39 @@ if (text.isRich()) {
 > and 46 through `stripColor`. Use `stripTags()` for every length check and name comparison.
 
 All methods are thread-safe and never throw on malformed input.
+
+---
+
+## Time API (1.10)
+
+Everything time-related in X-Prison runs on one clock: the `time:` section of
+[config.yml](config.yml) sets the zone every reset and season date is evaluated in, the pattern
+dates are shown with, and the labels countdowns and unit names use. Addons that show cooldowns,
+countdowns or timestamps should render them through this API, so a server that reads `5 min` in
+one menu never reads `5m` in another, and a translated server never leaks an English `Minutes`.
+
+```java
+XPrisonTimeAPI time = api.getTimeApi();
+
+ZoneId zone = time.getZone();                       // configured zone, or the system zone
+LocalDate today = time.now().toLocalDate();         // "today" as the server owner defines it
+
+String left = time.formatDuration(remainingSeconds);            // "1d 4h 20m 5s" - zero units omitted
+String when = time.formatDateTime(Instant.ofEpochMilli(at));    // "2026/09/17 21:05:00" by default
+String unit = time.getUnitName(TimeUnit.MINUTES);               // "Minutes", or whatever the owner set
+String give = time.formatAmount(5, TimeUnit.MINUTES);           // "5 Minutes"
+```
+
+| Method | Description |
+|--------|-------------|
+| `getZone()` | The configured `ZoneId`; the server's system zone when `time.timezone` is empty |
+| `now()` | Current `ZonedDateTime` in that zone |
+| `formatDuration(long seconds)` | Countdown with `time.duration-units`; zero and negative render as `0s` |
+| `formatDateTime(Instant)` | Timestamp with `time.date-format` in the configured zone |
+| `getUnitName(TimeUnit)` | Display name from `time.unit-names`, or the capitalised unit name |
+| `formatAmount(long, TimeUnit)` | `amount + " " + unit name` |
+
+All methods are thread-safe and reflect the current configuration after `/xprison reload`.
 
 ---
 

@@ -88,8 +88,6 @@ gui:
 
   format:
     number: '#,##0'
-    # A zero leading unit is dropped, so 45 minutes reads as '45m'.
-    duration: '%days%d %hours%h %minutes%m'
 
   buttons:
     previous-page:

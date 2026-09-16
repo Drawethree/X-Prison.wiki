@@ -10,9 +10,8 @@
 #  Enable/disable the whole module in config.yml -> modules.dailyrewards
 # ============================================================================
 
-# Empty = server's system timezone. Otherwise an IANA id, e.g. "Europe/Bratislava".
-timezone: ""
-# Hour (0-23) at which a new claim becomes available.
+# Hour (0-23) at which a new claim becomes available, in the time zone set by
+# time.timezone in config.yml.
 reset-hour: 0
 # Battle Pass XP granted on each claim (0 to disable).
 pass-xp: 100

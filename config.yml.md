@@ -45,6 +45,30 @@ number-format:
     - O
     - N
     - D
+# Time and date settings shared by the whole plugin. One clock everywhere: daily reward and quest
+# resets, Battle Pass season start/end, dates shown in menus (/history, gang invites), the
+# plugin's own log files, and every countdown or time unit a player sees.
+time:
+  # IANA time-zone id, e.g. UTC, Europe/Berlin, America/New_York. Empty = the server's system zone.
+  timezone: ""
+  # How dates are shown in menus. Java DateTimeFormatter syntax (yyyy = year, MM = month,
+  # dd = day, HH = 24-hour, hh = 12-hour, mm = minute, ss = second, a = AM/PM).
+  date-format: "yyyy/MM/dd HH:mm:ss"
+  # Short labels for countdowns such as mine resets, cooldowns and remaining AutoMiner time.
+  # Zero units are skipped, so 1 day 5 minutes renders as "1d 5m".
+  duration-units:
+    day: "d"
+    hour: "h"
+    minute: "m"
+    second: "s"
+    separator: " "
+  # Full unit names used where an amount is quoted with its unit, e.g. "x2 Multiplier for 5 Minutes"
+  # or the %timeunit% placeholder in autominer.yml.
+  unit-names:
+    seconds: "Seconds"
+    minutes: "Minutes"
+    hours: "Hours"
+    days: "Days"
 # Should plugin send your server data to bStats ? (https://bstats.org/)
 enable-metrics: false
 # Database type (H2, SQLite, MySQL)

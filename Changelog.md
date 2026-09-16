@@ -2,6 +2,29 @@
 
 ---
 
+## X-Prison 2026.3.11.0 — One clock for the whole plugin 🕒 (2026-09-17)
+
+- **Added: `time:` section in `config.yml`** — one global `timezone`, `date-format`,
+  `duration-units` (short countdown labels) and `unit-names` (full unit names) for the whole
+  plugin. See [config.yml](config.yml).
+- `time.timezone` now drives the daily reward reset, daily/weekly quest resets, Battle Pass season
+  start/end and its daily mining-XP cap (both previously stuck on the JVM zone), every date shown
+  in a menu and the plugin's own log files (line timestamps, session header, daily rollover,
+  `/xprison logs dump` names).
+- Countdowns, cooldowns and unit names are translatable: `/multiplier`, `/autominer give` and the
+  AutoMiner `%timeunit%` placeholder no longer leak raw English `MINUTES`.
+- **Removed keys:** `timezone` in `dailyrewards.yml`, `rotation.timezone` in `quests.yml`,
+  `gui.format.duration` in `milestones.yml`. Leftover values are ignored with one console line
+  pointing to `config.yml`.
+- **Changed:** AutoMiner remaining time (`/autominer`, `%xprison_autominer_time%`) omits zero units
+  like every other countdown — `0d 0h 5m 0s` is now `5m`. `/history` dates drop milliseconds
+  unless `time.date-format` says otherwise.
+- **Fixed:** the gang invites menu showed invite times on a 12-hour clock with no AM/PM marker, and
+  `00:00:00` for every invite loaded after a restart. Both fixed.
+- **API 1.10:** new `XPrisonAPI#getTimeApi()` — see [Developer API](Developer-API#time-api-110).
+
+---
+
 ## X-Prison 2026.3.10.2 — Skin status lines 🔒 (2026-09-16)
 
 - **Added: skins in `/skins` now show whether they are locked, unlocked or equipped**, the way the

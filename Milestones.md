@@ -226,7 +226,7 @@ its own name, description and icon until you give it an entry here.
 button — takes a `material`, an optional base64 head `texture`, and optional `custom-model-data`.
 
 **Also configurable:** the command `aliases`, a `permission` per track so a tab can be staff-only,
-`format.number` and `format.duration`, the progress bar length, symbol, wrapper and percent format,
+`format.number` (playtime renders through `time.duration-units` in [config.yml](config.yml)), the progress bar length, symbol, wrapper and percent format,
 and every line under `status`.
 
 **Long ladders.** With `open-on-next-unclaimed: true` the menu opens on the page holding the

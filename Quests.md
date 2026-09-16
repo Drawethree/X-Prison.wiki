@@ -14,7 +14,7 @@ Quests are tracked automatically by listening to what players already do across 
 | Categories | Daily, Weekly, Permanent |
 | Quests | **Unlimited** — define as many as you like |
 | Daily/Weekly size | Configurable random, weighted selection per player |
-| Rotation | Daily and weekly, with configurable timezone & reset time |
+| Rotation | Daily and weekly, with configurable reset day & hour (in the global `time.timezone`) |
 | Rewards | Reward bundle (commands + messages + sound) per quest |
 | Battle Pass XP | Configurable per quest |
 | Reroll | `/quests reroll` (permission-gated) |
@@ -59,7 +59,7 @@ Each quest has a `type` that decides what it tracks. An optional `filter` narrow
 | `WEEKLY` | Each player gets `weekly.count` random quests, re-rolled automatically every week |
 | `PERMANENT` | Every permanent quest is always active until completed |
 
-Daily and weekly selections are **weighted** by each quest's `weight` (higher = more likely to be picked). Rotation timing is controlled under `rotation:` in `quests.yml` (timezone, daily reset hour, weekly reset day & hour).
+Daily and weekly selections are **weighted** by each quest's `weight` (higher = more likely to be picked). Rotation timing is controlled under `rotation:` in `quests.yml` (daily reset hour, weekly reset day & hour), evaluated in the time zone set by `time.timezone` in [config.yml](config.yml). The old `rotation.timezone` key was removed in 2026.3.11.0.
 
 ---
 

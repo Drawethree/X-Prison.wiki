@@ -89,7 +89,7 @@ They are all configurable on the upgrade item's lore in `autominer.yml`.
 
 | Placeholder | Returns |
 |-------------|---------|
-| `%xprison_autominer_time%` | Time remaining, human-readable (e.g. `1h 23m 45s`) |
+| `%xprison_autominer_time%` | Time remaining, human-readable (e.g. `1h 23m 45s`; zero units omitted, labels from `time.duration-units` in `config.yml`) |
 
 ---
 
