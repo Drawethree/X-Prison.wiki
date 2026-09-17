@@ -2,6 +2,30 @@
 
 ---
 
+## Addons & Dashboard — one clock everywhere 🕒 (2026-09-17)
+
+Companion releases to X-Prison 2026.3.10.2: every addon that shows a countdown, a date or a time
+unit now renders it through the new `XPrisonAPI#getTimeApi()`, so the `time:` section in the core's
+[config.yml](config.yml) is the only place a server owner sets a zone or translates `d/h/m/s`.
+All of these require X-Prison 2026.3.10.2 or newer.
+
+- **Events 1.0.5** — bossbar, `/events` and `%time%` countdowns use the global labels. **Update
+  together with the core:** 1.0.4 used an internal core helper that 2026.3.10.2 removed and logs
+  an error every bossbar tick on the new core.
+- **Black Market 1.2.0** — `schedule.timezone` and the `time-format` label keys are gone (only
+  `time-format.unknown` stays); `open-at` windows run in the global zone. Leftover keys log one
+  console line. See [Black Market](Black-Market).
+- **Coinflip 1.0.2** — lobby age and exclusion wait use the global labels.
+- **Dashboard 1.7.2** — *Settings → General → Time & dates* card (zone validated in the browser
+  with a live "now in that zone" preview, label previews, 400 on an invalid zone or pattern); the
+  Daily Rewards and Quests pages lost their own zone fields; Settings and the Daily Rewards /
+  Quests / Battle Pass settings tabs use the full width; version under the logo. See
+  [Dashboard](Dashboard).
+- **OP Prison Server Setup 1.1.2** — both editions ship the new `time:` section and drop the
+  per-file zones; the With Plugins edition carries the current core and addon jars.
+
+---
+
 ## Raffle — Upcoming New addon: timed ticket raffles 🎟️ (NOT RELEASED)
 
 - **New premium addon.** Players buy tickets into a shared pool; when the round timer ends one ticket
