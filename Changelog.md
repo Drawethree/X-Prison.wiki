@@ -2,7 +2,30 @@
 
 ---
 
-## X-Prison 2026.3.10.2 — Global time settings & skin status lines 🕒 (2026-09-16)
+## Raffle 1.0.0 — New addon: timed ticket raffles 🎟️ (2026-09-17)
+
+- **New premium addon.** Players buy tickets into a shared pool; when the round timer ends one ticket
+  is drawn at random, the winner receives a configurable share of the pool (70 % out of the box) and
+  the rest is destroyed — a currency sink with a jackpot. See [Raffle](Raffle).
+- **Rounds run themselves** on a time-of-day schedule (`schedule.bands`: 1h from 15:00, 2h from
+  19:00, 3h overnight by default, read in the global `time.timezone`) with a break between rounds.
+  Quiet rounds are extended instead of drawn until a minimum ticket count or an extension cap is hit.
+- **Menu:** rules paper, buy emerald (left-click 1, right-click 10, shift-click the maximum with a
+  confirmation), a live "Current Raffle" item with pool, winner's share, your tickets, win chance,
+  sold/capacity, time left and next-round countdown, and a winners history of player heads.
+- **Limits:** price, capacity and per-person cap; accounts buying from the same connection share
+  one cap (`limits.count-alts-by-ip`), with `xprison.raffle.bypass.alts` / `.bypass.limit`.
+- **Announcements** for round open, reminders, extensions, sold out, winner (broadcast + title to
+  everyone, personal title to the winner), no winner and cancellations — every one toggleable.
+- **Admin:** `/raffle start|draw|cancel|extend <time>|info|history|give|take|reload`; `/xprison reload`
+  reloads it too. PlaceholderAPI expansion `xprisonraffle`.
+- **Crash safe:** tickets are stored in X-Prison's database before a purchase is final; a round that
+  ended while the server was down is drawn on the next start.
+- Requires X-Prison `2026.3.10.2` (its default currency is `credits`, which 2026.3.10.2 ships).
+
+---
+
+## X-Prison 2026.3.10.2 — Credits currency, global time settings & skin status lines ✪ (2026-09-16)
 
 - **Added: `time:` section in `config.yml`** — one global `timezone`, `date-format`,
   `duration-units` (short countdown labels) and `unit-names` (full unit names) for the whole
@@ -22,6 +45,15 @@
 - **Fixed:** the gang invites menu showed invite times on a 12-hour clock with no AM/PM marker, and
   `00:00:00` for every invite loaded after a restart. Both fixed.
 - **API 1.10:** new `XPrisonAPI#getTimeApi()` — see [Developer API](Developer-API#time-api-110).
+- **Added: Credits ship as a default currency** in `currencies.yml`, next to Money, Tokens and
+  Gems. Players start with `0` and nothing in the plugin is priced in credits - they are the
+  premium / store currency, paid out by `/credits give`, store commands, votes or crates.
+- Same `/credits balance|pay|withdraw|top` commands, `%xprison_currency_credits_*%`
+  placeholders, leaderboard, multiplier caps and dashboard editing as every other currency.
+  Physical note is a Nether Star; prefix `✪`; transferable.
+- Existing servers are not changed - the currency list is never touched by the config updater.
+  Paste the `credits:` block from [currencies.yml](currencies.yml) to add it; both setup bundles
+  include it.
 - **Added: skins in `/skins` now show whether they are locked, unlocked or equipped**, the way the
   enchant menu shows *Locked / Unlocked Enchant*. New `skins-gui.skin-item` template in
   `pickaxe-skins.yml` with `name`, `lore`, a `status` block (full line for the lore) and a

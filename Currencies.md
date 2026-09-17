@@ -1,6 +1,6 @@
 # Currencies
 
-The Currencies module is the economic backbone of X-Prison. It manages one or more currency types (money, tokens, gems, or any custom currency you define), handles player balances, physical item redemption, and player-to-player transfers.
+The Currencies module is the economic backbone of X-Prison. It manages one or more currency types (money, tokens, gems, credits, or any custom currency you define), handles player balances, physical item redemption, and player-to-player transfers.
 
 ---
 
@@ -8,16 +8,16 @@ The Currencies module is the economic backbone of X-Prison. It manages one or mo
 
 | Feature | Details |
 |---------|---------|
-| Default currencies | Money, Tokens, Gems |
+| Default currencies | Money, Tokens, Gems, Credits |
 | Storage | Database (H2 / SQLite / MySQL) |
 | Custom currencies | Yes — via API or `currencies.yml` |
-| Physical items | Yes — right-click a paper/sunflower/emerald item |
+| Physical items | Yes — right-click a paper/sunflower/emerald/nether star item |
 
 ---
 
 ## Commands
 
-Each currency gets its own root command named after its key in `currencies.yml` (defaults: `/money`, `/tokens`, `/gems`). `/<currency>` on its own shows your balance.
+Each currency gets its own root command named after its key in `currencies.yml` (defaults: `/money`, `/tokens`, `/gems`, `/credits`). `/<currency>` on its own shows your balance.
 
 ```
 /<currency> balance [player]
@@ -58,8 +58,21 @@ either — a note is a transfer by another route, so both doors are closed. Use 
 gates progression, so a ladder cannot simply be bought for someone by a richer friend.
 
 Defaults to `true` when the key is missing, so an existing `currencies.yml` changes nothing on
-update. The **shipped** file binds `money` and `gems` and leaves `tokens` transferable - the bundled
-economy uses tokens as the trade currency and the other two as progression.
+update. The **shipped** file binds `money` and `gems` and leaves `tokens` and `credits` transferable - the
+bundled economy uses tokens as the trade currency, the other two as progression, and credits as the
+premium currency.
+
+### Credits
+
+`credits` ships as the **premium / store currency** (since 2026.3.10.2). Players start with `0`, and
+nothing in the plugin is priced in credits, so they only enter the economy through `/credits give`,
+your store commands (Tebex, CraftingStore, ...), votes, crates or reward entries you point at them.
+They get the same commands, placeholders (`%xprison_currency_credits_bal%`), leaderboard, multiplier
+caps and dashboard editing as every other currency.
+
+The currency list is yours, so the config updater never adds entries to it: a server updating from an
+older version keeps its three currencies. To add credits, paste the `credits:` block from
+[currencies.yml](currencies.yml) under `currencies:` and run `/xprison reload`.
 
 ---
 
@@ -155,7 +168,7 @@ after downtime, when you want to compensate everyone without writing a loop.
 | `%xprison_currency_<name>_prefix%` | Currency prefix symbol |
 | `%xprison_currency_<name>_suffix%` | Currency suffix symbol |
 
-Replace `<name>` with the internal currency name (e.g. `money`, `tokens`, `gems`).
+Replace `<name>` with the internal currency name (e.g. `money`, `tokens`, `gems`, `credits`).
 
 ---
 

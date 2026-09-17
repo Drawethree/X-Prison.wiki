@@ -51,10 +51,12 @@ is named once in the console.
 currency: credits
 ```
 
-The internal name of an X-Prison currency. `credits` is **not** one of the built-in currencies —
-add it to `currencies.yml` or use `tokens`, `money`, `gems` or any currency you already have. While
-the currency does not exist the console says so at startup, nobody can buy a ticket and no round
-opens; fix it and run `/raffle reload`.
+The internal name of an X-Prison currency. X-Prison `2026.3.10.2` ships `credits` as a default
+currency on fresh installs; a server upgraded from an older version has to paste the `credits:`
+block from [currencies.yml](currencies.yml) (the config updater never touches the currency list) or
+point this at `tokens`, `money`, `gems` or any currency it already has. While the currency does not
+exist the console says so at startup, nobody can buy a ticket and no round opens; fix it and run
+`/raffle reload`.
 
 ### Tickets and limits
 

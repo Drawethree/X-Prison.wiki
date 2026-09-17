@@ -104,6 +104,26 @@ currencies:
       name: '<gradient:#FFFF00:#FFD700:#FFA500>%amount% <bold>Gems</bold></gradient>'
       lore:
         - '<yellow>➥ <white>Right-Click to redeem'
+  # Credits are the premium / store currency: nothing in the plugin is priced in them, so
+  # they only enter the economy through your store, votes, crates or '/credits give'.
+  credits:
+    enabled: true
+    starting-amount: 0
+    max-amount: "1E48"  # Effectively unlimited (supports S-scale and beyond); set a plain number to impose a cap
+    display-name: "Credits"
+    format: "#.##"
+    short-format: true
+    # Bound currencies cannot be paid to another player or withdrawn as a note.
+    transferable: true
+    trim-zeros: true
+    prefix: "✪"
+    suffix: ""
+    physical-item:
+      material: NETHER_STAR
+      custom_model_data: 0
+      name: '<gradient:#FFFF00:#FFD700:#FFA500>%amount% <bold>Credits</bold></gradient>'
+      lore:
+        - '<yellow>➥ <white>Right-Click to Redeem'
 # Help menu shown to players
 currency-help-menu:
   - '<yellow><strikethrough>-------<white><strikethrough>-------<yellow><strikethrough>--------<white><strikethrough>--------<yellow><strikethrough>--------<white><strikethrough>-------<yellow><strikethrough>-------'
