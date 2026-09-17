@@ -2,7 +2,7 @@
 
 ---
 
-## Raffle 1.0.0 — New addon: timed ticket raffles 🎟️ (2026-09-17)
+## Raffle — Upcoming New addon: timed ticket raffles 🎟️ (NOT RELEASED)
 
 - **New premium addon.** Players buy tickets into a shared pool; when the round timer ends one ticket
   is drawn at random, the winner receives a configurable share of the pool (70 % out of the box) and
