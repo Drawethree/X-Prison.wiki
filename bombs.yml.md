@@ -3,6 +3,10 @@
 bomb-throw-cooldown: 3
 # How far (in blocks) a bomb flies when you right-click the air or drop it. Right-clicking a block lands it on that block.
 throw-distance: 5
+# Whether blocks destroyed by a bomb count towards the player's blocks broken.
+# true = the blocks are added to the blocks-broken counter and fire XPrisonBlockBreakEvent (block rewards, quests, Momentum, ...).
+# false = bombs still sell / collect the blocks, trigger lucky blocks and reset mines, but do not count as mined blocks.
+count-blocks-broken: false
 # Visuals of a thrown bomb
 animation:
   # Fly the TNT from the player's hand to the impact point.

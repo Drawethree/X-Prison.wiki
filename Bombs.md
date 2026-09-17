@@ -14,6 +14,7 @@ The Bombs module adds throwable explosive items that clear large areas of a mine
 | Explosion delay | Configurable per type, counted from landing (default: 3 s) |
 | Flight animation | Cosmetic TNT flies from the hand to the impact point; toggle + concurrency cap in `bombs.yml` |
 | On explode | Sells if player's AutoSell is on, else blocks go to inventory (never lost) |
+| Blocks broken | Not counted by default - `count-blocks-broken: true` makes bomb blocks count like mined blocks (block rewards, quests, Momentum) |
 | Custom model data | Yes — resource-pack compatible |
 | Throw cooldown | Configurable (default: 3 s) |
 | Where usable | Only inside a region flagged `mine-bombs: ALLOW` |
@@ -77,6 +78,12 @@ animation:
 ```
 
 The explosion itself (scanning and removing the blocks) is the expensive part and is unaffected by these keys.
+
+**Blocks broken** - by default a bomb does *not* add its blocks to the player's blocks-broken counter, the same as the AoE enchants (`countBlocksBroken: false` in their JSON). The blocks are still sold or collected, lucky blocks still roll and the mine still counts them towards its reset. Flip the key to make bombs count as mined blocks, which also fires `XPrisonBlockBreakEvent` so block rewards, quests and addons such as Momentum pick them up:
+
+```yaml
+count-blocks-broken: false
+```
 
 ---
 
