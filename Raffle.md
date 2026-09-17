@@ -5,7 +5,7 @@ a schedule that follows your server's day, IP-aware purchase limits, a browsable
 server-wide winner titles and a built-in currency sink — the winner takes their share and the rest of
 the pool is destroyed.
 
-> Requires X-Prison `2026.3.10.0+` with the **Currency** module. Drop `X-Prison-Raffle-1.0.0.jar`
+> Requires X-Prison `2026.3.10.2+` with the **Currency** module. Drop `X-Prison-Raffle-1.0.0.jar`
 > into `plugins/X-Prison/addons/` and restart. PlaceholderAPI is optional.
 
 ---
@@ -96,7 +96,8 @@ A round's length is the `duration` of the band whose `from` is the latest one at
 time the round starts. Durations are elapsed time, so daylight-saving changes never stretch a round.
 With an empty list every round lasts `fallback-duration`.
 
-> The "Rounds run 1h from 3pm ..." line of the info item in `raffle-gui.yml` is plain lore. Update it
+> The "Rounds run 1h from 15:00 ..." line of the info item in `raffle-gui.yml` is plain lore (its
+> `%timezone%` shows the global zone). Update it
 > when you change the bands.
 
 ### Quiet rounds and reminders
@@ -249,7 +250,7 @@ public void onDraw(RaffleDrawEvent event) {
 
 - **"No currency named 'credits' is registered"** — add the currency to `currencies.yml` or change
   `currency:` in `raffle.yml`, then `/raffle reload`.
-- **The info item still says "1h from 3pm" after I changed the bands** — that line is plain lore;
+- **The info item still says "1h from 15:00" after I changed the bands** — that line is plain lore;
   edit it in `raffle-gui.yml`.
 - **A reminder never fires** — reminders longer than the round or the extension are skipped on
   purpose.
