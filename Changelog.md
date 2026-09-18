@@ -2,6 +2,14 @@
 
 ---
 
+## X-Prison 2026.3.10.4 — Battle Pass premium fix 🔧 (2026-09-18)
+
+- **Fixed: `/bp setpremium` logged `BattlePassPremiumChangeEvent may only be triggered synchronously`**
+  on Paper servers. The premium status was still saved correctly - only the event that lets addons
+  react to the change was lost. It now fires on the main thread. See [Battle Pass](Battle-Pass).
+
+---
+
 ## X-Prison 2026.3.10.3 — Bombs no longer count as blocks broken 💣 (2026-09-17)
 
 - **Changed: blocks destroyed by a bomb no longer count towards blocks broken by default.** Since
