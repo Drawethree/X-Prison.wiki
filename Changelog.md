@@ -2,6 +2,19 @@
 
 ---
 
+## X-Prison 2026.3.10.3 — Bombs no longer count as blocks broken 💣 (2026-09-17)
+
+- **Changed: blocks destroyed by a bomb no longer count towards blocks broken by default.** Since
+  2026.1.0 every block a bomb cleared was credited to the player's blocks-broken counter, so a single
+  Mega bomb advanced block rewards, quests and the Momentum streak by thousands of blocks, while the
+  AoE enchants (Explosive, Nuke, Layer, …) never did. Bombs now follow the enchants.
+- New key in [bombs.yml](bombs.yml), `count-blocks-broken: false`. Set it to `true` to keep the
+  previous behaviour. The key is added to existing configs automatically.
+- Selling, inventory collection, lucky blocks and mine-reset progress are unaffected either way.
+  See [Bombs](Bombs).
+
+---
+
 ## Addons & Dashboard — one clock everywhere 🕒 (2026-09-17)
 
 Companion releases to X-Prison 2026.3.10.2: every addon that shows a countdown, a date or a time

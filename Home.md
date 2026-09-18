@@ -27,7 +27,7 @@ We also offer **a lot more for prison servers** — addons, setups and premium e
 
 Need something the bundles do not cover? Open a ticket on [Discord](https://discord.gg/ZeSkmEC6mG) and we will build a custom bundle around your setup. The same catalogue is browsable in game with `/xprison store`, which also shows which products your server already has installed.
 
-> **What's New in 2026.3.8** — [Bombs fly where you aim](https://github.com/Drawethree/X-Prison/wiki/Bombs), packet mines included; [X-Prison Armors 2.0](https://github.com/Drawethree/X-Prison-Armors/wiki) turns armor into a mining progression and the Events addon can boost it; [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones) are a module with a browsable menu; [rank prices can scale](https://github.com/Drawethree/X-Prison/wiki/Ranks#rank-cost-scaling) with prestige and rebirth; [currencies can be bound](https://github.com/Drawethree/X-Prison/wiki/Currencies#bound-currencies) to the player who earned them. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New in 2026.3.10** — [Credits](https://github.com/Drawethree/X-Prison/wiki/Currencies) ship as a default currency; one global [time zone, date format and time-unit labels](https://github.com/Drawethree/X-Prison/wiki/config.yml) in `config.yml`; [pickaxe skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins) can boost enchant procs and XP and show their status in `/skins`; `/xprison reload` reloads addons; [bombs](https://github.com/Drawethree/X-Prison/wiki/Bombs) no longer count as blocks broken by default. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 
