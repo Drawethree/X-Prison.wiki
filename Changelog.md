@@ -2,6 +2,18 @@
 
 ---
 
+## X-Prison 2026.3.10.5 — Minecraft 26.3 support 🆕 (2026-10-04)
+
+- **Fixed: custom heads failed on Minecraft 26.3.** Mojang renamed parts of its login library in
+  26.3, and the bundled head library still asked for the old names. Every custom-texture head failed
+  to build: the `skull cache` startup step failed, menu items and rewards using a custom head errored,
+  and the [Lucky Blocks](Lucky-Blocks) and [Pets](Pets) addons refused to enable. Heads now work on
+  26.3 and on every older version. No config changes.
+- Running Paper 26.3? Update WorldEdit/FastAsyncWorldEdit and WorldGuard to builds that support
+  26.3 as well - X-Prison needs WorldGuard to load.
+
+---
+
 ## X-Prison 2026.3.10.4 — Battle Pass premium fix 🔧 (2026-09-18)
 
 - **Fixed: `/bp setpremium` logged `BattlePassPremiumChangeEvent may only be triggered synchronously`**
