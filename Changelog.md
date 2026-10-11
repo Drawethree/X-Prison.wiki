@@ -2,6 +2,17 @@
 
 ---
 
+## X-Prison 2026.3.10.6 — Gang help fixes 🔧 (2026-10-11)
+
+- **Fixed: `/gang` showed nothing to players without a gang.** Typing `/gang` or `/gangs` with no
+  arguments opens the gang panel for gang members, but everyone else got no response at all. They now
+  see the gang help menu. See [Gangs](Gangs).
+- **Fixed: admins never saw the gang admin help menu.** `/gang help` showed staff with the gangs admin
+  permission the regular help menu twice instead of `gang-admin-help-menu` from [gangs.yml](gangs.yml).
+  No config changes.
+
+---
+
 ## X-Prison 2026.3.10.5 — Minecraft 26.3 support 🆕 (2026-10-04)
 
 - **Fixed: custom heads failed on Minecraft 26.3.** Mojang renamed parts of its login library in

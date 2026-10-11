@@ -27,7 +27,7 @@ We also offer **a lot more for prison servers** — addons, setups and premium e
 
 Need something the bundles do not cover? Open a ticket on [Discord](https://discord.gg/ZeSkmEC6mG) and we will build a custom bundle around your setup. The same catalogue is browsable in game with `/xprison store`, which also shows which products your server already has installed.
 
-> **What's New in 2026.3.10** — [Credits](https://github.com/Drawethree/X-Prison/wiki/Currencies) ship as a default currency; one global [time zone, date format and time-unit labels](https://github.com/Drawethree/X-Prison/wiki/config.yml) in `config.yml`; [pickaxe skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins) can boost enchant procs and XP and show their status in `/skins`; `/xprison reload` reloads addons; [bombs](https://github.com/Drawethree/X-Prison/wiki/Bombs) no longer count as blocks broken by default; Minecraft 26.3 support. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New in 2026.3.10** — [Credits](https://github.com/Drawethree/X-Prison/wiki/Currencies) ship as a default currency; one global [time zone, date format and time-unit labels](https://github.com/Drawethree/X-Prison/wiki/config.yml) in `config.yml`; [pickaxe skins](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Skins) can boost enchant procs and XP and show their status in `/skins`; `/xprison reload` reloads addons; [bombs](https://github.com/Drawethree/X-Prison/wiki/Bombs) no longer count as blocks broken by default; Minecraft 26.3 support; `/gang` help fixes. [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 

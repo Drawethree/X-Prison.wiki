@@ -43,7 +43,9 @@ All gang commands are under `/gang`:
 /gang help                              Show the help menu
 ```
 
-Running `/gang` with no arguments opens the **gang panel** GUI. The aliases (`/gang`, `/gangs`) are
+Running `/gang` with no arguments opens the **gang panel** GUI. Players who are not in a gang (and the
+console) see the help menu instead; staff with the gangs admin permission also get the `gang-admin-help-menu`
+from `gangs.yml` below it. The aliases (`/gang`, `/gangs`) are
 configurable via `gangs-command-aliases` in `gangs.yml`.
 
 ---
