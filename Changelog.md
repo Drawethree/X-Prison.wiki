@@ -2,6 +2,18 @@
 
 ---
 
+## X-Prison 2026.3.11.0 — Pickaxe level-up title 🆕 (2026-10-18)
+
+- **New: on-screen title when a pickaxe levels up.** Players now see *PICKAXE LEVEL UP* with a
+  subtitle showing the jump (*Level 41 » 42*), on top of the existing chat message. It shows once per
+  level-up even when one burst of exp skips several levels. Configure it under `level-up.title` in
+  [pickaxe-levels.yml](pickaxe-levels.yml): `enabled`, `title`, `subtitle` and `fade-in` / `stay` /
+  `fade-out` in seconds, with MiniMessage, PlaceholderAPI, `%level%` and `%previous_level%`. On by
+  default, and existing servers get it automatically on the next restart. See
+  [Pickaxe Levels](Pickaxe-Levels).
+
+---
+
 ## X-Prison 2026.3.10.6 — Gang help fixes 🔧 (2026-10-11)
 
 - **Fixed: `/gang` showed nothing to players without a gang.** Typing `/gang` or `/gangs` with no

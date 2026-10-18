@@ -72,6 +72,18 @@ level-up:
     sound: BLOCK_ANVIL_USE
     volume: 1.0
     pitch: 1.2
+  # Title shown to the player when their pickaxe gains a level. Like the sound, it is shown
+  # ONCE per level-up with the level actually reached. Supports MiniMessage and PlaceholderAPI.
+  #   %level%           - the level the pickaxe just reached
+  #   %previous_level%  - the level it had before
+  #   fade-in / stay / fade-out are in seconds
+  title:
+    enabled: true
+    title: '<gradient:#FFD700:#FF4500><bold>PICKAXE LEVEL UP</bold></gradient>'
+    subtitle: '<gray>Level <white>%previous_level% <dark_gray>» <yellow>%level%'
+    fade-in: 1
+    stay: 3
+    fade-out: 1
 messages:
   pickaxe-level-up: '<yellow><bold>PICKAXE <dark_gray>» <white>Your pickaxe just leveled up to <yellow>Level %level%'
   # Shown right after 'pickaxe-level-up' when a locked enchant is still ahead. Set to '' to hide it.
