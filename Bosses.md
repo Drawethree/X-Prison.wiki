@@ -1,0 +1,158 @@
+# Bosses
+
+**Bosses** is a premium addon. Mining by hand in your own private mine can wake a **mine boss** above
+it. You fight it by mining: every block you break by hand is a hit, and glowing **weak spots** hit
+twice as hard. Kill it before it escapes and it drops loot. Three times a day a server-wide **Mega
+Boss** attacks every mine at once. Everybody shares one health pool and the best fighters are
+rewarded by rank.
+
+> Requires X-Prison `2026.3.11.0+` and **X-PrivateMines** `2026.4.0.4+` (bosses live above a
+> player's private mine). Paper or Spigot 1.20.5+, Java 17+. PlaceholderAPI is optional.
+> Drop `X-Prison-Bosses-1.0.0.jar` into `plugins/X-Prison/addons/` and restart.
+
+---
+
+## Mine bosses
+
+- Every block a player **breaks by hand** inside **their own** private mine rolls the spawn chance
+  (`spawn.one-in`, default 1 in 18,000). The **Boss Hunter** enchant improves the chance.
+- Blocks broken by enchants (Explosive, Nuke, Laser and the rest) never wake or hurt a boss.
+- The boss appears standing on top of the mine, with a hologram (name, health, time left) and a boss
+  bar. **Only the owner** sees it, its weak spots and its bar, and only the owner's hand breaks count.
+- One block broken by hand is **1 hit**. A block marked as a **weak spot** (a glowing outline with
+  sparkles) is **2 hits**. When it is broken, a new weak spot appears somewhere else in the mine.
+- Chat milestones go out at 75%, 50% and 25% health.
+- Kill it and it rolls its loot: `drops` rolls, plus `extra-drop-chance` for one more. Each roll picks
+  one entry from the rarity's weighted loot list and runs that entry's commands.
+- After `escape-after-seconds` (10 minutes) it escapes and drops nothing. The timer keeps running
+  while the owner is away or offline. If they come back in time, the boss is still there.
+- A server restart does not lose it: health and time left are saved and restored.
+
+| Rarity | Share | Health | Drops (+10% chance of +1) |
+|---|---|---|---|
+| Common | 62% | 1,300 | 1 |
+| Rare | 25% | 2,600 | 2 |
+| Epic | 9% | 4,550 | 3 |
+| Legendary | 4% | 7,800 | 4 |
+
+### Boss Hunter (enchant id 104)
+
+A passive pickaxe enchant shipped with the addon (`boss-hunter.json`, like any other X-Prison
+enchant). Each level adds `spawnChanceBonusPerLevel` (0.02%), so level 1,000 gives **+20%**: 1 in
+18,000 becomes 1 in 15,000. It costs Tokens (`5000 * 1.004^level`) and sits on page 2 of the enchant
+menu.
+
+---
+
+## Mega Boss
+
+- At each time in `schedule.times` (default **15:00, 19:00, 23:00** in X-Prison's global time zone),
+  a giant boss appears above the mine of **every online player who owns one**.
+- All of those copies share **one health pool**: `health-formula` is worked out when the fight starts
+  (default `25000 + 4000 * fighters`). Every block anyone breaks by hand in their own mine is a hit on
+  it, and weak spots count double here too. A player who comes online mid-fight joins in.
+- Mine bosses stop spawning `pause-spawns-before-seconds` (5 minutes) before a fight. A mine boss that
+  is already up when the fight starts **hides with its timer paused**, and comes back with the time it
+  had left once the fight is over.
+- Reminders are broadcast 10, 5 and 1 minute before a fight.
+- **Killed:** fighters are ranked by hits. Anyone below `minimum-hits` (50) is not ranked. Each ranked
+  player gets the first tier their rank falls into (#1, #2–3, #4–10, #11–50, 51+), and whoever lands
+  the killing hit also gets the **final blow** reward.
+- **Escaped:** if it is still alive after `duration-seconds` (10 minutes), nobody is rewarded.
+- Rewards are written to the database before any command runs. A reward the server could not hand out
+  before stopping is handed out on the next start. A fight that was on during a restart resumes; one
+  that ran out of time while the server was down counts as escaped.
+
+---
+
+## Menus
+
+`/bosses` opens **Mine Bosses**:
+- How bosses work: your chance, Boss Hunter level and your current boss. Click it to go to your mine.
+- One button per rarity: its share, health, drops and your kills. Click one to see its loot.
+- Your all-time stats.
+- The Mega Boss button, with the next fight time. Click it for the Mega Boss menu: schedule, rewards
+  by rank, the last fight's leaderboard and your own result.
+
+Open menus refresh every second.
+
+---
+
+## Files
+
+Written to `plugins/X-Prison/addons/Bosses/` on first start, and only when missing, so your edits are
+never overwritten. A setting added by an update falls back to the bundled default and is named once in
+the console.
+
+| File | What it holds |
+|---|---|
+| `bosses.yml` | Master switch, command, spawn chance, escape time, damage, weak spots, milestones, hologram, hit effects |
+| `bosses-rarities.yml` | Rarities: weight, health, drops, look (entity, scale, gear), boss bar, menu item, loot. Taken exactly as written, never merged |
+| `bosses-mega.yml` | Schedule, duration, health formula, look, reward tiers, final blow |
+| `bosses-messages.yml` | Every message, title and sound, plus the hologram and boss bar layouts |
+| `bosses-gui.yml` | The three menus |
+| `boss-hunter.json` | The Boss Hunter enchant |
+
+> The shipped loot and Mega rewards are **examples**: they run `crate key give %player% mythical|omega
+> <amount>`. Point them at your own crates, items or currencies before going live.
+
+All text is MiniMessage. In loot and reward commands, `%player%` is the player's name, and `%rank%`
+is their finishing rank (Mega Boss rewards only).
+
+---
+
+## Commands & permissions
+
+| Command | Permission | |
+|---|---|---|
+| `/bosses` (aliases `/boss`, `/mineboss`) | — | Open the menu |
+| `/bosses <player>` | `xprison.menu.other` | Open the menu for another player |
+| `/bosses mega` | — | Mega Boss menu |
+| `/bosses loot <rarity>` | — | A rarity's loot |
+| `/bosses admin spawn <player> [rarity]` | `xprison.bosses.admin` | Wake a boss above their mine (random rarity if omitted) |
+| `/bosses admin remove <player>` | `xprison.bosses.admin` | Remove their boss, no loot |
+| `/bosses admin mega start\|stop` | `xprison.bosses.admin` | Start a fight now, or call one off (no rewards) |
+| `/bosses admin info` | `xprison.bosses.admin` | What is running |
+| `/bosses admin reload` | `xprison.bosses.admin` | Reload every Bosses file (also `/xprison reload Bosses`) |
+
+`spawn.permission` in `bosses.yml` can restrict who can wake bosses at all.
+
+---
+
+## Placeholders
+
+Prefix `%xprisonbosses_…%`. Values refresh once a second.
+
+| Placeholder | |
+|---|---|
+| `boss_active`, `boss_name`, `boss_rarity`, `boss_health`, `boss_max_health`, `boss_time_left` | Your current mine boss |
+| `chance`, `hunter_level` | Your "1 in N" chance and Boss Hunter level |
+| `kills`, `kills_<rarity>`, `total_hits` | All-time stats |
+| `mega_kills`, `mega_firsts`, `final_blows`, `best_finish` | All-time Mega Boss stats |
+| `mega_hits`, `mega_rank` | You in the current fight |
+| `mega_active`, `mega_health`, `mega_max_health`, `mega_time_left`, `mega_fighters`, `mega_next`, `mega_next_in` | The Mega Boss |
+
+---
+
+## Developer events
+
+Package `dev.drawethree.xprison.bosses.api.event`:
+
+| Event | |
+|---|---|
+| `BossSpawnEvent` | Cancellable. Owner, rarity, natural or admin |
+| `BossKillEvent` | Killer, rarity, the loot entry ids |
+| `BossEscapeEvent` | Owner, rarity, health left |
+| `MegaBossStartEvent` | Fight id, health, fighters |
+| `MegaBossEndEvent` | Fight id, killed or not, final blow, standings |
+
+---
+
+## Notes
+
+- **Performance:** a hand break costs a map lookup, a bounds check and one random roll. There is no
+  database access and no event on the hot path. Everything else runs on one task a second, and the
+  database is written on its own thread.
+- **Packet mines** are supported: weak spots read the virtual blocks.
+- Boss entities are never saved into the world. They are invulnerable, have no AI, and are cleaned up
+  on start and stop.
