@@ -20,11 +20,13 @@ rewarded by rank.
 - The boss appears standing on top of the mine, with a hologram (name, health, time left) and a boss
   bar. **Only the owner** sees it, its weak spots and its bar, and only the owner's hand breaks count.
 - One block broken by hand is **1 hit**. A block marked as a **weak spot** (a glowing outline with
-  sparkles) is **2 hits**. When it is broken, a new weak spot appears somewhere else in the mine.
+  sparkles) is **2 hits**. When it is broken, a sound plays and a new weak spot appears somewhere else
+  in the mine. Weak spots are picked in the layer the owner is mining (`weak-spots.search-depth`).
 - Chat milestones go out at 75%, 50% and 25% health.
 - Kill it and it rolls its loot: `drops` rolls, plus `extra-drop-chance` for one more. Each roll picks
   one entry from the rarity's weighted loot list and runs that entry's commands.
-- After `escape-after-seconds` (10 minutes) it escapes and drops nothing. The timer keeps running
+- After `escape-after-seconds` (10 minutes, or the rarity's own `escape-after-seconds`) it escapes
+  and drops nothing. The timer keeps running
   while the owner is away or offline. If they come back in time, the boss is still there.
 - A server restart does not lose it: health and time left are saved and restored.
 
@@ -47,7 +49,10 @@ menu.
 ## Mega Boss
 
 - At each time in `schedule.times` (default **15:00, 19:00, 23:00** in X-Prison's global time zone),
-  a giant boss appears above the mine of **every online player who owns one**.
+  a giant boss appears above the mine of **every online player who owns one**. A scheduled fight is
+  skipped when fewer than `schedule.minimum-fighters` mine owners are online.
+- Start, reminder, milestone and result messages go to everyone online, or only to mine owners with
+  `broadcast-to-everyone: false`.
 - All of those copies share **one health pool**: `health-formula` is worked out when the fight starts
   (default `25000 + 4000 * fighters`). Every block anyone breaks by hand in their own mine is a hit on
   it, and weak spots count double here too. A player who comes online mid-fight joins in.
@@ -86,11 +91,11 @@ the console.
 
 | File | What it holds |
 |---|---|
-| `bosses.yml` | Master switch, command, spawn chance, escape time, damage, weak spots, milestones, hologram, hit effects |
-| `bosses-rarities.yml` | Rarities: weight, health, drops, look (entity, scale, gear), boss bar, menu item, loot. Taken exactly as written, never merged |
-| `bosses-mega.yml` | Schedule, duration, health formula, look, reward tiers, final blow |
+| `bosses.yml` | Master switch, command and its permission, spawn chance, escape time, damage, weak spots (count, multiplier, colour, particle, sound, search depth), milestones, hologram and boss bar switches, death effect, hit effects |
+| `bosses-rarities.yml` | Rarities: weight, health, drops, optional own escape time and titles/sounds, look (entity, scale, gear), boss bar, menu item, loot (an icon may be a full item: material, head-texture, custom_model_data, glow). Taken exactly as written, never merged |
+| `bosses-mega.yml` | Schedule, minimum fighters, who hears the messages, duration, health formula, look, boss bar, reward tiers, final blow |
 | `bosses-messages.yml` | Every message, title and sound, plus the hologram and boss bar layouts |
-| `bosses-gui.yml` | The three menus |
+| `bosses-gui.yml` | The three menus, including the time formats. Slots that collide or fall outside a menu are named in the console at start and on reload |
 | `boss-hunter.json` | The Boss Hunter enchant |
 
 > The shipped loot and Mega rewards are **examples**: they run `crate key give %player% mythical|omega
@@ -105,7 +110,7 @@ is their finishing rank (Mega Boss rewards only).
 
 | Command | Permission | |
 |---|---|---|
-| `/bosses` (aliases `/boss`, `/mineboss`) | — | Open the menu |
+| `/bosses` (aliases `/boss`, `/mineboss`) | `command.permission` (empty = everyone) | Open the menu |
 | `/bosses <player>` | `xprison.menu.other` | Open the menu for another player |
 | `/bosses mega` | — | Mega Boss menu |
 | `/bosses loot <rarity>` | — | A rarity's loot |
@@ -155,4 +160,5 @@ Package `dev.drawethree.xprison.bosses.api.event`:
   database is written on its own thread.
 - **Packet mines** are supported: weak spots read the virtual blocks.
 - Boss entities are never saved into the world. They are invulnerable, have no AI, and are cleaned up
-  on start and stop.
+  on start and stop. The hologram follows the boss's `scale`, so a bigger boss keeps its name above its
+  head.
