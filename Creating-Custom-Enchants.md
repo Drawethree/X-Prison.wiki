@@ -156,6 +156,9 @@ minimum it needs the shared fields; anything else is yours to read in `loadCusto
 }
 ```
 
+The `gui` block also takes optional `"itemModel"` and `"tooltipStyle"` keys for resource-pack
+icons on 1.21.3+ servers - see [Item Models & Tooltips](Item-Models-and-Tooltips).
+
 `id` must be unique across every enchant on the server, bundled and add-on alike. The built-in
 enchants use ids up to 30 (the two templates ship as 998 and 999) and the official addon enchants
 sit between 100 and 1199, so pick something above 2000 for your own.

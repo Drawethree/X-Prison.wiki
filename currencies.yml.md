@@ -65,6 +65,8 @@ currencies:
     physical-item:  # Configuration for redeemable item
       material: PAPER  # Item type
       custom_model_data: 0  # Custom model data for resource packs
+      # item_model: 'nexo:money_note'  # Optional item model key (1.21.3+ servers)
+      # tooltip_style: 'nexo:money'  # Optional tooltip style key (1.21.3+ servers)
       name: '<gradient:#FFFF00:#FFD700:#FFA500>%amount% <bold>Money</bold></gradient>' # Display name
       lore:
         - '<yellow>➥ <white>Right-Click to Redeem'  # Description/lore line

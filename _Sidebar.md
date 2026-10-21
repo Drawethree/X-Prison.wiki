@@ -6,6 +6,7 @@
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
 * [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging)
+* [Item Models & Tooltips](https://github.com/Drawethree/X-Prison/wiki/Item-Models-and-Tooltips)
 * [Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 ### Modules
 * [Currencies](https://github.com/Drawethree/X-Prison/wiki/Currencies)

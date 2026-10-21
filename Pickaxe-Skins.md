@@ -9,7 +9,7 @@ The Pickaxe Skins module lets players apply cosmetic skins to their pickaxes. Ea
 | Feature | Details |
 |---------|---------|
 | Storage | Database |
-| Cosmetic | Yes — custom model data for resource-pack textures |
+| Cosmetic | Yes — custom model data, plus `item-model` / `tooltip-style` on 1.21.3+ |
 | Stat boosts | Optional per-skin currency, enchant proc, pickaxe XP and Battle Pass XP multipliers |
 | GUI | 4-row inventory menu |
 | Default skin | Players can reset to the default (no skin) |
@@ -168,6 +168,8 @@ A pickaxe that already has a removed skin applied keeps its look until the playe
 Skin** in the menu. The skin's multipliers stop applying as soon as it is gone from the config.
 
 **Custom model data** — set `custom-model-data` to the model ID defined in your resource pack. Set to `0` for no custom texture.
+
+**Item model & tooltip style** — on 1.21.3+ servers a skin can also set `item-model` and `tooltip-style` to namespaced keys from your ItemsAdder / Nexo / Oraxen pack (e.g. `item-model: 'nexo:plasma_pickaxe'`). Switching or resetting the skin removes them again. See [Item Models & Tooltips](Item-Models-and-Tooltips).
 
 **Multiplier stacking** — skin multipliers stack multiplicatively with the Multipliers module (rank, global, player) and Pickaxe Quality. A skin with `tokens: 2.2` on top of a 1.5× token global multiplier results in `2.2 × 1.5 = 3.3×` effective tokens. The same goes for the proc / pickaxe XP / Battle Pass XP boosts against a Quality tier that boosts the same thing.
 

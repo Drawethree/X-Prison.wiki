@@ -15,7 +15,7 @@ The Bombs module adds throwable explosive items that clear large areas of a mine
 | Flight animation | Cosmetic TNT flies from the hand to the impact point; toggle + concurrency cap in `bombs.yml` |
 | On explode | Sells if player's AutoSell is on, else blocks go to inventory (never lost) |
 | Blocks broken | Not counted by default - `count-blocks-broken: true` makes bomb blocks count like mined blocks (block rewards, quests, Momentum) |
-| Custom model data | Yes — resource-pack compatible |
+| Custom model data | Yes — plus `item_model` / `tooltip_style` on 1.21.3+ ([Item Models & Tooltips](Item-Models-and-Tooltips)) |
 | Throw cooldown | Configurable (default: 3 s) |
 | Where usable | Only inside a region flagged `mine-bombs: ALLOW` |
 | Blocks affected | Only blocks belonging to a mine, never the surrounding world |
@@ -95,15 +95,21 @@ count-blocks-broken: false
 bombs:
   tiny:
     radius: 3
-    material: TNT
-    display-name: "<red>Tiny Bomb"
-    lore:
-      - "<gray>Radius: <white>3"
-    drop-sound: ENTITY_TNT_PRIMED
-    explosion-sound: ENTITY_GENERIC_EXPLODE
-    explosion-delay: 3
-    custom-model-data: 0
+    drop_sound: ENTITY_TNT_PRIMED
+    explode_sound: ENTITY_GENERIC_EXPLODE
+    explosion_delay: 3
+    item:
+      material: TNT
+      name: "<red>Tiny Bomb"
+      lore:
+        - "<gray>Radius: <white>3"
+      custom_model_data: 0
+      # item_model: 'nexo:tiny_bomb'      # optional, 1.21.3+
+      # tooltip_style: 'nexo:explosive'   # optional, 1.21.3+
 ```
+
+The resource-pack keys live under the bomb's `item:` section. Before this release
+`custom_model_data` there was ignored.
 
 **Throw distance** - `throw-distance` (blocks, default `5`) is how far a bomb travels when the player right-clicks the air or drops it. It is ignored when a block is clicked - the bomb lands on that block.
 

@@ -1056,6 +1056,11 @@ first-join-pickaxe:
   name: '<gray>[<gradient:#FFD700:#FFA500><bold>STARTER PICKAXE</bold></gradient><gray>]'
   # Material of pickaxe
   material: DIAMOND_PICKAXE
+  # Optional resource pack look: custom_model_data, plus item_model and tooltip_style
+  # (namespaced keys such as 'nexo:starter_pickaxe', 1.21.3+ servers)
+  # custom_model_data: 0
+  # item_model: ''
+  # tooltip_style: ''
   # Raw names + levels of specific enchants for first join pickaxe
   enchants:
     - efficiency 10

@@ -24,6 +24,8 @@ bombs-command-aliases:
   - bomb
   - bombs
 # All bomb types
+# Each bomb 'item' takes custom_model_data, plus optional item_model and tooltip_style
+# (namespaced keys such as 'nexo:tnt' from ItemsAdder / Nexo / Oraxen, 1.21.3+ servers).
 bombs:
   tiny:
     radius: 3

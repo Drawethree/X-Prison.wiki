@@ -28,6 +28,8 @@ sounds:
 # - name: Display name (supports color codes)
 # - description: Lore shown in the GUI
 # - custom-model-data: Required value to match resource pack
+# - item-model: Optional item model key, e.g. 'nexo:plasma_pickaxe' (1.21.3+ servers)
+# - tooltip-style: Optional tooltip style key, e.g. 'nexo:legendary' (1.21.3+ servers)
 # - multipliers: Boosts to in-game currencies while mining (1.5 = +50%)
 # - enchant-proc-multiplier: Boosts the proc chance of every chance-based enchant
 #   on the pickaxe (1.1 = +10% proc chance, capped at 100%). Omit or 1.0 = no boost.

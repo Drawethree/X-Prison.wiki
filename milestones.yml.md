@@ -45,6 +45,8 @@ enabled: true
 #
 #  Any icon takes a material, or a base64 head 'texture', plus optional
 #  custom-model-data for a resource pack.
+#  On 1.21.3+ servers an icon also takes item-model and tooltip-style
+#  (namespaced keys such as 'nexo:my_icon' from ItemsAdder / Nexo / Oraxen).
 # ----------------------------------------------------------------------------
 gui:
   title: '<blue><bold>MILESTONES</bold></blue>'

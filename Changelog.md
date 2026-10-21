@@ -2,6 +2,19 @@
 
 ---
 
+## X-Prison 2026.3.11.2 — Item models & tooltip styles 🆕 (2026-10-21)
+
+- **New: `item_model` and `tooltip_style` on every configurable item.** Anything that takes
+  `custom_model_data` now also takes these two keys. They accept namespaced keys straight from your
+  ItemsAdder, Nexo or Oraxen pack, e.g. `tooltip_style: 'nexo:legendary'`. Works on GUI items, enchant
+  icons (`"itemModel"` / `"tooltipStyle"` in the JSON), pickaxe skins, the first-join pickaxe, bombs,
+  currency notes and milestone icons. Needs a 1.21.3+ server; older servers ignore the keys. New API
+  getters: `getItemModel()` / `getTooltipStyle()`. See [Item Models & Tooltips](Item-Models-and-Tooltips).
+- **Fixed: bomb `custom_model_data` was ignored.** The value under a bomb's `item:` section in
+  [bombs.yml](bombs.yml) is now applied.
+
+---
+
 ## X-Prison 2026.3.11.1 — Pickaxe Settings & upgrade button placeholders 🆕 (2026-10-21)
 
 - **New: Enchant Sounds toggle in Pickaxe Settings.** Players can mute enchant proc sounds per
