@@ -117,11 +117,14 @@ All of these require X-Prison 2026.3.10.2 or newer.
 
 ---
 
-## Raffle — Upcoming New addon: timed ticket raffles 🎟️ (NOT RELEASED)
+## X-Raffle — Upcoming New addon: timed ticket raffles 🎟️ (NOT RELEASED)
 
 - **New premium addon.** Players buy tickets into a shared pool; when the round timer ends one ticket
   is drawn at random, the winner receives a configurable share of the pool (70 % out of the box) and
-  the rest is destroyed — a currency sink with a jackpot. See [Raffle](Raffle).
+  the rest is destroyed — a currency sink with a jackpot. See [X-Raffle](Raffle).
+- **One jar, two ways to run it:** as an X-Prison addon (`plugins/X-Prison/addons/`, X-Prison
+  currencies and database) or as a standalone Paper plugin (`plugins/`, Vault economy, its own H2 or
+  MySQL storage).
 - **Rounds run themselves** on a time-of-day schedule (`schedule.bands`: 1h from 15:00, 2h from
   19:00, 3h overnight by default, read in the global `time.timezone`) with a break between rounds.
   Quiet rounds are extended instead of drawn until a minimum ticket count or an extension cap is hit.
@@ -129,14 +132,15 @@ All of these require X-Prison 2026.3.10.2 or newer.
   confirmation), a live "Current Raffle" item with pool, winner's share, your tickets, win chance,
   sold/capacity, time left and next-round countdown, and a winners history of player heads.
 - **Limits:** price, capacity and per-person cap; accounts buying from the same connection share
-  one cap (`limits.count-alts-by-ip`), with `xprison.raffle.bypass.alts` / `.bypass.limit`.
+  one cap (`limits.count-alts-by-ip`), with `xraffle.bypass.alts` / `.bypass.limit`.
 - **Announcements** for round open, reminders, extensions, sold out, winner (broadcast + title to
   everyone, personal title to the winner), no winner and cancellations — every one toggleable.
 - **Admin:** `/raffle start|draw|cancel|extend <time>|info|history|give|take|reload`; `/xprison reload`
-  reloads it too. PlaceholderAPI expansion `xprisonraffle`.
-- **Crash safe:** tickets are stored in X-Prison's database before a purchase is final; a round that
+  reloads it too (addon). PlaceholderAPI expansion `xraffle` (`xprisonraffle` works as an alias).
+- **Crash safe:** tickets are stored before a purchase is final; a round that
   ended while the server was down is drawn on the next start.
-- Requires X-Prison `2026.3.10.2` (its default currency is `credits`, which 2026.3.10.2 ships).
+- Requires X-Prison `2026.3.10.2` as an addon (its default currency is `credits`, which 2026.3.10.2
+  ships), or Paper 1.21+ with Vault and an economy plugin standalone.
 
 ---
 
