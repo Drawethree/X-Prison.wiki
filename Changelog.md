@@ -2,6 +2,28 @@
 
 ---
 
+## X-Prison 2026.3.11.1 — Pickaxe Settings & upgrade button placeholders 🆕 (2026-10-21)
+
+- **New: Enchant Sounds toggle in Pickaxe Settings.** Players can mute enchant proc sounds per
+  pickaxe (Explosive, Layer, Prism Break, Laser Beam). The enchants keep working and their particles
+  still play. `pickaxe_settings.sounds_toggle` (slot 32) and `default-states.enchant-sounds`. New API:
+  `XPrisonEnchantsAPI#isEnchantSoundEnabled`. See [Pickaxe Settings](Pickaxe-Settings).
+- **New: Reset Mine on Pickaxe Drop toggle (X-PrivateMines).** With X-PrivateMines 2026.4.0.5+
+  installed, players can turn off its drop-key (Q) mine reset for their pickaxe.
+  `pickaxe_settings.mine_reset_hotkey_toggle` (slot 34) and `default-states.mine-reset-hotkey`. New
+  API: `XPrisonEnchantsAPI#isMineResetHotkeyEnabled`.
+- **New: `%chance%`, `%next_chance%` and MAX `%cost%` in enchant upgrade buttons.** `%next_chance%`
+  is the chance at the button's `%to_level%`. On the MAX button, `%cost%` is the total price up to
+  max level (`∞` for unlimited enchants). See [Enchants](Enchants#upgrading--the-enchant-upgrade-menu).
+- **Fixed: small activation chances showed trailing zeros.** Chances below 1% showed as `0.50000%`
+  instead of `0.5%`. They now drop trailing zeros everywhere `%chance%`, `%next_chance%` and
+  `%base_chance%` are used.
+- **Fixed: filler glass showed its item name** ("Gray Stained Glass Pane") in the enchant, upgrade,
+  Pickaxe Settings, Enchant Notifications, disenchant, pickaxe-slot, admin enchant and Pickaxe
+  Quality menus.
+
+---
+
 ## X-Prison 2026.3.11.0 — Pickaxe level-up title 🆕 (2026-10-18)
 
 - **New: on-screen title when a pickaxe levels up.** Players now see *PICKAXE LEVEL UP* with a

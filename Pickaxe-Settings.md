@@ -15,6 +15,8 @@ A brand-new pickaxe starts from the defaults you choose in `enchants.yml` (`pick
 | **Virtual Block Breaking** | When on, area-enchant procs pay out **without visually breaking blocks** (reward-only) | Off |
 | **Enchant Animations** | When on, enchant animations play when an enchant is activated | On |
 | **Hide Maxed Enchants** | When on, enchants the player has finished are hidden from the pickaxe menu and the rest close up the gaps | Off |
+| **Enchant Sounds** | When off, enchants stay silent when they proc. They keep working and their particles still play | On |
+| **Reset Mine on Pickaxe Drop** | Only with **X-PrivateMines**: when off, pressing Q with this pickaxe never resets the player's private mine | On |
 | **Enchant Notifications** | A sub-menu that silences the proc message of individual enchants that send one | On (per enchant) |
 
 ---
@@ -59,6 +61,21 @@ Because the grid compacts, each enchant's configured `gui.slot` / `gui.page` is 
 
 The refund (disenchant) menu and the admin `/createpickaxe` menu always show every enchant, regardless of this setting. Off by default.
 
+### Enchant Sounds
+When off, enchants play no sound when they proc on this pickaxe. They still proc and pay out, and their particles and animations still play (those are controlled by **Enchant Animations**). On by default.
+
+It covers the bundled enchants that play a proc sound: **Explosive**, **Layer**, **Prism Break** and **Laser Beam**. Laser Beam's sound is normally heard by nearby players too; with the setting off it is not played for anyone. The per-enchant `"sounds"` option in the enchant JSONs still applies on top, so an enchant you muted there stays muted for everyone.
+
+Add-on enchants can follow the same setting through `XPrisonEnchantsAPI#isEnchantSoundEnabled(player, pickaxe)` (API 1.10). Add-ons released before 2026.3.11.1 do not check it yet.
+
+### Reset Mine on Pickaxe Drop
+Only shown when **X-PrivateMines** (2026.4.0.5 or newer) is installed. X-PrivateMines can reset a player's mine when they press the drop key (Q) with a pickaxe inside their own mine (`mine-reset-hotkey` in its `config.yml`, off by default). This setting lets each player opt out for that pickaxe:
+
+- **On** (the default): the hotkey works as X-PrivateMines is configured.
+- **Off**: pressing Q never resets the mine with this pickaxe, and the drop behaves normally.
+
+It is an extra opt-out only. X-PrivateMines' `mine-reset-hotkey.enabled` switch must still be on for anyone, and its sneak requirement, `xprivatemines.command.reset` permission and cooldown still apply. Plugins can read it through `XPrisonEnchantsAPI#isMineResetHotkeyEnabled(player, pickaxe)`.
+
 ### Enchant Notifications
 Some enchants send the player a message when they proc — for example **Blessing** and **Charity** (when their `messagesEnabled` is on), **Double Blocks** (Block Booster), and any area enchant configured with a `message`. The Enchant Notifications sub-menu lists exactly those enchants and lets the player silence each one individually.
 
@@ -83,7 +100,7 @@ The node is **default-allow**: players may open the menu unless it is explicitly
 Everything lives in `enchants.yml`:
 
 - `enchant_menu.settings_item` — the button that opens the menu from the pickaxe menu (slot 5 by default; set `enabled: false` to remove it).
-- `pickaxe_settings` — the menu itself: title, size, decorations, the five toggle items (`summary_toggle`, `proc_messages_toggle`, `virtual_break_toggle`, `animations_toggle`, `hide_maxed_toggle`) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
+- `pickaxe_settings` — the menu itself: title, size, decorations, the toggle items (`summary_toggle`, `proc_messages_toggle`, `virtual_break_toggle`, `animations_toggle`, `hide_maxed_toggle`, `sounds_toggle` and `mine_reset_hotkey_toggle`; the last one is only drawn when X-PrivateMines is installed) and the notifications button. Each toggle has an `enabled_state` and a `disabled_state` (material / name / lore / custom_model_data).
 - `enchant_notifications` — the per-enchant notification sub-menu: title, size, the `slots` the enchants are placed in, the `enabled_state` / `disabled_state` templates (use `%enchant%` in their name/lore), and `toggle_all_item` (its own `enabled_state` / `disabled_state`, with `%enabled%` / `%disabled%` / `%total%`). If there are more notifying enchants than `slots`, the menu pages automatically — configure the navigation buttons with `previous_page` and `next_page` (both support `%page%` and `%total_pages%`). They only show up when there is more than one page.
 - `pickaxe_settings.default-states` — the starting state for a pickaxe the player has never touched:
 
@@ -96,6 +113,8 @@ pickaxe_settings:
     enchant-notifications: true
     enchant-animations: true
     hide-maxed: false
+    enchant-sounds: true
+    mine-reset-hotkey: true
 ```
 
 See the full [enchants.yml](https://github.com/Drawethree/X-Prison/wiki/enchants.yml) reference for every field.

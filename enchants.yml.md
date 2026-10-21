@@ -409,7 +409,9 @@ enchant_upgrade_menu:
   # Upgrade buttons. Each entry buys `amount` levels (an integer) or `max` (as many as you can
   # afford). Add / remove / reorder entries freely - the key name is cosmetic; only `amount`,
   # `slot` & `enabled` are read by the plugin. The rest is a standard config item.
-  # Placeholders: %amount% (levels this click buys), %from_level%, %to_level%, %cost%, %currency%, %max_level%.
+  # Placeholders: %amount% (levels this click buys), %from_level%, %to_level%, %cost%, %currency%, %max_level%,
+  # %chance% (activation chance at your current level) and %next_chance% (activation chance at %to_level%).
+  # On the `max` button %cost% is the total price of every remaining level up to max level (∞ for unlimited enchants).
   upgrade_buttons:
     one:
       enabled: true
@@ -542,6 +544,8 @@ pickaxe_settings:
     enchant-notifications: true
     enchant-animations: true
     hide-maxed: false
+    enchant-sounds: true
+    mine-reset-hotkey: true
   # If enabled, a summary of the currencies earned from mining is shown periodically while you mine.
   summary_toggle:
     slot: 10
@@ -660,6 +664,56 @@ pickaxe_settings:
         - ' '
         - '<italic:false><gray>Every enchant is shown, including</gray>'
         - '<italic:false><gray>the ones you have already maxed.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # If enabled, enchants play their sound when they proc. Turning it OFF only mutes the sound -
+  # the enchants keep working and their particles/animations still play.
+  sounds_toggle:
+    slot: 32
+    enabled_state:
+      material: NOTE_BLOCK
+      custom_model_data: 0
+      name: '<white>Enchant Sounds: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Enchants play their sound</gray>'
+        - '<italic:false><gray>when they proc.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: NOTE_BLOCK
+      custom_model_data: 0
+      name: '<white>Enchant Sounds: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Enchant proc sounds are muted.</gray>'
+        - '<italic:false><gray>Your enchants keep working.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
+  # Lets the player turn X-PrivateMines' drop-key mine reset (pressing Q with a pickaxe inside your
+  # own mine) on or off for this pickaxe. Only shown when X-PrivateMines is installed. The hotkey must
+  # still be enabled in X-PrivateMines' config.yml (mine-reset-hotkey), which also sets the sneak
+  # requirement, permission and cooldown.
+  mine_reset_hotkey_toggle:
+    slot: 34
+    enabled_state:
+      material: TNT
+      custom_model_data: 0
+      name: '<white>Reset Mine on Pickaxe Drop: <green><bold>ON</bold></green>'
+      lore:
+        - ' '
+        - '<italic:false><gray>Pressing the drop key (Q) with this</gray>'
+        - '<italic:false><gray>pickaxe inside your mine resets it.</gray>'
+        - ' '
+        - '<italic:false><gray><italic>(( Click to turn OFF ))</italic></gray>'
+    disabled_state:
+      material: TNT
+      custom_model_data: 0
+      name: '<white>Reset Mine on Pickaxe Drop: <red><bold>OFF</bold></red>'
+      lore:
+        - ' '
+        - '<italic:false><gray>The drop key (Q) never resets</gray>'
+        - '<italic:false><gray>your mine with this pickaxe.</gray>'
         - ' '
         - '<italic:false><gray><italic>(( Click to turn ON ))</italic></gray>'
   # Opens the per-enchant notification menu (enchant_notifications section below).

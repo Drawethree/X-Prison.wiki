@@ -47,6 +47,29 @@ Clicking an enchant in the main enchant menu opens that enchant's own **upgrade 
 
 Everything on this screen — the title, size, info icon, each upgrade button (which you can add, remove or re-price), the toggle look, and the prestige/back buttons — is configurable. The upgrade amounts are **not hard-coded**: change the `amount` of any button (an integer, or `max`) to offer whatever tiers you like.
 
+Upgrade button names and lore accept these placeholders:
+
+| Placeholder | Renders |
+|-------------|---------|
+| `%amount%` | Levels this click buys |
+| `%from_level%` / `%to_level%` | The current level and the level after the purchase (max level on the `max` button) |
+| `%cost%` | Total price of the click. On the `max` button: the total price of every remaining level up to max level (`∞` for enchants with no level ceiling) |
+| `%currency%` / `%max_level%` | Currency name and the enchant's level ceiling |
+| `%chance%` | Proc chance at the current level |
+| `%next_chance%` | Proc chance at `%to_level%`, i.e. after that button's purchase. On the `max` button it is the chance at max level |
+
+`%chance%`, `%next_chance%` and the `max` button's `%cost%` were added in 2026.3.11.1. They are not in the default lore, so add them to the buttons where you want them:
+
+```yaml
+enchant_upgrade_menu:
+  upgrade_buttons:
+    max:
+      lore:
+        - ' <italic:false><green>▎</green> <white>Upgrade towards </white><green>Level %to_level%</green>'
+        - ' <italic:false><green>▎</green> <white>Price to max: </white><green>%cost%</green> <white>%currency%</white>'
+        - ' <italic:false><green>▎</green> <white>Chance: </white><green>%chance% → %next_chance%</green>'
+```
+
 ### Colouring the upgrade menu title
 
 The title supports two placeholders:

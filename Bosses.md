@@ -114,11 +114,11 @@ is their finishing rank (Mega Boss rewards only).
 | `/bosses <player>` | `xprison.menu.other` | Open the menu for another player |
 | `/bosses mega` | — | Mega Boss menu |
 | `/bosses loot <rarity>` | — | A rarity's loot |
-| `/bosses admin spawn <player> [rarity]` | `xprison.bosses.admin` | Wake a boss above their mine (random rarity if omitted) |
+| `/bosses admin spawn <player> [rarity]` | `xprison.bosses.admin` | Wake a boss above their mine (random rarity if omitted). Refused while a Mega Boss fight is on |
 | `/bosses admin remove <player>` | `xprison.bosses.admin` | Remove their boss, no loot |
 | `/bosses admin mega start\|stop` | `xprison.bosses.admin` | Start a fight now, or call one off (no rewards) |
 | `/bosses admin info` | `xprison.bosses.admin` | What is running |
-| `/bosses admin reload` | `xprison.bosses.admin` | Reload every Bosses file (also `/xprison reload Bosses`) |
+| `/bosses admin reload` | `xprison.bosses.admin` | Reload every Bosses file (also `/xprison reload Bosses`). If a file is not valid YAML, the console names it and nothing is reloaded; at start, Bosses stays off until it is fixed |
 
 `spawn.permission` in `bosses.yml` can restrict who can wake bosses at all.
 
