@@ -66,7 +66,7 @@ When off, enchants play no sound when they proc on this pickaxe. They still proc
 
 It covers the bundled enchants that play a proc sound: **Explosive**, **Layer**, **Prism Break** and **Laser Beam**. Laser Beam's sound is normally heard by nearby players too; with the setting off it is not played for anyone. The per-enchant `"sounds"` option in the enchant JSONs still applies on top, so an enchant you muted there stays muted for everyone.
 
-Add-on enchants can follow the same setting through `XPrisonEnchantsAPI#isEnchantSoundEnabled(player, pickaxe)` (API 1.10). Add-ons released before 2026.3.11.1 do not check it yet.
+The add-on enchants follow it too, from these versions: **Animated Enchants** 1.5.0, **Animated Enchants 2** 1.5.0, **Animated Enchants 3** 1.4.0, **Cluster Bomb** 1.6, **Drill** 1.5, **Lucky Block** 1.6, **Ascendant** 1.2.0 and **Vanguard** 1.2.0. Older versions of those add-ons keep playing their sounds. Cluster Bomb and Drill sounds are normally heard by nearby players; with the setting off they are not played for anyone. Lucky Block's sounds also need **Enchant Animations** on, as before. Other add-ons can read the setting through `XPrisonEnchantsAPI#isEnchantSoundEnabled(player, pickaxe)` (API 1.10).
 
 ### Reset Mine on Pickaxe Drop
 Only shown when **X-PrivateMines** (2026.4.0.5 or newer) is installed. X-PrivateMines can reset a player's mine when they press the drop key (Q) with a pickaxe inside their own mine (`mine-reset-hotkey` in its `config.yml`, off by default). This setting lets each player opt out for that pickaxe:
