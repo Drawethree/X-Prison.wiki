@@ -8,6 +8,9 @@ rewarded by rank.
 
 > Requires X-Prison `2026.3.11.0+` and **X-PrivateMines** `2026.4.0.4+` (bosses live above a
 > player's private mine). Paper or Spigot 1.20.5+, Java 17+. PlaceholderAPI is optional.
+> On a **peaceful** mine world, bosses need **Paper 1.21.4+**. Older versions and Spigot remove hostile
+> mobs on peaceful, so only the boss's name would show. With WorldGuard's `block-plugin-spawning: true`,
+> the mine regions must not deny `mob-spawning`. If they do, the console says so.
 > Drop `X-Prison-Bosses-1.0.0.jar` into `plugins/X-Prison/addons/` and restart.
 
 ---
