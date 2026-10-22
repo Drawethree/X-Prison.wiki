@@ -6,6 +6,10 @@ twice as hard. Kill it before it escapes and it drops loot. Three times a day a 
 Boss** attacks every mine at once. Everybody shares one health pool and the best fighters are
 rewarded by rank.
 
+Owners set it all up **in-game** (`/bosses admin editor`), preview a boss or play a pretend Mega Boss
+fight before players see it, and show the best hunters on a **Hall of Fame** menu, on leaderboards
+placed in the world, and (with X-Prison Discord) on Discord.
+
 > Requires X-Prison `2026.3.11.0+` and **X-PrivateMines** `2026.4.0.4+` (bosses live above a
 > player's private mine). Paper or Spigot 1.20.5+, Java 17+. PlaceholderAPI is optional.
 > On a **peaceful** mine world, bosses need **Paper 1.21.4+**. Older versions and Spigot remove hostile
@@ -79,6 +83,54 @@ menu.
 
 ---
 
+## Admin tools
+
+### In-game editor
+
+`/bosses admin editor` opens a menu for everything that decides how bosses play:
+
+- **Rarities & Loot:** create, clone and delete rarities. Set the names, colour, spawn weight (the
+  share is shown), health, drops, extra-drop chance, escape time, boss bar, entity type and size. Gear
+  and icons are taken from the item you hold. Each rarity's loot table: entries, weights (the chance
+  is shown), display lines, icons and commands. A new rarity starts with weight 0, so it does not spawn
+  until you give it a share. The last rarity cannot be deleted.
+- **Mega Boss:** on/off, fight times, length, start grace, mine boss pause, reminders, minimum
+  fighters, who hears the messages, health formula (with the result for 1, 10 and 50 fighters),
+  milestones, chat leaderboard, minimum hits, reward tiers (add, move up, delete, ranks, display,
+  commands) and the final blow.
+- **General:** master switch, spawn chance, escape time, damage per block, weak spots, mine boss
+  milestones.
+
+Text and numbers are typed in chat (`cancel` to back out). Every change is checked first, written to
+the file at once (comments are kept) and applied without a restart. A copy of each file is kept in
+`Bosses/backups/` before the first change in any ten minutes; the last ten copies per file are kept.
+Menu slot clashes that a change causes are named in chat.
+
+### Preview, simulate, loot test
+
+- `/bosses admin preview <rarity|mega> [seconds]` shows the boss with its hologram and boss bar four
+  blocks in front of you, for 30 seconds by default. Only you see it. `preview stop` removes it. The
+  rarity editor has a Preview button too.
+- `/bosses admin mega simulate [fighters]` plays a whole Mega Boss fight in your chat: start, the
+  "qualified" notice, milestones, the leaderboard, the kill, your result and your rewards, plus the
+  commands that **would** run. Nothing is paid, saved, announced or fired as an event.
+- `/bosses admin loot <rarity> [kills]` rolls a rarity's loot (1,000 kills by default) and shows how
+  often each entry dropped next to its expected chance.
+
+### Hall of Fame and leaderboards
+
+- `/bosses top` (or the Hall of Fame button in `/bosses`) shows the all-time top players as heads on a
+  podium, with tabs for Mega Boss kills, #1 finishes, final blows, mine boss kills and total damage.
+- `/bosses admin leaderboard create <id> <category> [size]` places a leaderboard where you stand,
+  visible to everyone. `move <id>`, `remove <id>` and `list` manage them. Categories: `damage`,
+  `mega-kills`, `mega-firsts`, `final-blows`, `boss-kills`, `boss-kills:<rarity>`, `next-mega` (a
+  countdown, or the fight in progress) and `last-mega` (the outcome and its best players). They are
+  saved in `bosses-leaderboards.yml` and come back after a restart.
+- The boards are read from the database every `hall-of-fame-refresh-seconds` (60) in `bosses.yml`, so
+  a new kill shows up within a minute or so.
+
+---
+
 ## Menus
 
 `/bosses` opens **Mine Bosses**:
@@ -87,6 +139,7 @@ menu.
 - Your all-time stats.
 - The Mega Boss button, with the next fight time. Click it for the Mega Boss menu: schedule, rewards
   by rank, the last fight's leaderboard and your own result.
+- The Hall of Fame button.
 
 Open menus refresh every second.
 
@@ -100,11 +153,13 @@ the console.
 
 | File | What it holds |
 |---|---|
-| `bosses.yml` | Master switch, command and its permission, spawn chance, escape time, damage, weak spots (count, multiplier, colour, particle, sound, search depth), milestones, hologram and boss bar switches, death effect, hit effects |
+| `bosses.yml` | Master switch, command and its permission, spawn chance, escape time, damage, weak spots (count, multiplier, colour, particle, sound, search depth), milestones, hologram and boss bar switches, death effect, hit effects, Hall of Fame refresh |
 | `bosses-rarities.yml` | Rarities: weight, health, drops, optional own escape time and titles/sounds, look (entity, scale, gear), boss bar, menu item, loot (an icon may be a full item: material, head-texture, custom_model_data, glow). Taken exactly as written, never merged |
 | `bosses-mega.yml` | Schedule, minimum fighters, who hears the messages, duration, milestones, leaderboard, health formula, look, boss bar, reward tiers, final blow |
 | `bosses-messages.yml` | Every message, title and sound, plus the hologram and boss bar layouts |
-| `bosses-gui.yml` | The three menus, including the time formats. Slots that collide or fall outside a menu are named in the console at start and on reload |
+| `bosses-gui.yml` | The four menus (main, loot, Mega Boss, Hall of Fame), including the time formats. Slots that collide or fall outside a menu are named in the console at start and on reload |
+| `bosses-leaderboards.yml` | Leaderboards placed in the world. Written by `/bosses admin leaderboard` |
+| `backups/` | Copies the in-game editor makes before it changes a file |
 | `boss-hunter.json` | The Boss Hunter enchant |
 
 > The shipped loot and Mega rewards are **examples**: they run `crate key give %player% mythical|omega
@@ -123,9 +178,15 @@ is their finishing rank (Mega Boss rewards only).
 | `/bosses <player>` | `xprison.menu.other` | Open the menu for another player |
 | `/bosses mega` | — | Mega Boss menu |
 | `/bosses loot <rarity>` | — | A rarity's loot |
+| `/bosses top [category]` | — | Hall of Fame |
+| `/bosses admin editor` | `xprison.bosses.admin` | The in-game editor |
 | `/bosses admin spawn <player> [rarity]` | `xprison.bosses.admin` | Wake a boss above their mine (random rarity if omitted). Refused while a Mega Boss fight is on |
 | `/bosses admin remove <player>` | `xprison.bosses.admin` | Remove their boss, no loot |
 | `/bosses admin mega start\|stop` | `xprison.bosses.admin` | Start a fight now, or call one off (no rewards) |
+| `/bosses admin mega simulate [fighters]` | `xprison.bosses.admin` | A pretend fight only you see (20 fighters by default, up to 200) |
+| `/bosses admin preview <rarity\|mega\|stop> [seconds]` | `xprison.bosses.admin` | Show a boss in front of you (5-300 seconds) |
+| `/bosses admin loot <rarity> [kills]` | `xprison.bosses.admin` | Roll its loot table (up to 100,000 kills) |
+| `/bosses admin leaderboard create\|move\|remove\|list` | `xprison.bosses.admin` | Leaderboards in the world |
 | `/bosses admin info` | `xprison.bosses.admin` | What is running |
 | `/bosses admin reload` | `xprison.bosses.admin` | Reload every Bosses file (also `/xprison reload Bosses`). If a file is not valid YAML, the console names it and nothing is reloaded; at start, Bosses stays off until it is fixed |
 
@@ -145,6 +206,7 @@ Prefix `%xprisonbosses_…%`. Values refresh once a second.
 | `mega_kills`, `mega_firsts`, `final_blows`, `best_finish` | All-time Mega Boss stats |
 | `mega_hits`, `mega_rank` | You in the current fight |
 | `mega_active`, `mega_health`, `mega_max_health`, `mega_time_left`, `mega_fighters`, `mega_next`, `mega_next_in` | The Mega Boss |
+| `top_<category>_<n>_name`, `top_<category>_<n>_value` | Place `n` (1-25) of a Hall of Fame board, e.g. `top_mega-kills_1_name`. Categories as for the leaderboards. Refreshed with the Hall of Fame |
 
 ---
 
@@ -158,7 +220,7 @@ Package `dev.drawethree.xprison.bosses.api.event`:
 | `BossKillEvent` | Killer, rarity, the loot entry ids |
 | `BossEscapeEvent` | Owner, rarity, health left |
 | `MegaBossStartEvent` | Fight id, health, fighters |
-| `MegaBossEndEvent` | Fight id, killed or not, final blow, standings |
+| `MegaBossEndEvent` | Fight id, killed or not, stopped by an admin or not, final blow, standings |
 
 ---
 

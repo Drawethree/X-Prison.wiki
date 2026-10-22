@@ -125,6 +125,8 @@ webhooks:
   votes: "REPLACE_ME"
   # Staff-only. Point this at a channel your players cannot read.
   moderation: "REPLACE_ME"
+  # Mega Boss fights and mine boss kills from the X-Prison Bosses addon.
+  bosses: "REPLACE_ME"
 
 leaderboard-channel-id: "REPLACE_ME"
 
@@ -313,6 +315,7 @@ In Discord: go to any text channel → **Edit Channel → Integrations → Webho
 | `engagement` | Battle pass, quests, daily rewards |
 | `votes` | Votes from NuVotifier or VotingPlugin |
 | `moderation` | Punishments — put this where players cannot read it |
+| `bosses` | Mega Boss fights and mine boss kills (needs X-Prison Bosses) |
 | `mines` | Mine reset |
 | `multipliers` | Multiplier received, bomb explode |
 | `connections` | Player join, player leave |
@@ -347,6 +350,10 @@ Each event posts a customizable embed to its configured webhook channel.
 | `daily-reward-claim` | Disabled | A player claims their daily reward |
 | `vote` | Disabled | A player votes (needs NuVotifier or VotingPlugin) |
 | `punishment` | Disabled | A player is punished (needs AdvancedBan or EssentialsX) |
+| `mega-boss-start` | Disabled | A Mega Boss fight starts, with its health and fighters (needs X-Prison Bosses) |
+| `mega-boss-killed` | Disabled | The Mega Boss is slain: final blow and the top three (needs X-Prison Bosses) |
+| `mega-boss-escaped` | Disabled | The Mega Boss runs out the clock; a fight an admin calls off is not posted (needs X-Prison Bosses) |
+| `boss-kill` | Disabled | A player kills a mine boss. `rarities: [ legendary ]` limits it to the rarities listed; empty posts every kill (needs X-Prison Bosses) |
 | `player-join` | Enabled | A player joins the server |
 | `player-leave` | Enabled | A player leaves the server |
 
@@ -638,6 +645,9 @@ unless that plugin is actually installed — and both are **off by default**.
 
 LiteBans is not supported: it publishes its events through its own API rather than Bukkit's, which
 cannot be read without shipping its library.
+
+The four boss relays work the same way with the **X-Prison Bosses** addon: they are registered only
+when Bosses is installed and enabled, and are off by default.
 
 > Point `webhooks.moderation` at a staff channel. A punishment embed names the player, the staff
 > member and the reason.
