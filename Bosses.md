@@ -63,6 +63,12 @@ menu.
   is already up when the fight starts **hides with its timer paused**, and comes back with the time it
   had left once the fight is over.
 - Reminders are broadcast 10, 5 and 1 minute before a fight.
+- Chat milestones go out at 75%, 50%, 25% and 10% health. The Mega Boss has its own `milestones`
+  in `bosses-mega.yml`, separate from the mine boss ones in `bosses.yml`.
+- During a fight a **damage leaderboard** is posted to chat every `leaderboard.interval-seconds` (60).
+  It shows the top `leaderboard.size` (10) players by damage. Every player who has dealt damage also
+  gets a line with their own damage and live rank. Set the interval to `0` to turn it off.
+- A player is told once per fight when they reach `minimum-hits` and so **qualify for rewards**.
 - **Killed:** fighters are ranked by hits. Anyone below `minimum-hits` (50) is not ranked. Each ranked
   player gets the first tier their rank falls into (#1, #2–3, #4–10, #11–50, 51+), and whoever lands
   the killing hit also gets the **final blow** reward.
@@ -96,7 +102,7 @@ the console.
 |---|---|
 | `bosses.yml` | Master switch, command and its permission, spawn chance, escape time, damage, weak spots (count, multiplier, colour, particle, sound, search depth), milestones, hologram and boss bar switches, death effect, hit effects |
 | `bosses-rarities.yml` | Rarities: weight, health, drops, optional own escape time and titles/sounds, look (entity, scale, gear), boss bar, menu item, loot (an icon may be a full item: material, head-texture, custom_model_data, glow). Taken exactly as written, never merged |
-| `bosses-mega.yml` | Schedule, minimum fighters, who hears the messages, duration, health formula, look, boss bar, reward tiers, final blow |
+| `bosses-mega.yml` | Schedule, minimum fighters, who hears the messages, duration, milestones, leaderboard, health formula, look, boss bar, reward tiers, final blow |
 | `bosses-messages.yml` | Every message, title and sound, plus the hologram and boss bar layouts |
 | `bosses-gui.yml` | The three menus, including the time formats. Slots that collide or fall outside a menu are named in the console at start and on reload |
 | `boss-hunter.json` | The Boss Hunter enchant |
