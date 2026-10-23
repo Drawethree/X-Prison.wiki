@@ -165,7 +165,7 @@ Older versions took the last matching key in file order instead, which meant a s
 
 ## Configuration Tips
 
-**Caps** — prevent admins or commands from setting unreasonably high values. Set `global-max` and `player-max` per currency in `multipliers.yml`. These caps do not apply to rank multipliers.
+**Caps** — prevent admins or commands from setting unreasonably high values. Set `global-max` and `player-max` per currency in `multipliers.yml`. Since 2026.3.13.0 `player-max` is checked every time income is paid, so lowering it also caps personal multipliers given earlier, and it caps the personal multiplier and any running [booster](https://github.com/Drawethree/X-Prison/wiki/Boosters) together. These caps do not apply to rank multipliers.
 
 **Refresh interval** — online players' rank multipliers are re-evaluated every `rank-multiplier-update-time` seconds (default 60). Lower this if players change ranks often and need instant updates; raise it on large servers to reduce permission-check overhead.
 

@@ -75,6 +75,10 @@ Each tier has configurable cost requirements (supports large numbers and decimal
 
 Ladders of one-time rewards across prestige, rebirth, rank, blocks mined, playtime and pickaxe level - and any track an addon registers. `/milestones` shows a tab per track with live progress; each milestone pays out **once**, even after a rebirth resets the value it was measuring. See [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones).
 
+### Boosters
+
+Personal, time-limited multipliers for a currency or Battle Pass XP, redeemed from an item and made for your webstore. A second booster queues behind the first instead of replacing it, boosters only count down while the player is online, and they survive restarts. `/boosters activate` works for offline players. See [Boosters](https://github.com/Drawethree/X-Prison/wiki/Boosters).
+
 ### Leaderboards
 
 `/top` ranks players by every currency, blocks mined, rank, prestige, rebirths and AutoMiner time, and gangs by value - with player heads and your own position. Place self-updating hologram boards with `/xprison leaderboard create` (DecentHolograms) and use `%xprison_lb_<board>_<position>_name%` placeholders anywhere. Add-ons can register their own boards. See [Leaderboards](https://github.com/Drawethree/X-Prison/wiki/Leaderboards).
@@ -259,5 +263,6 @@ modules:
   quests: true
   dailyrewards: true
   milestones: true
+  boosters: true
   leaderboards: true
 ```

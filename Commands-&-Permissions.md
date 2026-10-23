@@ -356,6 +356,18 @@ who do not have it.
 
 ---
 
+## Boosters
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/boosters` | `xprison.boosters` | Show your running and queued boosters. Alias: `/booster` |
+| `/boosters give <player\|@online> <booster> [amount]` | `xprison.boosters.admin` | Give booster items |
+| `/boosters activate <player> <booster>` | `xprison.boosters.admin` | Queue a booster directly (works offline) |
+| `/boosters clear <player> [target]` | `xprison.boosters.admin` | Remove a player's boosters |
+| `/boosters list` | `xprison.boosters.admin` | List every booster id |
+
+---
+
 ## Leaderboards
 
 | Command | Permission | Description |
@@ -435,6 +447,7 @@ declared no defaults, which meant *every* node was operator-only until granted b
 | `xprison.pickaxequality` | `everyone` | Open the Pickaxe Quality menu and buy tiers |
 | `xprison.milestones` | `everyone` | Open the milestones menu (`/milestones`) |
 | `xprison.leaderboards` | `everyone` | Open the leaderboards menu (`/top`) |
+| `xprison.boosters` | `everyone` | Open your boosters menu (`/boosters`) |
 | `xprison.enchants.settings` | `everyone` | Open the per-pickaxe [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) menu from the enchant menu |
 | `xprison.enchants.toggle` | `everyone` | Use the ENABLED / DISABLED button in an enchant's upgrade menu |
 | `xprison.enchants.pickaxeslot` | `everyone` | Use the Pickaxe Slot button to pick the hotbar slot the pickaxe is bound to |

@@ -222,3 +222,15 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 | `%xprison_lb_<board>_<position>_value%` | The formatted value at that position |
 | `%xprison_lb_<board>_<position>_value_raw%` | The plain number at that position |
 | `%xprison_lb_<board>_position%` | The viewing player's own position, e.g. `#3` |
+
+---
+
+## Boosters
+
+*Since 2026.3.13.0.* `<target>` is a currency name or `battlepass-xp`.
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_booster_<target>_multiplier%` | The running booster's multiplier, `1` if none |
+| `%xprison_booster_<target>_time_left%` | Time left on the running booster, empty if none |
+| `%xprison_booster_<target>_queued%` | Boosters waiting after the running one |
