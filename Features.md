@@ -75,6 +75,10 @@ Each tier has configurable cost requirements (supports large numbers and decimal
 
 Ladders of one-time rewards across prestige, rebirth, rank, blocks mined, playtime and pickaxe level - and any track an addon registers. `/milestones` shows a tab per track with live progress; each milestone pays out **once**, even after a rebirth resets the value it was measuring. See [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones).
 
+### Leaderboards
+
+`/top` ranks players by every currency, blocks mined, rank, prestige, rebirths and AutoMiner time, and gangs by value - with player heads and your own position. Place self-updating hologram boards with `/xprison leaderboard create` (DecentHolograms) and use `%xprison_lb_<board>_<position>_name%` placeholders anywhere. Add-ons can register their own boards. See [Leaderboards](https://github.com/Drawethree/X-Prison/wiki/Leaderboards).
+
 ---
 
 ## Engagement & Retention
@@ -255,4 +259,5 @@ modules:
   quests: true
   dailyrewards: true
   milestones: true
+  leaderboards: true
 ```

@@ -356,6 +356,19 @@ who do not have it.
 
 ---
 
+## Leaderboards
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/top [board] [player]` | `xprison.leaderboards` | Open the leaderboards menu, or one board. Aliases: `/leaderboards`, `/lb`, and anything set under `commands` in `leaderboards.yml`. Opening for another player needs `xprison.menu.other` |
+| `/xprison leaderboard create <id> <board> [lines]` | `xprison.admin` | Place a hologram board above you (needs DecentHolograms) |
+| `/xprison leaderboard move <id>` | `xprison.admin` | Move a hologram board to you |
+| `/xprison leaderboard delete <id>` | `xprison.admin` | Remove a hologram board |
+| `/xprison leaderboard list` | `xprison.admin` | List boards and placed holograms |
+| `/xprison leaderboard refresh` | `xprison.admin` | Recalculate every board now |
+
+---
+
 ## Player Settings
 
 | Command | Permission | Description |
@@ -421,6 +434,7 @@ declared no defaults, which meant *every* node was operator-only until granted b
 | `xprison.pickaxeskins` | `everyone` | Open the pickaxe skins GUI |
 | `xprison.pickaxequality` | `everyone` | Open the Pickaxe Quality menu and buy tiers |
 | `xprison.milestones` | `everyone` | Open the milestones menu (`/milestones`) |
+| `xprison.leaderboards` | `everyone` | Open the leaderboards menu (`/top`) |
 | `xprison.enchants.settings` | `everyone` | Open the per-pickaxe [Pickaxe Settings](https://github.com/Drawethree/X-Prison/wiki/Pickaxe-Settings) menu from the enchant menu |
 | `xprison.enchants.toggle` | `everyone` | Use the ENABLED / DISABLED button in an enchant's upgrade menu |
 | `xprison.enchants.pickaxeslot` | `everyone` | Use the Pickaxe Slot button to pick the hotbar slot the pickaxe is bound to |

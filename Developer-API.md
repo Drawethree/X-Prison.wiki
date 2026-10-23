@@ -70,6 +70,7 @@ api.getBattlePassApi()    // Battle Pass tiers, XP and premium
 api.getQuestsApi()        // Quests progress and rerolls
 api.getDailyRewardsApi()  // Daily login streaks and claims
 api.getMilestonesApi()    // Milestone ladders and per-track progress
+api.getLeaderboardsApi()  // 1.10 - /top boards; register your own LeaderboardSource
 api.getPickaxeLevelsApi() // Pickaxe level and XP
 api.getPickaxeQualityApi()// Pickaxe quality tiers
 api.getPickaxeSkinsApi()  // Skins on a pickaxe

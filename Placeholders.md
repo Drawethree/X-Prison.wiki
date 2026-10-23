@@ -209,3 +209,16 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 | `%xprison_dailyrewards_longest_streak%` | Player's longest-ever streak |
 | `%xprison_dailyrewards_total%` | Total daily rewards claimed |
 | `%xprison_dailyrewards_can_claim%` | `Yes` if a reward is available today, `No` otherwise |
+
+---
+
+## Leaderboards
+
+*Since 2026.3.12.0.* Board ids are listed on the [Leaderboards](https://github.com/Drawethree/X-Prison/wiki/Leaderboards) page (`currency_tokens`, `blocks`, `prestiges`, `gangs`, ...).
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_lb_<board>_<position>_name%` | Who holds that position, e.g. `%xprison_lb_currency_tokens_1_name%` |
+| `%xprison_lb_<board>_<position>_value%` | The formatted value at that position |
+| `%xprison_lb_<board>_<position>_value_raw%` | The plain number at that position |
+| `%xprison_lb_<board>_position%` | The viewing player's own position, e.g. `#3` |

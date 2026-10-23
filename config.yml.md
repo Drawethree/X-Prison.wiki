@@ -121,6 +121,7 @@ modules:
   quests: true
   dailyrewards: true
   milestones: true
+  leaderboards: true
 # Pickaxe types X-Prison treats as prison pickaxes. Enchants, Pickaxe Levels,
 # Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats only
 # work on the materials listed here. Add or remove any pickaxe you like.
