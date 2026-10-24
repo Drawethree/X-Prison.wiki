@@ -2,6 +2,54 @@
 
 ---
 
+## X-Prison 2026.3.14.0 — Season Reset you can trust 🆕 (2026-10-24)
+
+- **New: choose what a season reset wipes.** The SEASON RESET button in `/xprison` opens a menu with
+  one entry per kind of data and how many records it would remove. History and Boosters are kept
+  unless you tick them. Console: `/xprison season list|dryrun|reset confirm`, with
+  `--include=a,b`. See [Season Reset](Season-Reset).
+- **New: `season:` block in [config.yml](config.yml)** with `max-online-players` (refuses while other
+  players are online by default), `roll-battlepass` and `%xprison_season_id%` / `%xprison_season_name%`
+  / `%xprison_season_start%`.
+- **Fixed: the old reset could bring data back.** It never cleared memory, so data of players online
+  (or who had just quit) was saved back. Gangs kept working until a restart, global multipliers were
+  written back on stop, and Milestone progress was never reset.
+- New API: `XPrisonAPI#getSeasonApi()` and `SeasonResetParticipant`, so addons can join the reset.
+
+---
+
+## X-Prison 2026.3.13.0 — Boosters 🆕 (2026-10-23)
+
+- **New: [Boosters](Boosters).** Personal, time-limited booster items for a currency or Battle Pass XP,
+  made for your webstore. A second booster queues instead of replacing the first, boosters only count
+  down while the player is online and survive restarts. `/boosters activate` works for offline players.
+- **Changed:** Battle Pass personal boosters now persist when the Boosters module is on, and
+  `player-max` caps a personal multiplier and booster together, including multipliers set before you
+  lowered the limit.
+
+---
+
+## X-Prison 2026.3.12.0 — Leaderboards 🆕 (2026-10-23)
+
+- **New: [Leaderboards](Leaderboards).** `/top` menu with player heads for every currency, blocks,
+  ranks, prestiges, rebirths, AutoMiner time and gangs; DecentHolograms boards via
+  `/xprison leaderboard create`; `%xprison_lb_<board>_<position>_name%` placeholders; an API for addon
+  boards.
+
+---
+
+## X-Prison 2026.3.11.3 — Economy safety 🔧 (2026-10-23)
+
+- **Fixed: AutoMiner tier upgrades were free** for players who could not afford them.
+- **Fixed: a broken or overflowing enchant cost formula made those levels free.** They now show `∞`,
+  cannot be bought and are reported at startup and by `/xprison lint`.
+- **Fixed: purchases could cost less than their price** when something else spent the money at the same
+  moment (enchants, Buy Max, rankup, prestige, quality, quest reroll, `/pay`).
+- **Fixed: currency note withdrawals** could create notes worth more than the balance, and claimed
+  success with a full inventory (new message `withdraw_inventory_full`).
+
+---
+
 ## X-Prison 2026.3.11.2 — Item models & tooltip styles 🆕 (2026-10-21)
 
 - **New: `item_model` and `tooltip_style` on every configurable item.** Anything that takes

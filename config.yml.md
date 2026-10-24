@@ -123,6 +123,20 @@ modules:
   milestones: true
   boosters: true
   leaderboards: true
+# Season reset (/xprison menu > SEASON RESET, or /xprison season). Pick what to wipe for a
+# new season; History and Boosters are kept unless you tick them. Items in inventories
+# (pickaxes, addon items) are never touched - pair the reset with an inventory wipe.
+season:
+  # Shown in the reset menu and as %xprison_season_id% / %xprison_season_name%.
+  id: '1'
+  name: 'Season 1'
+  start-date: ''
+  # Start the next Battle Pass season (season.id + 1 in battlepass.yml) when Battle Pass is reset.
+  roll-battlepass: true
+  # How many OTHER players may be online during a reset (the admin running it does not count).
+  # 0 = everyone else must be offline. -1 = no limit (not recommended - online players keep
+  # playing on data that is being wiped).
+  max-online-players: 0
 # Pickaxe types X-Prison treats as prison pickaxes. Enchants, Pickaxe Levels,
 # Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats only
 # work on the materials listed here. Add or remove any pickaxe you like.

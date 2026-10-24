@@ -72,6 +72,7 @@ api.getDailyRewardsApi()  // Daily login streaks and claims
 api.getMilestonesApi()    // Milestone ladders and per-track progress
 api.getLeaderboardsApi()  // 1.10 - /top boards; register your own LeaderboardSource
 api.getBoostersApi()      // 1.10 - queued personal boosters for currencies and Battle Pass XP
+api.getSeasonApi()        // 1.10 - register a SeasonResetParticipant so your data joins season resets
 api.getPickaxeLevelsApi() // Pickaxe level and XP
 api.getPickaxeQualityApi()// Pickaxe quality tiers
 api.getPickaxeSkinsApi()  // Skins on a pickaxe

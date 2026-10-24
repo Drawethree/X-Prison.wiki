@@ -234,3 +234,15 @@ Resolved from the pickaxe the player is currently holding. Replace `[enchant]` w
 | `%xprison_booster_<target>_multiplier%` | The running booster's multiplier, `1` if none |
 | `%xprison_booster_<target>_time_left%` | Time left on the running booster, empty if none |
 | `%xprison_booster_<target>_queued%` | Boosters waiting after the running one |
+
+---
+
+## Season
+
+*Since 2026.3.14.0.* From the `season:` block in `config.yml`.
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%xprison_season_id%` | `season.id` |
+| `%xprison_season_name%` | `season.name` |
+| `%xprison_season_start%` | `season.start-date` |

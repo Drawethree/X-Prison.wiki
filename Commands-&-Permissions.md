@@ -356,6 +356,16 @@ who do not have it.
 
 ---
 
+## Season Reset
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/xprison season list` | `xprison.admin` | What a reset can wipe |
+| `/xprison season dryrun [--include=a,b]` | `xprison.admin` | Count records without deleting |
+| `/xprison season reset [--include=a,b] confirm` | `xprison.admin` | Run a season reset. See [Season Reset](https://github.com/Drawethree/X-Prison/wiki/Season-Reset) |
+
+---
+
 ## Boosters
 
 | Command | Permission | Description |

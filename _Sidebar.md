@@ -6,6 +6,7 @@
 * [Commands & Permissions](https://github.com/Drawethree/X-Prison/wiki/Commands-&-Permissions)
 * [Placeholders](https://github.com/Drawethree/X-Prison/wiki/Placeholders)
 * [Logging](https://github.com/Drawethree/X-Prison/wiki/Logging)
+* [Season Reset](https://github.com/Drawethree/X-Prison/wiki/Season-Reset)
 * [Item Models & Tooltips](https://github.com/Drawethree/X-Prison/wiki/Item-Models-and-Tooltips)
 * [Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 ### Modules
