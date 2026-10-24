@@ -43,6 +43,13 @@ Example: `/xprison season reset --include=currencies,ranks,prestiges,blocks conf
 Add-ons that support the season reset add their own entries. Loaded add-ons that do not are shown
 greyed out - their data is kept.
 
+| Add-on (version) | Entry | Notes |
+|------------------|-------|-------|
+| [Coinflip](Coinflip) 1.1.0+ | `coinflip` | Runs before currencies and refunds every open wager first. Open games and payouts still owed are never deleted |
+| [Casino](Casino) 1.1.0+ | `casino` | Skipped - nothing deleted - while a Crash round still holds a wager |
+| [Crystals](Crystals) 1.1.0+ | `crystals` | Stored and equipped crystals. Crystal items in inventories are kept |
+| [Attachments](Attachments) 1.1.0+ | `attachments` | Stored attachments. Attachment items and attachments on pickaxes are kept |
+
 **Items are never touched.** Pickaxes keep their enchants, levels, quality and skins, and add-on items
 (crystals, pets, attachments...) stay in inventories. Pair the reset with an inventory wipe for a
 clean season.

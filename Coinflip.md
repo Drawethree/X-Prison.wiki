@@ -434,3 +434,9 @@ it held. If the console says it could not drop it, drop `xprison_coinflip_games`
 - [Casino](Casino)
 - [Commands & Permissions](Commands-&-Permissions)
 - [Developer API](Developer-API)
+
+---
+
+## Season reset
+
+Since 1.1.0 Coinflip joins the core [Season Reset](Season-Reset): every open wager is refunded first, then history, totals, settings and self-exclusions are wiped. Requires X-Prison 2026.3.14.0+.

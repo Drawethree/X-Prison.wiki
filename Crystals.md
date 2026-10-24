@@ -189,3 +189,9 @@ It consumes the crystals it lists and always produces the next tier up, but the 
 
 **Do crystals survive a restart?**
 Yes. Pouches and equipped loadouts are stored in your X-Prison database.
+
+---
+
+## Season reset
+
+Since 1.1.0 Crystals joins the core [Season Reset](Season-Reset): stored and equipped crystals are wiped. Crystal items in inventories are kept. Requires X-Prison 2026.3.14.0+.

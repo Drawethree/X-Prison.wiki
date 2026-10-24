@@ -266,3 +266,9 @@ It consumes the attachments it lists and always produces the next tier up, but t
 
 **Do attachments survive a restart?**
 Yes. The pouch is in your X-Prison database and fitted ones are in the pickaxe's own item data. A pickaxe written by a future version is read forgivingly — a record this build cannot parse costs that one slot and is named once in the console, never the rest of the tool.
+
+---
+
+## Season reset
+
+Since 1.1.0 Attachments joins the core [Season Reset](Season-Reset): stored attachments are wiped. Attachment items and attachments on pickaxes are kept. Requires X-Prison 2026.3.14.0+.

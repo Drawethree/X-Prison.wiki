@@ -529,3 +529,9 @@ If you ever want to spend even less, `animation.frame-interval-ticks` is the dia
 The Casino is built around a `CasinoGame` interface. A new game is one class, one registry line and
 one file in `games/` — no existing code is edited. Developers can also listen for `CasinoWagerEvent`
 (cancellable, with a mutable amount) and `CasinoRoundSettledEvent`.
+
+---
+
+## Season reset
+
+Since 1.1.0 Casino joins the core [Season Reset](Season-Reset): history, totals and animation settings are wiped. The entry is skipped while a Crash round still holds a wager. Requires X-Prison 2026.3.14.0+.
