@@ -137,6 +137,10 @@ season:
   # 0 = everyone else must be offline. -1 = no limit (not recommended - online players keep
   # playing on data that is being wiped).
   max-online-players: 0
+  # Currencies the reset never touches - balances players paid real money for. 'credits' is the
+  # store currency; add any other premium currency here, or set [] to wipe every balance.
+  keep-currencies:
+    - credits
 # Pickaxe types X-Prison treats as prison pickaxes. Enchants, Pickaxe Levels,
 # Pickaxe Quality, Pickaxe Skins, AutoSell, AutoMiner and Mining Stats only
 # work on the materials listed here. Add or remove any pickaxe you like.

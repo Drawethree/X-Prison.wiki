@@ -2,6 +2,13 @@
 
 ---
 
+## X-Prison 2026.3.14.1 — Season Reset keeps Credits (2026-10-24)
+
+- **Fixed: the season reset wiped Credits.** The Currency balances entry now keeps every currency in
+  the new `season.keep-currencies` list in [config.yml](config.yml) - `credits`, the store currency,
+  by default - and wipes the rest. The menu shows what is kept and counts only the balances it removes.
+  `keep-currencies: []` wipes every balance. See [Season Reset](Season-Reset).
+
 ## X-Prison 2026.3.14.0 — Season Reset you can trust 🆕 (2026-10-24)
 
 - **New: choose what a season reset wipes.** The SEASON RESET button in `/xprison` opens a menu with

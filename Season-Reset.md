@@ -29,7 +29,7 @@ Example: `/xprison season reset --include=currencies,ranks,prestiges,blocks conf
 
 | Entry | Wiped by default |
 |-------|------------------|
-| `currencies` - currency balances | yes |
+| `currencies` - currency balances, except the ones in `keep-currencies` (Credits) | yes |
 | `ranks`, `prestiges`, `rebirths` | yes |
 | `blocks` - blocks mined | yes |
 | `autominer` - AutoMiner time and tiers | yes |
@@ -70,6 +70,8 @@ season:
   start-date: ''
   roll-battlepass: true
   max-online-players: 0
+  keep-currencies:
+    - credits
 ```
 
 | Option | Description |
@@ -77,6 +79,7 @@ season:
 | `id`, `name`, `start-date` | Shown in the menu and as `%xprison_season_id%`, `%xprison_season_name%`, `%xprison_season_start%`. Update them yourself when a season starts |
 | `roll-battlepass` | When Battle Pass is reset, start the next Battle Pass season (`season-1` → `season-2`) |
 | `max-online-players` | How many **other** players may be online during a reset - the admin running it does not count. `0` by default; `-1` disables the check (not recommended) |
+| `keep-currencies` | Currencies whose balances the reset never touches - balances players paid real money for. `credits` (the store currency) by default. Add any other premium currency, or set `[]` to wipe every balance. *Added in 2026.3.14.1* |
 
 ---
 
