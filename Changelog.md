@@ -10,6 +10,9 @@
 - **Fixed:** `TRIGGER_ENCHANT` quest filters never matched (the enchant name kept its colour tags); a
   filter now matches the enchant id or its plain name.
 - **Fixed:** enchant files with accented characters were misread on Windows servers.
+- **Fixed:** placeholders of a disabled module (e.g. `%xprison_autominer_tier%` with the AutoMiner off)
+  threw a console error on every scoreboard refresh - they now show nothing. `%xprison_prestige_progress_bar%`
+  works with the Ranks module off.
 
 ## X-Prison 2026.3.14.1 — Season Reset keeps Credits (2026-10-24)
 
