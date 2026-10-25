@@ -11,7 +11,8 @@
 #
 #  Quest types: MINE_BLOCKS, EARN_CURRENCY, RANKUP, PRESTIGE, REBIRTH,
 #               TRIGGER_ENCHANT, USE_BOMB, JOIN_GANG, AUTOMINE
-#  'filter' (optional) narrows a quest to one currency/enchant name.
+#  'filter' (optional) narrows a quest to one currency, block or enchant (for an
+#  enchant, its id such as 'explosive', or its name).
 # ============================================================================
 
 # How many DAILY quests each player is assigned (randomly, weighted) per day.

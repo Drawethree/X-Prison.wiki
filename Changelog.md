@@ -2,6 +2,15 @@
 
 ---
 
+## X-Prison 2026.3.15.0 — Translations: German, Spanish, French, Portuguese 🆕 (2026-10-25)
+
+- **New: `language` in [config.yml](config.yml)** - `de`, `es`, `fr` or `pt_br`. Chat messages, every
+  player menu, item names and lore and all built-in enchants are translated. Text you edited yourself
+  is never replaced and your files stay in English on disk. See [Translations](Translations).
+- **Fixed:** `TRIGGER_ENCHANT` quest filters never matched (the enchant name kept its colour tags); a
+  filter now matches the enchant id or its plain name.
+- **Fixed:** enchant files with accented characters were misread on Windows servers.
+
 ## X-Prison 2026.3.14.1 — Season Reset keeps Credits (2026-10-24)
 
 - **Fixed: the season reset wiped Credits.** The Currency balances entry now keeps every currency in

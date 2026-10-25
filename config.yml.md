@@ -14,6 +14,13 @@ debug-sql-queries: false
 # Set this to false to force the classic colour-code renderer even on Paper - useful only if a proxy
 # or client-side mod mangles the modern chat format.
 use-minimessage: true
+# Language of everything players read: chat messages, menus, item names and lore, enchant names.
+#   en = English, de = Deutsch, es = Español, fr = Français, pt_br = Português (Brasil)
+# Only texts you never edited are translated - anything you wrote yourself stays exactly as you
+# wrote it. Your files stay in English on disk; the translation is applied when they are loaded.
+# Admin tools (the /xprison menus, setup wizard and admin commands) stay in English.
+# Change it, then run /xprison reload or restart.
+language: en
 # Player feedback sounds played on command outcomes (rankup, prestige, purchases,
 # admin actions, errors, etc.). Set command-sounds to false to disable all of them.
 feedback:

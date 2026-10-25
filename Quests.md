@@ -44,7 +44,7 @@ Each quest has a `type` that decides what it tracks. An optional `filter` narrow
 | `RANKUP` | Rank-ups | — |
 | `PRESTIGE` | Prestiges | — |
 | `REBIRTH` | Rebirths | — |
-| `TRIGGER_ENCHANT` | Pickaxe enchant procs | Enchant name (e.g. `Explosive`) |
+| `TRIGGER_ENCHANT` | Pickaxe enchant procs | Enchant id (e.g. `explosive`) or plain name |
 | `USE_BOMB` | Bombs detonated | — |
 | `JOIN_GANG` | Joining a gang | — |
 | `AUTOMINE` | Auto-miner cycles | — |
