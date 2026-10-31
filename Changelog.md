@@ -32,6 +32,9 @@
   works with the Ranks module off.
 - **Fixed:** the no-permission messages of several commands (e.g. `/maxrankup`, `/maxprestige`,
   `/sellall`, `/unsoulbind`) and the "cannot be disenchanted" click message showed raw formatting tags.
+- **Fixed:** customised lists in a config (e.g. the gang help menu and gang info/top formats) could
+  be replaced by the defaults after X-Prison added a new option to that file. Your lists now always
+  stay as you wrote them.
 
 ## X-Prison 2026.3.14.1 — Season Reset keeps Credits (2026-10-24)
 
