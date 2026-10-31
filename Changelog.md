@@ -14,6 +14,9 @@
   in their own language. Pickaxe lore is redrawn the moment a player switches. The console, holograms
   and admin tools stay in the server language. Permission `xprison.language` (everyone by default);
   menu settings under `language-menu:`. See [Translations](Translations).
+- **New:** the words the Battle Pass, daily reward and gang menus fill in (Premium/Free, Yes/No,
+  Online/Offline, Owner/Member, ...) and the gang Rename sign are configurable under `gui.labels` and
+  translated.
 - **New for developers:** the [Language API](Developer-API#language-api) and `PlayerLanguageChangeEvent`;
   area enchants can send their proc message per player.
 - **Fixed:** `TRIGGER_ENCHANT` quest filters never matched (the enchant name kept its colour tags); a

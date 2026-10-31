@@ -193,6 +193,10 @@ milestones:
 #  GUI  (/daily)  -  all text is MiniMessage
 # ----------------------------------------------------------------------------
 gui:
+  # Words filled into the menu placeholder %can_claim%.
+  labels:
+    can-claim: "Yes"
+    cannot-claim: "No"
   title: "<dark_gray>Daily Rewards"
   rows: 5
   filler: "BLACK_STAINED_GLASS_PANE"

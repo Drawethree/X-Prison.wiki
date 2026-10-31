@@ -118,6 +118,19 @@ gangs-command-aliases:
 #  invite item:     %player%, %status%, %status_color%, %inviter%, %date%
 # ---------------------------------------------------------------------------
 gui:
+  # Words filled into %status%, %role% and %top% in the gang menus.
+  labels:
+    online: "Online"
+    offline: "Offline"
+    owner: "Owner"
+    member: "Member"
+    top-loading: "Please Wait"
+  # The sign opened by the Rename button. The player types the new name on the first line.
+  rename-sign:
+    - ""
+    - "&e^ ^ ^"
+    - "&7Enter gang name"
+    - ""
   panel:
     title: 'Gang Panel'
     rows: 3

@@ -383,6 +383,15 @@ tiers:
         sound: UI_TOAST_CHALLENGE_COMPLETE
 
 gui:
+  # Words filled into the menu placeholders %track%, %type%, %premium% and %booster%.
+  labels:
+    track-premium: "Premium"
+    track-free: "Free"
+    reward-premium: "Premium Reward"
+    reward-free: "Free Reward"
+    premium-active: "Yes"
+    premium-inactive: "No"
+    no-booster: "None"
   title: "<gradient:#ff512f:#dd2476><bold>Battle Pass</bold></gradient> <aqua>(Rewards)</aqua>"
   # Re-open the menu on a page turn so the title can carry that page's real tier
   # range with %first_tier% / %last_tier% / %page% / %pages%. The title is built
