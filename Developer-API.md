@@ -90,6 +90,9 @@ api.getDashboardUrl()     // null unless the Dashboard addon is running
 // 2026.3.7.0 - optional, see "Diagnostics API" and "Player Preferences API" below
 api.getDiagnosticsApi()         // Config lint findings, startup warnings, permission catalog
 api.getPlayerPreferencesApi()   // Per-player on/off switches shown in /toggles
+
+// 1.10 - see "Language API" below
+api.getLanguageApi()            // The server language and each player's /language choice
 ```
 
 **Battle Pass / Quests / Daily Rewards** each expose read and write access plus their own Bukkit events (e.g. `BattlePassXpGainEvent`, `BattlePassTierUpEvent`, `QuestCompleteEvent`, `QuestClaimEvent`, `PlayerDailyRewardClaimEvent`):
@@ -372,6 +375,10 @@ If your enchant breaks **many blocks at once**, extend **`AreaBreakEnchant`**
 override `selectTargets(...)` to say *which* blocks are affected; drops, auto-sell, Fortune,
 prestige scaling, currency payout, the proc message, mine-reset accounting, pickaxe progression and
 packet-mine support are all handled by the shared pipeline.
+
+**Since API 1.10** the pipeline asks `AreaBreakContext#procMessage(player, currency, amount)` for the
+proc message, so you can send a different text per player. The default fills `%amount%` and
+`%currency%` into `AreaBreakSettings#message()` exactly as before.
 
 Full guide, including the available hooks and the `eventStrategy` performance trade-off:
 [Area Enchants: AreaBreakEnchant](Creating-Custom-Enchants#area-enchants-areabreakenchant).
@@ -820,6 +827,33 @@ whatever this returns.
 **Threading.** Reads for an *online* player are served from an in-memory cache and are safe anywhere.
 Reads for an *offline* player hit the database and block — use `getPreferencesAsync(UUID)`, or run
 them off the main thread yourself. Writes never block.
+
+---
+
+## Language API
+
+*Added in 2026.3.15.0 (API 1.10).* The language each player reads X-Prison in. Use it to send your
+addon's own messages in the same language.
+
+```java
+XPrisonLanguageAPI languages = api.getLanguageApi();
+
+String server = languages.getServerLanguage();            // "en", "de", "es", "fr", "pt_br"
+Map<String, String> all = languages.getAvailableLanguages(); // code -> display name, English first
+String current = languages.getLanguage(uuid);              // pick, or the server language
+Optional<String> picked = languages.getChosenLanguage(uuid); // empty = follows the server default
+
+languages.setLanguage(uuid, "de");   // pin a language (false if it is not installed)
+languages.setLanguage(uuid, null);   // back to the server default
+```
+
+`PlayerLanguageChangeEvent` (`dev.drawethree.xprison.api.language.events`) fires on the main thread
+when a player's choice changes, with `getPreviousLanguage()`, `getNewLanguage()` and
+`isFollowingServerDefault()`. It does not fire when the server owner changes `language:` in
+`config.yml`.
+
+**Threading.** Same as the Player Preferences API: online reads come from memory, offline reads hit
+the database, writes never block.
 
 ---
 

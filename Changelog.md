@@ -2,17 +2,28 @@
 
 ---
 
-## X-Prison 2026.3.15.0 — Translations: German, Spanish, French, Portuguese 🆕 (2026-10-25)
+## X-Prison 2026.3.15.0 — Translations: German, Spanish, French, Portuguese, picked per player 🆕 (2026-10-25)
 
 - **New: `language` in [config.yml](config.yml)** - `de`, `es`, `fr` or `pt_br`. Chat messages, every
   player menu, item names and lore and all built-in enchants are translated. Text you edited yourself
   is never replaced and your files stay in English on disk. See [Translations](Translations).
+- **New: `/language`** (alias `/lang`) - each player chooses the language they read X-Prison in:
+  English, Deutsch, Español, Français or Português, or **Server default**, which follows `language:`
+  in [config.yml](config.yml). Messages, titles, menus, item lore, enchant names, quests, Battle Pass,
+  rewards and the X-Prison placeholders all follow the player's choice; broadcasts reach each player
+  in their own language. Pickaxe lore is redrawn the moment a player switches. The console, holograms
+  and admin tools stay in the server language. Permission `xprison.language` (everyone by default);
+  menu settings under `language-menu:`. See [Translations](Translations).
+- **New for developers:** the [Language API](Developer-API#language-api) and `PlayerLanguageChangeEvent`;
+  area enchants can send their proc message per player.
 - **Fixed:** `TRIGGER_ENCHANT` quest filters never matched (the enchant name kept its colour tags); a
   filter now matches the enchant id or its plain name.
 - **Fixed:** enchant files with accented characters were misread on Windows servers.
 - **Fixed:** placeholders of a disabled module (e.g. `%xprison_autominer_tier%` with the AutoMiner off)
   threw a console error on every scoreboard refresh - they now show nothing. `%xprison_prestige_progress_bar%`
   works with the Ranks module off.
+- **Fixed:** the no-permission messages of several commands (e.g. `/maxrankup`, `/maxprestige`,
+  `/sellall`, `/unsoulbind`) and the "cannot be disenchanted" click message showed raw formatting tags.
 
 ## X-Prison 2026.3.14.1 — Season Reset keeps Credits (2026-10-24)
 

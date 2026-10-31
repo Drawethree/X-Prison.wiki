@@ -1,6 +1,8 @@
 # Translations
 
-X-Prison ships with five languages for everything players read. Pick one in [config.yml](config.yml):
+X-Prison ships with five languages for everything players read. **Every player can also
+pick their own** with `/language` (see [Each player picks a language](#each-player-picks-a-language)).
+The server default is set in [config.yml](config.yml):
 
 ```yaml
 language: de
@@ -16,6 +18,29 @@ language: de
 
 Then run `/xprison reload` (or restart). The console logs `Language: Deutsch (de)`. An unknown code
 logs a warning, lists the available ones and falls back to English. `pt-BR` and `PT_BR` work too.
+
+## Each player picks a language
+
+`/language` (alias `/lang`) opens a menu with every installed language and a
+**Server default** entry. Players can also type `/language de` or `/language default`.
+
+- Players who never picked a language, or who picked **Server default**, read the `language:` from
+  `config.yml` - and keep following it when you change it.
+- Players who picked a specific language keep it until they change it.
+- The choice is stored in the database (`XPrison_PlayerLanguages`), so on MySQL it follows a player
+  across your network.
+- Permission: `xprison.language`, granted to everyone by default. Remove it to hide the command.
+- The menu and its messages live under `language-menu:` in [config.yml](config.yml) (aliases, title,
+  rows, slots, items and the three messages) and are translated like every other text.
+
+What follows the player's choice: every chat message, title and action bar sent to them, every menu
+they open, their X-Prison placeholders (e.g. on a scoreboard), the lore of the pickaxe they hold
+(redrawn the moment they switch) and items created for them (bombs, booster items, withdrawn currency
+notes, the first-join pickaxe). Broadcasts are sent to each player in their own language.
+
+What stays in the server language: the console, holograms (leaderboards and mines) and the admin
+tools. Items keep the language they were created in - a bomb made for a German player still reads
+German after it is traded, and items made in different languages do not stack.
 
 ## What gets translated
 
@@ -43,7 +68,7 @@ text and is never replaced.
 
 Translations are applied in memory when a file is loaded. On disk your configs stay in English, even
 when the plugin saves a file (for example after an in-game edit). Switching back to `language: en`
-restores the original text immediately.
+restores the original text immediately. An edit you save in-game reaches every language at once.
 
 ## Quest filters
 

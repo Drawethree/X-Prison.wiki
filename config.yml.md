@@ -16,9 +16,12 @@ debug-sql-queries: false
 use-minimessage: true
 # Language of everything players read: chat messages, menus, item names and lore, enchant names.
 #   en = English, de = Deutsch, es = Español, fr = Français, pt_br = Português (Brasil)
+# This is the server default. Every player can pick their own language with /language (see
+# language-menu below); players who never picked one, or picked "Server default", read this one.
 # Only texts you never edited are translated - anything you wrote yourself stays exactly as you
 # wrote it. Your files stay in English on disk; the translation is applied when they are loaded.
-# Admin tools (the /xprison menus, setup wizard and admin commands) stay in English.
+# Admin tools (the /xprison menus, setup wizard and admin commands) stay in English, and so do
+# holograms and the console, which always use this server language.
 # Change it, then run /xprison reload or restart.
 language: en
 # Player feedback sounds played on command outcomes (rankup, prestige, purchases,
@@ -184,6 +187,42 @@ toggles-menu:
     lore:
       - ' '
       - '<italic:false><gray><italic>(( Click to switch ))</italic></gray>'
+
+# /language - lets every player pick the language they read X-Prison in. The choice is stored in
+# the database. "Server default" follows 'language' at the top of this file, also after you change it.
+language-menu:
+  command-aliases:
+    - language
+    - lang
+  title: '<gradient:#FFD700:#FFA500>Language</gradient>'
+  rows: 3
+  # One slot per installed language, in the order English, Deutsch, Español, Français, Português.
+  slots: [12, 13, 14, 15, 16]
+  # Placeholders in both items: %language% (its name), %state% (one of the two strings below)
+  state-selected: '<green>✔ Selected'
+  state-available: '<italic:false><gray><italic>(( Click to select ))</italic></gray>'
+  server-default:
+    slot: 10
+    material: COMPASS
+    name: '<yellow>Server default <dark_gray>(<white>%language%</white>)'
+    lore:
+      - '<gray>Read X-Prison in the language'
+      - '<gray>this server uses.'
+      - ' '
+      - '%state%'
+  item:
+    material: BOOK
+    material-selected: ENCHANTED_BOOK
+    name: '<white>%language%'
+    lore:
+      - ' '
+      - '%state%'
+  messages:
+    # %language% = the language the player reads now
+    changed: '<gradient:#FFFF00:#FFD700:#FFA500><bold>LANGUAGE</bold></gradient> <dark_gray>»</dark_gray> <white>You now read X-Prison in <yellow>%language%</yellow>.'
+    server-default: '<gradient:#FFFF00:#FFD700:#FFA500><bold>LANGUAGE</bold></gradient> <dark_gray>»</dark_gray> <white>You now follow the server language: <yellow>%language%</yellow>.'
+    # %code% = what the player typed, %languages% = the codes they can use
+    unknown: '<gradient:#FFFF00:#FFD700:#FFA500><bold>LANGUAGE</bold></gradient> <dark_gray>»</dark_gray> <white>Unknown language <yellow>%code%</yellow>. Available: <yellow>%languages%</yellow>'
 
 # A short summary shown a few seconds after a player joins, listing only the things
 # actually waiting for them. If nothing is waiting, nothing is sent.

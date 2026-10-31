@@ -396,6 +396,7 @@ who do not have it.
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/toggles` | — | Open one menu holding every personal on/off switch. Alias: `/settings` |
+| `/language [code\|default]` | `xprison.language` (default: everyone) | Pick the language you read X-Prison in. Without an argument it opens the language menu. Alias: `/lang`. **Since 2026.3.15.0** - see [Translations](Translations) |
 
 Modules and addons register their own switches into this menu, so anything you install appears
 automatically. Aliases are configurable via `toggles-menu.command-aliases` in `config.yml`.
