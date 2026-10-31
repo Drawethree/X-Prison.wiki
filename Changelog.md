@@ -7,13 +7,18 @@
 - **New: `language` in [config.yml](config.yml)** - `de`, `es`, `fr` or `pt_br`. Chat messages, every
   player menu, item names and lore and all built-in enchants are translated. Text you edited yourself
   is never replaced and your files stay in English on disk. See [Translations](Translations).
-- **New: `/language`** (alias `/lang`) - each player chooses the language they read X-Prison in:
+- **New: `/xprison language`** (alias `/xprison lang`) - each player chooses the language they read X-Prison in:
   English, Deutsch, Español, Français or Português, or **Server default**, which follows `language:`
   in [config.yml](config.yml). Messages, titles, menus, item lore, enchant names, quests, Battle Pass,
   rewards and the X-Prison placeholders all follow the player's choice; broadcasts reach each player
   in their own language. Pickaxe lore is redrawn the moment a player switches. The console, holograms
   and admin tools stay in the server language. Permission `xprison.language` (everyone by default);
-  menu settings under `language-menu:`. See [Translations](Translations).
+  menu settings under `language-menu:` (per-language icons, optional stand-alone aliases);
+  `enabled-languages` in [config.yml](config.yml) picks which languages players see. See [Translations](Translations).
+- **New: your own languages and translations** in `plugins/X-Prison/lang/` - change any line of a
+  bundled translation or add a new language (`pl: Polski`); your lines always win.
+  `/xprison language export <code>` gives you a starting point, mistakes are reported in the console.
+  See [Translations](Translations#your-own-languages-and-translations).
 - **New:** the words the Battle Pass, daily reward and gang menus fill in (Premium/Free, Yes/No,
   Online/Offline, Owner/Member, ...) and the gang Rename sign are configurable under `gui.labels` and
   translated.

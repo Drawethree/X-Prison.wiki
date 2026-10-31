@@ -396,7 +396,9 @@ who do not have it.
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/toggles` | — | Open one menu holding every personal on/off switch. Alias: `/settings` |
-| `/language [code\|default]` | `xprison.language` (default: everyone) | Pick the language you read X-Prison in. Without an argument it opens the language menu. Alias: `/lang`. **Since 2026.3.15.0** - see [Translations](Translations) |
+| `/xprison language [code\|default]` | `xprison.language` (default: everyone) | Pick the language you read X-Prison in. Without an argument it opens the language menu. Alias: `/xprison lang`; extra stand-alone aliases via `language-menu.command-aliases`. **Since 2026.3.15.0** - see [Translations](Translations) |
+| `/xprison language list` | `xprison.admin` | List the installed languages and the folder for your own translations |
+| `/xprison language export <code>` | `xprison.admin` | Write a bundled pack (or, for `en`, every translatable line with your English text) to `lang/exported/<code>/` |
 
 Modules and addons register their own switches into this menu, so anything you install appears
 automatically. Aliases are configurable via `toggles-menu.command-aliases` in `config.yml`.

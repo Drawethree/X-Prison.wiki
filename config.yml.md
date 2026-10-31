@@ -16,14 +16,19 @@ debug-sql-queries: false
 use-minimessage: true
 # Language of everything players read: chat messages, menus, item names and lore, enchant names.
 #   en = English, de = Deutsch, es = Español, fr = Français, pt_br = Português (Brasil)
-# This is the server default. Every player can pick their own language with /language (see
-# language-menu below); players who never picked one, or picked "Server default", read this one.
+# This is the server default. Every player can pick their own language with /xprison language
+# (see language-menu below); players who never picked one, or picked "Server default", read this one.
+# Add your own languages or change any translation in plugins/X-Prison/lang/ (see the README there).
 # Only texts you never edited are translated - anything you wrote yourself stays exactly as you
 # wrote it. Your files stay in English on disk; the translation is applied when they are loaded.
 # Admin tools (the /xprison menus, setup wizard and admin commands) stay in English, and so do
 # holograms and the console, which always use this server language.
 # Change it, then run /xprison reload or restart.
 language: en
+# Languages players can pick. Empty = every installed language (the bundled ones plus any you add
+# in plugins/X-Prison/lang/languages.yml). The server language above is always available.
+# Example: enabled-languages: [en, de]
+enabled-languages: []
 # Player feedback sounds played on command outcomes (rankup, prestige, purchases,
 # admin actions, errors, etc.). Set command-sounds to false to disable all of them.
 feedback:
@@ -188,15 +193,17 @@ toggles-menu:
       - ' '
       - '<italic:false><gray><italic>(( Click to switch ))</italic></gray>'
 
-# /language - lets every player pick the language they read X-Prison in. The choice is stored in
-# the database. "Server default" follows 'language' at the top of this file, also after you change it.
+# /xprison language - lets every player pick the language they read X-Prison in (permission
+# xprison.language, everyone by default). The choice is stored in the database. "Server default"
+# follows 'language' at the top of this file, also after you change it.
 language-menu:
-  command-aliases:
-    - language
-    - lang
+  # Extra stand-alone commands that open this menu, e.g. [language, lang]. Empty = only
+  # /xprison language, so the menu never clashes with another plugin's /language.
+  command-aliases: []
   title: '<gradient:#FFD700:#FFA500>Language</gradient>'
   rows: 3
-  # One slot per installed language, in the order English, Deutsch, Español, Français, Português.
+  # Languages fill these slots in the order they are listed by /xprison language list. Languages
+  # beyond them, or without a slot of their own below, take the next free slot of the menu.
   slots: [12, 13, 14, 15, 16]
   # Placeholders in both items: %language% (its name), %state% (one of the two strings below)
   state-selected: '<green>✔ Selected'
@@ -217,6 +224,14 @@ language-menu:
     lore:
       - ' '
       - '%state%'
+  # Optional look per language code - any of slot, material, material-selected, name, lore,
+  # glow, custom_model_data, item_model. Missing keys are taken from 'item' above.
+  # languages:
+  #   de:
+  #     slot: 13
+  #     material: YELLOW_BANNER
+  #     name: '<yellow>Deutsch'
+  languages: {}
   messages:
     # %language% = the language the player reads now
     changed: '<gradient:#FFFF00:#FFD700:#FFA500><bold>LANGUAGE</bold></gradient> <dark_gray>»</dark_gray> <white>You now read X-Prison in <yellow>%language%</yellow>.'

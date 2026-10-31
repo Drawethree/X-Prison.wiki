@@ -27,7 +27,7 @@ We also offer **a lot more for prison servers** — addons, setups and premium e
 
 Need something the bundles do not cover? Open a ticket on [Discord](https://discord.gg/ZeSkmEC6mG) and we will build a custom bundle around your setup. The same catalogue is browsable in game with `/xprison store`, which also shows which products your server already has installed.
 
-> **What's New in 2026.3.15** — every player picks their own language with `/language`: German, Spanish, French or Portuguese for messages, menus, item lore and enchant names, with your server language as the default. [See Translations](https://github.com/Drawethree/X-Prison/wiki/Translations) · [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
+> **What's New in 2026.3.15** — X-Prison speaks German, Spanish, French and Portuguese, every player picks their own language with `/xprison language`, and you can add your own languages or change any translation in `plugins/X-Prison/lang/`. [See Translations](https://github.com/Drawethree/X-Prison/wiki/Translations) · [See the Changelog](https://github.com/Drawethree/X-Prison/wiki/Changelog)
 
 ---
 

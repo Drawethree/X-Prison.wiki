@@ -92,7 +92,7 @@ api.getDiagnosticsApi()         // Config lint findings, startup warnings, permi
 api.getPlayerPreferencesApi()   // Per-player on/off switches shown in /toggles
 
 // 1.10 - see "Language API" below
-api.getLanguageApi()            // The server language and each player's /language choice
+api.getLanguageApi()            // The server language and each player's /xprison language choice
 ```
 
 **Battle Pass / Quests / Daily Rewards** each expose read and write access plus their own Bukkit events (e.g. `BattlePassXpGainEvent`, `BattlePassTierUpEvent`, `QuestCompleteEvent`, `QuestClaimEvent`, `PlayerDailyRewardClaimEvent`):
