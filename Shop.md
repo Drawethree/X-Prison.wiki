@@ -8,7 +8,7 @@ The Shop addon lets you create **unlimited, fully-configurable shops** for X-Pri
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.6.1` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.1.0+) |
 | **Currencies module** | Must be enabled — the addon reads/writes balances through the X-Prison currency API |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest |
@@ -414,3 +414,10 @@ To build against the addon, add its JAR as a `provided` dependency — its class
 
 **The whole addon is disabled on startup**
 - Look for `[Shop] Currency module is not available.` — the Currencies module must be enabled, since the addon prices everything through the currency API.
+
+## Translations
+
+Since 1.1.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `shop.yml`, `shop-messages.yml` and every file in `shops/`.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Shop/<language>/<same file name>` - see [Translations](Translations#addons).

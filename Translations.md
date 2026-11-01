@@ -123,7 +123,51 @@ shows every installed language.
 - The default quests, Battle Pass tiers, daily rewards and milestones that ship with the plugin.
 
 Admin tools stay in English: the `/xprison` menus, the setup wizard, `/xprison` subcommands and other
-admin-only command output. Addons keep their own messages.
+admin-only command output. Addons are translated too - see [Addons](#addons).
+
+## Addons
+
+*Needs X-Prison 2026.3.15.1.* Every addon below ships German, Spanish, French and Brazilian Portuguese
+and follows each player's `/xprison language` choice, with the same rules as the core: your edited
+lines always win and your files stay in English on disk.
+
+| Addon | From version | What follows the player |
+|-------|--------------|-------------------------|
+| [Shop](Shop) | 1.1.0 | Messages, every shop menu and item |
+| [Pets](Pets) | 1.4.0 | Messages, menus, pet and egg items, rarity names |
+| [Black Market](Black-Market) | 1.3.0 | Messages, menu, items, announcements and the restock boss bar |
+| [Events](Events) | 1.1.0 | Messages, announcements, titles and the event boss bar |
+| [Casino](Casino) | 1.2.0 | Messages, every game menu, game and bet names |
+| [Coinflip](Coinflip) | 1.2.0 | Messages and menus |
+| [Crystals](Crystals) | 1.2.0 | Messages, menus, crystal items and tier names |
+| [Lucky Blocks](Lucky-Blocks) | 1.1.0 | Messages, lucky block items and rarity names |
+| [Raffle](Raffle) | 1.1.0 | Messages, menus and announcements (when running as an X-Prison addon) |
+| [Bosses](Bosses) | 1.1.0 | Messages, menus, holograms and boss bars of your own boss, boss names, the Boss Hunter enchant |
+| [Player Vaults](Player-Vaults) | 1.1.0 | Messages, menus and the default vault name |
+| [Momentum](Momentum) | 1.3.0 | Messages, the bossbar, tier names and tier-up alerts |
+| [Attachments](Attachments) | 1.2.0 | Messages, menus, attachment and slot items, tier and type names |
+
+**Addon enchants** - Animated Enchants 1.6.0, Animated Enchants 2 1.6.0, Animated Enchants 3 1.5.0,
+Vanguard 1.3.0, Ascendant 1.3.0, Cluster Bomb 1.7, Drill 1.6, Lucky Block 1.7, Pet Finder 1.1,
+Voucher Finder 1.3, Robot Finder 1.3, Bomb Finder 1.2 and Echo Booster: the name, menu description
+and proc message follow the player, exactly like the built-in enchants.
+
+**Change an addon's translation** in `plugins/X-Prison/lang/addons/<Addon>/<code>/<file>`, where
+`<Addon>` is the addon's folder in `plugins/X-Prison/addons/` and `<file>` is the config it translates:
+
+| You want to change | Write it in |
+|--------------------|-------------|
+| A Shop message in German | `lang/addons/Shop/de/shop-messages.yml` |
+| A Momentum tier name in French | `lang/addons/Momentum/fr/momentum.yml` (Momentum's `config.yml` is translated as `momentum.yml`) |
+| The Black Hole enchant in Spanish | `lang/addons/AnimatedEnchants/es/blackhole.yml` (an enchant's `.json` is translated as `.yml`) |
+
+Only the lines you change are needed, under the same keys as the addon's own file. A line there wins
+even where you edited the English text. The bundled translations are inside each addon's jar under
+`lang/<code>/` - open the jar as a zip to copy one as a starting point.
+
+**What stays in the server language:** the console, admin commands, things everyone sees at once
+(holograms and leaderboards placed in the world, PlaceholderAPI values of public boards, Bosses' admin
+editor) and the reward lines of Lucky Block and Mega Boss reward lists.
 
 ## Your own text always wins
 

@@ -12,7 +12,7 @@ The part that matters most is the part you cannot see in a screenshot. A vault p
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.7.0` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.1.0+) |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.16 – latest |
 | **PlaceholderAPI** | Optional — only needed for the placeholders below |
@@ -357,3 +357,11 @@ No — that message means the stored contents could not be decoded, and the addo
 
 **Can I rename the command?**
 Yes. `command.name` and `command.aliases` are configurable and re-register on `/pv reload`.
+
+## Translations
+
+Since 1.1.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `vaults.yml` (the default vault name), `vaults-gui.yml` and `vaults-messages.yml`.
+The rename cancel word (`naming.cancel-word`) is the same in every language.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/PlayerVaults/<language>/<same file name>` - see [Translations](Translations#addons).

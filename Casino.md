@@ -8,7 +8,7 @@ currency out of an inflated economy, never to put currency into it. That is the 
 players.
 
 > **Addon** — drop `X-Prison-Casino-<version>.jar` into `plugins/X-Prison/addons/` and restart.
-> Requires the **Currency** module to be enabled. Requires X-Prison `2026.3.2.0` or newer.
+> Requires the **Currency** module to be enabled. Requires X-Prison `2026.3.15.1` or newer (1.2.0+).
 
 ---
 
@@ -535,3 +535,10 @@ one file in `games/` — no existing code is edited. Developers can also listen 
 ## Season reset
 
 Since 1.1.0 Casino joins the core [Season Reset](Season-Reset): history, totals and animation settings are wiped. The entry is skipped while a Crash round still holds a wager. Requires X-Prison 2026.3.14.0+.
+
+## Translations
+
+Since 1.2.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `casino.yml`, `casino-gui.yml`, `casino-messages.yml` and every file in `games/`.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Casino/<language>/<same file name>` - see [Translations](Translations#addons).

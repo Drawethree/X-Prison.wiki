@@ -10,7 +10,7 @@ Events are fully config-driven: you define each one in its own file, choose what
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.6.1` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.1.0+) |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest (bossbars require a 1.9+ client) |
 | **PlaceholderAPI** | Optional — only needed for the placeholders below |
@@ -427,3 +427,11 @@ The addon adds no new API, but it is built entirely on public X-Prison API event
 - `XPrisonEnchantPreTriggerEvent` — enchant-proc boosts are applied here.
 
 See the [Developer API](https://github.com/Drawethree/X-Prison/wiki/Developer-API) page for details.
+
+## Translations
+
+Since 1.1.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `events.yml` and every file in `events/`.
+Announcements, titles and the event boss bar reach each player in their own language.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Events/<language>/<same file name>` - see [Translations](Translations#addons).

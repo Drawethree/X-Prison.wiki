@@ -14,7 +14,7 @@ Crystals are **never mined or dropped by the addon**. Everything is handed out b
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.4.0` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.2.0+) |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.16 – latest |
 | **Currencies module** | Required — a crystal boosts a currency by its internal name |
@@ -195,3 +195,11 @@ Yes. Pouches and equipped loadouts are stored in your X-Prison database.
 ## Season reset
 
 Since 1.1.0 Crystals joins the core [Season Reset](Season-Reset): stored and equipped crystals are wiped. Crystal items in inventories are kept. Requires X-Prison 2026.3.14.0+.
+
+## Translations
+
+Since 1.2.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `crystals.yml`, `crystals-gui.yml` and `crystals-messages.yml`.
+A crystal item is written in the language of the player it is made for.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Crystals/<language>/<same file name>` - see [Translations](Translations#addons).

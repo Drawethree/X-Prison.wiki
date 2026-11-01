@@ -8,7 +8,7 @@ Unlike the [Shop](Shop) addon (a fixed catalogue at fixed prices), the Black Mar
 scarcity: limited stock, rotating selection, random discounts, and optional opening windows.
 
 > **Addon** — drop `X-Prison-BlackMarket-<version>.jar` into `plugins/X-Prison/addons/` and restart.
-> Requires the **Currency** module to be enabled.
+> Requires the **Currency** module to be enabled, and X-Prison `2026.3.15.1` or newer (1.3.0+).
 
 ---
 
@@ -318,3 +318,11 @@ In `ALWAYS_OPEN` mode the `rotation` announcement is the one that fires on each 
 - Prices are handled with exact decimal arithmetic, so OP-scale values stay precise.
 - The market never charges a player who cannot fit the items — inventory space is checked first.
 - State is single-server. Running several servers off one folder is not supported.
+
+## Translations
+
+Since 1.3.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `blackmarket.yml` and every file in `items/`.
+Announcements and the restock boss bar reach each player in their own language.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/BlackMarket/<language>/<same file name>` - see [Translations](Translations#addons).

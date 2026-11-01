@@ -855,6 +855,43 @@ when a player's choice changes, with `getPreviousLanguage()`, `getNewLanguage()`
 **Threading.** Same as the Player Preferences API: online reads come from memory, offline reads hit
 the database, writes never block.
 
+### Translating your addon
+
+*Added in 2026.3.15.1 (API 1.10).* Hand X-Prison your loaded config once and read it back per player.
+X-Prison applies the translation from your jar (`lang/<code>/<file>`) wherever the owner's line is
+still your bundled English, and the owner's own file in
+`plugins/X-Prison/lang/addons/<addonName>/<code>/<file>` on top.
+
+```java
+YamlConfiguration messages = YamlConfiguration.loadConfiguration(file);
+LocalizedConfig localized = api.getLanguageApi().localize(
+        dataFolder.getName(),               // the owner-override folder: lang/addons/<this>/
+        "messages.yml",                     // your bundled default and lang/<code>/messages.yml
+        messages,
+        AddonResources.of(MyAddon.class));  // reads from your own jar, not the core's
+
+String line = localized.get(player).getString("messages.reward"); // the player's language
+YamlConfiguration server = localized.get();                       // the server language
+YamlConfiguration german = localized.get("de");
+```
+
+- **Never modify a returned view** - views are shared and cached. Copy one
+  (`loadFromString(view.saveToString())`) if you need to change it.
+- Always use `AddonResources.of(YourClass.class)`: addon class loaders are parent-first, so
+  `getResourceAsStream` would find the core's files first.
+- `localizeJson(...)` does the same for a `JsonObject`; the translation file is the `.json` name with
+  a `.yml` extension.
+- `XPrisonCurrency#getDisplayName(String languageCode)` returns a currency's name in a language.
+- Numbers and behaviour should keep coming from the server-language view - only text differs.
+
+**Enchants.** `XPrisonEnchantmentBase` localizes its JSON automatically: name, menu name and
+description follow each player. For your own lines, `getLocalizedString(player, "message", message)`
+returns a line in the player's language, and `getLocalizedConfig(code)` the whole JSON. Bundle the
+JSON somewhere other than the jar root? Override `getBundledFolder()` (e.g. `"enchants/"`) so the
+English default and your `lang/` folder are found there. An area enchant that replaces its proc
+message with `AreaBreakSettings#withMessage` overrides `getProcMessageKey()` to name the key it read
+it from (e.g. `"earningsMessage"`); otherwise the replaced message is sent untranslated.
+
 ---
 
 ## Events

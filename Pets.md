@@ -10,7 +10,7 @@ Because a pet *is* its item, everything about it (rarity, level, prestige, mined
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.0.2` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.4.0+) |
 | **Java 17+** | Required |
 | **Paper / Spigot** | 1.16 – latest (custom GUIs require MiniMessage) |
 | **Currencies module** | Required — pets boost mining income and are upgraded with currency |
@@ -553,3 +553,11 @@ Candidate targets to build on this seam: a **sell-multiplier** on shop/AutoSell 
 **Does banked pet XP survive a crash?** Since 1.2.0, all but the last `xp.write-interval-seconds` (default 60) of it. Earlier versions wrote XP to the item only on level-up, logout and a clean shutdown, so a crash or `kill -9` discarded every online player's unbanked progress. A clean `stop` was always safe, and still is.
 
 **I set `level-source: XP` but players still buy levels.** That setting was not enforced before 1.2.0. On 1.2.0+ those pets show a "Levels by Mining" button and purchases are refused.
+
+## Translations
+
+Since 1.4.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `config.yml`, `eggs.yml`, `gui.yml`, `messages.yml` and `pets.yml`.
+A pet or egg item is written in the language of the player it is made for.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Pets/<language>/<same file name>` - see [Translations](Translations#addons).

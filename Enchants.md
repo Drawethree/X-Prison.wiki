@@ -14,6 +14,7 @@ The Enchants module is the pickaxe upgrade system at the heart of X-Prison. Play
 | Pickaxe level gate | Each enchant can require a minimum pickaxe level |
 | World restriction | Specific worlds can have enchants disabled |
 | Keep on death | Configurable (default: true) |
+| Languages | Names, descriptions and proc messages follow each player's [language](Translations) - built-in enchants since 2026.3.15.0, addon enchants since 2026.3.15.1 ([Addons](Translations#addons)) |
 
 ---
 

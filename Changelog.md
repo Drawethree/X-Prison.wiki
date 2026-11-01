@@ -2,6 +2,21 @@
 
 ---
 
+## X-Prison 2026.3.15.1 — Every addon speaks every player's language 🆕 (2026-11-01)
+
+- **New: addon translations.** Shop, Pets, Black Market, Events, Casino, Coinflip, Crystals, Lucky
+  Blocks, Raffle, Bosses, Player Vaults, Momentum, Attachments and every addon enchant now ship German,
+  Spanish, French and Brazilian Portuguese and follow each player's `/xprison language`. Your edited
+  lines always win; override any line in `plugins/X-Prison/lang/addons/<Addon>/<language>/<file>`.
+  Mistakes in those files are reported in the console, prefixed `Translations:`. See
+  [Translations](Translations#addons). **Update the core before the addons.**
+- **New:** currency names inside addon messages are shown in the reader's language.
+- **New for developers:** `XPrisonLanguageAPI#localize` / `#localizeJson`, `AddonResources`,
+  `XPrisonCurrency#getDisplayName(String)` and per-player enchant lines - see
+  [Translating your addon](Developer-API#translating-your-addon).
+- **Fixed:** an area enchant with a separate payout line (Cluster Bomb) could report its payout with
+  its "bomb armed" announcement.
+
 ## X-Prison 2026.3.15.0 — Translations: German, Spanish, French, Portuguese, picked per player 🆕 (2026-10-25)
 
 - **New: `language` in [config.yml](config.yml)** - `de`, `es`, `fr` or `pt_br`. Chat messages, every

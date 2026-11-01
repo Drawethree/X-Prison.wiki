@@ -11,7 +11,7 @@ into their inventory and takes a further number of mined blocks to open. Every l
 is carrying advances off the same mining, so carrying several is worth it. When one reaches its
 requirement it is consumed and pays out the rewards configured for its rarity.
 
-> Requires X-Prison `2026.3.6.0+`. Drop `X-Prison-LuckyBlocks-1.0.0.jar` into
+> Requires X-Prison `2026.3.15.1+` (1.1.0+). Drop `X-Prison-LuckyBlocks-<version>.jar` into
 > `plugins/X-Prison/addons/` and restart.
 
 ## Which lucky blocks?
@@ -247,3 +247,11 @@ rather than refusing to boot. Watch for:
   used instead.
 - *"This version adds N setting(s) your luckyblocks.yml does not have"* - an update added keys. The
   bundled defaults are used until you add them; nothing is broken.
+
+## Translations
+
+Since 1.1.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `luckyblocks-messages.yml` and `luckyblocks-rarities.yml`.
+A lucky block item is written in the language of the player who finds it. The `message` of a reward in a reward list is not translated - write it in your own language.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/LuckyBlocks/<language>/<same file name>` - see [Translations](Translations#addons).

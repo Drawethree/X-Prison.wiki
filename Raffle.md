@@ -344,3 +344,11 @@ public void onDraw(RaffleDrawEvent event) {
   purpose.
 - **"Unknown sound"** — the name is not in the sound registry; use the enum name or the
   `namespace.key` form.
+
+## Translations
+
+Since 1.1.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `raffle.yml`, `raffle-gui.yml` and `raffle-messages.yml`.
+Only as an X-Prison addon on X-Prison 2026.3.15.1+: on an older core, or as a standalone plugin, everything stays as written in your files.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Raffle/<language>/<same file name>` - see [Translations](Translations#addons).

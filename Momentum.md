@@ -10,7 +10,7 @@ Stop mining and momentum **decays**: after a grace period the player drops one t
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.2.6.3` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.3.0+) |
 | **Java 17+** | Required |
 | **Paper / Spigot / Folia** | 1.13 – latest (the bossbar requires a 1.9+ client) |
 | **Currencies module** | Required — momentum multiplies mining income for the currencies you list |
@@ -157,3 +157,11 @@ Requires PlaceholderAPI. Identifier `xprisonmomentum`:
 **Does it stack with events / rank / global multipliers?** Yes. Momentum applies before X-Prison's own multipliers, so they compound.
 
 **Can I have more than five tiers?** Yes — add as many as you like under `tiers:`; they are ordered automatically by `streak-required`.
+
+## Translations
+
+Since 1.3.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for your `config.yml` - translated as `momentum.yml`.
+Each player's bossbar and tier-up alerts are in their own language, and `%xprisonmomentum_tier%` follows the player it is asked about.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Momentum/<language>/<same file name>` - see [Translations](Translations#addons).

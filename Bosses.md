@@ -10,7 +10,7 @@ Owners set it all up **in-game** (`/bosses admin editor`), preview a boss or pla
 fight before players see it, and show the best hunters on a **Hall of Fame** menu, on leaderboards
 placed in the world, and (with X-Prison Discord) on Discord.
 
-> Requires X-Prison `2026.3.11.0+` and **X-PrivateMines** `2026.4.0.4+` (bosses live above a
+> Requires X-Prison `2026.3.15.1+` (1.1.0+) and **X-PrivateMines** `2026.4.0.4+` (bosses live above a
 > player's private mine). Paper or Spigot 1.20.5+, Java 17+. PlaceholderAPI is optional.
 > On a **peaceful** mine world, bosses need **Paper 1.21.4+**. Older versions and Spigot remove hostile
 > mobs on peaceful, so only the boss's name would show. With WorldGuard's `block-plugin-spawning: true`,
@@ -233,3 +233,11 @@ Package `dev.drawethree.xprison.bosses.api.event`:
 - Boss entities are never saved into the world. They are invulnerable, have no AI, and are cleaned up
   on start and stop. The hologram follows the boss's `scale`, so a bigger boss keeps its name above its
   head.
+
+## Translations
+
+Since 1.1.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `bosses.yml`, `bosses-gui.yml`, `bosses-messages.yml`, `bosses-mega.yml`, `bosses-rarities.yml` and `boss-hunter.json` (as `boss-hunter.yml`).
+Your own boss - its hologram, boss bar and messages - and the Mega Boss copy above your mine are in your language. Leaderboards placed in the world, `%..._boss_name%` placeholders, the Mega Boss reward lines and the admin editor stay in the server language.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Bosses/<language>/<same file name>` - see [Translations](Translations#addons).

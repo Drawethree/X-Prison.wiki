@@ -14,7 +14,7 @@ Attachments are **never mined and never dropped by the addon**. Everything is ha
 
 | Requirement | Notes |
 |---|---|
-| **X-Prison** | `2026.3.4.0` or newer |
+| **X-Prison** | `2026.3.15.1` or newer (1.2.0+) |
 | **Java 17+** | Required |
 | **Paper / Spigot** | Built against Paper 1.21.8 |
 | **Enchants module** | Required — an attachment boosts an enchant by its internal name |
@@ -272,3 +272,11 @@ Yes. The pouch is in your X-Prison database and fitted ones are in the pickaxe's
 ## Season reset
 
 Since 1.1.0 Attachments joins the core [Season Reset](Season-Reset): stored attachments are wiped. Attachment items and attachments on pickaxes are kept. Requires X-Prison 2026.3.14.0+.
+
+## Translations
+
+Since 1.2.0 the addon follows each player's [`/xprison language`](Translations#each-player-picks-a-language)
+(X-Prison 2026.3.15.1+). German, Spanish, French and Brazilian Portuguese are included for `attachments.yml`, `attachments-gui.yml` and `attachments-messages.yml`.
+An attachment item is written in the language of the player it is given to; menus always follow the player looking at them.
+Your edited lines always win. To change a translation, write the line in
+`plugins/X-Prison/lang/addons/Attachments/<language>/<same file name>` - see [Translations](Translations#addons).
