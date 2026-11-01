@@ -6,7 +6,7 @@
 
 **XPrisonArmors** (2.0+) gives every player one armor set that **levels up by mining**. The set starts on the first tier (**Common**) and climbs to the last (**Insanity**); every level grows its boosts to money, tokens, gems, pickaxe XP and enchant proc chance. Maxing a tier converts the whole set in place to the next tier's look. Permission-based **skins** change how a set looks and speed up its progression.
 
-It is a standalone plugin (not an X-Prison addon jar) and requires **X-Prison 2026.3.8.7+** and **helper**. Optional: PlaceholderAPI, NBTAPI (only to convert 1.x armor items), the Events addon 1.0.3+ for the Armor Training event.
+It is a standalone plugin (not an X-Prison addon jar) and requires **X-Prison 2026.3.8.7+** and **helper**. With X-Prison 2026.3.15.1+ (Armors 2.2.0) everything players read follows their [language](Translations#addons). Optional: PlaceholderAPI, NBTAPI (only to convert 1.x armor items), the Events addon 1.0.3+ for the Armor Training event.
 
 ---
 

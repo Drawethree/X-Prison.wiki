@@ -152,6 +152,11 @@ Vanguard 1.3.0, Ascendant 1.3.0, Cluster Bomb 1.7, Drill 1.6, Lucky Block 1.7, P
 Voucher Finder 1.3, Robot Finder 1.3, Bomb Finder 1.2 and Echo Booster: the name, menu description
 and proc message follow the player, exactly like the built-in enchants.
 
+**Standalone plugins** - [XPrisonArmors](Armors) 2.2.0, X-Robots 1.3.0 and X-PrivateMines 2026.4.1.0
+follow the player's language too when they run next to X-Prison 2026.3.15.1+: every message and menu,
+armor pieces, robot items, tier and skin names, leaderboards and the visit list. Their overrides live in
+the same place, under `XPrisonArmors`, `XPrisonRobots` and `X-PrivateMines`.
+
 **Change an addon's translation** in `plugins/X-Prison/lang/addons/<Addon>/<code>/<file>`, where
 `<Addon>` is the addon's folder in `plugins/X-Prison/addons/` and `<file>` is the config it translates:
 
