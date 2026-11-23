@@ -17,6 +17,10 @@
   `gui.rename-sign`. ProtocolLib is no longer involved.
 - **Fixed:** gang chat no longer forwards chat messages another plugin has already cancelled.
 - **Fixed:** the quest reroll button showed a literal `%cooldown%` instead of the time left.
+- **Fixed:** `/gang` tab-completion showed the same list (`add, disband, join, kick, ...`) at every
+  argument, so `/gang admin add <TAB>` never offered player or gang names. Suggestions now fit the
+  argument being typed, are filtered by what you have typed, and admin-only subcommands are hidden
+  from players without the permission.
 
 ## X-Prison 2026.3.15.1 — Every addon speaks every player's language 🆕 (2026-11-01)
 

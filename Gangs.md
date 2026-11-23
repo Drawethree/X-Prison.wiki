@@ -48,6 +48,9 @@ console) see the help menu instead; staff with the gangs admin permission also g
 from `gangs.yml` below it. The aliases (`/gang`, `/gangs`) are
 configurable via `gangs-command-aliases` in `gangs.yml`.
 
+Every argument tab-completes: player names, gang names, or your pending invitations, depending on
+the subcommand. Players only see the subcommands they have permission to use.
+
 ---
 
 ## Gang Menus
