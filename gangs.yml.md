@@ -54,6 +54,8 @@ messages:
   gang-name-long: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang name must contain max 10 characters.'
   gang-name-colors: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang name must not contain colors.'
   gang-rename: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>Your Gang was renamed to %gang%.'
+  gang-rename-prompt: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>Type the new gang name in chat, or <red>cancel</red> to keep the current one.'
+  gang-rename-cancelled: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>Gang rename cancelled.'
   gang-force-rename: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <white>You have renamed %player%''s gang to %gang%'
   gang-name-restricted: '<gradient:#ff0000:#ff5555><bold>GANGS</bold></gradient> <dark_gray>»</dark_gray> <yellow>That name contains restricted words!'
 gang-help-menu:
@@ -125,12 +127,6 @@ gui:
     owner: "Owner"
     member: "Member"
     top-loading: "Please Wait"
-  # The sign opened by the Rename button. The player types the new name on the first line.
-  rename-sign:
-    - ""
-    - "&e^ ^ ^"
-    - "&7Enter gang name"
-    - ""
   panel:
     title: 'Gang Panel'
     rows: 3

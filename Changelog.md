@@ -2,7 +2,7 @@
 
 ---
 
-## X-Prison 2026.3.15.2 — Default pickaxe skin, custom YES / NO buttons 🆕 (2026-11-23)
+## X-Prison 2026.3.15.2 — Default pickaxe skin, custom YES / NO buttons, gang rename fix 🆕 (2026-11-23)
 
 - **New: `first-join-pickaxe.skin`** in [enchants.yml](enchants.yml) - the starter pickaxe arrives with
   that skin equipped, boosts included, even without the skin's permission. See
@@ -11,6 +11,12 @@
   YES / NO buttons in every confirmation menu. Translated for German, Spanish, French and Portuguese
   readers.
 - **Fixed:** the NO button had a doubled colour code in its name.
+- **Fixed:** the gang menu's **Rename** button only threw an error in the console. It now asks for
+  the new name in chat (type `cancel` to keep the old one; the prompt expires after 60 seconds).
+  New messages `gang-rename-prompt` / `gang-rename-cancelled` in [gangs.yml](gangs.yml) replace
+  `gui.rename-sign`. ProtocolLib is no longer involved.
+- **Fixed:** gang chat no longer forwards chat messages another plugin has already cancelled.
+- **Fixed:** the quest reroll button showed a literal `%cooldown%` instead of the time left.
 
 ## X-Prison 2026.3.15.1 — Every addon speaks every player's language 🆕 (2026-11-01)
 
