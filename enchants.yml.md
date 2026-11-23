@@ -1061,6 +1061,9 @@ first-join-pickaxe:
   # custom_model_data: 0
   # item_model: ''
   # tooltip_style: ''
+  # Optional pickaxe skin id from pickaxe-skins.yml, equipped on the starter pickaxe
+  # (needs the Pickaxe Skins module; applied even without the skin's permission). '' = none
+  skin: ''
   # Raw names + levels of specific enchants for first join pickaxe
   enchants:
     - efficiency 10

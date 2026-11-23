@@ -126,6 +126,22 @@ tiers and the [Multipliers](https://github.com/Drawethree/X-Prison/wiki/Multipli
 
 ---
 
+## Default skin for new players
+
+From **2026.3.15.2**, set `skin:` under `first-join-pickaxe` in [enchants.yml](enchants.yml) to a skin
+id from `pickaxe-skins.yml`. The starter pickaxe then arrives with that skin equipped (look, name and
+boosts), exactly as if the player had picked it in `/skins`. It is applied even if the player lacks
+the skin's permission. An unknown id, or the Pickaxe Skins module being disabled, logs a warning and
+gives the pickaxe without a skin.
+
+```yaml
+first-join-pickaxe:
+  enabled: true
+  skin: 'plasma'
+```
+
+---
+
 ## Configuration Tips
 
 **Defining skins** — each skin entry in `pickaxe-skins.yml` needs a name, display info, and any of the optional boosts:

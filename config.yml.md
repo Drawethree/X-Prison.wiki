@@ -193,6 +193,18 @@ toggles-menu:
       - ' '
       - '<italic:false><gray><italic>(( Click to switch ))</italic></gray>'
 
+# The YES / NO buttons of every confirmation menu (rebirth, gang disband, clear history, ...).
+# Each takes material, name, lore, glow, custom_model_data, item_model and tooltip_style.
+confirm-gui:
+  confirm:
+    material: LIME_STAINED_GLASS_PANE
+    name: '<green><bold>YES'
+    lore: []
+  cancel:
+    material: RED_STAINED_GLASS_PANE
+    name: '<red><bold>NO'
+    lore: []
+
 # /xprison language - lets every player pick the language they read X-Prison in (permission
 # xprison.language, everyone by default). The choice is stored in the database. "Server default"
 # follows 'language' at the top of this file, also after you change it.

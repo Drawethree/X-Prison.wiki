@@ -2,6 +2,16 @@
 
 ---
 
+## X-Prison 2026.3.15.2 — Default pickaxe skin, custom YES / NO buttons 🆕 (2026-11-23)
+
+- **New: `first-join-pickaxe.skin`** in [enchants.yml](enchants.yml) - the starter pickaxe arrives with
+  that skin equipped, boosts included, even without the skin's permission. See
+  [Pickaxe Skins](Pickaxe-Skins#default-skin-for-new-players).
+- **New: `confirm-gui`** in [config.yml](config.yml) - change the material, name, lore and look of the
+  YES / NO buttons in every confirmation menu. Translated for German, Spanish, French and Portuguese
+  readers.
+- **Fixed:** the NO button had a doubled colour code in its name.
+
 ## X-Prison 2026.3.15.1 — Every addon speaks every player's language 🆕 (2026-11-01)
 
 - **New: addon translations.** Shop, Pets, Black Market, Events, Casino, Coinflip, Crystals, Lucky
