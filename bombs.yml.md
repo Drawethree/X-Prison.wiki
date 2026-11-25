@@ -24,6 +24,9 @@ bombs-command-aliases:
   - bomb
   - bombs
 # All bomb types
+# explode_particle: particle shown when the bomb explodes (default EXPLOSION_EMITTER, NONE = no particle).
+#   Any particle that needs no extra data works, e.g. FLAME, CLOUD, LAVA, FIREWORK, SOUL_FIRE_FLAME.
+# explode_particle_count: how many to spawn; above 1 they are spread across the blast radius.
 # Each bomb 'item' takes custom_model_data, plus optional item_model and tooltip_style
 # (namespaced keys such as 'nexo:tnt' from ItemsAdder / Nexo / Oraxen, 1.21.3+ servers).
 bombs:
@@ -31,6 +34,8 @@ bombs:
     radius: 3
     drop_sound: ENTITY_TNT_PRIMED
     explode_sound: ENTITY_GENERIC_EXPLODE
+    explode_particle: EXPLOSION_EMITTER
+    explode_particle_count: 1
     explosion_delay: 3
     item:
       material: TNT
@@ -46,6 +51,8 @@ bombs:
     radius: 5
     drop_sound: ENTITY_TNT_PRIMED
     explode_sound: ENTITY_GENERIC_EXPLODE
+    explode_particle: EXPLOSION_EMITTER
+    explode_particle_count: 1
     explosion_delay: 3
     item:
       material: TNT
@@ -60,6 +67,8 @@ bombs:
     radius: 7
     drop_sound: ENTITY_TNT_PRIMED
     explode_sound: ENTITY_GENERIC_EXPLODE
+    explode_particle: EXPLOSION_EMITTER
+    explode_particle_count: 1
     explosion_delay: 3
     item:
       material: TNT
@@ -74,6 +83,8 @@ bombs:
     radius: 10
     drop_sound: ENTITY_TNT_PRIMED
     explode_sound: ENTITY_GENERIC_EXPLODE
+    explode_particle: EXPLOSION_EMITTER
+    explode_particle_count: 1
     explosion_delay: 3
     item:
       material: TNT
@@ -88,6 +99,8 @@ bombs:
     radius: 15
     drop_sound: ENTITY_TNT_PRIMED
     explode_sound: ENTITY_GENERIC_EXPLODE
+    explode_particle: EXPLOSION_EMITTER
+    explode_particle_count: 1
     explosion_delay: 3
     item:
       material: NETHER_STAR

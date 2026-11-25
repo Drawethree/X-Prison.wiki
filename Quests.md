@@ -40,7 +40,7 @@ Each quest has a `type` that decides what it tracks. An optional `filter` narrow
 | Type | Tracks | `filter` |
 |------|--------|----------|
 | `MINE_BLOCKS` | Blocks mined | — |
-| `EARN_CURRENCY` | Currency earned | Currency name (e.g. `Tokens`) |
+| `EARN_CURRENCY` | Currency earned (see [what counts](#what-counts-as-earned-currency)) | Currency name (e.g. `Tokens`) |
 | `RANKUP` | Rank-ups | — |
 | `PRESTIGE` | Prestiges | — |
 | `REBIRTH` | Rebirths | — |
@@ -48,6 +48,16 @@ Each quest has a `type` that decides what it tracks. An optional `filter` narrow
 | `USE_BOMB` | Bombs detonated | — |
 | `JOIN_GANG` | Joining a gang | — |
 | `AUTOMINE` | Auto-miner cycles | — |
+
+### What counts as earned currency
+
+**Since 2026.3.15.3.** Currency a player receives for one of the reasons in
+`earn-currency-ignored-causes` (in `quests.yml`) does not count toward `EARN_CURRENCY` quests. The
+default `[PAY, REDEEM, REFUND]` stops players completing them by moving currency around: withdrawing
+a note and redeeming it, paying an alt, or getting a refund. Mining, lucky blocks, admin `/give` and
+addon payouts still count. Built-in reasons are `MINING`, `MINING_OTHERS`, `PAY`, `GIVE`, `REDEEM`,
+`LUCKY_BLOCK`, `REFUND` and `UNKNOWN`; addons may add their own (e.g. `COINFLIP_WIN`). Use `[]` to
+count everything, as before.
 
 ---
 

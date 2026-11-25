@@ -19,6 +19,7 @@ X-Prison ships with two template files you can copy and rename:
 **Steps:**
 
 1. Copy `plugins/X-Prison/enchants/custom-enchant.json` (or `custom-currency-enchant.json`).
+   `custom-currency-enchant.json` is only created on a fresh install (since 2026.3.15.3). On an older server, copy it from the [custom-currency-enchant.json](https://github.com/Drawethree/X-Prison/wiki/custom-currency-enchant.json) wiki page.
 2. Rename the copy to something unique, e.g. `myenchant.json`.
 3. Edit the JSON — at minimum change `id` (must be unique), `rawName`, `name`, and the `commands` or `currencyToGive`/`amountToGive` fields.
 4. Reload the enchants module: `/xprison reload enchants`.

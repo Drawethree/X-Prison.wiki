@@ -46,6 +46,12 @@ reroll:
   # Allow rerolling weekly quests too: /quests reroll weekly
   allow-weekly: false
 
+# Currency received for these reasons does not count toward EARN_CURRENCY quests, so moving
+# currency around (withdraw + redeem a note, /pay to an alt, refunds) cannot complete them.
+# Built-in reasons: MINING, MINING_OTHERS, PAY, GIVE, REDEEM, LUCKY_BLOCK, REFUND, UNKNOWN.
+# Addons may add their own. Use [] to count everything.
+earn-currency-ignored-causes: [PAY, REDEEM, REFUND]
+
 # ----------------------------------------------------------------------------
 #  Quest scaling (keeps quests fair across the rank ladder)
 # ----------------------------------------------------------------------------

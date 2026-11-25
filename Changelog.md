@@ -2,6 +2,19 @@
 
 ---
 
+## X-Prison 2026.3.15.3 — Quest farming fix, bomb particles 🆕 (2026-11-25)
+
+- **Fixed:** `EARN_CURRENCY` quests could be completed by moving currency around (withdraw + redeem a
+  note, `/pay` to an alt, refunds). New `earn-currency-ignored-causes` in [quests.yml](quests.yml),
+  default `[PAY, REDEEM, REFUND]`; use `[]` for the old behaviour. See
+  [Quests](Quests#what-counts-as-earned-currency).
+- **New: `explode_particle` / `explode_particle_count`** per bomb in [bombs.yml](bombs.yml) - choose
+  the explosion particle (default `EXPLOSION_EMITTER`, `NONE` = off). See [Bombs](Bombs).
+- **Fixed:** lowering `global-max` in [multipliers.yml](multipliers.yml) now also caps a global
+  multiplier that is already running, as `player-max` already did.
+- **Fixed:** fresh installs now get the `custom-currency-enchant.json` example (Currency Finder) in
+  the enchants folder. Existing servers are left untouched.
+
 ## X-Prison 2026.3.15.2 — Default pickaxe skin, custom YES / NO buttons, gang rename fix 🆕 (2026-11-23)
 
 - **New: `first-join-pickaxe.skin`** in [enchants.yml](enchants.yml) - the starter pickaxe arrives with

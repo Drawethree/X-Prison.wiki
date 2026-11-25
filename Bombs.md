@@ -89,6 +89,8 @@ count-blocks-broken: false
 
 ## Configuration Tips
 
+**Explosion particle** (since 2026.3.15.3) — `explode_particle` sets the particle a bomb shows when it explodes. It defaults to `EXPLOSION_EMITTER` (the look bombs always had); `NONE` turns it off. Any particle that needs no extra data works, such as `FLAME`, `CLOUD`, `LAVA`, `FIREWORK` or `SOUL_FIRE_FLAME`. `explode_particle_count` sets how many spawn; above `1` they are spread across the blast radius. An unknown particle, or one that needs extra data (such as `DUST` or `BLOCK`), logs a warning on start and falls back to `EXPLOSION_EMITTER`.
+
 **Adding bomb types** — each entry in `bombs.yml` defines a bomb type with:
 
 ```yaml
@@ -97,6 +99,8 @@ bombs:
     radius: 3
     drop_sound: ENTITY_TNT_PRIMED
     explode_sound: ENTITY_GENERIC_EXPLODE
+    explode_particle: EXPLOSION_EMITTER
+    explode_particle_count: 1
     explosion_delay: 3
     item:
       material: TNT
