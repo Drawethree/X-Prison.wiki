@@ -193,9 +193,9 @@ Every menu and every message is fully templated with [MiniMessage](https://docs.
 | Command | Permission | Description |
 |---|---|---|
 | `/attachments` | `command.permission` *(empty by default)* | Opens your attachment pouch |
-| `/attachments give <player> <enchant> <tier> [amount] [--item\|--store]` | `xprison.attachments.admin` | Creates attachments. `--store` works on **offline** players; `--item` needs them online |
+| `/attachments give <player> <enchant> <tier> [amount] [--item\|--store]` | `xprison.attachments.admin` | Creates attachments. `--store` works on **offline** players; `--item` needs them online, and items that do not fit go to their [`/lostitems`](Lost-Items) (1.3.0+) |
 | `/attachments take <player> <enchant> <tier> [amount]` | `xprison.attachments.admin` | Removes attachments of a tier |
-| `/attachments slots <player> <slots-per-item> [amount]` | `xprison.attachments.admin` | Hands out slot-unlock items |
+| `/attachments slots <player> <slots-per-item> [amount]` | `xprison.attachments.admin` | Hands out slot-unlock items. Items that do not fit go to the player's [`/lostitems`](Lost-Items) (1.3.0+) |
 | `/attachments clear <player>` | `xprison.attachments.admin` | Removes every attachment a player owns |
 | `/attachments reload` | `xprison.attachments.admin` | Reloads all three config files |
 

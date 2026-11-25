@@ -17,6 +17,20 @@
   `deliver(uuid, item, source)` for add-ons.
 - Season reset: new `lost_items` entry, wiped by default.
 
+## Addons — Lost Items support 🆕 (2026-11-25)
+
+Items these add-ons hand out now go to the player's [`/lostitems`](Lost-Items) when the inventory is
+full, instead of being dropped on the ground or refused. All of them still run on older cores: below
+X-Prison 2026.3.16.0, or with the Lost Items module off, overflow is dropped at the player's feet.
+
+- **Pets 1.5.0** - pets and Pet Eggs from `/petsadmin give` / `give-egg`, hatching and fusing.
+- **Lucky Blocks 1.2.0** - new `drop.on-inventory-full: LOST_ITEMS`, the default for new installs
+  (existing `luckyblocks.yml` files keep `DROP`). `/luckyblocks give` stores overflow too.
+- **Crystals 1.3.0 / Attachments 1.3.0** - `give --item` (and `/attachments slots`) no longer fail on
+  a full inventory; what does not fit is stored. Withdrawing from the pouch still needs a free slot.
+- **Shop 1.1.1 / Black Market 1.3.1** - the rare leftover after a paid purchase is stored instead of
+  dropped. Purchases are still refused up front when there is no room.
+
 ## X-Prison 2026.3.15.3 — Quest farming fix, bomb particles 🆕 (2026-11-25)
 
 - **Fixed:** `EARN_CURRENCY` quests could be completed by moving currency around (withdraw + redeem a

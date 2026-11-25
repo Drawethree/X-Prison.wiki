@@ -308,7 +308,7 @@ Each entry under `give-items` is one stack template:
 | `custom_model_data` | Optional resource-pack model id |
 | `name` / `lore` | Optional MiniMessage overrides. If omitted, the item keeps its **vanilla** name/lore, so plain blocks and tools look normal in the inventory |
 
-Grants are automatically split into valid max-size stacks. As a safety net, if the inventory somehow fills mid-grant, the overflow is dropped at the player's feet rather than lost.
+Grants are automatically split into valid max-size stacks. As a safety net, if the inventory somehow fills mid-grant, the overflow is kept in the player's [`/lostitems`](Lost-Items) (X-Prison 2026.3.16.0+; dropped at their feet on older cores) rather than lost.
 
 ### `commands`
 

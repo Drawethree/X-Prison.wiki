@@ -129,8 +129,18 @@ Point them at your own commands and your own numbers before going live.
 drop:
   chance: 0.2              # percent, per block the player breaks themselves
   require-permission: false
-  on-inventory-full: DROP  # DROP | SKIP
+  on-inventory-full: LOST_ITEMS  # LOST_ITEMS | DROP | SKIP
 ```
+
+`on-inventory-full` decides what happens to a lucky block found with a full inventory:
+
+| Value | What happens |
+|---|---|
+| `LOST_ITEMS` | Kept in the player's [`/lostitems`](Lost-Items) - nothing hits the ground, nothing is lost. The default since 1.2.0; needs X-Prison 2026.3.16.0+, and acts like `DROP` on an older core or with the Lost Items module off |
+| `DROP` | Dropped at the player's feet. In a PvP mine somebody else can pick it up |
+| `SKIP` | Forfeited, with a message |
+
+A file written by an older version keeps the `DROP` it already has - change it to `LOST_ITEMS` to switch.
 
 `0.2` is one lucky block per 500 blocks mined. To pick your own:
 `chance = 100 / (blocks you want between drops)`.

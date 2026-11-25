@@ -133,7 +133,7 @@ Every menu, the crystal item and all messages are fully templated in `crystals.y
 |---|---|---|
 | `/crystals` | `xprison.crystals` *(configurable)* | Opens your crystal pouch |
 | `/crystals open <player>` | `xprison.menu.other` | Opens the menu on another player's screen (NPC-friendly) |
-| `/crystals give <player> <currency> <tier> [amount] [--item\|--store]` | `xprison.crystals.admin` | Creates crystals. `--store` works on **offline** players; `--item` needs them online |
+| `/crystals give <player> <currency> <tier> [amount] [--item\|--store]` | `xprison.crystals.admin` | Creates crystals. `--store` works on **offline** players; `--item` needs them online, and items that do not fit go to their [`/lostitems`](Lost-Items) (1.3.0+) |
 | `/crystals take <player> <currency> <tier> [amount]` | `xprison.crystals.admin` | Removes crystals of a tier |
 | `/crystals clear <player>` | `xprison.crystals.admin` | Removes every crystal a player owns |
 | `/crystals reload` | `xprison.crystals.admin` | Reloads `crystals.yml` |

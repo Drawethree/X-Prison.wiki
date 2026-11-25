@@ -19,7 +19,12 @@ player's feet as before.
 | Bombs | `/bombs give` (and the Bombs API) when the inventory is full, a bomb handed back because its explosion was cancelled, the rest of a dropped bomb stack |
 | Boosters | `/boosters give` when the inventory is full |
 | Pickaxe | the first-join pickaxe, items kept on death and returned on respawn, a soulbound pickaxe returned to its owner |
-| Add-ons | anything an add-on delivers through the [Lost Items API](#for-developers) |
+| Pets (1.5.0+) | a pet or Pet Egg from `/petsadmin give` / `give-egg`, hatching or fusing |
+| Lucky Blocks (1.2.0+) | a lucky block found with a full inventory (`drop.on-inventory-full: LOST_ITEMS`, the default for new installs), `/luckyblocks give` |
+| Crystals (1.3.0+) | `/crystals give --item` when the inventory is full |
+| Attachments (1.3.0+) | `/attachments give --item` and `/attachments slots` when the inventory is full |
+| Shop (1.1.1+), Black Market (1.3.1+) | a bought item that still does not fit after paying (purchases are still refused up front when there is no room) |
+| Other add-ons | anything an add-on delivers through the [Lost Items API](#for-developers) |
 
 **Offline players.** `/bombs give <player>` and `/boosters give <player>` now also work for players
 who are offline: the items wait in their Lost Items until they join. A soulbound pickaxe returned to

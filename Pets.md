@@ -74,7 +74,7 @@ Otherwise you get one line per problem, then a count. What it checks:
 
 ## How It Works
 
-1. Players obtain **Pet Eggs** (via `/petsadmin give-egg`, crates, enchant rewards, etc.). Right-clicking an egg **hatches** it — an animated menu reveals a random pet at a random (weighted) rarity, then the pet drops into the inventory. Hatching can be turned off for an instant grant.
+1. Players obtain **Pet Eggs** (via `/petsadmin give-egg`, crates, enchant rewards, etc.). Right-clicking an egg **hatches** it — an animated menu reveals a random pet at a random (weighted) rarity, then the pet drops into the inventory (or, when it is full, into the player's [`/lostitems`](Lost-Items) - 1.5.0+ on X-Prison 2026.3.16.0+). Hatching can be turned off for an instant grant.
 2. **Right-click a pet** in hand to toggle it **active**, or **shift-click** it in the `/pets` menus. Active pets are marked with a subtle glint and count toward the active-pet limit (`general.max-active-pets`, raised per-player with the `xprison.pets.active.<n>` permission).
 
    > Pets are **carried, not worn**. Most pets are player heads, which vanilla would otherwise let a player equip into the helmet slot; every route to doing so (clicking, dragging, number-key swapping, shift-clicking and dispensers) is blocked, and the message is configurable as `pet_cannot_be_worn`. Shift-clicking a pet still moves it between hotbar and inventory normally.
