@@ -36,6 +36,7 @@
 * [Milestones](https://github.com/Drawethree/X-Prison/wiki/Milestones)
 * [Leaderboards](https://github.com/Drawethree/X-Prison/wiki/Leaderboards)
 * [Boosters](https://github.com/Drawethree/X-Prison/wiki/Boosters)
+* [Lost Items](https://github.com/Drawethree/X-Prison/wiki/Lost-Items)
 ### Default Configs
 * [_config.yml_](https://github.com/Drawethree/X-Prison/wiki/config.yml)
 * [_autominer.yml_](https://github.com/Drawethree/X-Prison/wiki/autominer.yml)
@@ -63,6 +64,7 @@
 * [_milestones.yml_](https://github.com/Drawethree/X-Prison/wiki/milestones.yml)
 * [_leaderboards.yml_](https://github.com/Drawethree/X-Prison/wiki/leaderboards.yml)
 * [_boosters.yml_](https://github.com/Drawethree/X-Prison/wiki/boosters.yml)
+* [_lost-items.yml_](https://github.com/Drawethree/X-Prison/wiki/lost-items.yml)
 ### Enchant Configs — Passive
 * [_efficiency.json_](https://github.com/Drawethree/X-Prison/wiki/efficiency.json)
 * [_fortune.json_](https://github.com/Drawethree/X-Prison/wiki/fortune.json)

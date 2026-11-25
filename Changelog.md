@@ -2,6 +2,21 @@
 
 ---
 
+## X-Prison 2026.3.16.0 — Lost Items 🆕 (2026-11-25)
+
+- **New: [Lost Items](Lost-Items)** (`/lostitems`, [lost-items.yml](lost-items.yml)). Bombs, boosters
+  and pickaxes that do not fit in a player's inventory are kept for them instead of being dropped on
+  the ground or lost. Players claim, filter, sort and delete them in a menu; staff open anyone's
+  storage with `/lostitems <player>` (`xprison.lostitems.others`).
+- **New:** `/bombs give` and `/boosters give` work for offline players - the items wait in Lost Items.
+- **Fixed:** `/bombs give` deleted bombs that did not fit; items kept on death and returned on
+  respawn were deleted when the inventory was full; a soulbound pickaxe returned to an offline owner
+  was lost on a restart; a bomb handed back to an offline player was lost.
+- **Fixed:** `/bombs give` with an amount of 0 or less now says "Invalid amount!".
+- **API 1.10:** `XPrisonAPI#getLostItemsApi()` - `give(player, item, source)` and
+  `deliver(uuid, item, source)` for add-ons.
+- Season reset: new `lost_items` entry, wiped by default.
+
 ## X-Prison 2026.3.15.3 — Quest farming fix, bomb particles 🆕 (2026-11-25)
 
 - **Fixed:** `EARN_CURRENCY` quests could be completed by moving currency around (withdraw + redeem a

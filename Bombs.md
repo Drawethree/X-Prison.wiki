@@ -39,7 +39,7 @@ All values are configurable in `bombs.yml`.
 ## Commands
 
 ```
-/bombs give <player> <type> <amount>    Give a bomb to a player
+/bombs give <player> <type> <amount>    Give a bomb to a player (offline players get it in /lostitems)
 /bombs list                             List all configured bomb types
 ```
 

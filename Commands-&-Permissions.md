@@ -267,7 +267,7 @@ The `/blockstop` command alias is configurable via `blockstop-command-aliases` i
 
 | Command | Permission | Description |
 |---------|-----------|-------------|
-| `/bombs give <player> <type> <amount>` | `xprison.bombs.admin` | Give a bomb to a player |
+| `/bombs give <player> <type> <amount>` | `xprison.bombs.admin` | Give a bomb to a player. Works offline: it waits in their [Lost Items](https://github.com/Drawethree/X-Prison/wiki/Lost-Items) |
 | `/bombs list` | `xprison.bombs.admin` | List all configured bomb types |
 
 ---
@@ -375,6 +375,15 @@ who do not have it.
 | `/boosters activate <player> <booster>` | `xprison.boosters.admin` | Queue a booster directly (works offline) |
 | `/boosters clear <player> [target]` | `xprison.boosters.admin` | Remove a player's boosters |
 | `/boosters list` | `xprison.boosters.admin` | List every booster id |
+
+---
+
+## Lost Items
+
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/lostitems` | `xprison.lostitems` (everyone) | Claim, filter, sort or delete items that did not fit in your inventory. Alias: `/lostitem` |
+| `/lostitems <player>` | `xprison.lostitems.others` | Open, claim and delete another player's Lost Items, also offline |
 
 ---
 

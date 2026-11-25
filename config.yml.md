@@ -138,6 +138,7 @@ modules:
   milestones: true
   boosters: true
   leaderboards: true
+  lost_items: true
 # Season reset (/xprison menu > SEASON RESET, or /xprison season). Pick what to wipe for a
 # new season; History and Boosters are kept unless you tick them. Items in inventories
 # (pickaxes, addon items) are never touched - pair the reset with an inventory wipe.

@@ -79,6 +79,10 @@ Ladders of one-time rewards across prestige, rebirth, rank, blocks mined, playti
 
 Personal, time-limited multipliers for a currency or Battle Pass XP, redeemed from an item and made for your webstore. A second booster queues behind the first instead of replacing it, boosters only count down while the player is online, and they survive restarts. `/boosters activate` works for offline players. See [Boosters](https://github.com/Drawethree/X-Prison/wiki/Boosters).
 
+
+### Lost Items
+
+Bombs, boosters and pickaxes that do not fit in a player's inventory - or are given while they are offline - are no longer dropped on the ground or lost: they wait in `/lostitems`, where players claim, filter, sort or delete them. Add-ons deliver through the same storage. See [Lost Items](https://github.com/Drawethree/X-Prison/wiki/Lost-Items).
 ### Leaderboards
 
 `/top` ranks players by every currency, blocks mined, rank, prestige, rebirths and AutoMiner time, and gangs by value - with player heads and your own position. Place self-updating hologram boards with `/xprison leaderboard create` (DecentHolograms) and use `%xprison_lb_<board>_<position>_name%` placeholders anywhere. Add-ons can register their own boards. See [Leaderboards](https://github.com/Drawethree/X-Prison/wiki/Leaderboards).

@@ -64,7 +64,7 @@ commented-out examples - remove the `#` to use them.
 | Command | Permission | Description |
 |---------|-----------|-------------|
 | `/boosters` | `xprison.boosters` | Show your running and queued boosters. Aliases: `/booster` and anything under `commands` |
-| `/boosters give <player\|@online> <booster> [amount]` | `xprison.boosters.admin` | Give booster items (1-64). Use this in your webstore |
+| `/boosters give <player\|@online> <booster> [amount]` | `xprison.boosters.admin` | Give booster items (1-64). Use this in your webstore. An offline player, or one with a full inventory, gets them in [Lost Items](Lost-Items) |
 | `/boosters activate <player> <booster>` | `xprison.boosters.admin` | Queue a booster without an item. Works for offline players - it waits until they join |
 | `/boosters clear <player> [target]` | `xprison.boosters.admin` | Remove a player's boosters, all of them or one target |
 | `/boosters list` | `xprison.boosters.admin` | List every booster id |

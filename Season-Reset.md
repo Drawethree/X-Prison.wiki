@@ -37,6 +37,7 @@ Example: `/xprison season reset --include=currencies,ranks,prestiges,blocks conf
 | `gangs` | yes |
 | `quests`, `battlepass`, `dailyrewards`, `milestones` | yes |
 | `nicknames` - name cache, rebuilt as players join | yes |
+| `lost_items` - unclaimed [Lost Items](Lost-Items) | yes |
 | `history` - the player history log | **no** |
 | `boosters` - queued boosters, often paid for | **no** |
 
