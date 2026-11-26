@@ -24,6 +24,8 @@ player's feet as before.
 | Crystals (1.3.0+) | `/crystals give --item` when the inventory is full |
 | Attachments (1.3.0+) | `/attachments give --item` and `/attachments slots` when the inventory is full |
 | Shop (1.1.1+), Black Market (1.3.1+) | a bought item that still does not fit after paying (purchases are still refused up front when there is no room) |
+| Armors (2.2.1+) | an armor piece from `/armors give` or a set claim, armor kept on death and returned on respawn |
+| Robots (1.3.1+) | a robot from `/robotsadmin give` when the inventory is full |
 | Other add-ons | anything an add-on delivers through the [Lost Items API](#for-developers) |
 
 **Offline players.** `/bombs give <player>` and `/boosters give <player>` now also work for players

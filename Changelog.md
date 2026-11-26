@@ -30,6 +30,9 @@ X-Prison 2026.3.16.0, or with the Lost Items module off, overflow is dropped at 
   a full inventory; what does not fit is stored. Withdrawing from the pouch still needs a free slot.
 - **Shop 1.1.1 / Black Market 1.3.1** - the rare leftover after a paid purchase is stored instead of
   dropped. Purchases are still refused up front when there is no room.
+- **XPrisonArmors 2.2.1** - armor pieces from `/armors give`, set claims and armor returned on respawn.
+- **X-Robots 1.3.1** - robots from `/robotsadmin give`. Robots used to be dropped whenever the inventory
+  had no empty slot.
 
 ## X-Prison 2026.3.15.3 — Quest farming fix, bomb particles 🆕 (2026-11-25)
 
