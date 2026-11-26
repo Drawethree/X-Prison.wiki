@@ -42,6 +42,8 @@ sources:
   blackmarket: Black Market
   armors: Armors
   robots: Robots
+  dashboard: Dashboard
+  warden: X-Warden
 
 messages:
   stored: "<gradient:#FFD700:#FFA500><bold>LOST ITEMS</bold></gradient> <dark_gray>»</dark_gray> <white>Your inventory is full - <yellow>%amount%x %item%</yellow> was kept for you in <click:run_command:/lostitems><yellow><u>/lostitems</u></yellow></click>."

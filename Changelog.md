@@ -33,6 +33,8 @@ X-Prison 2026.3.16.0, or with the Lost Items module off, overflow is dropped at 
 - **XPrisonArmors 2.2.1** - armor pieces from `/armors give`, set claims and armor returned on respawn.
 - **X-Robots 1.3.1** - robots from `/robotsadmin give`. Robots used to be dropped whenever the inventory
   had no empty slot.
+- **Dashboard 1.7.5** - **Give Pickaxe** on a full inventory deleted the pickaxe; it is now stored.
+- **X-Warden 1.1.1** - a quarantined item restored to a full inventory is stored instead of dropped.
 
 ## X-Prison 2026.3.15.3 — Quest farming fix, bomb particles 🆕 (2026-11-25)
 

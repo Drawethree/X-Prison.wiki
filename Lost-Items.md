@@ -26,6 +26,8 @@ player's feet as before.
 | Shop (1.1.1+), Black Market (1.3.1+) | a bought item that still does not fit after paying (purchases are still refused up front when there is no room) |
 | Armors (2.2.1+) | an armor piece from `/armors give` or a set claim, armor kept on death and returned on respawn |
 | Robots (1.3.1+) | a robot from `/robotsadmin give` when the inventory is full |
+| Dashboard (1.7.5+) | a pickaxe from **Give Pickaxe** when the inventory is full (it used to be deleted) |
+| X-Warden (1.1.1+) | a quarantined item restored to its owner when the inventory is full |
 | Other add-ons | anything an add-on delivers through the [Lost Items API](#for-developers) |
 
 **Offline players.** `/bombs give <player>` and `/boosters give <player>` now also work for players
