@@ -2,6 +2,19 @@
 
 ---
 
+## X-Prison 2026.3.16.1 — Player data kept on a second login 🆕 (2026-12-01)
+
+Drop-in over 2026.3.16.0, no config changes.
+
+- **Fixed:** logging in again while the old session was still online ("You logged in from another
+  location") reset rank, prestige, rebirth, blocks broken and AutoMiner time to the starting values,
+  and the reset was then saved. Battle Pass, Quests, Daily Rewards, Milestones, boosters,
+  multipliers, language and settings could also lose recent progress. The new session now keeps the
+  live data of the old one.
+- **Fixed:** reconnecting right after leaving no longer loads data before the leave save has finished.
+- **Fixed:** a save running just as a player leaves can no longer write starting values over their data.
+- **Fixed:** if one module fails to save a leaving player's data, the other modules still save theirs.
+
 ## X-Prison 2026.3.16.0 — Lost Items 🆕 (2026-11-25)
 
 - **New: [Lost Items](Lost-Items)** (`/lostitems`, [lost-items.yml](lost-items.yml)). Bombs, boosters
