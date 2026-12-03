@@ -65,6 +65,25 @@ into twenty commands.
 
 ---
 
+## Mine display names
+
+Messages use `%mine%` for the mine id (`hq_greek`). To show a nicer name, list it under
+`mine-names:` in [mines.yml](mines.yml) and use `%mine_name%`:
+
+```yaml
+mine-names:
+  hq_greek: "<gold>Greek HQ"
+
+messages:
+  mine_teleport: "<gradient:#FFD700:#FFAA00>You have been teleported to mine <yellow>%mine_name%!</gradient>"
+```
+
+`%mine_name%` works in `mine_teleport`, `mine_no_teleport_location`, `mine_resetting`, `mine_reset`
+and the hologram lines. Mines not listed show their id. Names follow the player's language when a
+language pack overrides them.
+
+---
+
 ## PlaceholderAPI
 
 | Placeholder | Returns |

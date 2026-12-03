@@ -2,6 +2,22 @@
 
 ---
 
+## X-Prison 2026.3.16.3 — Fixes + display-name placeholders (2026-12-03)
+
+Drop-in over 2026.3.16.2. No config changes required; `mine-names:` in [mines.yml](mines.yml) is optional.
+
+- **Fixed:** custom enchants with capital letters ("Drill", "Meteor") could not be registered again
+  after being unregistered, for example on an add-on reload.
+- **Fixed:** MiniMessage negation tags such as `<!italic>` showed up as literal text in item names and
+  messages (e.g. bomb names in [bombs.yml](bombs.yml)). They now turn the decoration off.
+- **Fixed:** H2 logged "Index ... already exists" to `playerdata.trace.db` on every startup, so the file
+  kept growing. You can delete an oversized `playerdata.trace.db` while the server is stopped.
+- **New:** `-s` (silent) on `/<currency> set` and `/<currency> remove`, as on `give`. See [Currencies](Currencies).
+- **New:** `max(a, b)` and `min(a, b)` in every formula, e.g. `max(1, floor(level / 30))`. See
+  [Creating Custom Enchants](Creating-Custom-Enchants).
+- **New:** `%booster_name%` in the boosters `received` message. See [Boosters](Boosters).
+- **New:** mine display names via `mine-names:` and `%mine_name%`. See [Mines](Mines).
+
 ## X-Prison 2026.3.16.2 — Confirm-screen item name 🆕 (2026-12-03)
 
 Drop-in over 2026.3.16.1, no config changes required.

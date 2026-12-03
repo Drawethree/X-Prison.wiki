@@ -35,6 +35,7 @@ messages:
   expired: '<gradient:#00FF87:#60EFFF><bold>BOOSTERS</bold></gradient> <dark_gray>»</dark_gray> <gray>Your <white>%multiplier%x %target%</white> booster has run out.'
   queue-full: '<gradient:#00FF87:#60EFFF><bold>BOOSTERS</bold></gradient> <dark_gray>»</dark_gray> <red>You already have the maximum number of <white>%target%</white> boosters queued.'
   unknown-booster: '<gradient:#00FF87:#60EFFF><bold>BOOSTERS</bold></gradient> <dark_gray>»</dark_gray> <red>This booster no longer exists on this server. Please contact staff.'
+  # %booster% is the booster id, %booster_name% its item name.
   received: '<gradient:#00FF87:#60EFFF><bold>BOOSTERS</bold></gradient> <dark_gray>»</dark_gray> <white>You received <aqua>%amount%x %booster%</aqua>. Right-click it to activate!'
 
 # Target names shown in messages and the menu. Targets not listed show as written.

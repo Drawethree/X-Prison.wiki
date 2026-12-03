@@ -244,6 +244,12 @@ page. A regular plugin instead declares `depend: [X-Prison]` in its `plugin.yml`
 | `prestige.multiplierPerPrestige` | double | Reward multiplier bonus added per prestige tier |
 | `refund.enabled` | boolean | Allow this enchant to be refunded |
 | `refund.percentage` | double | Percentage of cost returned on refund |
+
+**Formula functions.** Every formula (`increaseCostBy`, `amountToGive`, chance formulas,
+`requiredActivationsFormula`, and the formulas in other configs such as pickaxe level curves) supports
+`+ - * / ^ %`, the built-ins `pow`, `floor`, `ceil`, `abs`, `sqrt`, `cbrt`, `log`, `log10`, `log2`,
+`exp`, `signum`, `sin`/`cos`/`tan`, and, since 2026.3.16.3, `max(a, b)` and `min(a, b)`.
+Example: `"amountToGive": "max(1, floor(level / 30))"`.
 | `refund.guiSlot` | int | Inventory slot in the disenchant GUI |
 | `refund.guiPage` | int | Page of the disenchant GUI (1-based, optional, defaults to `1`) |
 | `gui.material` | string | Bukkit material name for the GUI item |

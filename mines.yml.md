@@ -27,6 +27,12 @@ messages:
   mine_all_reset_started: "<gradient:#FFD700:#FFAA00>Started reset of all mines.</gradient>"
   mine_renamed: "<gradient:#FFD700:#FFAA00>Mine <yellow>%mine%</gradient> <gray>was renamed to <yellow>%new_name%</yellow>."
 
+# Display names for your mines, used by the %mine_name% placeholder in the teleport, reset and
+# no-teleport-location messages and in the hologram lines. %mine% always stays the mine id.
+# Mines not listed here show their id. Example:
+#   hq_greek: "<gold>Greek HQ"
+mine-names: {}
+
 # WorldGuard region settings applied when a mine is created.
 # Requires WorldGuard to be installed for any of these to take effect.
 region-settings:

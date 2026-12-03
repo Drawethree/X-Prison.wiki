@@ -59,6 +59,9 @@ commented-out examples - remove the `#` to use them.
 
 ---
 
+The `received` message supports `%booster%` (the booster id, e.g. `tokens_2x_1h`) and
+`%booster_name%` (the booster's `item.name`, e.g. *2x Tokens Booster (1 hour)*), plus `%amount%`.
+
 ## Commands
 
 | Command | Permission | Description |

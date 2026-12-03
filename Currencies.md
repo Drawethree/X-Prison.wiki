@@ -35,8 +35,8 @@ Each currency gets its own root command named after its key in `currencies.yml` 
 | `balance [player]` | View another player's balance (offline players included). Needs `xprison.currency.command.balance`; your own balance is `/<currency>` with no permission |
 | `give <player\|@online\|@all> <amount> [-s]` | Admin: add currency to one player, everyone online, or every player who has ever joined. `-s` gives it silently, without telling the receiving player |
 | `pay <player> <amount>` | Transfer currency to another online player |
-| `remove <player> <amount>` | Admin: remove currency from a player |
-| `set <player> <amount>` | Admin: set a player's balance to an exact amount |
+| `remove <player> <amount> [-s]` | Admin: remove currency from a player. `-s` removes it without any message |
+| `set <player> <amount> [-s]` | Admin: set a player's balance to an exact amount. `-s` sets it without any message |
 | `withdraw <amount>` | Convert balance into a physical currency item |
 | `top [page]` | Show the richest players for this currency |
 | `help` | Show the help menu |
