@@ -2,7 +2,18 @@
 
 ---
 
-## X-Prison 2026.3.16.1 — Player data kept on a second login 🆕 (2026-12-01)
+## X-Prison 2026.3.16.2 — Confirm-screen item name 🆕 (2026-12-03)
+
+Drop-in over 2026.3.16.1, no config changes required.
+
+- **New:** the info item in the middle of the prestige, rebirth and Lost Items delete confirm screens
+  can have its own name: `first-prestige-confirm.item-name` in [prestiges.yml](prestiges.yml),
+  `confirm.item-name` in [rebirths.yml](rebirths.yml) and `gui.delete-confirm-item-name` in
+  [lost-items.yml](lost-items.yml) (supports `%amount%`). Useful when menu titles use resource-pack
+  font glyphs for textured backgrounds, which otherwise also drew inside the item's tooltip. Left
+  unset, the item keeps using the title as before.
+
+## X-Prison 2026.3.16.1 — Player data kept on a second login (2026-12-01)
 
 Drop-in over 2026.3.16.0, no config changes.
 

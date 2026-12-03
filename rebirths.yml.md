@@ -20,6 +20,8 @@ messages:
 confirm:
   enabled: true
   title: 'Rebirth?'
+  # Name of the info item in the middle. Defaults to the title; set it when the title uses resource-pack glyphs.
+  # item-name: '<light_purple><bold>Rebirth?'
   # Placeholders: %current% (rebirth now), %next% (rebirth after)
   lore:
     - ' '

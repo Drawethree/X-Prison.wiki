@@ -51,6 +51,7 @@ Configured under `first-prestige-confirm:` in `prestiges.yml`:
 |--------|-------------|
 | `enabled` | Set `false` to remove the prompt entirely |
 | `title` | The screen's title |
+| `item-name` | Name of the info item in the middle of the screen. Leave it unset to reuse `title`. Set it when your title uses resource-pack font glyphs (e.g. a textured menu background), so the glyph does not appear in the item's tooltip |
 | `lore` | The body text. Supports `%current%`, `%next%` and `%cost%` |
 
 The cost check runs before the prompt, and nothing is deducted until the player confirms.

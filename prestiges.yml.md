@@ -24,6 +24,8 @@ top_players_amount: 10
 first-prestige-confirm:
   enabled: true
   title: 'Prestige?'
+  # Name of the info item in the middle. Defaults to the title; set it when the title uses resource-pack glyphs.
+  # item-name: '<gold><bold>Prestige?'
   # Placeholders: %current%, %next%, %cost%
   lore:
     - ' '

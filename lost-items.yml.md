@@ -129,6 +129,8 @@ gui:
       - ''
       - '<yellow>Click to delete'
   delete-confirm-title: 'Delete %amount% lost item(s)?'
+  # Name of the info item in the confirm menu. Defaults to delete-confirm-title.
+  # delete-confirm-item-name: '<red>Delete %amount% lost item(s)?'
   empty-item:
     slot: 22
     material: BARRIER

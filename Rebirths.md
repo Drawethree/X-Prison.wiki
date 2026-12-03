@@ -47,6 +47,7 @@ It is configured under `confirm:` in `rebirths.yml`:
 |--------|-------------|
 | `enabled` | Set `false` to rebirth immediately with no prompt, as older versions did |
 | `title` | The screen's title |
+| `item-name` | Name of the info item in the middle of the screen. Leave it unset to reuse `title`. Set it when your title uses resource-pack font glyphs (e.g. a textured menu background), so the glyph does not appear in the item's tooltip |
 | `lore` | The body text. `%current%` is their rebirth now, `%next%` the one they would get |
 
 Requirements are still checked *before* the prompt appears, so a player who cannot afford a rebirth
