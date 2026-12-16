@@ -157,6 +157,20 @@ This was a bug fixed in **2026.2.2.0-BETA**. Update to the latest version.
 
 ---
 
+**Q: Do enchants work at the X-PrivateMines AFK Block?**
+
+Yes. Every block the [AFK Block](https://github.com/Drawethree/X-PrivateMines/wiki/AFK-Block)
+(X-PrivateMines 2026.4.2.0+) mines is a normal block break for X-Prison: enchants proc, autosell
+sells, and pickaxe exp, quests and mining stats count. Area enchants (Explosive, Layer, Nuke...) clear
+blocks of an invisible copy of the mine, so they pay as much as they would in that mine. Requires
+X-Prison 2026.3.0.0 or newer; Nuke and other whole-mine enchants need 2026.3.1.0 or newer.
+
+Add-on enchants that read or break blocks need [virtual-block support](Creating-Custom-Enchants#supporting-packet-based-virtual-mines),
+the same as for packet mines. If an add-on enchant does nothing at the AFK Block, it is missing that
+support.
+
+---
+
 ## Blocks & Lucky Blocks
 
 **Q: My custom Lucky Blocks disappear after a restart — only `SPONGE` is left.**

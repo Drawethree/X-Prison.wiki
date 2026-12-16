@@ -375,6 +375,11 @@ Since **X-Prison 2026.3.0.0**, a mine can be **packet-based**: the ore exists on
 clients and in an in-memory store, and the real block at that location is **air**. (This is what
 X-PrivateMines' *Packet Mines* mode uses — see its wiki for the concept.)
 
+X-PrivateMines' [AFK Block](https://github.com/Drawethree/X-PrivateMines/wiki/AFK-Block)
+(2026.4.2.0+) works the same way, whichever mine mode the server uses: the blocks it mines are
+virtual, and the real blocks there are air. An enchant that supports packet mines works at the AFK
+Block too.
+
 > **Extending `AreaBreakEnchant`? Skip this section.** Packet mines are handled for you — the
 > pipeline resolves virtual blocks for pricing, drops and removal automatically.
 
